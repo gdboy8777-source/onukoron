@@ -1,4 +1,3 @@
-# <agent number> <folder it may write to>. Checked by scripts/preflight.sh.
 1 reports/agent-1/
 1 src/character/
 2 reports/agent-2/

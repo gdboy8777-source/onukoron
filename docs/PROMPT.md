@@ -1,19 +1,24 @@
-# Prompt for a new agent session
+# Prompt for an agent session
 
-Use the same prompt every round. Change the agent number and add the token.
-Never save the token in this file.
+Use the same prompt to start, to resume after a crash, and for every new round.
+Change only the number in the first line, and add the token. Never save the token here.
 
 ```text
-You are Agent 1 on the project https://github.com/gdboy8777-source/onukoron
+You are Agent 1.
 
-Clone the repository and read AGENTS.md first. Then do the task in docs/tasks/agent-1.md,
-following every rule in AGENTS.md.
+Project: https://github.com/gdboy8777-source/onukoron
+Reference video: https://drive.google.com/file/d/1P58L3IdYn6X2D-9CP17naQ6ovRB2EyhJ/view?usp=sharing
 
-You have only this one session. Do not ask me questions; make sensible decisions and
-write them in your report. Work until every item in the acceptance list is done.
-Finish by running scripts/submit.sh, then give me the pull request link.
+Clone the repository, read AGENTS.md, and run scripts/start.sh with your agent number.
+It shows your task, and whether an earlier session already did part of it. If so, continue
+from where it stopped; do not start over.
 
-GitHub token (use it only as the GH_TOKEN shell variable; never write it to a file,
-commit, report or pull request, and never print it):
+Follow every rule in AGENTS.md. Save to GitHub with scripts/save.sh after each step, because
+this session can end at any moment. Do not ask me questions; decide, and write the decision
+in PROGRESS.md. When every acceptance item is done, run scripts/submit.sh and give me the
+pull request link.
+
+GitHub token (use it only as the GH_TOKEN shell variable; never write it to a file, commit,
+report or pull request, and never print it):
 PASTE_TOKEN_HERE
 ```

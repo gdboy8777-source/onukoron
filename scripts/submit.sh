@@ -2,25 +2,20 @@
 # Checks, pushes and opens a pull request. Usage: GH_TOKEN=... scripts/submit.sh <1|2|3> "Title"
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-agent="${1:-}"
-title="${2:-}"
-[[ -n "$agent" && -n "$title" ]] || { echo "Usage: $0 <1|2|3> \"Title\"" >&2; exit 2; }
+source scripts/lib.sh
+need_agent "${1:-}"; agent="$1"; title="${2:-}"
+[[ -n "$title" ]] || { echo "Usage: $0 <1|2|3> \"Title\"" >&2; exit 2; }
 : "${GH_TOKEN:?Set GH_TOKEN to the token from your prompt}"
 export GH_TOKEN
 
 bash scripts/preflight.sh "$agent"
+push_branch
 
-repo="gdboy8777-source/onukoron"
 api="${GITHUB_API:-https://api.github.com}"
 branch="$(git branch --show-current)"
 round="${branch##*-}"
 
-# The helper reads the token from the environment, so it is never saved in .git/config.
-git -c credential.helper= \
-    -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' \
-    push origin "HEAD:refs/heads/$branch"
-
-AGENT="$agent" ROUND="$round" TITLE="$title" BRANCH="$branch" API="$api" REPO="$repo" python3 - <<'PY'
+AGENT="$agent" ROUND="$round" TITLE="$title" BRANCH="$branch" API="$api" REPO="$REPO" python3 - <<'PY'
 import json, os, sys, urllib.error, urllib.request
 e = os.environ
 url = f"{e['API']}/repos/{e['REPO']}/pulls"
@@ -40,7 +35,7 @@ try:
     if existing:
         print("Updated pull request:", existing[0]["html_url"])
     else:
-        with open(f"reports/agent-{e['AGENT']}/round-{e['ROUND']}.md", encoding="utf-8") as f:
+        with open(f"reports/agent-{e['AGENT']}/round-{e['ROUND']}/REPORT.md", encoding="utf-8") as f:
             body = f.read()[:60000]
         pr = call(url, {"title": f"[Agent {e['AGENT']}, round {e['ROUND']}] {e['TITLE']}",
                         "head": e["BRANCH"], "base": "main", "body": body})
@@ -51,3 +46,12 @@ except OSError as err:  # includes HTTPError, URLError and timeouts
     print(f"Open it by hand: https://github.com/{e['REPO']}/compare/main...{e['BRANCH']}?expand=1", file=sys.stderr)
     sys.exit(1)
 PY
+
+# Mark as submitted only after the pull request exists, so a failure here can be resumed.
+progress="reports/agent-$agent/round-$round/PROGRESS.md"
+if [[ -f "$progress" ]]; then
+  set_state "$progress" "SUBMITTED"
+  git diff --quiet -- "$progress" || git commit -qm "Mark round $round as submitted" -- "$progress"
+  push_branch
+fi
+echo "Done. Give the pull request link to the user."

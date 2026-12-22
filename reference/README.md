@@ -1,12 +1,22 @@
 # Reference video
 
-Status: **WAITING** (the user has not supplied the video yet)
+- Title: Nigerian Mom vs American Mom (Growing Up)
+- Link: https://drive.google.com/file/d/1P58L3IdYn6X2D-9CP17naQ6ovRB2EyhJ/view?usp=sharing
+- MP4, 1920x1080, 11 min 46 s, 184 MB. Measure the fps yourself.
 
-- YouTube: _to be added_
-- Downloadable MP4 (public Drive link): _to be added_
-- Resolution / fps / duration: _to be measured_
+```bash
+bash scripts/get-reference.sh      # saves work/reference.mp4 and verifies it
+```
 
-Do not commit the video or its frames to this repository.
+No `ffmpeg`? `python3 -m pip install imageio-ffmpeg`, then
+`python3 -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())"` prints its path.
 
-To download a public Drive file: `pip install gdown && gdown <FILE_ID>`
-To extract frames: `ffmpeg -i ref.mp4 -vf fps=10 frames/%05d.png` (use the native fps for fast motion).
+## How to study it
+
+1. **Survey** the whole video, for example one frame per second in contact sheets:
+   `ffmpeg -i work/reference.mp4 -vf "fps=1,scale=320:-1,tile=6x5" work/sheet-%03d.png`
+2. **Choose** the shots that show your topic best.
+3. **Measure** those at the native frame rate:
+   `ffmpeg -ss 00:01:23 -t 3 -i work/reference.mp4 work/shot-%04d.png`
+
+Save findings after each shot. Do not commit the video or its frames.

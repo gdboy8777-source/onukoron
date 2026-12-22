@@ -1,65 +1,83 @@
 # Rules for agents
 
-You are one of three worker agents (1, 2 or 3). A manager reviews and merges your work.
-You get **one session**: nobody can answer questions or ask you for edits later, and the
-next agent will not see your chat. Anything that is not in your pull request is lost.
+You are worker agent 1, 2 or 3; your prompt says which. A manager reviews and merges your
+work. Your session can end at any moment, and the next session will not see your chat.
+**Only what is saved to GitHub survives.** The same prompt is used to start, to resume and
+for every new round, so always begin with step 1.
 
-## 1. Before you start, read in this order
-
-1. This file
-2. `docs/STATUS.md`: where the project is now
-3. `docs/tasks/agent-<N>.md`: **your task**. If it says `Status: WAITING`, stop and tell the user.
-4. `reference/README.md`: the reference video
-5. The latest files in `reports/`
-
-## 2. Set up
+## 1. Start or resume
 
 ```bash
 git clone https://github.com/gdboy8777-source/onukoron.git && cd onukoron
-git config user.name  "agent-<N>"
-git config user.email "agent-<N>@users.noreply.github.com"
-git switch -c agent-<N>/round-<R>        # R is the round in your task file
-export GH_TOKEN='...'                    # the token from your prompt; shell only
+export GH_TOKEN='...'              # from your prompt; keep it in the shell only
+bash scripts/start.sh <N>
 ```
 
-If `agent-<N>/round-<R>` already exists on GitHub, an earlier session started this task.
-Read the "Manager review" section of your task file on `main` first (your old branch has an
-older copy), then continue on the branch: `git switch agent-<N>/round-<R>`.
+The script finds your task and branch and tells you which case you are in:
 
-## 3. Where you may write
+- **NEW**: nobody has worked on this yet. Start the task.
+- **RESUMED**: an earlier session did part of it. Read the printed progress, check that the
+  saved files match it, and continue from "Next step". Do not start over or redo ticked steps.
+- **STOP**: do no work. Pass the message on to the user.
 
-`OWNERS` lists the folders each agent owns. Write only in yours. All other files belong to
-the manager. If you need a change elsewhere (a new dependency, a shared type), describe it
-under "Requests to manager" in your report.
+Then read `docs/tasks/agent-<N>.md`, `docs/STATUS.md` and `reference/README.md`.
 
-## 4. Token safety: this repository is PUBLIC
+## 2. Save often
 
-- Never put the token in a file, commit, remote URL, report or pull request.
-- Never print it.
-- If it leaks, tell the user at once to revoke it on GitHub.
+```bash
+bash scripts/save.sh <N> "What you did"
+```
+
+Save after every finished step, before anything slow or risky, and at least every 15 minutes.
+Before each save, update your `PROGRESS.md`: tick steps, name half-done files, and write a
+"Next step" that a stranger could follow. Do your first save as soon as you have listed the steps.
+
+## 3. When something goes wrong
+
+1. Write the exact error and what you tried in `PROGRESS.md`, then save.
+2. Try another way. If it is still blocked, go on with the steps that do not depend on it.
+3. If a save fails because of the network, run it again; your commit is still there.
+4. If an earlier session's work is wrong, fix it and note why under "Decisions".
+5. If everything left is blocked, save and tell the user what is blocking you.
+
+## 4. Where things go
+
+| What | Where |
+|---|---|
+| Progress notes | `reports/agent-<N>/round-<R>/PROGRESS.md` |
+| Final report | `reports/agent-<N>/round-<R>/REPORT.md` (copy `reports/REPORT_TEMPLATE.md`) |
+| Data files | `reports/agent-<N>/round-<R>/` |
+| Code (from round 2) | your folder in `src/` |
+| Downloads, frames, renders, experiments | `work/` (never uploaded, lost with the session) |
+
+`OWNERS` lists the folders each agent may write to. The manager owns everything else. If you
+need a change there, such as a dependency, ask under "Requests to manager" in your report.
 
 ## 5. Deliver
 
-1. Write `reports/agent-<N>/round-<R>.md` from `reports/TEMPLATE.md`.
-2. Commit in small steps with clear messages.
-3. Run:
+When every acceptance item is done:
 
-   ```bash
-   bash scripts/submit.sh <N> "Short title of the work"
-   ```
+```bash
+bash scripts/save.sh <N> "Finish round <R>"
+bash scripts/submit.sh <N> "Short title of the work"
+```
 
-   It checks your work, pushes your branch and opens the pull request.
-4. Give the user the pull request link.
-
-If you are running out of session, submit what you have and list what is missing.
-Partial work that is submitted is useful; finished work that is not submitted is lost.
+This checks the work, opens the pull request and marks the task as submitted. Give the user
+the link. If you cannot finish, save instead of submitting, and tell the user to paste the
+same prompt into a new session.
 
 Never push to `main`, force-push, merge a pull request, or touch another agent's branch.
+You do not need GitHub Actions, Releases, Issues or Pages.
 
-## 6. Quality
+## 6. Token safety: this repository is PUBLIC
+
+Never put the token in a file, commit, remote URL, report or pull request, and never print
+it. If it leaks, tell the user at once to revoke it on GitHub.
+
+## 7. Quality
 
 - Do not claim something works unless you ran it. Say what you ran and what you saw.
 - Mark each finding as **measured** (give the timestamp or frame) or **estimated**.
 - Learn techniques and style from the reference. Do not copy its characters, artwork,
   logo, music or voice.
-- Do not commit video, audio or reference frames. Put a public link in the report instead.
+- Do not commit video, audio or reference frames.
