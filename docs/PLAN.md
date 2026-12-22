@@ -1,0 +1,25 @@
+# Plan
+
+| Round | Goal | Done when |
+|---|---|---|
+| 1. Study | Each agent analyses one part of the reference | Another agent could rebuild each technique from the report alone |
+| 2. Core | Manager adds the Remotion project and shared types; agents build their modules | Each module has a demo composition that renders |
+| 3. Combine | One short original scene uses all modules | Scene renders and is compared with the reference |
+| 4. Improve | Repeat: manager audits, writes tasks, agents fix | User is satisfied with the result |
+| 5. Skill | `SKILL.md`, templates, examples | A fresh agent makes a new video from `SKILL.md` alone |
+
+## Areas
+
+| Agent | Area |
+|---|---|
+| 1 | Character: structure, rig, poses, walking, body motion |
+| 2 | Face: expressions, eyes, blinking, mouth, lip sync |
+| 3 | Scene: colour, light, backgrounds, camera, transitions |
+
+## Manager audit, for each pull request
+
+1. Only owned folders changed, and no secrets (`scripts/preflight.sh`).
+2. The task's acceptance list is met.
+3. Claims are checked against the reference, or by running and rendering the code.
+4. Merge, or write a "Manager review" section in the agent's task file.
+5. Update `docs/STATUS.md` and write the next tasks.
