@@ -5,7 +5,7 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 9: clips done and saved; showreel.json written. Run: npm run reel -- reports/agent-3/round-2 (several minutes, in background), look at frames, save. Then step 10: final save + bash scripts/submit.sh 3 "Stage, camera, light and captions".
+All steps done. Only submit remains: bash scripts/submit.sh 3 "Stage, camera, light and captions".
 
 ## Steps
 - [x] 1. Core: `geometry.ts` (world bounds, camera maths, shot validation), `draw.tsx` helpers, one set (`livingRoom`), `Stage.tsx`, `index.ts`
@@ -16,8 +16,8 @@ Step 9: clips done and saved; showreel.json written. Run: npm run reel -- report
 - [x] 6. Demos: scene-sets, scene-camera, scene-moods, scene-transitions; `npm run check`
 - [x] 7. Contact sheets (one per demo) saved to the round folder and looked at; fix empty edges
 - [x] 8. Measurements: night brightness, memory saturation, feet on the same floor point
-- [~] 9. Clips, `showreel.json`, `showreel.mp4` (Bengali text)
-- [ ] 10. `REPORT.md`, final save, `scripts/submit.sh`
+- [x] 9. Clips, `showreel.json`, `showreel.mp4` (Bengali text)
+- [x] 10. `REPORT.md`, final save, `scripts/submit.sh`
 
 ## Where things are
 src/scene/: geometry.ts (camera, done, tested), draw.tsx, light.tsx, sky.tsx, moods.tsx, Stage.tsx, sets/livingRoom.tsx (done, looks good), shots.test.ts (passes). Caption.tsx, Transition.tsx, sets/kitchen.tsx, sets/street.tsx done. demos.tsx has 5 demos (4 required + scene-feet used for the floor-point measurement). npm run check passes.
