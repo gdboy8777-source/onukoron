@@ -64,15 +64,15 @@ export const Character = (props: RigProps) => {
 
   // ---------- body parts ----------
   const T = p.torsoLen;
-  const sh = p.shoulderHalf;
+  const sh = p.shoulderHalf * 1.07;
   const wa = p.waistHalf;
   const hm = p.hemHalf;
   const nk = p.neckW * 0.55;
   const torsoPath =
-    `M ${-nk} ${-T - 6} C ${-sh * 0.62} ${-T - 8} ${-sh} ${-T + 4} ${-sh} ${-T + 44} ` +
+    `M ${-nk} ${-T - 6} C ${-sh * 0.62} ${-T - 8} ${-sh * 1.02} ${-T - 3} ${-sh} ${-T + 44} ` +
     `C ${-sh} ${-T * 0.62} ${-wa} ${-T * 0.52} ${-wa} ${-T * 0.36} C ${-wa} ${-T * 0.14} ${-hm} -14 ${-hm} 24 ` +
     `Q 0 46 ${hm} 24 C ${hm} -14 ${wa} ${-T * 0.14} ${wa} ${-T * 0.36} ` +
-    `C ${wa} ${-T * 0.52} ${sh} ${-T * 0.62} ${sh} ${-T + 44} C ${sh} ${-T + 4} ${sh * 0.62} ${-T - 8} ${nk} ${-T - 6} ` +
+    `C ${wa} ${-T * 0.52} ${sh} ${-T * 0.62} ${sh} ${-T + 44} C ${sh * 1.02} ${-T - 3} ${sh * 0.62} ${-T - 8} ${nk} ${-T - 6} ` +
     `Q 0 ${-T + 24} ${-nk} ${-T - 6} Z`;
   const neckTop = S.pivot;
   const neckBottom = add(S.pelvis, rot(v(0, -(T - 20) * S.torsoSy), S.lean));
@@ -89,12 +89,12 @@ export const Character = (props: RigProps) => {
     return {
       arm: capsule(S.shoulders[i], 31 * r, S.elbows[i], 26 * r) + " " + capsule(S.elbows[i], 25 * r, S.wrists[i], 19 * r),
       // The sleeve starts a little lower than the top of the shoulder, so it grows out of the shirt.
-      sleeve: capsule(S.shoulders[i], 34 * r, sleeveEnds[i], 29 * r),
+      sleeve: capsule(S.shoulders[i], 31 * r, sleeveEnds[i], 28 * r),
     };
   });
   /** The rounded end of a sleeve (the cuff), the only part of its outline that is drawn on top. */
   const cuff = (i: 0 | 1) => {
-    const r = 29 * p.limb;
+    const r = 28 * p.limb;
     const c = sleeveEnds[i];
     const a = Math.atan2(S.elbows[i].y - S.shoulders[i].y, S.elbows[i].x - S.shoulders[i].x);
     return Array.from({ length: 13 }, (_, n) => {

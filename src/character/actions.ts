@@ -19,12 +19,13 @@ import type { Ctx, Params } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
 
 /** Frames of a turn round, and the frame in it where the character is mirrored. */
-export const TURN_FRAMES = 32;
-const TURN_FLIP = 22;
+export const TURN_FRAMES = 36;
+const TURN_FLIP = 26;
 /** Cross-fade lengths in frames. */
 const BLEND_IDLE = 16;
-const BLEND_AFTER_WALK = 18;
-const BLEND_TURN = 12;
+const BLEND_AFTER_WALK = 24;
+const BLEND_TURN = 18;
+export const BLEND_INTO_WALK = 22;
 
 type Dir = 1 | -1;
 type Anchor = { foot: 0 | 1; ref: number };
@@ -78,7 +79,8 @@ function turnParams(f: number, t: number, ctx: Ctx): Params {
     side: 0.3 * lobe,
     px: 0,
     hipH: ctx.d.hipStand,
-    lean: ctx.d.p.lean0,
+    // An elder's stoop would point the other way after the mirror: stand straight at that moment.
+    lean: ctx.d.p.lean0 * (1 - Math.exp(-(((t - TURN_FLIP) / 9) ** 2))),
     roll: 0,
     hx: 0,
     arm: [rest, { ...rest }],
@@ -198,7 +200,7 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKey[], o: Per
     if (key.action === "walk") {
       const speed = key.speed ?? o.speed;
       segs.push({
-        kind: "walk", t0: t, blendIn: BLEND_FRAMES, ctx: makeCtx(design, speed / ssc), xBase: curX, dir,
+        kind: "walk", t0: t, blendIn: BLEND_INTO_WALK, ctx: makeCtx(design, speed / ssc), xBase: curX, dir,
         gait: gaitFor(speed / ssc, d),
       });
     } else {

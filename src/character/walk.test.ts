@@ -7,7 +7,7 @@
 //  4. the knee in the swing bends to a natural 100-135 degrees.
 import { BODY_HEIGHT, CAST } from "../shared";
 import type { CharacterDesign } from "../shared";
-import { buildTimeline } from "./actions";
+import { BLEND_INTO_WALK, buildTimeline } from "./actions";
 import { BLEND_FRAMES, DUTY, MID_STANCE, START_PHASE, footState, gaitFor } from "./gait";
 import { RAD, v } from "./math";
 import { solve } from "./pose";
@@ -33,7 +33,8 @@ function check(design: CharacterDesign, speed: number, scale: number) {
   let worst = 0;
   let worstGround = 0;
   let ikError = 0;
-  const frames = Math.ceil(g.T * 4) + BLEND_FRAMES + 2;
+  const first = BLEND_INTO_WALK + 2; // the pose is a pure walk after the fade in
+  const frames = Math.ceil(g.T * 4) + first;
   for (const foot of [0, 1] as const) {
     let run: { heel: number[]; ball: number[] } | null = null;
     const finish = () => {
@@ -41,7 +42,7 @@ function check(design: CharacterDesign, speed: number, scale: number) {
       for (const list of [run.heel, run.ball]) if (list.length > 1) worst = Math.max(worst, Math.max(...list) - Math.min(...list));
       run = null;
     };
-    for (let t = BLEND_FRAMES + 2; t < frames; t++) {
+    for (let t = first; t < frames; t++) {
       const now = tl.at(t);
       const S = solve(now.params, d);
       const st = footState(now.phase! + 0.5 * foot, g);
@@ -65,7 +66,7 @@ function check(design: CharacterDesign, speed: number, scale: number) {
   const frameAt = (phase: number) => (phase - START_PHASE) * g.T + BLEND_FRAMES / 2;
   const kneeAt = (foot: 0 | 1, q: number, k: number) => {
     const f = frameAt(k + q - 0.5 * foot);
-    if (f < BLEND_FRAMES + 2 || f > frames) return null;
+    if (f < first || f > frames) return null;
     const S = solve(tl.at(f).params, d);
     return kneeAngle(S.hips[foot], S.knees[foot], S.ankles[foot]);
   };

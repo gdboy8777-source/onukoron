@@ -15,7 +15,7 @@ Code for steps 1-7 is written (src/character/actions.ts is new). walk.test.ts pa
 - [x] 5. Hands: tapered fingers, real thumb, side view relaxed hand, smaller Leo, lines for Rosa
 - [x] 6. Talk gestures: no fists, no pointing default, hands within 60% arm reach of own body
 - [x] 7. Remove face wrinkles (face draws them), keep neck lines, add contact shadow under each foot
-- [ ] 8. Tests: walk.test.ts knee check (DONE); motion.test.ts pair-of-actions jump check (TODO)
+- [x] 8. Tests: walk.test.ts (knee) and motion.test.ts (pairs of actions) both pass
 - [x] 9. Demo `character-actions` added; keep other 4 demos
 - [ ] 10. Stills at zoom 2 (arm down/forward/raised); contact sheet per demo in round folder
 - [ ] 11. REPORT.md, clips/, showreel.json, showreel.mp4 (before from ../round-2/clips/)

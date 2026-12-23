@@ -123,10 +123,38 @@ const Actions = () => {
   );
 };
 
+// ---------- 6. zoom 2 on shoulders and hands: arm down, forward (holding), raised (pointing) ----------
+const Zoom = () => {
+  const frame = useCurrentFrame();
+  const stage = [
+    { design: NORA, x: 600, action: "stand" as Action },
+    { design: LEO, x: 960, action: "hold" as Action },
+    { design: ROSA, x: 1320, action: "point" as Action },
+  ];
+  const n = Math.min(2, Math.floor(frame / 60));
+  const cx = stage[n].x;
+  const cy = n === 1 ? 640 : 520;
+  return (
+    <AbsoluteFill style={{ background: "#efe5d3" }}>
+      <svg viewBox={`${cx - 480} ${cy - 270} 960 540`}>
+        <rect x={0} y={0} width={WIDTH} height={GROUND_Y - 20} fill="#f1e7d6" />
+        <rect x={0} y={GROUND_Y - 20} width={WIDTH} height={HEIGHT - GROUND_Y + 20} fill="#cdb998" />
+        {stage.map((c) => (
+          <Character
+            key={c.design.id} design={c.design} frame={frame} x={c.x} y={GROUND_Y} action={c.action}
+            actionStartFrame={0} held={c.action === "hold" ? <Mug /> : undefined} face={face}
+          />
+        ))}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const demos: Demo[] = [
   { id: "character-cast", component: Cast, durationInFrames: 120 },
   { id: "character-idle", component: Idle, durationInFrames: 360 },
   { id: "character-gestures", component: Gestures, durationInFrames: 480 },
   { id: "character-walk", component: Walk, durationInFrames: 300 },
   { id: "character-actions", component: Actions, durationInFrames: 900 },
+  { id: "character-zoom", component: Zoom, durationInFrames: 180 },
 ];

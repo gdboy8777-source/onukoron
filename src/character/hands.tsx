@@ -6,15 +6,15 @@ import type { HandP } from "./pose";
 import { capsule } from "./shapes";
 
 /** Finger lengths, index to little finger: all different, the middle finger is the longest. */
-const FINGER = [41, 47, 43, 33];
+const FINGER = [47, 54, 49, 38];
 /** Finger widths at the knuckle. */
-const FINGER_R = [7.6, 7.9, 7.4, 6.4];
+const FINGER_R = [7.0, 7.3, 6.9, 6.0];
 /** Where the fingers start on the knuckle line (thumb side is +x). */
-const KNUCKLE_X = [15.5, 5.2, -5.2, -15];
-const KNUCKLE_Y = [57, 60, 58, 54];
+const KNUCKLE_X = [14.5, 4.9, -4.8, -14];
+const KNUCKLE_Y = [47, 50, 48, 44];
 
 /** Where a held item sits, in hand space: the middle of the palm. */
-export const GRIP = { x: 0, y: 30 };
+export const GRIP = { x: 0, y: 26 };
 
 type Props = {
   design: CharacterDesign;
@@ -35,16 +35,17 @@ type Props = {
 };
 
 const PALM =
-  "M -18 -2 C -22 12 -27 28 -26.5 44 C -26.5 57 -19 63 -8 63 L 11 63 C 23 63 28 56 27.5 45 C 27 30 23 12 19 -2 Z";
+  "M -16 -2 C -20 10 -24 22 -23.5 35 C -23.5 47 -17 53 -7 53 L 10 53 C 20 53 25 47 24.5 38 C 24 25 20 10 17 -2 Z";
 
-/** Polyline of a finger: knuckle, middle joint, tip. Curls towards -x (into the palm). */
+/** Polyline of a finger: knuckle, middle joint, tip. Curls towards +x (the thumb side). */
 function finger(i: number, hand: HandP) {
   const c = hand.c[i];
   const len = FINGER[i];
   const spread = hand.spread * (1.5 - i) * 9 * RAD;
-  const a1 = spread - (6 + c * 72) * RAD;
-  const a2 = a1 - (8 + c * 84) * RAD;
-  const a3 = a2 - (c * 25) * RAD;
+  // A relaxed hand: the fingers hang and curve gently towards the thumb side (+x).
+  const a1 = spread + (2 + c * 50) * RAD;
+  const a2 = a1 + (4 + c * 62) * RAD;
+  const a3 = a2 + (c * 24) * RAD;
   const p0 = v(KNUCKLE_X[i], KNUCKLE_Y[i] - 8 * c);
   const p1 = v(p0.x + Math.sin(a1) * len * 0.5, p0.y + Math.cos(a1) * len * 0.5);
   const p2 = v(p1.x + Math.sin(a2) * len * 0.3, p1.y + Math.cos(a2) * len * 0.3);
@@ -68,13 +69,13 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
   const fingers = [3, 2, 1, 0].map((i) => ({ i, f: finger(i, hand) }));
 
   // Thumb: two bones; it opens away from the palm and folds across it.
-  const out = -6 + 62 * hand.thumb;
-  const t0 = v(21, 18);
+  const out = -2 + 58 * hand.thumb;
+  const t0 = v(19, 14);
   const a1 = out * RAD;
-  const t1 = v(t0.x + Math.sin(a1) * 25, t0.y + Math.cos(a1) * 25);
+  const t1 = v(t0.x + Math.sin(a1) * 22, t0.y + Math.cos(a1) * 22);
   const a2 = a1 - hand.tcurl * 58 * RAD;
-  const t2 = v(t1.x + Math.sin(a2) * 22, t1.y + Math.cos(a2) * 22);
-  const thumb = capsule(t0, 11.5, t1, 9.4) + " " + capsule(t1, 9.4, t2, 7.6);
+  const t2 = v(t1.x + Math.sin(a2) * 19, t1.y + Math.cos(a2) * 19);
+  const thumb = capsule(t0, 9.6, t1, 8) + " " + capsule(t1, 8, t2, 6.6);
   const wr = design.wrinkles;
   const lines = (p: V, k: number) => `M ${p.x - 5.5 * k} ${p.y} q 5.5 ${-3 * k} 11 0`;
 
@@ -84,12 +85,12 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
         {/* palm and thumb mound: one outline */}
         <g fill={line} stroke={line} strokeWidth={2 * o} strokeLinejoin="round">
           <path d={PALM} />
-          <ellipse cx={15} cy={26} rx={16} ry={22} transform="rotate(-12 15 26)" />
+          <ellipse cx={14} cy={22} rx={14} ry={19} transform="rotate(-10 14 22)" />
         </g>
         <path d={PALM} fill={skin} />
-        <ellipse cx={15} cy={26} rx={16} ry={22} transform="rotate(-12 15 26)" fill={skin} />
-        <ellipse cx={-9} cy={46} rx={13} ry={12} fill={skinShade} opacity={0.22} />
-        <path d="M 4 12 C 8 26 6 38 -2 46" fill="none" stroke={crease} strokeWidth={1.8} strokeLinecap="round" opacity={0.5} />
+        <ellipse cx={14} cy={22} rx={14} ry={19} transform="rotate(-10 14 22)" fill={skin} />
+        <ellipse cx={-8} cy={40} rx={12} ry={10} fill={skinShade} opacity={0.22} />
+        <path d="M 4 10 C 8 22 6 32 -2 40" fill="none" stroke={crease} strokeWidth={1.8} strokeLinecap="round" opacity={0.5} />
         {wr > 0.3 && (
           <g fill="none" stroke={crease} strokeWidth={1.8} strokeLinecap="round" opacity={0.35 + 0.5 * wr}>
             {fingers.map(({ i, f }) => <path key={i} d={lines(v(f.p0.x, f.p0.y - 6), 1)} />)}

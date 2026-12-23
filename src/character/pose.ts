@@ -15,7 +15,7 @@ export type HandP = { c: [number, number, number, number]; thumb: number; tcurl:
 export type HandName = "relaxed" | "open" | "soft" | "loose" | "point" | "grip";
 
 export const HANDS: Record<HandName, HandP> = {
-  relaxed: { c: [0.26, 0.32, 0.4, 0.48], thumb: 0.22, tcurl: 0.3, spread: 0.1 },
+  relaxed: { c: [0.2, 0.26, 0.32, 0.4], thumb: 0.2, tcurl: 0.3, spread: 0.12 },
   open: { c: [0.06, 0.03, 0.07, 0.14], thumb: 0.8, tcurl: 0.1, spread: 0.4 },
   soft: { c: [0.16, 0.2, 0.26, 0.34], thumb: 0.5, tcurl: 0.25, spread: 0.22 },
   loose: { c: [0.1, 0.12, 0.2, 0.3], thumb: 0.65, tcurl: 0.15, spread: 0.3 },
@@ -245,7 +245,7 @@ export type Solved = {
 
 const SIGN = [1, -1] as const;
 /** The arm joint sits this far below the top of the shirt, so the sleeve grows out of it smoothly. */
-const SHOULDER_DROP = 28;
+const SHOULDER_DROP = 30;
 
 /** Joint positions in rig units: origin between the feet on the ground, y down, +x forward. */
 export function solve(P: Params, d: Derived): Solved {
