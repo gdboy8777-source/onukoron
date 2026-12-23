@@ -1,64 +1,56 @@
-# Agent 1: real bodies, real clothes, natural movement
+# Agent 1: acting
 
 Status: READY
-Round: 4
+Round: 5
 
 ## Goal
-Your walk is technically right, but the user finds the side view creepy and the movement unnatural.
-Now the bodies must look like people. First open `docs/style/target-side-view.jpg` and
-`target-look.jpg` next to `npm run sheet -- combined-walk work/a.jpg`: that is the distance to go.
+The bodies are real people now, from every side. But they stand like shop dummies: straight, arms down,
+shoulders like balloons. This round they **act**. The feeling of a scene must be clear from the silhouette alone.
+Look first at `reports/agent-3/round-4/clips/film-thursday.mp4` and `npm run sheet -- film-thursday work/a.jpg`,
+then at `docs/style/target-look.jpg`. Your parts are used by Agent 3's film `film-robot`
+(`public/audio/robot.txt`: read it).
 
-**Changed by the manager:** the head is no longer yours. `Head` in `src/face/` draws skull, ears, face
-and hair; you only place it, roll it, and give `turn` (types: `HeadSlot`, `Turn`). Heads are smaller and
-legs longer (`proportions.ts`, yours again from now on). Agent 2 builds new heads at the same time, so
-judge heads only after the merge. `NECK_EDGES` in `head.ts` tells you where the neck meets the head.
+The manager merged your round 4 and moved `mood` to `ActionKey`. New names in `src/shared/types.ts`:
+`sit`, `lie`, `phone`, `crossArms`, `coverFace`, `laugh`, `shrug`, and clothes `uniform`, `pajamas`, `slippers`.
+Unknown actions now fall back to standing; the clothes have stand-ins in `Character.tsx`.
 
 ## Build, in this order. Save after each
 
-1. **Four real views** of neck, chest, hips, arms, legs, shoes: `front`, `quarter`, `side`, `back`.
-   - Side: one narrow body with chest, back curve and seat; the neck leans forward; the near arm hangs from
-     the middle of the shoulder; the far arm and leg are partly hidden and slightly darker.
-   - Quarter: the far shoulder is shorter and overlaps correctly. This is the normal view for talking.
-   - No squeezed front view, no capsules. Knees, calves, elbows and wrists have form.
-2. **Clothes from `Outfit`** (`types.ts`, all six people in `cast.ts`): tee, long sleeve, hoodie, sweater,
-   blouse; open flannel, denim jacket, cardigan; jeans, chinos, leggings, joggers, shorts; sneakers, boots,
-   flats. Each has its real details: collar, cuffs, buttons, hood and strings, pockets, seams, folds at
-   elbow and knee, rolled hem. Cloth hangs over the body; layers move a little later than the body.
-   `figure` gives feminine and masculine bodies. The sleeve is one shape with the shoulder: no outline
-   across the shirt (this was a fault in round 3).
-3. **Walk like a person.** Adults now take steps of only 134 px and hurry 2.5 to 3.4 times a second.
-   Aim for steps of about 0.38 of body height and 1.7 to 2.1 steps a second at normal speed; children
-   quicker. Chest and hips turn against each other, arms swing from the shoulder with the elbow late,
-   hands relaxed with the palm to the leg, small sway, head steady. Walks have moods: `normal`,
-   `tired`, `angry`, `careful` (add an optional field to your props; the manager moves it to shared).
-4. **Start, stop, turn round.** A start leans first. After a stop the feet are apart, never crossed
-   (`character-actions`, frames 219-568, was wrong). Turning goes through quarter and front or back
-   views with steps, never by mirroring in one frame; the stop does not snap to the front.
-5. **`docs/ANIMATION.md` in every action**: anticipation, overlap (eyes, head, chest, arm, hand, cloth),
-   arcs, settle, unequal arms. `talk` follows the voice with `stress`: beats on strong syllables, rest in
-   pauses, at least six different gestures. Standing people shift weight and breathe.
-6. **New actions**: `knock` (at a door, side or quarter view) and `reach` (door handle, giving something).
-   The film of this round needs both. `sit`, phone and hugging come in round 5.
+1. **New hands.** The weakest part: big claws. Draw a hand from palm, thumb and four tapering fingers, about
+   75% of the face height, in at least eight poses (relaxed, open, point, grip, fist, pinch, flat on something,
+   holding a phone), from palm, back and side. A relaxed hand hangs with the back or thumb side to the front.
+   While walking the palm never faces up. `held` things sit **in** the grip.
+2. **Shoulders, neck, collar.** Sleeves start as balloons above the shoulder: let the shoulder slope from the neck and
+   the sleeve hang from it. The neck is a short column under the jaw with a shadow, wider at the base; collars go
+   round it with no gap and no loose ring. Add real folds where cloth is pulled (armpit, elbow, waist, knee), and a
+   hem that swings a little later.
+3. **Posture.** Standing is never straight: weight on one leg, hips and shoulders tilt against each other, a line of
+   action, unequal arms (one bent, a thumb in a pocket, a hand on the other arm). Give six resting poses, chosen by
+   person and feeling: `proud`, `shy`, `sad`, `tense`, `relaxed`, `tired` (optional field; ask to move it to shared).
+4. **`sit` and `lie`.** On a chair, a sofa, the edge of a bed; sit down, talk and gesture while sitting, stand up;
+   lie in bed and **sit up suddenly**. In quarter and side view. `seat` gives the height.
+5. **Acting**, each with anticipation, a strong pose, a hold and a settle: `phone` (pick up, listen, whisper with
+   a hand at the mouth), `crossArms`, `coverFace`, `laugh` (shaking shoulders, bent forward, holding the belly),
+   `shrug`. Then, if there is time: walking towards us and away, a hug by two people.
+6. **Clothes**: `uniform` (police officer: dark shirt, badge without text, belt), `pajamas`, `slippers`.
 
-If you run out of time, 1-3 done well beat all six done badly.
+If you run out of time, 1-4 done well beat all six done badly.
 
 ## Demos, in `src/character/demos.tsx`
-Keep the ids. Add `character-views` (all six `PEOPLE` in four views), `character-outfits`, and
-`character-acting` (walk in, stop, turn, knock, react, talk to the voice of `test-line-en`).
+Keep the ids. Add `character-hands`, `character-sit`, `character-feelings` (six people, each a different feeling, faces
+hidden: can you still tell it?).
 
 ## Acceptance
-- [ ] `npm run check` and `npm test` pass; you looked at `combined-*` and `film-cake`
-- [ ] Full-size stills of Nora, Sam and Leo in each view, next to `docs/style/`; write for each what still
-      looks odd, and fix the worst
-- [ ] Walk side by side, before and after; step length and steps per second **measured**
-- [ ] Tests: planted foot still; feet not crossed after a stop, both directions; at most 40 px per frame
-      for any part except in a fast walk
-- [ ] A drawn path of hand and head for one gesture and one turn, showing arcs and overlap
-- [ ] Sheets in `reports/agent-1/round-4/`; `REPORT.md`: how to use views, outfits, moods, new actions,
-      and an honest list of what still looks weak
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from `../round-3/clips/`
-- [ ] `scripts/submit.sh` succeeds
+- [ ] `npm run check` and `npm test` pass; you looked at `film-thursday` and `combined-*`
+- [ ] Full-size stills: every hand pose; neck and shoulders of all six people in four views; what still looks odd is
+      written down, the worst is fixed
+- [ ] `character-feelings` as black silhouettes in one picture; write which feeling a stranger would name
+- [ ] Tests from round 4 still pass, now also for the new actions: at most 40 px per frame, feet on the floor,
+      hips on the seat
+- [ ] Sheets in `reports/agent-1/round-5/`; `REPORT.md` with how to use each action, and an honest list
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from `../round-4/clips/`
+- [ ] `scripts/submit.sh` succeeds. **Submit early**: render clips with scale 0.5, then the reel, then extras
 
-## Manager review of round 3
-Accepted. Knees, planted feet and hands were a big step. But crossed legs were on your own sheet and not
-in your report. After each sheet write down what a viewer would find odd.
+## Manager review of round 4
+Accepted, a very big step: four true views, real clothes, a calm walk, exact measurements and an honest report.
+The session ended before the clips and the pull request; the manager made them.

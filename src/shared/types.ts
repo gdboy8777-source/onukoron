@@ -5,11 +5,11 @@ import type { ComponentType, ReactNode } from "react";
  * another scene: only this data changes.
  */
 export type Outfit = {
-  top: { kind: "tee" | "longSleeve" | "hoodie" | "sweater" | "blouse"; color: string; shade: string; pattern?: "plain" | "stripes" | "dots" | "plaid" };
+  top: { kind: "tee" | "longSleeve" | "hoodie" | "sweater" | "blouse" | "uniform" | "pajamas"; color: string; shade: string; pattern?: "plain" | "stripes" | "dots" | "plaid" };
   /** Worn open over the top. */
   layer?: { kind: "flannel" | "denimJacket" | "cardigan"; color: string; shade: string; pattern?: "plain" | "plaid" };
-  bottom: { kind: "jeans" | "chinos" | "leggings" | "joggers" | "shorts"; color: string; shade: string };
-  shoes: { kind: "sneakers" | "boots" | "flats"; color: string; shade: string };
+  bottom: { kind: "jeans" | "chinos" | "leggings" | "joggers" | "shorts" | "pajamas"; color: string; shade: string };
+  shoes: { kind: "sneakers" | "boots" | "flats" | "slippers"; color: string; shade: string };
 };
 
 /** Look of one character. Same rig for everyone; only this data changes. */
@@ -23,7 +23,7 @@ export type CharacterDesign = {
   blush: string;
   hair: string;
   hairShade: string;
-  hairStyle: "curlyShort" | "bob" | "bun" | "short" | "long" | "messy";
+  hairStyle: "curlyShort" | "bob" | "bun" | "short" | "long" | "messy" | "ponytail" | "bald";
   iris: string;
   lip: string;
   top: string;
@@ -44,6 +44,8 @@ export type CharacterDesign = {
   /** Drawn by the face. `beard`: 0 = none, 1 = full, in the hair colour. `glasses`: frame colour. */
   beard?: number;
   glasses?: string;
+  /** Drawn by the head, over the hair. */
+  hat?: { kind: "policeCap" | "baseballCap" | "beanie"; color: string; shade: string };
 };
 
 export type Expression =
@@ -101,16 +103,21 @@ export type FaceProps = {
   seed?: string;
 };
 
-export type Action = "stand" | "talk" | "point" | "hold" | "walk" | "sit" | "knock" | "reach";
+export type Action = "stand" | "talk" | "point" | "hold" | "walk" | "knock" | "reach"
+  | "sit" | "lie" | "phone" | "crossArms" | "coverFace" | "laugh" | "shrug";
+
+/** How someone walks: timing and posture change, the cycle stays. */
+export type WalkMood = "normal" | "tired" | "angry" | "careful";
 
 export type BodyView = "front" | "quarter" | "side" | "back";
 
 /**
  * From `frame` on, do `action`. `speed` is for walking; `facing` turns the character.
  * `view` is the side of the body we see: people who talk to each other stand in "quarter" view.
- * `seat` is for sitting (round 5): height of the seat above the floor in stage px.
+ * `seat` is for `sit` and `lie`: height of the seat or mattress above the floor in stage px.
+ * `mood` is for walking.
  */
-export type ActionKey = { frame: number; action: Action; speed?: number; facing?: "left" | "right"; view?: BodyView; seat?: number };
+export type ActionKey = { frame: number; action: Action; speed?: number; facing?: "left" | "right"; view?: BodyView; seat?: number; mood?: WalkMood };
 
 /** Returns SVG elements (a <g>), not an <svg>. */
 export type CharacterProps = {
@@ -159,7 +166,7 @@ export type CameraView = { x: number; y: number; zoom: number };
 /** Hard cut between shots; inside a shot the camera moves from `from` to `to`. */
 export type Shot = { durationInFrames: number; from: CameraView; to?: CameraView };
 
-export type SetName = "livingRoom" | "kitchen" | "street" | "diningRoom" | "houseNight";
+export type SetName = "livingRoom" | "kitchen" | "street" | "diningRoom" | "houseNight" | "bedroom" | "hallway";
 
 /** `children` are SVG elements in stage px, drawn between the set and its foreground. */
 export type StageProps = {

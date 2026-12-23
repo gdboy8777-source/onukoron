@@ -58,6 +58,8 @@ const SET_LIGHT: Record<SetName, { dir: 1 | -1; rim: string }> = {
   street: { dir: -1, rim: "#ffcf8a" },
   diningRoom: { dir: -1, rim: "#ffc070" },
   houseNight: { dir: -1, rim: "#ffbf6a" },
+  bedroom: { dir: 1, rim: "#ffc27a" },
+  hallway: { dir: 1, rim: "#ffc27a" },
 };
 export const lightOf = (set: SetName, mood: Mood, override?: 1 | -1): MainLight => {
   const l = SET_LIGHT[set];

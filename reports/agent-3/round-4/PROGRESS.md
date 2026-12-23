@@ -1,6 +1,6 @@
 # Progress: agent 3, round 4
 
-State: IN PROGRESS
+State: SUBMITTED (finished and merged by the manager; the session ended before the pull request)
 
 ## Next step
 (latest) Tests pass (npm test: 9 ok incl. src/film/narration.test.ts, walk-stop.test.ts; sync-table.md written). Do now: timing of film-thursday, render clips (film-thursday, film-cake, houseNight/diningRoom stills), showreel.json, reel, REPORT.md, submit. film-cake 120 frames @0.67: before 84 s, after 75 s.

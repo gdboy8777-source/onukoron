@@ -1,5 +1,6 @@
 // Moods of a walk. Same walk cycle, different timing and posture (ANIMATION.md, principle 9).
-export type WalkMood = "normal" | "tired" | "angry" | "careful";
+import type { WalkMood } from "../shared";
+export type { WalkMood };
 
 export type MoodSet = {
   /** Steps per second, times this. */

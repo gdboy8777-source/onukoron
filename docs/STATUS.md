@@ -1,13 +1,13 @@
 # Status
 
-Only the manager edits this file. **Round 4: people that look right from every side, and films that
-follow a narration.** The goal of the project is in [PLAN.md](PLAN.md).
+Only the manager edits this file. **Round 5: acting, appeal, and a second, funny story.**
+The goal of the project is in [PLAN.md](PLAN.md).
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [Body: real views, clothes, natural movement](tasks/agent-1.md) | READY |
-| 2 | [Head: nose, real views, half-realistic faces](tasks/agent-2.md) | READY |
-| 3 | [Film timed by a narration, new places](tasks/agent-3.md) | READY |
+| 1 | [Hands, posture, sitting, acting](tasks/agent-1.md) | READY |
+| 2 | [Hair, warmth, strong feelings](tasks/agent-2.md) | READY |
+| 3 | [`film-robot`, richer places, better staging](tasks/agent-3.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -39,3 +39,7 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
 - 2026-12-23: groundwork by the manager: the whole head moved to `src/face/Head.tsx` (Agent 2);
   smaller heads and longer bodies; `Turn`, `Outfit`, `figure`, `skull`; new people `SAM`, `JESS`, `TYLER`;
   `npm run align` (words of a narration) and `npm test`.
+- 2026-12-23: round 4 reviewed. All three did the main work, but their sessions ended before the pull
+  requests. The manager merged the branches, fixed the ears, the key and door, the fading people and the
+  floor shadows, and made the videos. Film: `reports/agent-3/round-4/clips/film-thursday.mp4`.
+- 2026-12-23: round 5 opened with a new narration, `public/audio/robot.wav`.

@@ -40,6 +40,7 @@ const TOPS: Record<TopKind, { hem: number; g: number; sleeve: number; sg: number
   hoodie: { hem: 46, g: 9, sleeve: 1.97, sg: 9, band: true },
   sweater: { hem: 40, g: 6, sleeve: 1.97, sg: 6, band: true },
   blouse: { hem: 34, g: 3, sleeve: 1.93, sg: 3, band: false },
+  uniform: { hem: 34, g: 3, sleeve: 1.93, sg: 3, band: false }, pajamas: { hem: 34, g: 3, sleeve: 1.93, sg: 3, band: false }, // stand-ins by the manager until round 5
 };
 const LAYERS: Record<LayerKind, { hem: number; g: number; sleeve: number; sg: number; gap: number; band: boolean }> = {
   flannel: { hem: 60, g: 8, sleeve: 1.9, sg: 6, gap: 0.2, band: false },
@@ -48,7 +49,7 @@ const LAYERS: Record<LayerKind, { hem: number; g: number; sleeve: number; sg: nu
 };
 const BOTTOMS = {
   jeans: { g: 3, hem: 1.93, taper: 0 },
-  chinos: { g: 5, hem: 1.93, taper: 0 },
+  chinos: { g: 5, hem: 1.93, taper: 0 }, pajamas: { g: 5, hem: 1.93, taper: 0 },
   leggings: { g: 0.5, hem: 1.95, taper: 0 },
   joggers: { g: 9, hem: 1.93, taper: 0.45 },
   shorts: { g: 7, hem: 0.74, taper: 0 },

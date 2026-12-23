@@ -44,7 +44,7 @@ type WalkSeg = Common & {
 type Seg = IdleSeg | TurnSeg | WalkSeg;
 
 /** An action key with a mood for walking (the manager may move `mood` to the shared type). */
-export type ActionKeyX = ActionKey & { mood?: WalkMood };
+export type ActionKeyX = ActionKey;
 
 export type PerformanceOptions = {
   /** View of the body while standing when a key has none. Default "quarter". */

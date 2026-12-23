@@ -11,7 +11,8 @@ import { diningRoom } from "./sets/diningRoom";
 import { houseNight } from "./sets/houseNight";
 import type { SetBuilder } from "./sets/types";
 
-const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street, diningRoom, houseNight };
+const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street, diningRoom, houseNight,
+  bedroom: livingRoom, hallway: livingRoom /* stand-ins by the manager until round 5 builds them */ };
 
 /** `state`: numbers a set understands (`doorOpen`, `window`). `lightDir`: which way shadows fall (+1 right, -1 left); it also decides the side of the rim light. */
 export type StageExtras = { state?: Record<string, number>; lightDir?: 1 | -1 };

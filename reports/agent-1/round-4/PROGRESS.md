@@ -1,6 +1,6 @@
 # Progress: agent 1, round 4
 
-State: IN PROGRESS
+State: SUBMITTED (finished and merged by the manager; the session ended before the pull request)
 
 The next session knows only what is written here. Update this file before every save.
 
