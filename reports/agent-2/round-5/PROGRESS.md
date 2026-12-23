@@ -5,10 +5,10 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 1: rewrite hair in src/face/hair.tsx (locks, parting, no cap band).
+Step 1 mostly done (hair.tsx rewritten with locks); polish then step 2.
 
 ## Steps
-- [ ] 1. Hair that is hair (six styles, all views, motion)
+- [~] 1. Hair that is hair (six styles, all views, motion)
 - [ ] 2. Face appeal (quarter view, lids, lashes, soft shadows, children)
 - [ ] 3. Skin light: Head `light` prop
 - [ ] 4. Feelings bigger and in time (15 expressions, blend, quick/slow)

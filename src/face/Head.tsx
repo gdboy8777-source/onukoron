@@ -135,7 +135,9 @@ export const Head = ({ layer, hairAngle, outline, ...face }: HeadSlot & Omit<Fac
   const look = lookOf(design);
   const swing = design.hairStyle === "long" ? 1.9 : design.hairStyle === "bob" ? 1.3 : 1;
   const hair = `rotate(${n2(hairAngle * swing)} ${NECK_PIVOT.x} ${NECK_PIVOT.y})`;
-  if (layer === "back") return <g transform={hair}><HairBack design={design} ow={outline} turn={turn} /></g>;
+  // The tips of the hair swing later than the roots: the head's own movement plus a little life.
+  const sway = hairAngle * 2.4 + Math.sin(face.frame / 38 + design.id.length * 1.7) * 1.5;
+  if (layer === "back") return <g transform={hair}><HairBack design={design} ow={outline} turn={turn} sway={sway} /></g>;
 
   const skin = design.skin;
   const shade = mix(design.skin, design.skinShade, 0.9);
@@ -168,7 +170,7 @@ export const Head = ({ layer, hairAngle, outline, ...face }: HeadSlot & Omit<Fac
         <Face seed={design.id} {...face} />
       </g>
       {earsOverHair ? null : ears(true)}
-      <g transform={hair}><HairFront design={design} ow={outline} turn={turn} /></g>
+      <g transform={hair}><HairFront design={design} ow={outline} turn={turn} sway={sway} /></g>
       {earsOverHair ? ears(true) : null}
       <Glasses design={design} shape={shape} turn={turn} />
       <path d={jawShadow} fill="none" />
