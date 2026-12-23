@@ -1,0 +1,56 @@
+[
+ {
+  "id": "nora",
+  "speedPxPerS": 671,
+  "bodyHeightPx": 860,
+  "stepLengthPx": 338,
+  "stepLengthOfHeight": 0.39,
+  "stepsPerSecond": 2.04,
+  "stepsCounted": 12
+ },
+ {
+  "id": "nora",
+  "speedPxPerS": 330,
+  "bodyHeightPx": 860,
+  "stepLengthPx": 245,
+  "stepLengthOfHeight": 0.28,
+  "stepsPerSecond": 1.48,
+  "stepsCounted": 8
+ },
+ {
+  "id": "leo",
+  "speedPxPerS": 484,
+  "bodyHeightPx": 620,
+  "stepLengthPx": 186,
+  "stepLengthOfHeight": 0.3,
+  "stepsPerSecond": 2.74,
+  "stepsCounted": 16
+ },
+ {
+  "id": "leo",
+  "speedPxPerS": 330,
+  "bodyHeightPx": 620,
+  "stepLengthPx": 164,
+  "stepLengthOfHeight": 0.26,
+  "stepsPerSecond": 2.06,
+  "stepsCounted": 12
+ },
+ {
+  "id": "rosa",
+  "speedPxPerS": 624,
+  "bodyHeightPx": 800,
+  "stepLengthPx": 314,
+  "stepLengthOfHeight": 0.39,
+  "stepsPerSecond": 2.04,
+  "stepsCounted": 12
+ },
+ {
+  "id": "rosa",
+  "speedPxPerS": 330,
+  "bodyHeightPx": 800,
+  "stepLengthPx": 235,
+  "stepLengthOfHeight": 0.29,
+  "stepsPerSecond": 1.53,
+  "stepsCounted": 9
+ }
+]

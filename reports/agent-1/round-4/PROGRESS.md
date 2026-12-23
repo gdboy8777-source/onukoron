@@ -5,18 +5,20 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Steps 1-3 saved (see below). Next: demo `character-acting` + tests for stops/turns/knock/reach (new file `src/character/stop.test.ts`), then path drawings, REPORT.md, clips, showreel.
+Clips are rendering via work/vids.sh (work/vid.log). Then: sheets into this folder (views, outfits, acting, combined-walk), `npm run reel -- reports/agent-1/round-4`, check size < 5 MB, save, `bash scripts/submit.sh 1 "..."`. REPORT.md and showreel.json are written.
+
+OLD NEXT STEP (done): Steps 1-3 saved (see below). Next: demo `character-acting` + tests for stops/turns/knock/reach (new file `src/character/stop.test.ts`), then path drawings, REPORT.md, clips, showreel.
 
 ## Steps
 - [x] 1. Four real views (front, quarter, side, back): torso, neck, hips, arms, legs, shoes
 - [x] 2. Clothes from `Outfit` (tee, long sleeve, hoodie, sweater, blouse; flannel, denim, cardigan; jeans, chinos, leggings, joggers, shorts; sneakers, boots, flats)
 - [x] 3. Walk: step ~0.38 of height, 1.7-2.1 steps/s, counter-rotation, moods (normal, tired, angry, careful)
-- [ ] 4. Start, stop, turn through quarter/front, feet apart after a stop
-- [ ] 5. ANIMATION.md rules in actions; talk with stress, 6+ gestures, weight shift
-- [ ] 6. New actions: knock, reach
-- [ ] 7. Demos: character-views, character-outfits, character-acting
-- [ ] 8. Tests (planted foot, not crossed after stop, max 40 px/frame), path drawings (hand + head)
-- [ ] 9. Sheets, REPORT.md, clips, showreel.json, showreel.mp4, submit
+- [x] 4. Start, stop, turn through quarter/front, feet apart after a stop
+- [x] 5. ANIMATION.md rules in actions; talk with stress, 6+ gestures, weight shift
+- [x] 6. New actions: knock, reach
+- [x] 7. Demos: character-views, character-outfits, character-acting
+- [x] 8. Tests (planted foot, not crossed after stop, max 40 px/frame), path drawings (hand + head)
+- [ ] 9. Sheets, clips, showreel.mp4, submit (REPORT.md + showreel.json done)
 
 ## Where things are
 - `src/character/geometry.ts`: cross-section silhouettes, limbs with form (done)

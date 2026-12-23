@@ -159,12 +159,12 @@ const envelope = (s: number) =>
   s < 22 ? sineInOut(s / 22) : s < 96 ? 1 : s < 130 ? 1 - sineInOut((s - 96) / 34) : 0;
 const bump = (s: number, at: number) => Math.exp(-(((s - at) / 6) ** 2));
 
-/** Beats of the voice, smoothed over 5 frames, lagging by `lag`. */
+/** Beats of the voice, smoothed over 12 frames (a syllable is about 12 frames), lagging by `lag`. */
 const voice = (ctx: Ctx, f: number, lag: number) => {
   const st = ctx.stress!;
   let m = 0;
-  for (let k = 0; k < 5; k++) m += st(f - lag - k);
-  return m / 5;
+  for (let k = 0; k < 12; k += 2) m += st(f - lag - k);
+  return m / 6;
 };
 
 /** Where the phrase that is running at `f` began, and whether the speaker is speaking (0..1). */
@@ -173,14 +173,15 @@ function phrase(ctx: Ctx, f: number): { start: number; speaking: number } {
   let quiet = 0;
   let start = f;
   let speaking = 0;
-  for (let g = f; g > f - 260; g -= 6) {
+  const g0 = Math.floor(f / 6) * 6; // a fixed grid, so the start of a phrase does not change from frame to frame
+  for (let g = g0; g > f - 260; g -= 6) {
     if (st(g) > 0.04) {
       if (g > f - 36) speaking = 1;
       quiet = 0;
       start = g;
     } else if (++quiet > 4) break; // a pause of 0.4 s ends a phrase
   }
-  if (speaking === 0) for (let g = f; g > f - 60; g -= 6) if (st(g) > 0.04) speaking = smooth(1 - (f - g) / 60);
+  if (speaking === 0) for (let g = g0; g > f - 60; g -= 6) if (st(g) > 0.04) speaking = smooth(1 - (f - g) / 60);
   return { start, speaking };
 }
 
@@ -201,7 +202,7 @@ export function talkParams(f: number, t: number, ctx: Ctx): Params {
     const b = voice(ctx, f, 2);
     beat = env * b;
     nod = env * voice(ctx, f, 5);
-    stroke = env * (0.5 - b);
+    stroke = env * (0.4 - b);
   } else {
     const u = t - 12;
     k = Math.floor(u / SEGMENT);
@@ -222,9 +223,9 @@ export function talkParams(f: number, t: number, ctx: Ctx): Params {
     const e = Math.max(0, env * (i === 0 ? 1 : 0.9));
     return {
       tx: lerp(rest.tx, variant.tx * (i === 0 ? 1 : 0.9), e),
-      ty: lerp(rest.ty, variant.ty + 0.045 * punch * stroke * (i === 0 ? 1 : lag) + (i === 0 ? 0 : 0.03), e),
+      ty: lerp(rest.ty, variant.ty + 0.12 * punch * stroke * (i === 0 ? 1 : lag) + (i === 0 ? 0 : 0.03), e),
       bias: 0.4,
-      wrist: lerp(rest.wrist, variant.wrist + 7 * beat * punch * (i === 0 ? 1 : lag), e),
+      wrist: lerp(rest.wrist, variant.wrist + 14 * beat * punch * (i === 0 ? 1 : lag), e),
       hand: blend(rest.hand, HANDS[variant.hand], smooth(e * 1.4)),
     };
   };
