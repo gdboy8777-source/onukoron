@@ -72,7 +72,7 @@ export const Nose = ({ id, M, V, flare, fine }: { id: string; M: Model; V: View;
 };
 
 // ---- mouth in the front and quarter view ------------------------------------------------------
-export const FrontMouth = ({ id, M, m, fine, open }: { id: string; M: Model; m: MouthParams; fine: boolean; open: number }) => {
+export const FrontMouth = ({ id, M, m, fine, open, skew = 0 }: { id: string; M: Model; m: MouthParams; fine: boolean; open: number; skew?: number }) => {
   const c = M.c;
   const h = m.w * 0.86 * M.mouthW;
   const u = m.up;
@@ -82,10 +82,12 @@ export const FrontMouth = ({ id, M, m, fine, open }: { id: string; M: Model; m: 
   const tu = m.tu * (0.5 + M.lipK * 0.5), tl = m.tl * (0.5 + M.lipK * 0.5);
   const xs = [-1, -0.39, 0, 0.39, 1];
   const xl = [-1, -0.5, 0, 0.5, 1];
-  const upperIn: P[] = xs.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? u : u - 2.2 + (cy - u) * 0.06]);
-  const lowerIn: P[] = xl.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? l : l - 2]);
-  const upperOut: P[] = xs.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? u - tu * 0.8 : u - 2.5 - tu * 1.1]);
-  const lowerOut: P[] = xl.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? l + tl * 1.15 : l - 2 + tl]);
+  // The two sides are never the same: one corner is a little higher (`skew`, in px).
+  const tilt = (pts: P[], f: number[]): P[] => pts.map(([x, y], i): P => [x, y - f[i] * skew]);
+  const upperIn: P[] = tilt(xs.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? u : u - 2.2 + (cy - u) * 0.06]), xs);
+  const lowerIn: P[] = tilt(xl.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? l : l - 2]), xl);
+  const upperOut: P[] = tilt(xs.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? u - tu * 0.8 : u - 2.5 - tu * 1.1]), xs);
+  const lowerOut: P[] = tilt(xl.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? l + tl * 1.15 : l - 2 + tl]), xl);
   const mouth = between(upperIn, lowerIn);
   const teethH = Math.min(gap, 15 * m.teeth);
   const lowH = Math.min(gap * 0.7, 11 * m.teethLow);
@@ -112,8 +114,8 @@ export const FrontMouth = ({ id, M, m, fine, open }: { id: string; M: Model; m: 
       <ellipse cx={n1(-h * 0.18)} cy={n1(l + tl * 0.6)} rx={n1(h * 0.28)} ry={n1(Math.max(1.4, tl * 0.2))} fill="#ffd9cc" opacity={0.45} />
       <path d={curve(upperIn)} fill="none" stroke={c.lipDark} strokeWidth={gap > 0.4 ? 2.2 : 2.6} strokeLinecap="round" opacity={0.95} />
       <path d={curve(lowerIn)} fill="none" stroke={c.lipDark} strokeWidth={1.2} strokeLinecap="round" opacity={gap > 0.4 ? 0.5 : 0} />
-      <circle cx={-h - 1.5} cy={cy} r={1.8} fill={c.lipDark} opacity={0.5} />
-      <circle cx={h + 1.5} cy={cy} r={1.8} fill={c.lipDark} opacity={0.5} />
+      <circle cx={-h - 1.5} cy={cy + skew} r={1.8} fill={c.lipDark} opacity={0.5} />
+      <circle cx={h + 1.5} cy={cy - skew} r={1.8} fill={c.lipDark} opacity={0.5} />
       {open > 99 ? null : null}
     </g>
   );
@@ -159,9 +161,12 @@ export const Beard = ({ id, M, V, fine }: { id: string; M: Model; V: View; fine:
   const full = smooth((amount - 0.5) / 0.4);
   const raise = full * 14;
   const edge: P3[] = [[-124, -20, 0], [-112, 30, 8], [-84, 74 - raise, 25], [-50, 100 - raise, 70], [-24, 106 - raise * 0.5, 92], [0, 100 - raise * 0.2, 98], [24, 106 - raise * 0.5, 92], [50, 100 - raise, 70], [84, 74 - raise, 25], [112, 30, 8], [124, -20, 0]];
-  const up = edge.map((p) => V.at(p));
-  const poly: P[] = [...up, [up[up.length - 1][0] + 20, 260], [up[0][0] - 20, 260]];
-  const d = `${curve(up)}L${poly[poly.length - 2][0]} 260L${poly[poly.length - 1][0]} 260Z`;
+  const pathFor = (dy: number, dx: number) => {
+    const up = edge.map((p): P => V.at([p[0] * (1 - Math.sign(p[0]) * dx / 120), p[1] + dy, p[2]]));
+    return `${curve(up)}L${n1(up[up.length - 1][0] + 20)} 260L${n1(up[0][0] - 20)} 260Z`;
+  };
+  const d = pathFor(0, 0);
+  const dInner = pathFor(18, 10);
   const col = M.c.hair;
   const opacity = full > 0.5 ? 0.94 : clamp(0.1 + amount * 0.25, 0, 0.5);
   return (
@@ -172,8 +177,9 @@ export const Beard = ({ id, M, V, fine }: { id: string; M: Model; V: View; fine:
           <circle cx={7.4} cy={6.4} r={0.8} fill={col} /><circle cx={7.6} cy={0.6} r={0.7} fill={col} /><circle cx={0.6} cy={4.2} r={0.7} fill={col} />
         </pattern>
       </defs>
-      <path d={d} fill={col} opacity={op(opacity)} />
-      {full <= 0.5 && !fine && <path d={d} fill={`url(#${id}dots)`} opacity={clamp(0.25 + amount, 0, 0.8)} />}
+      <path d={d} fill={col} opacity={op(opacity * (full > 0.5 ? 1 : 0.5))} />
+      {full <= 0.5 && <path d={dInner} fill={col} opacity={op(opacity * 0.7)} />}
+      {full <= 0.5 && !fine && <path d={dInner} fill={`url(#${id}dots)`} opacity={clamp(0.25 + amount, 0, 0.8)} />}
       {full > 0.5 && !fine && <path d={d} fill="none" stroke={M.c.browDark} strokeWidth={2} />}
     </g>
   );

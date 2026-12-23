@@ -1,5 +1,5 @@
 import type { CharacterDesign } from "../shared/types";
-import { curve, turned, widthAt, type P, type P3 } from "../shared";
+import { curve, turned, type P, type P3 } from "../shared";
 import { mix } from "./color";
 
 /**
@@ -173,17 +173,27 @@ export const viewOf = (M: Model, turn: number): View => {
   const th = t <= 1 ? QUARTER * t : t <= 2 ? lerp(QUARTER, 2, m) : 2;
   const b = t <= 2 ? 0 : smooth((t - 2) / 2);
   const vis = t <= 2 ? 1 : 1 - smooth((t - 2) / 0.7);
-  const rotated = M.ring.map((p) => turned(p, Math.min(t, 1) * QUARTER));
+  // The face is the front of a round head: its edge turns like an ellipse (depth 0.8 of the half width), not like a flat mask.
+  const a1 = Math.min(t, 1) * QUARTER * Math.PI / 4;
+  const rotated = M.ring.map(([x, y, z]): P => {
+    const ell = Math.sign(x) * Math.sqrt(x * x * Math.cos(a1) ** 2 + (0.8 * x) ** 2 * Math.sin(a1) ** 2);
+    return [ell + z * Math.sin(a1) * (1 - 0.7 * smooth(Math.abs(x) / 60)), y];
+  });
   let pts: P[];
   if (t <= 1) pts = rotated;
   else if (t <= 2) pts = rotated.map((p, i): P => [lerp(p[0], M.profile[i][0], m), lerp(p[1], M.profile[i][1], m)]);
   else pts = M.profile.map((p, i): P => [lerp(p[0], M.back[i][0], b), lerp(p[1], M.back[i][1], b)]);
-  const outline = pts.map(([x, y]): P => [x * s, y]);
+  // Looking left, the picture is the mirror image: the point that was on the right is now on the left, so the order is reversed (no jump at turn 0).
+  const mirrored = pts.map(([x, y]): P => [x * s, y]);
+  const outline = s > 0 ? mirrored : mirrored.map((_, i) => mirrored[(mirrored.length - i) % mirrored.length]);
   const at = (p: P3): P => {
     const [x, y] = turned([p[0] * s, p[1], p[2]], th);
     return [x * s, y];
   };
-  const wide = (x: number) => widthAt(x * s, th);
+  // Width of a feature at x: the distance between its two corners after the turn, on the round surface of the face.
+  const ca = Math.cos((th * Math.PI) / 4), sa = Math.sin((th * Math.PI) / 4);
+  const xp = (u: number) => u * ca + 95 * Math.sqrt(Math.max(0, 1 - (u / 125) ** 2)) * sa;
+  const wide = (x: number) => (xp(x * s + 36) - xp(x * s - 36)) / 72 * (x * s < 0 ? 1 : 1);
   const edge = (y: number) => {
     let l = Infinity, r = -Infinity;
     for (let i = 0; i < outline.length; i++) {
@@ -197,4 +207,17 @@ export const viewOf = (M: Model, turn: number): View => {
     return { l: Number.isFinite(l) ? l : -100, r: Number.isFinite(r) ? r : 100 };
   };
   return { s, th, m, b, vis, outline, path: curve(outline, true), at, wide, edge };
+};
+
+/** Where one eye is drawn and how wide: the outer corner is kept inside the face, so a big eye stays whole in the quarter view. `w` is 0 when the eye is hidden. */
+export const eyeFit = (M: Model, V: View, sd: -1 | 1): { x: number; w: number; near: boolean } => {
+  const near = sd !== V.s;
+  const w0 = V.wide(sd * M.eyeX);
+  let w = near ? Math.max(w0, 0.44 * V.m) : w0;
+  if (w < (near ? 0.1 : 0.28)) return { x: 0, w: 0, near };
+  const x = V.at([sd * M.eyeX, 0, M.eyeZ])[0] - V.s * 8 * V.m * (near ? 1 : 0);
+  const edge = V.edge(M.eyeY);
+  const room = sd > 0 ? edge.r - x : x - edge.l;
+  w = Math.min(w, Math.max(0.1, (room - 3) / (39 * M.eyeW)));
+  return { x, w, near };
 };

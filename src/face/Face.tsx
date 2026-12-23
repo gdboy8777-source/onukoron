@@ -2,7 +2,7 @@ import { useId } from "react";
 import { curve, type P, type P3 } from "../shared";
 import type { FaceProps } from "../shared/types";
 import { Brow, Eye } from "./eyes";
-import { clamp, lerp, modelOf, smooth, viewOf } from "./model";
+import { clamp, eyeFit, lerp, modelOf, smooth, viewOf } from "./model";
 import { Defs, Fold, FrontMouth, Nose, noseY, op } from "./parts";
 import type { MouthParams } from "./mouth";
 import { ProfileMouth } from "./profileMouth";
@@ -35,7 +35,9 @@ export const Face = (props: FaceProps & { outline?: number }) => {
   const m: MouthParams = {
     ...st.mouth,
     tl: st.mouth.tl + tremble,
-    lo: Math.min(st.mouth.lo + laughY * 0.9 + tremble * 0.6, 60),
+    up: st.mouth.up - st.breath * 1.6 + st.life.swallow * 0.8,
+    lo: Math.min(st.mouth.lo + laughY * 0.9 + tremble * 0.6 + st.breath * 3.2 - st.life.swallow * 0.6, 60),
+    w: st.mouth.w - st.life.swallow * 1.5,
   };
   const mouthY = M.mouthY + st.jaw + laughY * 0.5;
   const smile = clamp((-e.m_cl - 1) / 16, 0, 1.2);
@@ -46,11 +48,8 @@ export const Face = (props: FaceProps & { outline?: number }) => {
   // ---- eyes and brows ----
   const cover = e.eCover + st.life.cover;
   const eyeNodes = ([-1, 1] as const).map((sd) => {
-    const near = sd !== s;
-    const w0 = V.wide(sd * M.eyeX);
-    const w = near ? Math.max(w0, 0.44 * V.m) : w0;
-    if (w < (near ? 0.1 : 0.28)) return null;
-    const x = V.at([sd * M.eyeX, 0, M.eyeZ])[0] - s * 8 * V.m * (near ? 1 : 0);
+    const { x, w, near } = eyeFit(M, V, sd);
+    if (w === 0) return null;
     const asym = sd * 0.5 + seeded(`${design.id}|eye`, -1, 1);
     const eyeEl = (
       <Eye id={id} M={M} side={sd} x={x} y={M.eyeY + sd * 0.6 * (seeded(`${design.id}|ey`, 0, 1) - 0.5)} w={w * M.eyeW * (1 + asym * 0.012)} h={0.93 * M.eyeH * lerp(1, 0.84, near ? V.m : 0)}
@@ -71,7 +70,7 @@ export const Face = (props: FaceProps & { outline?: number }) => {
     const near = sd !== s;
     const ww = near ? Math.max(w, 0.4 * V.m) : w;
     if (ww < (near ? 0.1 : 0.28)) return null;
-    const lift = (sd < 0 ? e.bYL + st.life.browL : e.bYR + st.life.browR) + st.emphasis - worry * 3 - smile * 2;
+    const lift = (sd < 0 ? e.bYL + st.life.browL : e.bYR + st.life.browR) + st.emphasis - worry * 3 - smile * 2 - st.breath * 2.2;
     const x = V.at([sd * (M.eyeX + 1), 0, M.browZ])[0] - s * 8 * V.m * (near ? 1 : 0);
     return <Brow key={sd} M={M} side={sd} x={x} y={M.browY} w={ww * Math.pow(M.eyeW, 0.6)} e={e} fine={fine} lift={lift} />;
   });
@@ -88,6 +87,8 @@ export const Face = (props: FaceProps & { outline?: number }) => {
   const glab = clamp(Math.max(e.crGlab, age * 0.2), 0, 1) * (M.child ? 0.5 : 1);
   const cheekAlpha = clamp(e.blush / 0.38, 0, 2.3);
 
+  // Crooked mouth: a little by nature, more when one brow is higher than the other (suspicion, doubt, thought).
+  const skew = seeded(`${design.id}|skew`, -1, 1) * (0.8 + Math.abs(m.cl) * 0.14) + clamp((e.bYL - e.bYR) * 0.14, -4, 4);
   const tearSide = (s === 1 ? -1 : 1) as -1 | 1;
   const profile = smooth((V.m - 0.5) / 0.45);
   const frontMouth = 1 - smooth((V.m - 0.45) / 0.4);
@@ -133,7 +134,7 @@ export const Face = (props: FaceProps & { outline?: number }) => {
 
       <g clipPath={`url(#${id}skin)`} opacity={op(V.vis)}>{eyeNodes}</g>
       <g opacity={op(V.vis)}>{browNodes}</g>
-      <g clipPath={`url(#${id}skin)`}><Nose id={id} M={M} V={V} flare={e.noseFlare} fine={fine} /></g>
+      <g clipPath={`url(#${id}skin)`}><Nose id={id} M={M} V={V} flare={e.noseFlare + st.breath * 0.5} fine={fine} /></g>
 
       {V.vis > 0.02 && e.wet > 0.2 && (() => {
         const side = tearSide;
@@ -154,7 +155,7 @@ export const Face = (props: FaceProps & { outline?: number }) => {
 
       {frontMouth > 0.02 && V.vis > 0.02 && (
         <g opacity={op(frontMouth * V.vis)} transform={`translate(${n1(mx)} ${n1(mouthY)}) scale(${mw.toFixed(3)} 1)`}>
-          <FrontMouth id={id} M={M} m={m} fine={fine} open={st.speaking} />
+          <FrontMouth id={id} M={M} m={m} fine={fine} open={st.speaking} skew={skew} />
         </g>
       )}
       {profile > 0.02 && V.vis > 0.02 && (

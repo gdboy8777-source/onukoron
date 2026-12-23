@@ -72,6 +72,8 @@ export type Life = {
   gazeY: number;
   /** Extra eye widening, in cover units (negative = more open). */
   cover: number;
+  /** 0..1 a swallow: the chin dips, the lips press. */
+  swallow: number;
 };
 
 export const lifeAt = (seed: string, frame: number, listening: boolean): Life => {
@@ -118,7 +120,20 @@ export const lifeAt = (seed: string, frame: number, listening: boolean): Life =>
     gazeX = from.x + (to.x - from.x) * t;
     gazeY = from.y + (to.y - from.y) * t;
   }
-  return { nodY, roll, browL, browR, gazeX, gazeY, cover };
+  // Tiny eye movements: while someone looks at something the eyes never rest, they jump a little (saccades) and drift.
+  const sac = latestEvent(`${seed}|sac`, 22, 75, frame);
+  if (sac) {
+    const k = Math.min(1, (sac.age + 1) / 2);
+    gazeX += seeded(`${seed}|sx${sac.index}`, -0.1, 0.1) * k * (0.6 + 0.4 * amount);
+    gazeY += seeded(`${seed}|sy${sac.index}`, -0.06, 0.06) * k * (0.6 + 0.4 * amount);
+  }
+  gazeX += Math.sin(frame / 31 + ph) * 0.025;
+  gazeY += Math.sin(frame / 43 + ph * 2) * 0.02;
+  // A swallow every 7 to 15 seconds.
+  const sw = latestEvent(`${seed}|swallow`, 420, 900, frame);
+  const swallow = sw && sw.age < 20 ? Math.sin((Math.PI * sw.age) / 20) : 0;
+  nodY += swallow * 1.6;
+  return { nodY, roll, browL, browR, gazeX, gazeY, cover, swallow };
 };
 
 // ---- everything for one frame -----------------------------------------------------------------
@@ -147,6 +162,8 @@ export type FaceState = {
   stress: number;
   /** How far the jaw side of the face follows the open mouth, px down. */
   jaw: number;
+  /** 0..1 a breath in just before speech starts (the lips part a little, the brows rise). */
+  breath: number;
 };
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -176,5 +193,12 @@ export const faceStateAt = (input: FaceInput): FaceState => {
     const strong = (keys[i].intensity ?? 1) >= 0.5 && keys[i].expression !== keys[i - 1].expression;
     if (strong && age >= -3 && age < 7) anticipation = Math.max(anticipation, Math.sin((Math.PI * (age + 3)) / 10) * 0.85);
   }
-  return { expr, mouth, speaking, blink: Math.max(blinkAt(seed, input.frame), anticipation), life, gaze, emphasis, stress, jaw };
+  // A breath before speaking: when the voice starts within 12 frames and the mouth is still at rest.
+  let breath = 0;
+  if (visemes.rest > 0.7 && input.cues) {
+    for (let k = 1; k <= 12; k++) {
+      if (visemesAt(input.cues, input.frame + k, input.cuesStartFrame ?? 0).rest < 0.5) { breath = smooth(1 - (k - 1) / 12); break; }
+    }
+  }
+  return { expr, mouth, speaking, blink: Math.max(blinkAt(seed, input.frame), anticipation), life, gaze, emphasis, stress, jaw, breath };
 };
