@@ -30,13 +30,26 @@ export type DrawnStyle = {
   joinR: number;
   /** How much the lower hair swings with the head. */
   swing: number;
+  /** Width of the light band, and of the cuts in units of the outline. Default 17 and 1.9. */
+  shineW?: number;
+  cutW?: number;
   extraBack?: (p: ExtraProps) => ReactNode;
   extraFront?: (p: ExtraProps) => ReactNode;
 };
 
-const mirrorView = (v: ViewSpec): ViewSpec => {
-  const m = (pts: V[]): V[] => pts.map(([x, y]) => [-x, y]);
-  return { ring: m(v.ring), line: m(v.line), shine: m(v.shine), shine2: v.shine2 ? m(v.shine2) : undefined, shade: m(v.shade), cuts: v.cuts.map(m) };
+/** Mirror left to right. The roles of the points swap too: ring point i becomes N - i, the hairline runs the other way. */
+const mirrorView = (v: ViewSpec, keepShade = false): ViewSpec => {
+  const m = (pts: V[]): V[] => pts.map(([x, y]): V => [-x, y]);
+  const N = v.ring.length;
+  const ring = m(v.ring);
+  return {
+    ring: ring.map((_, i) => ring[(N - i) % N]),
+    line: m(v.line).reverse(),
+    shine: m(v.shine).reverse(),
+    shine2: v.shine2 ? m(v.shine2).reverse() : undefined,
+    shade: keepShade ? v.shade : m(v.shade).reverse(),
+    cuts: v.cuts.map((_, i) => m(v.cuts[(i + v.cuts.length / 2) % v.cuts.length])),
+  };
 };
 
 const lerpPts = (a: V[], b: V[], u: number): V[] => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * u, p[1] + (b[i][1] - p[1]) * u]);
@@ -60,7 +73,8 @@ export const blendView = (style: DrawnStyle, turn: number): ViewSpec => {
   const t = Math.min(4, Math.abs(turn));
   const neg = turn < 0;
   const k = style.keys;
-  const front = neg ? mirrorView(k[0]) : k[0];
+  // The flat shadow keeps its side, so that it does not slide across the head while the turn goes through zero.
+  const front = neg ? mirrorView(k[0], true) : k[0];
   let v: ViewSpec;
   if (t <= 1) v = lerpView(front, k[1], ease(t));
   else if (t <= 2) v = lerpView(k[1], k[2], ease(t - 1));

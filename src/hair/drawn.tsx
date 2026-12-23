@@ -2,7 +2,7 @@ import { useId } from "react";
 import type { CharacterDesign } from "../shared/types";
 import { mix, n2 } from "../face/color";
 import { clamp, outlinePath, skullOf } from "../face/geometry";
-import { BOB } from "./drawnData";
+import { BOB, ROSA_STYLE, SAM_STYLE } from "./drawnData";
 import { blendView, type DrawnStyle, type ViewSpec, type V } from "./drawnBlend";
 
 /**
@@ -68,14 +68,17 @@ const swayOf = (px: number, swing: number) => (y: number): number => px * swing 
 type Common = { design: CharacterDesign; ow: number; turn: number; sway: number; style: DrawnStyle };
 
 /** The flat shapes on the hair: one dark, one light, hard edges, plus a few big cuts that split it into clumps. */
-const Decor = ({ v, design, ow }: { v: ViewSpec; design: CharacterDesign; ow: number }) => {
+const Decor = ({ v, design, ow, style }: { v: ViewSpec; design: CharacterDesign; ow: number; style: DrawnStyle }) => {
   const k = design.hair;
+  const lum = (parseInt(k.slice(1, 3), 16) + parseInt(k.slice(3, 5), 16) + parseInt(k.slice(5, 7), 16)) / 3;
+  const light = lum > 150;
+  const cutTone = light ? darker(design.hairShade, 0.3) : darker(k, 0.55);
   return (
     <g>
       <path d={curve(v.shade, null, true)} fill={mix(k, "#000000", 0.3)} />
-      <path d={curve(band(v.shine, 17), null, true)} fill={lighter(design.hairShade, 0.12)} />
+      <path d={curve(band(v.shine, style.shineW ?? 17), null, true)} fill={lighter(design.hairShade, 0.12)} />
       {v.shine2 ? <path d={curve(band(v.shine2, 9), null, true)} fill={lighter(design.hairShade, 0.12)} /> : null}
-      {v.cuts.map((c, i) => <path key={i} d={curve(sliver(c, ow * 1.9), null, true)} fill={darker(k, 0.55)} opacity={0.85} />)}
+      {v.cuts.map((c, i) => <path key={i} d={curve(sliver(c, ow * (style.cutW ?? 1.9)), null, true)} fill={cutTone} opacity={light ? 0.6 : 0.85} />)}
     </g>
   );
 };
@@ -94,7 +97,7 @@ export const DrawnBack = ({ design, ow, turn, sway, style }: Common) => {
     <g>
       <defs><clipPath id={`${uid}-r`}><path d={outline} /></clipPath></defs>
       <path d={outline} fill={design.hair} />
-      <g clipPath={`url(#${uid}-r)`}><Decor v={v} design={design} ow={ow} /></g>
+      <g clipPath={`url(#${uid}-r)`}><Decor v={v} design={design} ow={ow} style={style} /></g>
       <path d={outline} fill="none" stroke={darker(design.hair)} strokeWidth={ow} strokeLinejoin="round" />
       {style.extraBack?.({ design, ow, turn, sway })}
     </g>
@@ -136,7 +139,7 @@ export const DrawnFront = ({ design, ow, turn, sway, style }: Common) => {
         <path d={lineP} transform="translate(0 9)" fill="none" stroke={shadowTone} strokeWidth={16} strokeLinejoin="round" opacity={0.3 * (1 - behind)} />
       </g>
       <path d={fillP} fill={design.hair} />
-      <g clipPath={`url(#${uid}-f)`}><Decor v={v} design={design} ow={ow} /></g>
+      <g clipPath={`url(#${uid}-f)`}><Decor v={v} design={design} ow={ow} style={style} /></g>
       <path d={arc} fill="none" stroke={line} strokeWidth={ow} strokeLinejoin="round" strokeLinecap="round" />
       <g clipPath={`url(#${uid}-s)`}>
         <path d={lineP} fill="none" stroke={line} strokeWidth={ow} strokeLinejoin="round" strokeLinecap="round" />
@@ -147,5 +150,23 @@ export const DrawnFront = ({ design, ow, turn, sway, style }: Common) => {
   );
 };
 
+/** The bun sits at the back of the top of the head: behind the head until the head turns past the profile. */
+const Bun = ({ design, ow, turn, sway, front }: { design: CharacterDesign; ow: number; turn: number; sway: number; front: boolean }) => {
+  const th = clamp(turn, -4, 4) * (Math.PI / 4);
+  const Zb = 150, r = 72;
+  const b = { x: -Zb * Math.sin(th) * 0.8 + sway * 0.3, y: -186, depth: -Zb * Math.cos(th) };
+  if (front !== b.depth > 0.5) return null;
+  const k = design.hair;
+  const line = darker(k);
+  return (
+    <g>
+      <circle cx={n2(b.x)} cy={b.y} r={r} fill={k} stroke={line} strokeWidth={ow} />
+      <path d={`M ${n2(b.x - r * 0.1)} ${b.y - r + 3} Q ${n2(b.x + r * 0.95)} ${b.y - r * 0.2} ${n2(b.x + r * 0.5)} ${b.y + r * 0.8} Q ${n2(b.x + r * 0.62)} ${b.y} ${n2(b.x - r * 0.1)} ${b.y - r + 3} Z`} fill={mix(k, "#000000", 0.22)} />
+      <path d={`M ${n2(b.x - r * 0.75)} ${b.y - r * 0.15} Q ${n2(b.x - r * 0.4)} ${b.y - r * 0.85} ${n2(b.x + r * 0.15)} ${b.y - r * 0.82} Q ${n2(b.x - r * 0.3)} ${b.y - r * 0.55} ${n2(b.x - r * 0.75)} ${b.y - r * 0.15} Z`} fill={lighter(k, 0.55)} />
+      <path d={`M ${n2(b.x - r * 0.5)} ${b.y + r * 0.5} Q ${n2(b.x)} ${b.y - r * 0.3} ${n2(b.x + r * 0.55)} ${b.y + r * 0.45}`} fill="none" stroke={darker(k, 0.5)} strokeWidth={ow * 0.9} strokeLinecap="round" />
+    </g>
+  );
+};
+
 /** Styles that are drawn by hand. The others still use the computed hair in hair.tsx. */
-export const DRAWN: Partial<Record<CharacterDesign["hairStyle"], DrawnStyle>> = { bob: BOB };
+export const DRAWN: Partial<Record<CharacterDesign["hairStyle"], DrawnStyle>> = { bob: BOB, short: SAM_STYLE, bun: { ...ROSA_STYLE, extraBack: (p) => <Bun {...p} front={false} />, extraFront: (p) => <Bun {...p} front /> } };
