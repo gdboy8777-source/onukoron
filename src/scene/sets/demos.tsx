@@ -8,7 +8,7 @@ import cueData from "../../../public/audio/test-line-en.cues.json";
  * Each place with people in it at three zooms (1, 1.4 and 2.2), 40 frames each: for checking edges, thin parts and light by eye.
  * `npm run sheet -- places-suburb-day work/a.jpg`. The scripts are data only; the film engine does the rest.
  */
-type Place = { id: string; set: FilmScript["scenes"][number]["set"]; mood: "day" | "dusk" | "night"; state?: Record<string, number>; cast: { who: string; x: number; facing: "left" | "right"; sit?: number; scale?: number }[]; look: { x: number; y: number };
+type Place = { id: string; set: FilmScript["scenes"][number]["set"]; mood: "day" | "dusk" | "night"; state?: Record<string, number>; cast: { who: string; x: number; facing: "left" | "right"; sit?: number; scale?: number; view?: "front" | "quarter" }[]; look: { x: number; y: number };
   /** The two people talk (the test recording, split between them), and the shots are 1, 1.6 and 2.4 with 140 frames each. */
   talk?: boolean };
 const PLACES: Place[] = [
@@ -19,8 +19,10 @@ const PLACES: Place[] = [
   { id: "places-hallway-dark", set: "hallway", mood: "night", state: { lampOn: 0 }, cast: [{ who: "rosa", x: 1000, facing: "right" }], look: { x: 1000, y: 700 } },
   { id: "places-diner-day", set: "diner", mood: "day", talk: true, cast: [{ who: "nora", x: 700, facing: "right", sit: 190, scale: 0.62 }, { who: "sam", x: 1220, facing: "left", sit: 190, scale: 0.62 }], look: { x: 960, y: 560 } },
   { id: "places-diner-night", set: "diner", mood: "night", talk: true, cast: [{ who: "jess", x: 700, facing: "right", sit: 190, scale: 0.62 }, { who: "tyler", x: 1220, facing: "left", sit: 190, scale: 0.62 }], look: { x: 960, y: 560 } },
-  { id: "places-car-day", set: "car", mood: "day", talk: true, state: { speed: 0.6 }, cast: [{ who: "nora", x: 700, facing: "right", sit: 120, scale: 0.8 }, { who: "sam", x: 1250, facing: "left", sit: 120, scale: 0.8 }], look: { x: 960, y: 520 } },
-  { id: "places-car-night", set: "car", mood: "night", talk: true, state: { speed: 0.6 }, cast: [{ who: "jess", x: 700, facing: "right", sit: 120, scale: 0.8 }, { who: "tyler", x: 1250, facing: "left", sit: 120, scale: 0.8 }], look: { x: 960, y: 520 } },
+  { id: "places-car-day", set: "car", mood: "day", talk: true, cast: [{ who: "nora", x: 700, facing: "right", sit: 120, scale: 0.8, view: "front" }, { who: "sam", x: 1250, facing: "left", sit: 120, scale: 0.8, view: "front" }], look: { x: 960, y: 520 } },
+  { id: "places-car-night", set: "car", mood: "night", talk: true, cast: [{ who: "jess", x: 700, facing: "right", sit: 120, scale: 0.8, view: "front" }, { who: "tyler", x: 1250, facing: "left", sit: 120, scale: 0.8, view: "front" }], look: { x: 960, y: 520 } },
+  { id: "places-livingroom", set: "livingRoom", mood: "day", talk: true, cast: [{ who: "sam", x: 760, facing: "right" }, { who: "jess", x: 1180, facing: "left" }], look: { x: 970, y: 520 } },
+  { id: "places-kitchen", set: "kitchen", mood: "day", talk: true, cast: [{ who: "sam", x: 760, facing: "right" }, { who: "jess", x: 1180, facing: "left" }], look: { x: 970, y: 520 } },
 ];
 
 const cues = cueData as RhubarbCue[];
@@ -45,7 +47,7 @@ const script = (p: Place): FilmScript => {
       ],
       characters: p.cast.map((c) => ({
         who: c.who as "nora", x: c.x, facing: c.facing, scale: c.scale,
-        actions: c.sit ? [{ frame: 0, action: "sit" as const, seat: c.sit, view: "quarter" as const }] : undefined,
+        actions: c.sit ? [{ frame: 0, action: "sit" as const, seat: c.sit, view: (c.view ?? "quarter") as "quarter" }] : undefined,
       })),
       lines: talk ? [
         { who: p.cast[0].who, audio: AUDIO, start: 10, audioFrom: 0, audioTo: 200, cues, text: "Mum, who ate the last piece of cake?" },
