@@ -14,7 +14,7 @@ frame 20 lays one over the other, frame 40 is ours alone. Targets: all of `docs/
 
 ## How to work
 1. Write a table of landmarks measured in the target, as a share of the body height: chin, neck width, shoulder line,
-   shoulder width, armpit, waist, hem, crotch, knee, calf, ankle, wrist, finger tips, foot length. Beside it: ours.
+   shoulder width, armpit, waist, hem, crotch, knee, calf, ankle, wrist, foot length. Beside it: ours.
 2. Change the numbers of the rig and the outlines until the overlay (frame 20) fits. Then look again.
 3. Do Nora completely (front, quarter, side, back), then carry it over to the others with their own build.
 
@@ -25,14 +25,16 @@ frame 20 lays one over the other, frame 40 is ours alone. Targets: all of `docs/
 2. **Two-tone shade instead of gradients.** One flat colour and one darker flat colour with a **hard edge**: under the
    jacket, inside of the sleeve, back of the far leg, folds at elbow, waist and knee. Take away the soft gradients.
    Outline: thin, dark, thicker outside than inside, tapered at the ends of folds.
-3. **Hands** like the target: relaxed hand with the fingers together and slightly bent, the wrist narrower than the
-   hand. In the front view a hand never disappears behind the hip.
-4. **Clothes detail**: jacket with collar, seams, pocket flaps, folded cuff and hem; no yellow band under the jacket and no
+3. **Clothes detail**: jacket with collar, seams, pocket flaps, folded cuff and hem; no yellow band under the jacket and no
    striped cuffs; plaid that follows the sleeve; pajama collar and buttons.
-5. **Standing.** `match-back`: legs too close, knees bent inward. `match-sam`: he falls backwards. Knees nearly straight,
-   weight on one leg, feet flat. The pose `relaxed` with a hand in the pocket (Sam) is the new `rest`: `pocket` (a stand-in exists).
-6. **Seated on the phone** like `target-rosa.jpg`: phone in one hand, a prop in the other (`held`, and `heldFar`, which is in the types but not drawn yet).
-7. Then the leftovers of round 5: pinch, hug, walking towards us.
+4. **Standing.** `match-back`: legs too close, knees bent inward. `match-sam`: he falls backwards. Knees nearly straight,
+   weight on one leg, feet flat. In the front view a hand never disappears behind the hip. The pose `relaxed` with a hand in
+   the pocket (Sam) is the new `rest`: `pocket` (a stand-in exists).
+5. **Seated on the phone** like `target-rosa.jpg`: phone in one hand, a prop in the other (`held`, and `heldFar`, which is in the types but not drawn yet).
+6. If time is left: hug, walking towards us.
+
+**Not yours any more:** the drawing of the hand and of things in it is Agent 5's (`src/hands/`, used through `Hand` and `HANDS`),
+the hair too. You still decide where the wrist is, how it turns and which hand pose is used.
 
 Everything must still **move** as now: all tests stay green, no jumps, no sliding feet.
 The manager changed in round 5: the phone pose (elbow down, wrist at the jaw), calm arms in `relaxed`

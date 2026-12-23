@@ -18,7 +18,8 @@ input data, so another language can be added later without changing components.
 - `Character` and `Face` return SVG elements. The head uses head space (`head.ts`):
   `Head` in `src/face/` draws everything above the neck and is never mirrored; the character draws
   the neck, places and rolls the head, and calls `head(slot)` for the back and the front layer.
-- Components import from `../shared` only. Only `src/film/` puts the parts together. **Demos and tests**
+- Components import from `../shared` only. Only `src/film/` puts the parts together (the head may import `../hair`, the
+  body `../hands`, the hair `../face/geometry` and `../face/color`). **Demos and tests**
   may import the real parts of others through their `index.ts`; use them, not the placeholders.
 - SVG ids (gradients, clips) must be unique per instance: use React `useId()`.
 
@@ -38,7 +39,7 @@ input data, so another language can be added later without changing components.
   `target-nora-front.jpg`, `target-nora-back.jpg`, `target-sam.jpg` and `target-rosa.jpg` show bodies, hands and age.
   They are our own pictures: measure them and trace their proportions and curves. The image files themselves
   never appear in a film. The `match-*` demos (`src/check/match.tsx`) put target and render side by side.
-  Names, clothes and colours come from `cast.ts`.
+  Names, clothes and colours come from `cast.ts`. **Head and hair: the numbers are in [style/HEAD.md](style/HEAD.md)**.
 - Outline: 2 px on characters, 3-4 px on props, always a darker tone of the fill, never black.
 - Font: Rubik 800 for titles, 500 for labels (`FONT`).
 - Use the original designs in `src/shared/cast.ts`. Nothing may resemble the reference cast,

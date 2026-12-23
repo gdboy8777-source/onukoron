@@ -33,11 +33,16 @@ Rounds 6 and 7 repeat until the user is satisfied. Every round also ends with so
 
 ## Areas
 
-| Agent | Area |
-|---|---|
-| 1 | Body: everything below the head, clothes, hands, walking, acting |
-| 2 | Head: skull, ears, hair, face, expressions, lip sync, in every view |
-| 3 | World and film: places, light, camera, props, sound, narration, story scripts |
+| Agent | Area | Folders |
+|---|---|---|
+| 1 | Body: silhouette, clothes, standing, walking, acting | `src/character/` |
+| 2 | Face: skull, ears, eyes, nose, mouth, feelings, lip sync | `src/face/` |
+| 3 | Places: rooms, houses, streets, light in them | `src/scene/sets/` and its light |
+| 4 | Director: `SKILL.md`, film engine, story scripts, speed, sound | `src/film/`, `Stage` and camera |
+| 5 | Hair, hats, hands and things in the hand | `src/hair/`, `src/hands/` |
+
+There are five agents since round 6 (three before). Exact files are in `OWNERS`. Where two areas touch, a file
+fixes the numbers: [style/HEAD.md](style/HEAD.md) for head and hair, `src/shared/types.ts` for everything else.
 
 ## Manager audit, for each pull request
 

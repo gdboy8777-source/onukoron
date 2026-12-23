@@ -1,7 +1,7 @@
 import { useId, type ReactElement } from "react";
 import type { CharacterDesign } from "../shared/types";
-import { mix, n2 } from "./color";
-import { clamp, monotone, shapeFrom, silhouettePoints, skullOf, smooth, surface, type Key, type Shape } from "./geometry";
+import { mix, n2 } from "../face/color";
+import { clamp, monotone, shapeFrom, silhouettePoints, skullOf, smooth, surface, type Key, type Shape } from "../face/geometry";
 
 /**
  * Hats on the same head solid as the hair: a dome a little bigger than the skull, cut by a band line that depends on the

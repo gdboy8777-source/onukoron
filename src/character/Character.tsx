@@ -2,7 +2,7 @@ import { useId } from "react";
 import type { ReactNode } from "react";
 import { BODY_HEIGHT, NECK_EDGES, NECK_PIVOT } from "../shared";
 import type { Action, ActionKey, BodyView, CharacterProps, Outfit } from "../shared";
-import { Hand } from "./hands";
+import { Hand } from "../hands";
 import { buildTimeline } from "./actions";
 import type { ActionKeyX } from "./actions";
 import { cutSecs, extent, frontPoint, limb, outline, poly, pt, secAt, curve, bendSide } from "./geometry";

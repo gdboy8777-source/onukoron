@@ -1,7 +1,7 @@
 # Prompt for an agent session
 
 Use the same prompt to start, to resume after a crash, and for every new round.
-Change only the number in the first line, and add the token. Never save the token here.
+Change only the number in the first line (1 to 5), and add the token. Never save the token here.
 
 ```text
 You are Agent 1.

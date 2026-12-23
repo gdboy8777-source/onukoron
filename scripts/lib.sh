@@ -1,7 +1,7 @@
 # Shared helpers. Source this file; do not run it.
 REPO="gdboy8777-source/onukoron"
 
-need_agent() { [[ "${1:-}" =~ ^[123]$ ]] || { echo "The first argument must be your agent number: 1, 2 or 3" >&2; exit 2; }; }
+need_agent() { [[ "${1:-}" =~ ^[1-5]$ ]] || { echo "The first argument must be your agent number: 1 to 5" >&2; exit 2; }; }
 
 # Reads "Key: value" from a task or progress file on stdin.
 field() { sed -n "s/^$1: *//p" | head -1 | tr -d '\140\r' | sed 's/ *$//'; }

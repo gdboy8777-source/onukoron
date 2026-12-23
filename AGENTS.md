@@ -1,6 +1,6 @@
 # Rules for agents
 
-You are worker agent 1, 2 or 3; your prompt says which. A manager reviews and merges your
+You are worker agent 1, 2, 3, 4 or 5; your prompt says which. A manager reviews and merges your
 work. Your session can end at any moment, and the next session will not see your chat.
 **Only what is saved to GitHub survives.** The same prompt is used to start, to resume and
 for every new round, so always begin with step 1.
@@ -64,13 +64,17 @@ Before each save, update your `PROGRESS.md`: tick steps, name half-done files, a
 | Progress notes | `reports/agent-<N>/round-<R>/PROGRESS.md` |
 | Final report | `reports/agent-<N>/round-<R>/REPORT.md` (copy `reports/REPORT_TEMPLATE.md`) |
 | Data files | `reports/agent-<N>/round-<R>/` |
-| Code | your folder in `src/` |
+| Code | your folders in `src/` |
 | Showreel and its clips | `reports/agent-<N>/round-<R>/showreel.mp4`, `clips/` |
 | Preview images of your own demos | `reports/agent-<N>/round-<R>/`, JPG, under 500 KB each |
 | Downloads, frames, renders, experiments | `work/` (never uploaded, lost with the session) |
 
 `OWNERS` lists the folders each agent may write to. The manager owns everything else. If you
 need a change there, such as a dependency, ask under "Requests to manager" in your report.
+
+**Five agents work at the same time.** All start from the same `main`, so in your renders the parts of the others are
+still the old ones. Do not wait for them and do not repair their parts; keep the names, props and exports that others
+use. The manager joins everything at the end of the round.
 
 ## 5. Show the user your work
 
@@ -80,6 +84,7 @@ and what got better. It is required from round 3, and wanted in round 2.
 1. Render each thing worth showing as a clip into your round folder:
    `npm run video -- <demo-id> reports/agent-<N>/round-<R>/clips/<demo-id>.mp4 0.67`.
    Keep the demo id the same in every round, so the next round can compare with it.
+   `before` may point into the folder of another agent, for example `../../agent-2/round-5/clips/face-hair.mp4`.
 2. Write `showreel.json` in the same folder:
 
 ```json

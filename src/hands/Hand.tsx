@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { CharacterDesign } from "../shared";
 import { RAD, clamp, mix } from "./math";
-import type { HandP } from "./pose";
+import type { HandP } from "./poses";
 import { capsule } from "./shapes";
 
 /**

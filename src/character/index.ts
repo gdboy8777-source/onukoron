@@ -1,12 +1,11 @@
 export { Character } from "./Character";
 export { actionsX, buildTimeline, neckAt, TURN_FRAMES } from "./actions";
 export type { RigProps } from "./Character";
-export { HANDS } from "./pose";
-export type { HandName, HandP } from "./pose";
+export { HANDS, Phone } from "../hands";
+export type { HandName, HandP } from "../hands";
 export { demos } from "./demos";
 export type { ActionKeyX } from "./actions";
 export { MOODS } from "./moods";
 export type { WalkMood } from "./moods";
-export { Phone } from "./props";
 export { REST_NAMES } from "./pose";
 export type { RestName } from "./pose";
