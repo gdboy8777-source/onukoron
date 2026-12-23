@@ -4,7 +4,7 @@ import { FONT, GROUND_Y, LEO, NORA, PlaceholderCharacter, ROSA, type Demo, type 
 import { Caption } from "./Caption";
 import { Stage } from "./Stage";
 import { Transition } from "./Transition";
-import { placeDemos } from "./sets/placesDemo";
+import { placeDemos } from "./sets/demos";
 
 const NORA_X = 760;
 const LEO_X = 1180;

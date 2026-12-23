@@ -8,7 +8,7 @@ The evening porch (`houseNight`) is rebuilt with perspective, depth and hard-edg
 - `src/scene/sets/suburb.tsx`: new set (before it was the `street` stand-in). Two rows of houses (light face, shaded right part, shaded half of roof), lawn, road, pavement with perspective joints, trees, shrubs, sky from the mood. Lit windows at dusk and night.
 - `src/scene/sets/bedroom.tsx`: blue night walls, thick blanket with folds (light top, dark hem), plump pillows, dresser with a mirror, nightstand with a book, moonlight as a hard shape on the floor, lamp cones on the wall. Heights unchanged: the mattress top is still 150 and the table 205.
 - `src/scene/sets/hallway.tsx`: with `lampOn: 0` the floor is paler, moonlight lies on it as a hard-edged shape, a small night light throws a warm pool, and the baseboard line shows. The dark veil is weaker (0.18 instead of 0.28).
-- `src/scene/sets/placesDemo.tsx` and `src/scene/demos.tsx`: demos `places-suburb-day`, `places-suburb-dusk`, `places-bedroom`, `places-hallway`, `places-hallway-dark`: each has people at zoom 1, 1.4 and 2.2 (frames 0-39, 40-79, 80-119).
+- `src/scene/sets/demos.tsx` and `src/scene/demos.tsx`: demos `places-suburb-day`, `places-suburb-dusk`, `places-bedroom`, `places-hallway`, `places-hallway-dark`: each has people at zoom 1, 1.4 and 2.2 (frames 0-39, 40-79, 80-119).
 - Pictures in this folder: `porch-before-{0,20,40}.jpg` and `porch-after-{0,20,40}.jpg` (`match-porch`), `suburb-vs-target.jpg`, `bedroom-vs-target.jpg`, `zooms-places-*.jpg` (three zooms of each place), `clips/`, `showreel.mp4`.
 
 ## Render time, 60 frames, same machine, scale 0.5 (whole command, includes starting the bundler)

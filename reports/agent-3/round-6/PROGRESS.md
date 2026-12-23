@@ -4,7 +4,7 @@ State: IN PROGRESS
 
 ## Next step
 Step 5 (diningRoom, livingRoom, kitchen, same hard-edged light) is NOT done. Next: do it, then rerender clips/reel and submit again. Before it: run npm run check and npm test again.
-(Older note:) Step 3: bedroom night like target-rosa.jpg (src/scene/sets/bedroom.tsx). Then hallway. Demos for 3 zooms: places-suburb-day/-dusk, places-bedroom, places-hallway (src/scene/sets/placesDemo.tsx).
+(Older note:) Step 3: bedroom night like target-rosa.jpg (src/scene/sets/bedroom.tsx). Then hallway. Demos for 3 zooms: places-suburb-day/-dusk, places-bedroom, places-hallway (src/scene/sets/demos.tsx).
 
 ## Steps
 - [x] 0. Baseline: render-time of 60 frames per set I change (before), stills of match-porch 0/20/40 (before)
