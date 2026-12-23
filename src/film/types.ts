@@ -49,6 +49,9 @@ export type FilmCharacter = {
   listen?: boolean;
   /** Side of the body we see, for every action that does not say its own. Default: "side" walking, else "quarter". */
   view?: BodyView;
+  /** The person is on screen from `showFrom` and until `hideFrom` (it fades over 8 frames). Default: always. */
+  showFrom?: number;
+  hideFrom?: number;
 };
 
 /**
@@ -137,7 +140,9 @@ export type Narration = {
 
 type Timed<T extends { frame: number }> = Omit<T, "frame"> & { frame: When };
 
-export type NarratedCharacter = Omit<FilmCharacter, "actions" | "expressions" | "turn" | "gaze" | "held"> & {
+export type NarratedCharacter = Omit<FilmCharacter, "actions" | "expressions" | "turn" | "gaze" | "held" | "showFrom" | "hideFrom"> & {
+  showFrom?: When;
+  hideFrom?: When;
   actions?: Timed<ActionKey>[];
   expressions?: Timed<ExpressionKey>[];
   turn?: number | Timed<Key<{ value: number }>>[];

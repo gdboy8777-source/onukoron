@@ -51,7 +51,7 @@ const SceneView = ({ scene, frame }: { scene: FilmScene; frame: number }) => {
         const now = propAt(p, frame);
         return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop]()}</g>;
       })}
-      {people.map(({ c, y }) => (
+      {people.filter(({ c }) => presence(c, frame) > 0).map(({ c, y }) => (
         <FloorShadow key={`sh${c.who}`} id={`${uid}sh${c.who}`} x={placeAt(scene, c, frame).x} y={y} height={BODY_HEIGHT[designOf(c.who).age] * (c.scale ?? 1)} dir={light.dir} night={mood !== "day"} />
       ))}
       {people.map(({ c }) => <Person key={c.who} scene={scene} c={c} frame={frame} />)}
@@ -59,7 +59,17 @@ const SceneView = ({ scene, frame }: { scene: FilmScene; frame: number }) => {
   );
 };
 
+/** 1 while the person is on screen; fades over 8 frames at both ends (`showFrom`, `hideFrom`). */
+const FADE = 8;
+export const presence = (c: FilmCharacter, frame: number) => {
+  const inK = c.showFrom === undefined ? 1 : Math.min(1, Math.max(0, (frame - c.showFrom) / FADE));
+  const outK = c.hideFrom === undefined ? 1 : Math.min(1, Math.max(0, (c.hideFrom - frame) / FADE));
+  return Math.min(inK, outK);
+};
+
 const Person = ({ scene, c, frame }: { scene: FilmScene; c: FilmCharacter; frame: number }) => {
+  const visible = presence(c, frame);
+  if (visible <= 0) return null;
   const design = designOf(c.who);
   const body = bodyAt(scene, c, frame);
   const turn = turnAt(scene, c, frame);
@@ -79,7 +89,7 @@ const Person = ({ scene, c, frame }: { scene: FilmScene; c: FilmCharacter; frame
       <Head {...slot} cues={cues.length ? cues : undefined} expressions={expressions} listening={listening} gaze={gaze} />
     ),
   };
-  return <Character {...props} />;
+  return visible < 1 ? <g opacity={visible}><Character {...props} /></g> : <Character {...props} />;
 };
 
 /**
