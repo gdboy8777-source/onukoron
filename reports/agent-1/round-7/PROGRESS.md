@@ -1,6 +1,6 @@
 # Progress: agent 1, round 7
 
-State: IN PROGRESS
+State: SUBMITTED
 
 ## Next step
 Item 4: new upper-body actions in `pose.ts`/`actions.ts` (need new Action names in shared/types.ts from the manager; until then add them as extra keys in `ActionKeyX`). Improve the `pocket` pose so the hands go into the pockets.
