@@ -263,13 +263,15 @@ export const Character = (props: RigProps) => {
   // ---------- hands ----------
   const hand = (i: 0 | 1, near: boolean) => {
     const skinC = near ? skin : farSkin;
-    const ts: 1 | -1 = sinY > 0.7 ? 1 : i === 0 ? 1 : -1;
+    const ts: 1 | -1 = i === 0 ? 1 : -1;
+    // The hand is rolled by the forearm; the turn of the body changes what we see of it (near hand: back, far hand: palm).
+    const seenRoll = S.hands[i].roll - (i === 0 ? 1 : -1) * S.yaw;
     const theta = S.handAngle[i];
     const heldTransform = `scale(${1 / ssc}) rotate(${-theta}) scale(${dir} 1)`;
     return (
       <g transform={`translate(${S.wrists[i].x} ${S.wrists[i].y}) rotate(${theta})`}>
         <Hand
-          design={design} hand={S.hands[i]} thumbSide={ts} ow={ow} size={p.hand}
+          design={design} hand={S.hands[i]} thumbSide={ts} roll={seenRoll} ow={ow} size={p.hand}
           skin={skinC} skinShade={design.skinShade} line={line}
           held={near ? (held as ReactNode) : undefined} heldTransform={heldTransform}
         />
