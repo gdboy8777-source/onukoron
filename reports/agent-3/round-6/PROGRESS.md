@@ -1,6 +1,6 @@
 # Progress: agent 3, round 6
 
-State: IN PROGRESS
+State: SUBMITTED
 
 ## Next step
 Step 5 (diningRoom, livingRoom, kitchen, same hard-edged light) is NOT done. Next: do it, then rerender clips/reel and submit again. Before it: run npm run check and npm test again.
