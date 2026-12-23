@@ -212,6 +212,19 @@ export const hallway: SetBuilder = ({ frame, mood, uid, state }) => {
       {/* the open door: a wedge of porch light on the floor */}
       <Beam uid={uid} k="door" soften={22} points={[[DOOR.x0 - 10, FLOOR + 18], [DOOR.x1 + 10, FLOOR + 18], [DOOR.x1 - 330, 1120], [DOOR.x0 - 420, 1120]]} from={[1630, FLOOR]} to={[1400, 1120]} color={day ? "#fff2c2" : "#ffb85e"} opacity={doorGlow * (0.45 + 0.35 * porchStrength)} />
       <Glow uid={uid} k="doorFloor" x={1560} y={FLOOR + 130} rx={360} ry={80} color={day ? "#fff2c2" : "#ffb85e"} opacity={doorGlow * 0.5} />
+      {/* the hall lamps are off: the floor must still read. Moonlight lies on the floor as a hard-edged shape, a small night light
+          by the coat rack throws a warm pool, and the whole floor is a little paler than the furniture standing on it. */}
+      {!day && lampOn < 0.95 && (
+        <g opacity={1 - lampOn}>
+          <rect x={-320} y={FLOOR + 10} width={2580} height={600} fill="#9fb2ea" opacity={0.1} />
+          <rect x={-320} y={FLOOR} width={2580} height={14} fill="#b8c8ff" opacity={0.28} />
+          <polygon points={`${WIN.x - 30},${FLOOR + 10} ${WIN.x + WIN.w + 50},${FLOOR + 10} ${WIN.x + WIN.w + 470},1150 ${WIN.x - 330},1150`} fill="#bccbff" opacity={0.16} />
+          <polygon points={`${WIN.x + WIN.w * 0.45},${FLOOR + 10} ${WIN.x + WIN.w * 0.55 + 20},${FLOOR + 10} ${WIN.x + WIN.w * 0.55 + 70},1150 ${WIN.x + WIN.w * 0.45 - 60},1150`} fill="#2a3566" opacity={0.12} />
+          <ellipse cx={1180} cy={FLOOR + 90} rx={380} ry={62} fill="#ffb85e" opacity={0.22} />
+          <ellipse cx={1180} cy={FLOOR + 80} rx={210} ry={34} fill="#ffd9a0" opacity={0.2} />
+          <rect x={1170} y={FLOOR - 40} width={20} height={26} rx={6} fill="#ffe6a8" stroke="#3a3040" strokeWidth={3} />
+        </g>
+      )}
       {/* the ceiling lamp and a wall light */}
       <Glow uid={uid} k="ceil" x={700} y={140} rx={560 * breathe} ry={460 * breathe} color="#ffc46b" opacity={lampOn * 0.65} />
       <g opacity={1}>
@@ -226,7 +239,7 @@ export const hallway: SetBuilder = ({ frame, mood, uid, state }) => {
       <Glow uid={uid} k="sconce" x={1242} y={310} rx={230} ry={200} color="#ffcf80" opacity={lampOn * 0.6} />
     </g>
   );
-  const dim = !day ? (1 - lampOn) * 0.28 : 0;
+  const dim = !day ? (1 - lampOn) * 0.18 : 0;
   const veil = (
     <g>
       {dim > 0.01 && <rect x={-320} y={-240} width={2580} height={1600} fill="#0b1030" opacity={dim} style={{ mixBlendMode: "multiply" }} />}
