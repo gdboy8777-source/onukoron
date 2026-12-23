@@ -37,9 +37,9 @@ export const Texture = ({ id, mat, color }: { id: string; mat: Material; color: 
     case "flannel":
       return (
         <pattern id={id} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <path d="M0 1h4" stroke={lt} strokeWidth="0.8" opacity="0.2" />
-          <path d="M0 3h4" stroke={dk} strokeWidth="0.7" opacity="0.2" />
-          <path d="M2 0v4" stroke={dk} strokeWidth="0.5" opacity="0.14" />
+          <path d="M0 1h4" stroke={lt} strokeWidth="0.8" opacity="0.1" />
+          <path d="M0 3h4" stroke={dk} strokeWidth="0.7" opacity="0.1" />
+          <path d="M2 0v4" stroke={dk} strokeWidth="0.5" opacity="0.08" />
         </pattern>
       );
     case "knit":

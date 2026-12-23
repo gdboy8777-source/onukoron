@@ -378,8 +378,8 @@ export const Character = (props: RigProps) => {
         {band && cuffBand(l, armSt(), endT - 0.1, endT, mix(color, shade, 0.5), lc, g, mat === "knit" || mat === "fleece")}
         {rolled && cuffBand(l, armSt(), endT - 0.17, endT, light(color, 0.12), lc, g + 3)}
         {rolled && !small && <Stitch d={curve([l.at(endT - 0.14), l.at(endT - 0.14)].map((q, n) => v(q.x + l.normalAt(endT - 0.14).x * (wOf(endT - 0.14).a + 1) * (n ? -1 : 1) * (n ? wOf(endT - 0.14).b / wOf(endT - 0.14).a : 1), q.y + l.normalAt(endT - 0.14).y * (wOf(endT - 0.14).a + 1) * (n ? -1 : 1) * (n ? wOf(endT - 0.14).b / wOf(endT - 0.14).a : 1))))} color={thread ?? lc} w={1.2} o={0.7} />}
-        {near && <path d={l.edgeA} fill="none" stroke={lc} strokeWidth={ow * 0.9} opacity={0.7} strokeLinecap="round" />}
-        {near && <path d={l.edgeB} fill="none" stroke={lc} strokeWidth={ow * 0.9} opacity={0.7} strokeLinecap="round" />}
+        {near && <path d={l.edgeA} fill="none" stroke={lc} strokeWidth={ow * 0.9} opacity={0.4} strokeLinecap="round" />}
+        {near && <path d={l.edgeB} fill="none" stroke={lc} strokeWidth={ow * 0.9} opacity={0.4} strokeLinecap="round" />}
       </g>
     );
   };
@@ -428,7 +428,7 @@ export const Character = (props: RigProps) => {
     return { ring, visible };
   };
   const nl2 = neckline(top.kind);
-  const skinGrad = skin;
+  const skinGrad = url("neckPatch");
 
   const topPat = top.pattern && top.pattern !== "plain" ? url("patTop") : undefined;
   const layerPat = layer?.pattern && layer.pattern !== "plain" ? url("patLayer") : undefined;
@@ -514,6 +514,11 @@ export const Character = (props: RigProps) => {
   return (
     <g transform={`translate(${now.x} ${y}) scale(${dir * ssc} ${ssc})`}>
       <defs>
+        <linearGradient id={id("neckPatch")} x1={0} y1={0} x2={0} y2={1}>
+          <stop offset="0" stopColor={mix(skin, design.skinShade, 0.85)} stopOpacity={0} />
+          <stop offset="0.4" stopColor={mix(skin, design.skinShade, 0.7)} stopOpacity={1} />
+          <stop offset="1" stopColor={skin} />
+        </linearGradient>
         <clipPath id={id("neckClip")}><path d={neckD} /></clipPath>
         <clipPath id={id("clip-top")}><path d={topO.d} /></clipPath>
         {layerO && <clipPath id={id("clip-layer")}><path d={layerO.d} /></clipPath>}
@@ -716,13 +721,35 @@ export const Character = (props: RigProps) => {
             const a = front(-T + 6, sgn * 0.42, g);
             const b = front(-T + 6, sgn * 0.98, g);
             const e = front(-T + 46, sgn * 0.62, g);
-            return { a, b, e };
+            return { a, b, e, sgn };
           });
           return (
             <g>
-              {flaps.map((fl, n) => fl.a.vis > -0.1 && (
-                <path key={n} d={poly([v(fl.a.p.x, -T - 6), v(fl.b.p.x, -T - 4), fl.e.p])} fill={c} stroke={lc} strokeWidth={ow * 1.1} strokeLinejoin="round" />
-              ))}
+              {flaps.map((fl, n) => {
+                if (!(fl.a.vis > -0.1)) return null;
+                const A = v(fl.a.p.x, -T - 6);
+                const B = v(fl.b.p.x, -T - 4);
+                const E = fl.e.p;
+                const tri = `M ${pt(A)} L ${pt(B)} Q ${pt(v((B.x + E.x) / 2 + fl.sgn * 4, (B.y + E.y) / 2 + 3))} ${pt(E)} Q ${pt(v((A.x + E.x) / 2 - fl.sgn * 3, (A.y + E.y) / 2))} ${pt(A)} Z`;
+                const cx = (A.x + B.x + E.x) / 3;
+                const cy = (A.y + B.y + E.y) / 3;
+                const inset = (q: V) => v(cx + (q.x - cx) * 0.78, cy + (q.y - cy) * 0.78);
+                const mat = layer ? layerMat : topMat;
+                return (
+                  <g key={n}>
+                    <path d={tri} transform="translate(0 4)" fill={dark(c, 0.55)} opacity={0.28} />
+                    <path d={tri} fill={c} stroke={lc} strokeWidth={ow * 1.1} strokeLinejoin="round" />
+                    {!small && <path d={tri} fill={url(`tex-${layer ? "layer" : "top"}`)} />}
+                    <linearGradient id={id(`cf${n}`)} x1={0} y1={0} x2={0} y2={1}>
+                      <stop offset="0" stopColor={light(c, 0.4)} stopOpacity={0.32} />
+                      <stop offset="0.55" stopColor={c} stopOpacity={0} />
+                      <stop offset="1" stopColor={dark(c, 0.4)} stopOpacity={0.4} />
+                    </linearGradient>
+                    <path d={tri} fill={url(`cf${n}`)} />
+                    {!small && <Stitch d={`M ${pt(inset(A))} L ${pt(inset(B))} L ${pt(inset(E))} Z`} color={mat === "denim" ? "#e6c67e" : light(c, 0.35)} w={1.2} o={0.7} dash="4 3" />}
+                  </g>
+                );
+              })}
             </g>
           );
         })()}
@@ -758,7 +785,13 @@ export const Character = (props: RigProps) => {
             for (const sgn of [-1, 1]) {
               const s1 = front(-T + 30, sgn * 0.14, gg);
               const s2 = front(-T * 0.38, sgn * 0.17, gg);
-              if (s1.vis > 0.03) items.push(<path key={`ds${sgn}`} d={`M ${pt(s1.p)} L ${pt(s2.p)}`} stroke={light(top.color, 0.55)} strokeWidth={3} strokeLinecap="round" />);
+              if (s1.vis > 0.03) items.push(
+                <g key={`ds${sgn}`}>
+                  <path d={`M ${pt(s1.p)} Q ${pt(v((s1.p.x + s2.p.x) / 2 + sgn * 5, (s1.p.y + s2.p.y) / 2))} ${pt(s2.p)}`} fill="none" stroke={light(top.color, 0.55)} strokeWidth={3} strokeLinecap="round" />
+                  <circle cx={s1.p.x} cy={s1.p.y} r={3.4} fill={dark(top.color, 0.3)} stroke={topLine} strokeWidth={1} />
+                  <rect x={s2.p.x - 2.4} y={s2.p.y - 2} width={4.8} height={11} rx={2.4} fill={light(top.color, 0.7)} stroke={topLine} strokeWidth={1} />
+                </g>,
+              );
             }
           }
           if (layer?.kind === "flannel" || layer?.kind === "cardigan") {
