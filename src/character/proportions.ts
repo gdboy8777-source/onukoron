@@ -34,7 +34,7 @@ export type Proportions = {
 export const RIG_HEIGHT = 860;
 
 const ADULT: Proportions = {
-  hs: 0.42, thigh: 222, shin: 186, ankle: 30, hipHalf: 46, footHalf: 60, footScale: 1,
+  hs: 0.42, thigh: 222, shin: 186, ankle: 30, hipHalf: 45, footHalf: 60, footScale: 1,
   torsoLen: 238, shoulderHalf: 106, waistHalf: 84, hemHalf: 94, upper: 124, fore: 108,
   limb: 1, hand: 0.92, neckW: 46, lean0: 0, strideLimit: 1.7,
 };

@@ -642,7 +642,7 @@ function posture(f: number, ctx: Ctx, vw: { side: number; back: number }, b: Par
   }
   const w = sp.w;
   const px = b.px + lat * 15 * w * c;
-  const spread = (sp.stance - 1) * 30;
+  const spread = (sp.stance - 1) * 30 + 16 * vw.back; // seen from behind the legs stood too close together
   const foot = [0, 1].map((i) => {
     const isFree = i !== k;
     const stagger = b.foot[i].x - LAT[i] * p.footHalf * 0.78 * c; // the near foot stands a little behind the far one

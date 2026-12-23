@@ -3,16 +3,15 @@
 State: IN PROGRESS
 
 ## Next step
-Item 1 (silhouette) in `src/character/Character.tsx`, `proportions.ts`: thinner arms, round shoulder cap, shorter jacket,
-no yellow band, no striped cuffs, real boots. Then item 2 (two-tone shade). Render `match-front` frames 0/20/40 after each.
+Legs (too far apart at the knee, see REPORT.md table), boots from the front, `pocket` rest, seated phone pose (`held`, `heldFar`).
 
 ## Steps
 - [x] 1. Silhouette (shoulder cap, arm length/width, jacket hem, neck, boots)
 - [x] 2. Two-tone shade instead of gradients (trunk, sleeves, arms, legs, neck)
-- [ ] 3. Clothes detail (collar, cuffs, no yellow band, pocket flaps)
-- [ ] 4. Standing (less sway, hands never behind hip, `pocket` rest)
+- [~] 3. Clothes detail (done: no yellow band, no striped cuff, waistband; open: pocket flaps, collar, hem fold) (collar, cuffs, no yellow band, pocket flaps)
+- [~] 4. Standing (done: hands beside the hips, free foot closer; open: knees, `pocket`) (less sway, hands never behind hip, `pocket` rest)
 - [ ] 5. Seated on the phone (`held`, `heldFar`)
-- [ ] Landmark table, before/after stills, REPORT.md, clips, showreel, submit
+- [x] Landmark table, before/after stills, REPORT.md, clips, showreel, submit (first time)
 
 ## Where things are
 - `work/prof.py` (not uploaded): width profile of a target or our render.
