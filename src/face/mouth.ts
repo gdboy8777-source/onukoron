@@ -28,14 +28,17 @@ export const MOUTH_KEYS = ["w", "cl", "up", "lo", "tu", "tl", "teeth", "teethLow
 
 export const MOUTH_SHAPES: Record<MouthShape, MouthParams> = {
   M: { w: 44, cl: 1, up: 0, lo: 0, tu: 9, tl: 12, teeth: 0, teethLow: 0, tongue: 0 },
-  slit: { w: 48, cl: 0, up: -4, lo: 5, tu: 8, tl: 11, teeth: 1, teethLow: 0.6, tongue: 0 },
-  AH: { w: 46, cl: 3, up: -12, lo: 36, tu: 8, tl: 11, teeth: 0.8, teethLow: 0, tongue: 0.7 },
-  EE: { w: 66, cl: -5, up: -6, lo: 10, tu: 6, tl: 8, teeth: 1, teethLow: 0.9, tongue: 0 },
-  OO: { w: 24, cl: 0, up: -15, lo: 17, tu: 11, tl: 13, teeth: 0, teethLow: 0, tongue: 0.35 },
+  slit: { w: 48, cl: 0, up: -5, lo: 7, tu: 8, tl: 11, teeth: 1, teethLow: 0.6, tongue: 0 },
+  AH: { w: 46, cl: 3, up: -15, lo: 46, tu: 8, tl: 11, teeth: 0.8, teethLow: 0, tongue: 0.7 },
+  EE: { w: 68, cl: -5, up: -8, lo: 14, tu: 6, tl: 8, teeth: 1, teethLow: 0.9, tongue: 0 },
+  OO: { w: 25, cl: 0, up: -19, lo: 24, tu: 11, tl: 13, teeth: 0, teethLow: 0, tongue: 0.35 },
   smileClosed: { w: 60, cl: -17, up: 5, lo: 5, tu: 7, tl: 11, teeth: 0, teethLow: 0, tongue: 0 },
   pressDown: { w: 43, cl: 13, up: -4, lo: -3, tu: 7, tl: 11, teeth: 0, teethLow: 0, tongue: 0 },
-  shout: { w: 60, cl: 7, up: -22, lo: 56, tu: 8, tl: 10, teeth: 1, teethLow: 0, tongue: 0.9 },
+  shout: { w: 60, cl: 7, up: -24, lo: 58, tu: 8, tl: 10, teeth: 1, teethLow: 0, tongue: 0.9 },
 };
+
+/** The mouth at rest: a closed line with the corners a little up, a hint of a smile. */
+export const MOUTH_REST: MouthParams = { w: 45, cl: -4.5, up: 0, lo: 0, tu: 9, tl: 12, teeth: 0, teethLow: 0, tongue: 0 };
 
 export const mouthGap = (p: MouthParams) => Math.max(0, p.lo - p.up);
 
@@ -74,25 +77,26 @@ export const mouthDistance = (a: MouthParams, b: MouthParams) => {
   return worst;
 };
 
-// Lip edges: two cubic halves, so the middle sits exactly at `y` and the corners at (+-w, cl).
-const edgeForward = (w: number, cl: number, y: number) => {
+// Lip edges: two cubic halves, so the middle sits exactly at `y` and the corners at (-wl, cl) and
+// (wr, cl). wl and wr differ when the head is turned.
+const edgeForward = (wl: number, wr: number, cl: number, y: number) => {
   const c = cl + (y - cl) * 0.96;
-  return `C ${n2(-w * 0.62)} ${n2(c)} ${n2(-w * 0.3)} ${n2(y)} 0 ${n2(y)} C ${n2(w * 0.3)} ${n2(y)} ${n2(w * 0.62)} ${n2(c)} ${n2(w)} ${n2(cl)}`;
+  return `C ${n2(-wl * 0.62)} ${n2(c)} ${n2(-wl * 0.3)} ${n2(y)} 0 ${n2(y)} C ${n2(wr * 0.3)} ${n2(y)} ${n2(wr * 0.62)} ${n2(c)} ${n2(wr)} ${n2(cl)}`;
 };
-const edgeBackward = (w: number, cl: number, y: number) => {
+const edgeBackward = (wl: number, wr: number, cl: number, y: number) => {
   const c = cl + (y - cl) * 0.96;
-  return `C ${n2(w * 0.62)} ${n2(c)} ${n2(w * 0.3)} ${n2(y)} 0 ${n2(y)} C ${n2(-w * 0.3)} ${n2(y)} ${n2(-w * 0.62)} ${n2(c)} ${n2(-w)} ${n2(cl)}`;
+  return `C ${n2(wr * 0.62)} ${n2(c)} ${n2(wr * 0.3)} ${n2(y)} 0 ${n2(y)} C ${n2(-wl * 0.3)} ${n2(y)} ${n2(-wl * 0.62)} ${n2(c)} ${n2(-wl)} ${n2(cl)}`;
 };
 
 export type MouthPaths = { inside: string; upperLip: string; lowerLip: string; seam: string };
 
-export const mouthPaths = (p: MouthParams): MouthPaths => {
-  const start = `M ${n2(-p.w)} ${n2(p.cl)}`;
+export const mouthPaths = (p: MouthParams, wl = p.w, wr = p.w): MouthPaths => {
+  const start = `M ${n2(-wl)} ${n2(p.cl)}`;
   const lo = Math.max(p.lo, p.up);
   return {
-    inside: `${start} ${edgeForward(p.w, p.cl, p.up)} ${edgeBackward(p.w, p.cl, lo)} Z`,
-    upperLip: `${start} ${edgeForward(p.w, p.cl, p.up - p.tu)} ${edgeBackward(p.w, p.cl, p.up)} Z`,
-    lowerLip: `${start} ${edgeForward(p.w, p.cl, lo)} ${edgeBackward(p.w, p.cl, lo + p.tl)} Z`,
-    seam: `${start} ${edgeForward(p.w, p.cl, (p.up + lo) / 2)}`,
+    inside: `${start} ${edgeForward(wl, wr, p.cl, p.up)} ${edgeBackward(wl, wr, p.cl, lo)} Z`,
+    upperLip: `${start} ${edgeForward(wl, wr, p.cl, p.up - p.tu)} ${edgeBackward(wl, wr, p.cl, p.up)} Z`,
+    lowerLip: `${start} ${edgeForward(wl, wr, p.cl, lo)} ${edgeBackward(wl, wr, p.cl, lo + p.tl)} Z`,
+    seam: `${start} ${edgeForward(wl, wr, p.cl, (p.up + lo) / 2)}`,
   };
 };

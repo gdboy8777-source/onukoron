@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import type { Expression, RhubarbCue } from "../shared/types";
 import { faceStateAt } from "./state";
+import { speechStress } from "./stress";
 import { isClosed, mouthDistance, mouthGap } from "./mouth";
 
 const FPS = 60;
@@ -84,8 +85,30 @@ check(JSON.stringify(a) === JSON.stringify(blinks("nora")), `blinks repeat exact
 check(a.some((f) => !b.includes(f)) && a.length > 5 && b.length > 5, `two seeds blink at different times (${a.slice(0, 4).join(",")} vs ${b.slice(0, 4).join(",")})`);
 console.log(`blink gaps in seconds: ${gaps.map((g) => g.toFixed(1)).join(" ")}`);
 
-if (process.argv.includes("--outline")) {
-  // Filled in by outline.test.ts when Face exists.
+// 5. Bigger speech (round 3). Before: open frames averaged 18.7 px and the largest was 38.4 px.
+const BEFORE_AVERAGE = 18.7;
+const opened = [];
+for (let f = 0; f <= last; f++) { const s = stateAt(f); if (s.speaking > 0.5 && mouthGap(s.mouth) > 2.5) opened.push(mouthGap(s.mouth)); }
+const average = opened.reduce((x, y) => x + y, 0) / opened.length;
+const largest = Math.max(...opened);
+check(average >= BEFORE_AVERAGE * 1.5, `mouth opening average ${average.toFixed(1)} px, at least 1.5 x the old ${BEFORE_AVERAGE} px`);
+check(largest >= 55 && largest <= 90, `largest opening ${largest.toFixed(1)} px (between 55 and 90, so the head still holds it)`);
+
+// Rests rest: in the long pauses of the line (X cues) the mouth is closed at neutral.
+const pauses = cues.filter((c) => c.shape === "X" && c.endS - c.startS > 0.3);
+let restShut = 0, restFrames = 0;
+for (const c of pauses) {
+  for (let f = Math.round(c.startS * FPS) + 8; f < Math.round(c.endS * FPS) - 8; f++) { restFrames++; if (mouthGap(stateAt(f).mouth) < 2.5) restShut++; }
 }
+check(restFrames > 30 && restShut === restFrames, `rests rest: mouth closed on ${restShut} of ${restFrames} frames inside ${pauses.length} long pauses`);
+
+// 6. speechStress: 0..1, zero in pauses and on closed lips, high on some stressed vowels.
+const stresses = Array.from({ length: last }, (_, f) => speechStress(cues, f));
+check(stresses.every((v) => v >= 0 && v <= 1), "speechStress stays between 0 and 1");
+let pauseStress = 0;
+for (const c of pauses) for (let f = Math.round(c.startS * FPS) + 8; f < Math.round(c.endS * FPS) - 8; f++) pauseStress = Math.max(pauseStress, stresses[f] ?? 0);
+check(pauseStress === 0, `speechStress is 0 inside the long pauses (largest ${pauseStress.toFixed(2)})`);
+check(Math.max(...stresses) > 0.7 && stresses.filter((v) => v > 0.7).length < stresses.length * 0.15, `speechStress peaks at ${Math.max(...stresses).toFixed(2)} and is above 0.7 on only ${stresses.filter((v) => v > 0.7).length} of ${stresses.length} frames`);
+check(stresses.some((v, i) => v > 0.6 && i > 0 && (stresses[i - 1] ?? 0) < 0.6), "speechStress rises on stressed syllables");
 console.log(failed === 0 ? "ALL PASSED" : `${failed} CHECKS FAILED`);
 process.exit(failed === 0 ? 0 : 1);

@@ -1,6 +1,7 @@
 import type { MouthShape, RhubarbCue } from "../shared/types";
-import { MOUTH_KEYS, MOUTH_SHAPES, mixShapes, type MouthParams } from "./mouth";
+import { MOUTH_KEYS, mixShapes, type MouthParams } from "./mouth";
 import { restMouth, type ExprParams, NEUTRAL } from "./expressions";
+import { MOUTH_REST } from "./mouth";
 
 const FPS = 60;
 
@@ -77,7 +78,22 @@ export const visemesAt = (cues: RhubarbCue[] | undefined, frame: number, cuesSta
  * The mouth that is drawn. Speech is laid over the expression: the corners, the width and how
  * far the mouth opens come from the expression, so an angry line keeps its angry mouth.
  */
-export const speakingMouth = (visemes: Visemes, expr: ExprParams): MouthParams => {
+/** How much more the mouth opens than the raw shapes: normal speech, and a stressed syllable. */
+export const OPEN_BASE = 1.2;
+export const OPEN_STRESS = 0.45;
+/** The opening is compressed softly above this many px, so the loudest vowel does not split the head. */
+const SOFT_LIMIT = 44;
+const SOFT_RANGE = 30;
+/** Share of the extra opening that is the upper lip going up; the rest is the jaw dropping. */
+const UPPER_SHARE = 0.3;
+
+/**
+ * The mouth that is drawn. Speech is laid over the expression: the corners, the width and how
+ * far the mouth opens come from the expression, so an angry line keeps its angry mouth.
+ * `stress` (0..1, see speechStress) opens the mouth most on stressed syllables.
+ * A closed mouth (gap 0) stays closed whatever the scale: only the open part is enlarged.
+ */
+export const speakingMouth = (visemes: Visemes, expr: ExprParams, stress = 0): MouthParams => {
   const rest = restMouth(expr);
   const speech = 1 - visemes.rest;
   if (speech <= 0.0001) return rest;
@@ -86,19 +102,22 @@ export const speakingMouth = (visemes: Visemes, expr: ExprParams): MouthParams =
   void _unused;
   const spoken = mixShapes(shapes);
 
-  const neutral = MOUTH_SHAPES.M;
+  const neutral = MOUTH_REST;
   const cornerBias = rest.cl - neutral.cl;
   const widthScale = Math.max(0.8, Math.min(1.25, rest.w / neutral.w));
-  const opening = spoken.lo - spoken.up;
-  const mid = (spoken.lo + spoken.up) / 2;
-  const open = Math.max(0.01, expr.m_open - NEUTRAL.m_open + 1);
+  const gap = spoken.lo - spoken.up;
+  const open = Math.max(0.01, expr.m_open - NEUTRAL.m_open + 1) * (OPEN_BASE + OPEN_STRESS * stress);
+  const wanted = gap * open;
+  const limit = SOFT_LIMIT * Math.max(1, expr.m_open);
+  const soft = wanted <= limit ? wanted : limit + SOFT_RANGE * Math.tanh((wanted - limit) / SOFT_RANGE);
+  const extra = soft - gap;
 
   const biased: MouthParams = {
     ...spoken,
-    w: spoken.w * widthScale,
+    w: spoken.w * widthScale * (1 + 0.06 * stress),
     cl: spoken.cl + cornerBias,
-    up: mid - (opening * open) / 2,
-    lo: mid + (opening * open) / 2,
+    up: spoken.up - extra * UPPER_SHARE,
+    lo: spoken.lo + extra * (1 - UPPER_SHARE),
   };
 
   const out = { ...rest };

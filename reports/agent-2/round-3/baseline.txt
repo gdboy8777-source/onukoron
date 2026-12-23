@@ -1,0 +1,5 @@
+frames of the line: 599; speaking frames: 425
+mouth opening, all frames of the line: average 12.2 px
+mouth opening, speaking frames: average 16.7 px
+mouth opening, speaking frames with the mouth open: average 18.7 px (379 frames)
+largest opening: 38.4 px at frame 204

@@ -1,5 +1,5 @@
 import type { Expression, ExpressionKey } from "../shared/types";
-import { MOUTH_SHAPES, type MouthParams } from "./mouth";
+import { MOUTH_REST, MOUTH_SHAPES, type MouthParams } from "./mouth";
 
 /**
  * Every number that describes the face at rest. Expressions are sets of these numbers;
@@ -46,16 +46,18 @@ export const restMouth = (p: ExprParams): MouthParams => ({
 });
 
 export const NEUTRAL: ExprParams = {
-  bYL: 0, bYR: 0, bTilt: 0, bArch: 6, bIn: 0,
-  eOpen: 1, eCover: 0.2, eLower: 0.04, eTilt: 0, ePupil: 1, eIris: 1, gazeX: 0, gazeY: 0,
-  ...fromMouth(MOUTH_SHAPES.M), m_open: 1,
-  blush: 0.3, crGlab: 0, crForehead: 0, crCrow: 0, crNasal: 0, crBags: 0, noseFlare: 0,
+  // Friendly at rest: brows relaxed and a little raised, inner ends a touch up, eyes open and
+  // softly lifted by the cheeks, mouth corners slightly up.
+  bYL: -2.5, bYR: -2.5, bTilt: -3, bArch: 7, bIn: 0,
+  eOpen: 1.03, eCover: 0.08, eLower: 0.1, eTilt: 0, ePupil: 1, eIris: 1, gazeX: 0, gazeY: 0,
+  ...fromMouth(MOUTH_REST), m_open: 1,
+  blush: 0.38, crGlab: 0, crForehead: 0, crCrow: 0, crNasal: 0, crBags: 0, noseFlare: 0,
 };
 
 const MOUTH_OOH: MouthParams = { ...MOUTH_SHAPES.OO, w: 27, up: -17, lo: 22, tongue: 0.25 };
 const MOUTH_BIG_SMILE: MouthParams = { w: 63, cl: -15, up: -3, lo: 37, tu: 7, tl: 9, teeth: 1, teethLow: 0, tongue: 0.75 };
 const MOUTH_WORRY: MouthParams = { w: 38, cl: 10, up: -2, lo: 3, tu: 8, tl: 12, teeth: 0, teethLow: 0, tongue: 0 };
-const MOUTH_FLAT: MouthParams = { w: 39, cl: 5, up: -1, lo: 1, tu: 8, tl: 11, teeth: 0, teethLow: 0, tongue: 0 };
+const MOUTH_SIDE: MouthParams = { w: 41, cl: -1, up: -0.5, lo: 0.5, tu: 8, tl: 11, teeth: 0, teethLow: 0, tongue: 0 };
 
 /** Differences from neutral. */
 export const EXPRESSIONS: Record<Expression, Partial<ExprParams>> = {
@@ -85,8 +87,9 @@ export const EXPRESSIONS: Record<Expression, Partial<ExprParams>> = {
     ...fromMouth(MOUTH_SHAPES.shout), m_open: 1.2, blush: 0.35, crGlab: 1, crForehead: 0.3, crNasal: 0.9, noseFlare: 1,
   },
   sideEye: {
-    bYL: -7, bYR: 3, bArch: 4, eCover: 0.42, eLower: 0.05, eTilt: 2, gazeX: 0.9, gazeY: 0.05,
-    ...fromMouth(MOUTH_FLAT), m_open: 0.8, blush: 0.2,
+    // Awake, not sleepy: eyes stay open, one brow goes up, only the eyes move far to the side.
+    bYL: -11, bYR: 1, bTilt: -1, bArch: 8, eOpen: 1.05, eCover: 0.1, eLower: 0.14, eTilt: 0, gazeX: 1, gazeY: 0.05,
+    ...fromMouth(MOUTH_SIDE), m_open: 0.85, blush: 0.25,
   },
 };
 

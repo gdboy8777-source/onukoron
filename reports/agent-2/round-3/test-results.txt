@@ -1,0 +1,31 @@
+PASS  closure "m" frames 0-10: mouth shut at frame 0 (0 frames outside the interval), gap there 0.00 px
+PASS  closure "m" frames 20-28: mouth shut at frame 20 (0 frames outside the interval), gap there 0.00 px
+PASS  closure "p" frames 100-102: mouth shut at frame 99 (1 frames outside the interval), gap there 0.00 px
+PASS  closure "p" frames 183-186: mouth shut at frame 181 (2 frames outside the interval), gap there 0.00 px
+PASS  closure "b" frames 236-240: mouth shut at frame 234 (2 frames outside the interval), gap there 0.00 px
+PASS  closure "m" frames 518-524: mouth shut at frame 518 (0 frames outside the interval), gap there 0.00 px
+PASS  closure "b" frames 531-535: mouth shut at frame 530 (1 frames outside the interval), gap there 2.44 px
+PASS  closure "m" frames 549-555: mouth shut at frame 549 (0 frames outside the interval), gap there 0.00 px
+CLOSURES: 8 of 8 passed
+PASS  largest mouth change in one frame: 50% of the full range, at frame 554 (limit 75%)
+PASS  anger: 8 of 8 closures still close
+PASS  smile: 8 of 8 closures still close
+PASS  shout: 8 of 8 closures still close
+PASS  surprise: 8 of 8 closures still close
+PASS  worry: 8 of 8 closures still close
+PASS  sideEye: 8 of 8 closures still close
+PASS  delight: 8 of 8 closures still close
+PASS  anger: corners stay at least 6 px lower than neutral on 416 of 416 speaking frames
+PASS  anger: brows stay angry while speaking (tilt 21.0, height 9.0)
+PASS  blinks repeat exactly for the same seed (11 blinks in 30 s)
+PASS  two seeds blink at different times (46,63,259,424 vs 69,245,430,577)
+blink gaps in seconds: 0.3 3.3 2.8 3.7 3.2 2.9 3.0 3.3 2.7 3.7
+PASS  mouth opening average 34.4 px, at least 1.5 x the old 18.7 px
+PASS  largest opening 69.5 px (between 55 and 90, so the head still holds it)
+PASS  rests rest: mouth closed on 41 of 41 frames inside 4 long pauses
+PASS  speechStress stays between 0 and 1
+PASS  speechStress is 0 inside the long pauses (largest 0.00)
+PASS  speechStress peaks at 0.96 and is above 0.7 on only 89 of 608 frames
+PASS  speechStress rises on stressed syllables
+ALL PASSED
+PASS  head outline: 960 faces checked (5 turns x 3 characters x 8 expressions x 8 frames, speaking and listening); smallest margin to the outline 7.2 px (turn -1, nora, shout, frame 515; path M -41.82 6.5 C -25.93 55.94 -12.55 58 0 58 C 14.52 58 30.01  at (-43, 177)); faces with a point outside: 0
