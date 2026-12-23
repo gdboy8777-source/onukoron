@@ -130,7 +130,8 @@ export function limb(A: V, B: V, C: V, stations: Stn[], g = 0, tFrom = -Infinity
   const d1 = unit(A, B);
   const d2 = unit(B, C);
   const dirAt = (t: number) => {
-    const w = Math.min(1, Math.max(0, (t - 0.85) / 0.3)); // blend over the joint
+    const u = Math.min(1, Math.max(0, (t - 0.86) / 0.28));
+    const w = u * u * (3 - 2 * u); // turn over the joint in a short stretch: a round elbow, not a mitre
     const x = d1.x + (d2.x - d1.x) * w;
     const y = d1.y + (d2.y - d1.y) * w;
     const l = Math.hypot(x, y) || 1;
@@ -140,16 +141,29 @@ export function limb(A: V, B: V, C: V, stations: Stn[], g = 0, tFrom = -Infinity
     const dd = dirAt(t);
     return v(dd.y, -dd.x);
   };
-  const cosHalf = Math.max(0.6, Math.sqrt(Math.max(0, (1 + d1.x * d2.x + d1.y * d2.y) / 2)));
+  // Extra stations round the joint, with widths interpolated from the given ones.
+  const base = [...stations].sort((p, q) => p.t - q.t);
+  const wAt = (t: number) => {
+    let lo = base[0];
+    let hi = base[base.length - 1];
+    for (const s of base) {
+      if (s.t <= t) lo = s;
+      if (s.t >= t) { hi = s; break; }
+    }
+    const m = hi.t === lo.t ? 0 : (t - lo.t) / (hi.t - lo.t);
+    return { t, a: lo.a + (hi.a - lo.a) * m, b: lo.b + (hi.b - lo.b) * m };
+  };
+  const all = [...base];
+  for (const t of [0.88, 0.94, 1, 1.06, 1.12]) if (!all.some((s) => Math.abs(s.t - t) < 0.01) && t >= base[0].t && t <= base[base.length - 1].t) all.push(wAt(t));
+  all.sort((p, q) => p.t - q.t);
   const A_: V[] = [];
   const B_: V[] = [];
-  const used = stations.filter((s) => s.t >= tFrom - 1e-6 && s.t <= tTo + 1e-6);
+  const used = all.filter((s) => s.t >= tFrom - 1e-6 && s.t <= tTo + 1e-6);
   for (const s of used) {
     const p = at(s.t);
     const n = normalAt(s.t);
-    const m = 1 + (1 / cosHalf - 1) * Math.max(0, 1 - Math.abs(s.t - 1) / 0.25);
-    A_.push(v(p.x + n.x * (s.a + g) * m, p.y + n.y * (s.a + g) * m));
-    B_.push(v(p.x - n.x * (s.b + g) * m, p.y - n.y * (s.b + g) * m));
+    A_.push(v(p.x + n.x * (s.a + g), p.y + n.y * (s.a + g)));
+    B_.push(v(p.x - n.x * (s.b + g), p.y - n.y * (s.b + g)));
   }
   const d = `M ${P(A_[0])}${cr(A_)} L ${P(B_[B_.length - 1])}${cr([...B_].reverse())} Z`;
   return { d, edgeA: curve(A_), edgeB: curve(B_), at, dirAt, normalAt };

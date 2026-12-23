@@ -110,7 +110,9 @@ export function standAt(f: number, ctx: Ctx, vw: { side: number; back: number })
   const sway = 7 * wave(f, 330, ctx.ph[0]) + 3 * wave(f, 137, ctx.ph[1]);
   const breath = wave(f, 210, ctx.ph[2]);
   const fh = d.p.footHalf;
-  const stag = 0.3 * fh * (ctx.swap ? -1 : 1) * s;
+  // The near foot stands a little behind the far one: the feet then keep the same order from left to right
+  // as the hips in every view, so the legs never cross (the planted foot of a walk keeps its place anyway).
+  const stag = -0.3 * fh * s;
   // Index 0 is the arm and leg nearer to the viewer: at the front it is on the left of the picture.
   return {
     side: vw.side,
@@ -458,7 +460,7 @@ export function solve(P: Params, d: Derived): Solved {
     // Direction in which a reach "forward" goes on the screen; across the body it also moves inwards.
     const sa = clamp(sC - lat * cC * 0.35, -1, 1);
     const hip = v(pelvis.x + lat * p.hipHalf * cP, pelvis.y);
-    const leg = ik2(hip, v(P.foot[i].x, -(p.ankle + P.foot[i].lift)), p.thigh, p.shin, v(lerp(-lat * 0.3, 1, P.side), 0));
+    const leg = ik2(hip, v(P.foot[i].x, -(p.ankle + P.foot[i].lift)), p.thigh, p.shin, v(lerp(lat * 0.3, 1, P.side), 0));
     hips.push(hip); knees.push(leg.mid); ankles.push(leg.end);
 
     const sh = torsoPt(lat * (p.shoulderHalf * 0.86 - 4) * cC + 6 * sinY, -(p.torsoLen - SHOULDER_DROP));

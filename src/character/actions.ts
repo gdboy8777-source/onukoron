@@ -265,11 +265,11 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKeyX[], o: Pe
  */
 export function actionsX(
   design: CharacterDesign,
-  actions: ActionKey[],
+  actions: ActionKeyX[],
   frame: number,
-  opts: { x: number; facing?: "left" | "right"; scale?: number; speed?: number },
+  opts: { x: number; view?: BodyView; mood?: WalkMood; facing?: "left" | "right"; scale?: number; speed?: number },
 ): number {
   return buildTimeline(design, actions, {
-    x: opts.x, facing: opts.facing ?? "right", scale: opts.scale ?? 1, speed: opts.speed ?? 360,
+    x: opts.x, facing: opts.facing ?? "right", scale: opts.scale ?? 1, speed: opts.speed ?? 360, view: opts.view, mood: opts.mood,
   }).at(frame).x;
 }

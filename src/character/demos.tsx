@@ -1,7 +1,8 @@
-import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Head } from "../face";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { Head, speechStress } from "../face";
+import cueData from "../../public/audio/test-line-en.cues.json";
 import { GROUND_Y, HEIGHT, LEO, NORA, PEOPLE, ROSA, WIDTH, tween } from "../shared";
-import type { Action, ActionKey, BodyView, CharacterDesign, Demo, HeadSlot, Outfit } from "../shared";
+import type { Action, ActionKey, RhubarbCue, BodyView, CharacterDesign, Demo, HeadSlot, Outfit } from "../shared";
 import { Character } from "./Character";
 import { actionsX } from "./actions";
 
@@ -223,6 +224,44 @@ const Outfits = () => {
   );
 };
 
+// ---------- 9. acting: walk in, stop, knock, react, turn round, talk to a voice ----------
+const VOICE = cueData as RhubarbCue[];
+const TALK_AT = 400;
+const ACT_NORA: ActionKey[] = [
+  { frame: 0, action: "walk", speed: 560, facing: "right" },
+  { frame: 150, action: "knock", view: "side" },
+  { frame: 300, action: "stand", view: "quarter" },
+  { frame: 330, action: "stand", facing: "left", view: "quarter" },
+  { frame: TALK_AT, action: "talk", view: "quarter" },
+];
+const ACT_LEO: ActionKey[] = [
+  { frame: 0, action: "stand", view: "side" },
+  { frame: 290, action: "walk", speed: 470, facing: "right" },
+  { frame: 420, action: "stand", facing: "right", view: "quarter" },
+];
+const Acting = () => {
+  const frame = useCurrentFrame();
+  // Nora looks round when she hears Leo (the head goes first), then follows the body.
+  const noraTurn = frame < 316 ? tween(frame, [294, 316], [2, -0.8]) : tween(frame, [316, 350], [-0.8, -1]);
+  const leoTurn = frame < 290 ? 2 : undefined;
+  return (
+    <Room>
+      <rect x={1318} y={GROUND_Y - 640} width={22} height={640} fill="#8a5a3c" stroke="#5a3a26" strokeWidth={4} />
+      <circle cx={1312} cy={GROUND_Y - 300} r={10} fill="#d8b04a" stroke="#8a6a1e" strokeWidth={3} />
+      <Character
+        design={LEO} frame={frame} x={-300} y={GROUND_Y} actions={ACT_LEO} turn={leoTurn}
+        head={(slot: HeadSlot) => <Head {...slot} listening />}
+      />
+      <Character
+        design={NORA} frame={frame} x={-600} y={GROUND_Y} actions={ACT_NORA} turn={noraTurn}
+        stress={(f) => speechStress(VOICE, f, TALK_AT)}
+        head={(slot: HeadSlot) => <Head {...slot} cues={VOICE} cuesStartFrame={TALK_AT} listening={frame < TALK_AT} />}
+      />
+      <Sequence from={TALK_AT}><Audio src={staticFile("audio/test-line-en.wav")} /></Sequence>
+    </Room>
+  );
+};
+
 export const demos: Demo[] = [
   { id: "character-cast", component: Cast, durationInFrames: 120 },
   { id: "character-idle", component: Idle, durationInFrames: 360 },
@@ -232,4 +271,5 @@ export const demos: Demo[] = [
   { id: "character-zoom", component: Zoom, durationInFrames: 180 },
   { id: "character-views", component: Views, durationInFrames: 180 },
   { id: "character-outfits", component: Outfits, durationInFrames: 240 },
+  { id: "character-acting", component: Acting, durationInFrames: 1000 },
 ];
