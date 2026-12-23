@@ -5,14 +5,13 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Write the rig files in `src/character/` (see "Where things are"), starting with math.ts, proportions.ts,
-gait.ts, pose.ts, then the drawing parts, then Character.tsx and demos.
+Check character-gestures and character-walk with `npm run sheet`, fix problems, write walk.test.ts, then sheets, report, showreel.
 
 ## Steps
 - [x] Read AGENTS.md, task, SPEC, round 1 report; `npm ci` works
-- [ ] 1. Standing figure (Character.tsx, parts, hands, hair)
-- [ ] 2. Cast: Nora, Leo, Rosa from one rig (`character-cast` demo)
-- [ ] 3. Idle: breathing, weight shift, hair lag (`character-idle`)
+- [x] 1. Standing figure (Character.tsx, parts, hands, hair)
+- [x] 2. Cast: Nora, Leo, Rosa from one rig (`character-cast` demo)
+- [x] 3. Idle (rendered, looks fine): breathing, weight shift, hair lag (`character-idle`)
 - [ ] 4. Gestures: talk, point, hold + 4 hand poses + blend (`character-gestures`)
 - [ ] 5. Walk: side view, two-bone IK, planted feet (`character-walk`) + `walk.test.ts`
 - [ ] 6. Contact sheets saved as reports/agent-1/round-2/<demo>.jpg
@@ -20,7 +19,8 @@ gait.ts, pose.ts, then the drawing parts, then Character.tsx and demos.
 - [ ] 8. scripts/submit.sh
 
 ## Where things are
-(nothing yet)
+src/character/: math, proportions, gait, pose, shapes, hands, hair, Character, demos (all written; cast+idle checked by eye).
+Still to check by eye: gestures and walk sheets; write walk.test.ts.
 
 ## Problems and errors
 (none yet)
