@@ -85,7 +85,7 @@ export const strandsOf = (v: ViewSpec, s: StrandStyle, seed: string, frame: numb
     const { inset } = s.flow;
     s.flow.paths.forEach((path, side) => {
       const outer = resample(path.map((i) => ring[i]), M);
-      const inner = outer.map((p, j): V => [cx + (p[0] - cx) * (1 - inset * smooth(j / (M - 1) / 0.45)), p[1]]);
+      const inner = outer.map((p, j): V => [cx + (p[0] - cx) * (1 - inset * smooth((j / (M - 1) + 0.16) / 0.4)), p[1]]);
       for (let i = 0; i < s.count; i++) {
         const t = (i + 0.5) / s.count;
         const id = `${seed}${side}-${i}`;

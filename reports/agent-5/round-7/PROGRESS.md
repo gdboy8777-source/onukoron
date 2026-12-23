@@ -5,11 +5,11 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Read src/check/study.tsx (hair part), then write the hair engine in src/hair/engine.tsx (step 1).
+Do hands (src/hands/Hand.tsx), step 3. Then movement (step 2), then other styles via strands data in drawnData.ts.
 
 ## Steps
-- [ ] 0. npm ci, render study-face 112 and match-heads 40 as "before" (work/ and reports/.../before images)
-- [ ] 1. Hair engine in src/hair/ + Nora's bob in all views
+- [x] 0. npm ci, render study-face 112 and match-heads 40 as "before" (work/ and reports/.../before images)
+- [x] 1. Hair engine src/hair/strands.tsx (fall/radial flow, straight/wavy/curly/coily strokes) + Nora's bob strands in all views (ring data of round 6 kept; engine adds strands, shine gradient)
 - [ ] 2. Movement (tips lag 2-4 frames, sway, stable strands)
 - [ ] 3. Hands: relaxed, open, pointing, phone, mug, pinch
 - [ ] 3b. First clips + showreel + REPORT, submit (after items 1-3)
@@ -18,7 +18,7 @@ Read src/check/study.tsx (hair part), then write the hair engine in src/hair/eng
 - [ ] 6. 60 px check, timing of 60 frames match-heads before/after
 
 ## Where things are
-(nothing yet)
+src/hair/strands.tsx: engine (done). drawnData.ts: `strands` per style (BOB, SAM, ROSA). View images: copy to a NEW file name before viewing (viewer caches by path).
 
 ## Problems and errors
 (none yet)
