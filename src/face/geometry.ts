@@ -53,6 +53,16 @@ const frontExtent = (a: number, zf: number, c: number, s: number) => {
   return best;
 };
 
+/**
+ * The underside of the jaw rises from the chin towards the ear when the head is seen from the side. The solid has no
+ * such slope, so the back edge of the lower head is moved forward there. Zero in the front view.
+ */
+export const jawLift = (y: number, th: number) => {
+  const a = Math.abs(th);
+  const k = a <= Math.PI / 2 ? Math.sin(a) : Math.max(0, 1 - (a - Math.PI / 2) / (Math.PI / 4)) * Math.sin(a);
+  return 70 * smooth((y - 115) / 75) * k;
+};
+
 export type Section = { a: number; zf: number; zb: number };
 export type Shape = { y0: number; y1: number; at: (y: number) => Section };
 /** y, half width, front depth, back depth. */
@@ -146,7 +156,7 @@ export const skullOf = (design: CharacterDesign): Shape => {
     let a = a0 * sk.width * (1 + (sk.jaw - 1) * lower);
     let zf = zf0, zb = zb0;
     zf *= 1 + (sk.chin - 1) * 0.7 * chinZone;
-    if (child) { a *= 1.1 - 0.1 * lower; zf *= 1 - 0.05 * lower; zb *= 1.02; }
+    if (child) { a *= 1.22 - 0.14 * lower; zf *= 1 - 0.05 * lower; zb *= 1.02; }
     if (masc) { a *= 1 + 0.07 * lower; zf += 6 * smooth(1 - Math.abs(y + 60) / 30) + 4 * chinZone; }
     if (elder) { a *= 1 - 0.03 * lower; zf *= 1 + 0.01 * chinZone; }
     return [y, a, zf, zb];
@@ -166,7 +176,7 @@ export const silhouettePoints = (shape: Shape, turn: number, n = 72) => {
     const u = i / n;
     const y = shape.y0 + (shape.y1 - shape.y0) * (0.5 - 0.5 * Math.cos(Math.PI * u));
     const g = shape.at(y);
-    const ef = frontExtent(g.a, g.zf * bulge(y, th), c, s), eb = Math.hypot(g.a * c, g.zb * s);
+    const ef = frontExtent(g.a, g.zf * bulge(y, th), c, s), eb = Math.hypot(g.a * c, g.zb * s) - jawLift(y, th);
     if (th >= 0) { right.push([ef, y]); left.push([-eb, y]); } else { right.push([eb, y]); left.push([-ef, y]); }
   }
   return { right, left };
@@ -185,7 +195,7 @@ export const edgesAt = (shape: Shape, turn: number, y: number) => {
   const th = clamp(turn, -4, 4) * YAW_PER_TURN;
   const c = Math.cos(th), s = Math.sin(th);
   const g = shape.at(y);
-  const ef = frontExtent(g.a, g.zf * bulge(y, th), c, s), eb = Math.hypot(g.a * c, g.zb * s);
+  const ef = frontExtent(g.a, g.zf * bulge(y, th), c, s), eb = Math.hypot(g.a * c, g.zb * s) - jawLift(y, th);
   return th >= 0 ? { l: -eb, r: ef } : { l: -ef, r: eb };
 };
 
