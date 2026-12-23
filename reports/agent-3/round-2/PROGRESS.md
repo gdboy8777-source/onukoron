@@ -1,0 +1,32 @@
+# Progress: agent 3, round 2
+
+State: IN PROGRESS
+
+The next session knows only what is written here. Update this file before every save.
+
+## Next step
+Step 1: write `src/scene/` core files (geometry/camera, draw helpers, livingRoom set, Stage).
+
+## Steps
+- [ ] 1. Core: `geometry.ts` (world bounds, camera maths, shot validation), `draw.tsx` helpers, one set (`livingRoom`), `Stage.tsx`, `index.ts`
+- [ ] 2. Camera: shots, eased moves, clamping, `shots.test.ts` (5-frame shot must throw)
+- [ ] 3. Moods: day / dusk / night / memory, lamp + window light
+- [ ] 4. `Caption.tsx` and `Transition.tsx` (dissolve, slanted wipe)
+- [ ] 5. Sets `kitchen` and `street`
+- [ ] 6. Demos: scene-sets, scene-camera, scene-moods, scene-transitions; `npm run check`
+- [ ] 7. Contact sheets (one per demo) saved to the round folder and looked at; fix empty edges
+- [ ] 8. Measurements: night brightness, memory saturation, feet on the same floor point
+- [ ] 9. Clips, `showreel.json`, `showreel.mp4` (Bengali text)
+- [ ] 10. `REPORT.md`, final save, `scripts/submit.sh`
+
+## Where things are
+(nothing written yet; code is in /tmp/onukoron/src/scene/)
+
+## Problems and errors
+None yet.
+
+## Decisions
+- World ("set") is 2400x1320 stage px: x -240..2160, y -120..1200, centred on the default 1920x1080 view,
+  so the camera can always be clamped symmetrically. Camera centre and zoom are CLAMPED so no edge is shown.
+- Layers: far background p=0.55, wall p=0.94, furniture/floor/children p=1 (feet stay on the floor), foreground p=1.18.
+- Mood order: scene layers -> grade (night multiply / memory desaturate) -> lights (additive glow, so they stay bright) -> vignette.
