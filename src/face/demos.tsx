@@ -174,7 +174,52 @@ const Turn = () => {
   );
 };
 
+// ---- face-people ------------------------------------------------------------------------------
+/** Same shapes, but every colour is one grey: skin, hair, eyes, lips. Only the drawing is left. */
+const grey = (design: CharacterDesign): CharacterDesign => ({
+  ...design,
+  skin: "#cfcfcf", skinShade: "#b4b4b4", line: "#4f4f4f", blush: "#bdbdbd",
+  hair: "#6a6a6a", hairShade: "#555555", iris: "#7c7c7c", lip: "#8a8a8a",
+  top: "#9a9a9a", topShade: "#808080",
+});
+
+const PEOPLE_KEYS: ExpressionKey[] = [
+  { frame: 0, expression: "neutral" },
+  { frame: 100, expression: "smile", intensity: 0.9 },
+  { frame: 200, expression: "surprise", intensity: 0.85 },
+  { frame: 300, expression: "anger", intensity: 0.8 },
+  { frame: 400, expression: "sideEye", intensity: 0.9 },
+];
+const PEOPLE_NAMES = ["at rest", "smile", "surprise", "anger", "side-eye"];
+
+const People = () => {
+  const frame = useCurrentFrame();
+  const step = Math.min(4, Math.floor(frame / 100));
+  return (
+    <Backdrop>
+      {[NORA, LEO, ROSA].map((design, i) => {
+        const x = 330 + i * 630;
+        return (
+          <g key={design.id}>
+            {[design, grey(design)].map((d, row) => (
+              <g key={row} transform={`translate(${x} ${row === 0 ? 300 : 770}) scale(0.92)`}>
+                <PlaceholderHead design={d}>
+                  <Face design={d} frame={frame} seed={`people-${design.id}`} expressions={PEOPLE_KEYS} gaze={{ x: 0, y: 0 }} />
+                </PlaceholderHead>
+              </g>
+            ))}
+            <Label x={x} y={540} text={design.id[0].toUpperCase() + design.id.slice(1)} size={34} weight={800} />
+            <Label x={x} y={1040} text="same faces, one grey" size={26} />
+          </g>
+        );
+      })}
+      <Label x={960} y={62} text={PEOPLE_NAMES[step]} size={40} weight={800} />
+    </Backdrop>
+  );
+};
+
 export const demos: Demo[] = [
+  { id: "face-people", component: People, durationInFrames: 500 },
   { id: "face-expressions", component: () => <Expressions labels />, durationInFrames: 150 },
   { id: "face-expressions-plain", component: () => <Expressions labels={false} />, durationInFrames: 150 },
   { id: "face-talk", component: Talk, durationInFrames: 600 },

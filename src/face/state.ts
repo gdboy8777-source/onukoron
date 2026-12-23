@@ -2,6 +2,7 @@ import type { ExpressionKey, RhubarbCue } from "../shared/types";
 import { seeded } from "../shared/timing";
 import { expressionAt, type ExprParams } from "./expressions";
 import { visemesAt, speakingMouth } from "./lipsync";
+import { speechStress } from "./stress";
 import { mouthGap, type MouthParams } from "./mouth";
 
 // ---- events from a seed ---------------------------------------------------------------------
@@ -142,6 +143,10 @@ export type FaceState = {
   gaze: { x: number; y: number };
   /** Extra brow lift because of speech emphasis (negative = up). */
   emphasis: number;
+  /** 0..1 how strongly the voice speaks now (see speechStress). */
+  stress: number;
+  /** How far the jaw side of the face follows the open mouth, px down. */
+  jaw: number;
 };
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -150,7 +155,8 @@ export const faceStateAt = (input: FaceInput): FaceState => {
   const seed = input.seed ?? "face";
   const expr = expressionAt(input.expressions, input.frame);
   const visemes = visemesAt(input.cues, input.frame, input.cuesStartFrame ?? 0);
-  const mouth = speakingMouth(visemes, expr);
+  const stress = speechStress(input.cues, input.frame, input.cuesStartFrame ?? 0);
+  const mouth = speakingMouth(visemes, expr, stress);
   const speaking = 1 - visemes.rest;
   const life = lifeAt(seed, input.frame, input.listening ?? false);
   const turn = input.turn ?? 0;
@@ -159,6 +165,8 @@ export const faceStateAt = (input: FaceInput): FaceState => {
     x: clamp(base.x + expr.gazeX + life.gazeX + turn * 0.3, -1, 1),
     y: clamp(base.y + expr.gazeY + life.gazeY, -1, 1),
   };
-  const emphasis = -3.5 * clamp(mouthGap(mouth) / 40, 0, 1) * speaking;
-  return { expr, mouth, speaking, blink: blinkAt(seed, input.frame), life, gaze, emphasis };
+  const gap = mouthGap(mouth);
+  const emphasis = -(3.5 + 3 * stress) * clamp(gap / 40, 0, 1) * speaking;
+  const jaw = clamp(gap * 0.12, 0, 9);
+  return { expr, mouth, speaking, blink: blinkAt(seed, input.frame), life, gaze, emphasis, stress, jaw };
 };

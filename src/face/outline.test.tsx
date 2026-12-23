@@ -85,8 +85,10 @@ const edgeDistance = (p: Pt) => {
 const attr = (tag: string, name: string) => new RegExp(`(?:^|\\s)${name}="([^"]*)"`).exec(tag)?.[1];
 
 /** Smallest distance of any drawn point to the head edge (negative = outside). */
+let worstTag = "";
 const margin = (svg: string) => {
   let worst = Infinity;
+  worstTag = "";
   const stack: { m: M; skip: boolean; name: string }[] = [{ m: I, skip: false, name: "root" }];
   let inClip = 0;
   for (const [, close, name, rest, selfClose] of svg.matchAll(/<(\/?)([a-zA-Z]+)([^>]*?)(\/?)>/g)) {
@@ -115,7 +117,7 @@ const margin = (svg: string) => {
       for (const p of points) {
         const q = apply(m, p);
         const d = (inside(q) ? 1 : -1) * edgeDistance(q) - stroke;
-        worst = Math.min(worst, d);
+        if (d < worst) { worst = d; worstTag = `${name} ${(attr(tag, "d") ?? "").slice(0, 60)} at (${q[0].toFixed(0)}, ${q[1].toFixed(0)})`; }
       }
     }
     if (!selfClose) stack.push({ m, skip: name === "clipPath" ? false : skip, name });
@@ -141,7 +143,7 @@ for (const turn of [-1, -0.5, 0, 0.5, 1]) {
         const d = margin(svg);
         cases++;
         if (d < 0) outside++;
-        if (d < worst) { worst = d; worstCase = `turn ${turn}, ${design.id}, ${expression}, frame ${frame}`; }
+        if (d < worst) { worst = d; worstCase = `turn ${turn}, ${design.id}, ${expression}, frame ${frame}; ${worstTag}`; }
       }
     }
   }
