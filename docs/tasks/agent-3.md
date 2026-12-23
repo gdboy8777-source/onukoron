@@ -1,31 +1,43 @@
-# Agent 3: places that look like the picture, in layers
+# Agent 3: places that match the picture
 
-Status: READY
-Round: 7
-
-Read `docs/PUPPET.md` first, and watch `reports/manager/round-6/clips/puppet-porch.mp4` (as a sheet of frames). It replaces the way of
-working of the earlier rounds.
+Status: WAITING
+Round: 6
 
 ## Goal
-Your folders are now `src/puppet/places/` and `public/places/`. The traced porch already looks like the chosen picture, but it is one flat picture: the door
-cannot move, a person cannot stand behind the railing, and the camera shows no depth. Make places that live.
+Match `docs/style/target-look.jpg` (porch in the evening), `target-rosa.jpg` (bedroom at night) and the street of houses in
+`target-side-view.jpg`. Film, skill and speed are Agent 4's work now: you have the whole round for the places.
+
+First look at `npm run still -- match-porch 0 work/f1.png`: the target and our porch, same size. Frame 20 lays one over the
+other, frame 40 is ours. People belong to others; judge only the place. The targets are our own pictures:
+measure and trace them.
 
 ## Build, in this order. Save after each
-1. **`Place.tsx`**: `<Place name view frame state>`; `PLACES` with size, ground line, person scale at the front and the back, light (`Tint`), and shots that look good.
-   The camera moves the layers at different speeds.
-2. **The porch in layers** from `docs/style/parts/porch-empty.jpg`: sky and far houses, railing and post, wall, open door, hall, plants in front. Cut with polygons and fill what
-   was hidden behind (paint, or stretch the neighbouring boards). A person can come up the steps, stand behind the post, and stand in the doorway.
-   States: door open or closed, window dark or lit. Smoother colours: no blotches on the wall or steps in the sky in close-ups.
-3. **Life**: lamp glow that flickers a little, moths, wind in the leaves, chair that rocks, a car light that passes. Soft shadow under people from the lamp.
-4. **The other places**, the same way, from `livingroom-empty.jpg`, `kitchen-empty.jpg`, `bedroom-empty.jpg`, `street-empty.jpg` in `docs/style/parts/`: at least two layers each, one thing that
-   moves, a second light (day or night).
-5. **Sharpness**: a close-up at zoom 4 must still look drawn, not blurred. Files under 2 MB for each layer.
+1. **`houseNight` like the target.** Perspective: the porch is seen at an angle, with a floor that runs to the back, steps, a
+   railing in front of the street, a corner post, a roof edge; a window with curtains; the door open into a room with
+   depth (stairs, coat rack, picture). A street with lit houses, trees and a lamp far away, softer and bluer. Light: a
+   warm pool from the lamp and the door on floor and wall, everything else blue. Objects have a light side and a dark
+   side with a hard edge. Keep `doorOpen`, the walking line and all heights, so both films still play.
+2. **`suburb`** (new, day and evening): the street of houses in `target-side-view.jpg`, lawn, pavement, depth. Replace the stand-in
+   `src/scene/sets/suburb.tsx`; it is already connected.
+3. **`bedroom` at night like `target-rosa.jpg`**: real bed with a blanket with folds, pillows, dresser, curtains, a lamp
+   that lights one half of the room.
+4. **`hallway` at night** is too dark to read in `film-robot`: the robot on the floor must be seen at once. Light from the open
+   door or a small lamp, floor lighter than the furniture.
+5. If time is left, the same hard-edged light and depth for `diningRoom`, then `livingRoom` and `kitchen`.
+
+**Keep it cheap to render:** no blur filters and no blend modes that you can replace by a drawn shape or a gradient. Soft things far away are
+drawn paler and bluer, not blurred. Agent 4 makes the engine faster at the same time; `Stage.tsx`, the camera
+and the captions are theirs. If you need a change there, ask in your report.
 
 ## Acceptance
-- [ ] `npm run check` and `npm test` pass; `puppet-porch` and `puppet-walk` look the same or better
-- [ ] Demos `places-<name>`: slow camera move, then a close shot, with the drawn Nora in it for size
-- [ ] You looked at full-size frames of every demo, and list in `REPORT.md` what still looks wrong, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5). For `before` use `../../manager/round-6/clips/puppet-porch.mp4`,
-      `puppet-walk.mp4` there, or your own clips of round 6
-- [ ] `scripts/submit.sh` succeeds. **Submit after the first two items** (sessions end after about 25 minutes), then go on
+- [ ] `npm run check` and `npm test` pass; both films still play, nobody stands in a wall or floats
+- [ ] `match-porch` frames 0, 20 and 40, before and after, in `reports/agent-3/round-6/`; suburb and bedroom beside their targets
+- [ ] Each place with people at three zooms (1, 1.4 and 2.2): no empty edges, no thin or blurry parts
+- [ ] Render time of 60 frames of each place you changed, before and after, on the same machine: not slower than before
+- [ ] `REPORT.md`: what still differs from the targets, the worst first
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5): begin with target / before / after of the porch
+- [ ] `scripts/submit.sh` succeeds. **Submit after item 1**, then go on and submit again
 
+## Manager review of round 5
+Accepted. The bedroom, the hallway and the evening street made a whole story possible, and people stand in them at the right size.
+Beside the target the porch is flat, like a stage wall seen from the front, and there is nothing far away to look at.

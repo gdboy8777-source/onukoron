@@ -6,7 +6,7 @@ import { DoorLeaf } from "./door";
 import type { SetBuilder } from "./types";
 
 /**
- * A North American street in the evening, and one small blue house with a porch (target: docs/style/target-look.jpg).
+ * A North American street in the evening, and one small blue house with a porch.
  * Scale: 1 m = 305 px. Wall base of the house y = 905; the deck runs from there to a front edge that slants
  * (y = 1040 at x = 800, 955 at x = 2500), so the porch is seen at an angle. People stand at y = 935..975.
  *

@@ -1,7 +1,7 @@
 import type { DrawnStyle, V, ViewSpec } from "./drawnBlend";
 
 /**
- * Hand-drawn hair, traced on the grid of docs/style/model-sheet-heads.jpg (head space, chin at y = 190, x to the right,
+ * Hand-drawn hair, traced on the grid of docs/style/HEAD.md (head space, chin at y = 190, x to the right,
  * the face looks to the right for positive turns). Numbers are read from that sheet and from docs/style/HEAD.md.
  *
  * Nora's bob: 26 ring points, always in this order, clockwise from the crown:

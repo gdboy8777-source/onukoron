@@ -1,15 +1,15 @@
 # Status
 
-Only the manager edits this file. **Round 7: drawn puppets** ([PUPPET.md](PUPPET.md)).
+Only the manager edits this file. **Round 6 is finished. Round 7 waits for the user's decision; no agent should start.**
 The goal of the project is in [PLAN.md](PLAN.md).
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [Make the drawn people act](tasks/agent-1.md) | READY |
-| 2 | [Faces that feel, on the drawn heads](tasks/agent-2.md) | READY |
-| 3 | [Places that look like the picture, in layers](tasks/agent-3.md) | READY |
-| 4 | [The first film with drawn people](tasks/agent-4.md) | READY |
-| 5 | [The whole cast, drawn](tasks/agent-5.md) | READY |
+| 1 | [A body that matches the picture](tasks/agent-1.md) | WAITING |
+| 2 | [A face that matches the picture](tasks/agent-2.md) | WAITING |
+| 3 | [Places that match the picture](tasks/agent-3.md) | WAITING |
+| 4 | [`SKILL.md`, speed, better shots](tasks/agent-4.md) | WAITING |
+| 5 | [Hair and hands that match the picture](tasks/agent-5.md) | WAITING |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -53,7 +53,8 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
 - 2026-12-23: the user now runs **five agents**. Nobody had started round 6, so it was split again: hair, hats and hands
   moved out to `src/hair/` and `src/hands/` (Agent 5); film, skill and speed are Agent 4; Agent 3 keeps the places. The
   model sheet `docs/style/HEAD.md` and the demo `match-heads` fix how face and hair fit together.
-- 2026-12-23: round 6 reviewed and merged (pull requests 21 to 24, and Agent 2's branch, whose session ended before its report). All checks
-  pass on the joined code. Places, body and `SKILL.md` are better, but people were still far from the chosen look. The manager tested another
-  way: a drawing traced into curves, with bones and a face drawn by code. It reached the look, so round 7 changes over to it.
-  Agents 1, 2, 3 and 5 have new folders in `src/puppet/`; the old folders are frozen.
+- 2026-12-23: round 6 reviewed and merged (pull requests 21 to 24, and Agent 2's branch, whose session ended before its report).
+- 2026-12-23: **manager's mistake, undone.** Without asking, the manager made people and a porch with an image generator, traced them
+  into curves and planned round 7 around that. The user rejects AI-generated pictures completely. The method, its code, pictures, videos and
+  tasks are removed. The older target pictures of `docs/style/` were AI-generated too, and are removed as well. No film ever used one.
+  Still open: the curves of Nora's, Sam's and Rosa's hair and the head outline from round 6 were measured on those targets.

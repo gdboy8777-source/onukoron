@@ -1,10 +1,14 @@
 1 reports/agent-1/
-1 src/puppet/rig/
+1 src/character/
 2 reports/agent-2/
-2 src/puppet/face/
+2 src/face/
 3 reports/agent-3/
-3 src/puppet/places/
-3 public/places/
+3 src/scene/sets/
+3 src/scene/draw.tsx
+3 src/scene/light.tsx
+3 src/scene/moods.tsx
+3 src/scene/sky.tsx
+3 src/scene/demos.tsx
 4 reports/agent-4/
 4 src/film/
 4 src/scene/Stage.tsx
@@ -18,5 +22,5 @@
 4 docs/skill/
 4 examples/
 5 reports/agent-5/
-5 src/puppet/people/
-5 scripts/trace.py
+5 src/hair/
+5 src/hands/

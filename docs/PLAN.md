@@ -18,6 +18,10 @@ The finished product is a **skill**: the user gives an AI agent this project and
 So everything we build must be reusable data and parts, not a trick for one film. The stories are our own:
 never copy a real post. Keep violence and sex off screen; show it by reactions, shadows and sound.
 
+**Everything is drawn by code (user's rule, 2026-12-23).** People, clothes, places and things are shapes and
+numbers written in Remotion. No AI-generated pictures or videos anywhere: not in a film, not traced into
+curves, not as a target to measure, not in reports. If a session has an image or video generator, do not use it.
+
 ## Rounds
 
 | Round | Goal | Done when |
@@ -25,25 +29,24 @@ never copy a real post. Keep violence and sex off screen; show it by reactions, 
 | 1-3 | Study, core parts, first film from a script | Done |
 | 4. Look | People that look right from every side, everyday clothes; films timed by the words of a narration | Done: `film-thursday` |
 | 5. Acting | Done: `film-robot`. Classic animation everywhere: a library of acting (sit, phone, laugh, cry, argue), better hair, hands and light, more places and people | The feeling of a scene is clear without sound |
-| 6. Match the picture | Done, with a change of method: numbers alone did not reach the look, a traced drawing with bones did (`puppet-porch`) | |
-| 7. Drawn puppets | The whole cast, five places, acting and faces in the new way ([PUPPET.md](PUPPET.md)); first film with them | `film-porch` looks like the chosen picture from the first to the last frame |
-| 8. Director | `SKILL.md` tested by a fresh agent on a new narration with drawn people | A fresh agent makes a 2-3 minute video from a new narration alone |
+| 6. Better drawing | Heads, hair, bodies and places; first version of `SKILL.md` | Done in part: places and `SKILL.md` good; people still stiff and flat |
+| 7. | Waits for the user's decision on the look | |
 
-Rounds 7 and 8 repeat until the user is satisfied. Every round also ends with something the user can
+Rounds repeat until the user is satisfied. Every round also ends with something the user can
 **watch**: a showreel from each agent (`AGENTS.md`, section 5) and one from the manager.
 
 ## Areas
 
 | Agent | Area | Folders |
 |---|---|---|
-| 1 | Bones, walking, acting | `src/puppet/rig/` |
-| 2 | Faces: eyes, brows, mouth, feelings, lip sync | `src/puppet/face/` |
-| 3 | Places in layers, and their light | `src/puppet/places/`, `public/places/` |
+| 1 | Body: silhouette, clothes, standing, walking, acting | `src/character/` |
+| 2 | Face: skull, ears, eyes, nose, mouth, feelings, lip sync | `src/face/` |
+| 3 | Places: rooms, houses, streets, light in them | `src/scene/sets/` and its light |
 | 4 | Director: `SKILL.md`, film engine, story scripts, speed, sound | `src/film/`, `Stage` and camera |
-| 5 | People: tracing drawings, clothes, hands | `src/puppet/people/`, `scripts/trace.py` |
+| 5 | Hair, hats, hands and things in the hand | `src/hair/`, `src/hands/` |
 
-There are five agents since round 6 (three before). Exact files are in `OWNERS`. Where areas touch, [PUPPET.md](PUPPET.md) and
-`src/puppet/types.ts` fix the names. The manager makes the drawings in `docs/style/parts/`.
+There are five agents since round 6 (three before). Exact files are in `OWNERS`. Where two areas touch, a file
+fixes the numbers: [style/HEAD.md](style/HEAD.md) for head and hair, `src/shared/types.ts` for everything else.
 
 ## Manager audit, for each pull request
 
