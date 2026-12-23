@@ -34,6 +34,9 @@ async function findBrowser() {
   return path;
 }
 
+/** Nearest scale that gives a whole, even frame size (steps of 32x18 px), as video needs. */
+const evenScale = (scale) => Math.max(1, Math.round((Number(scale) * 1920) / 32)) * 32 / 1920;
+
 const [command, id, ...rest] = process.argv.slice(2);
 const usage = () => { console.error("Usage: npm run check | still -- <id> <frame> <out> | sheet -- <id> <out.jpg> [from] [to] [count] | video -- <id> <out.mp4> [scale] | reel -- <folder>"); process.exit(2); };
 if (!["check", "still", "sheet", "video", "reel"].includes(command) || (command !== "check" && !id) || (["still", "sheet", "video"].includes(command) && !rest[0])) usage();
@@ -107,7 +110,7 @@ try {
   } else {
     const [output, scale = 1] = rest;
     mkdirSync(dirname(resolve(output)), { recursive: true });
-    await renderMedia({ ...options, composition: await pick(id), codec: "h264", pixelFormat: "yuv420p", colorSpace: "bt709", outputLocation: output, scale: Number(scale) });
+    await renderMedia({ ...options, composition: await pick(id), codec: "h264", pixelFormat: "yuv420p", colorSpace: "bt709", outputLocation: output, scale: evenScale(scale) });
     console.log(output);
   }
 } catch (error) {

@@ -84,11 +84,11 @@ const Item = ({ item, index, count }: { item: ReelItem; index: number; count: nu
         <Frame style={{ left: 288, top: 24, width: 1344, height: 756 }}>{main}</Frame>
       )}
       {step && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 804, textAlign: "center" }}>
-          <span style={{ background: INK, color: "#fff", fontSize: 44, fontWeight: 700, padding: "16px 34px 8px", borderRadius: 16 }}>{step.text}</span>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 800, textAlign: "center", lineHeight: 1 }}>
+          <span style={{ background: INK, color: "#fff", display: "inline-block", fontSize: 38, fontWeight: 700, padding: "16px 28px 10px", borderRadius: 14 }}>{step.text}</span>
         </div>
       )}
-      <Rise at={4} style={{ position: "absolute", left: 288, right: 100, top: 884 }}>
+      <Rise at={4} style={{ position: "absolute", left: 288, right: 100, top: 890 }}>
         <div style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.2 }}>{item.title}</div>
         {item.note && <div style={{ fontSize: 40, fontWeight: 500, lineHeight: 1.35, color: "#4a5666" }}>{item.note}</div>}
       </Rise>
