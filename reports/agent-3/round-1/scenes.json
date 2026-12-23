@@ -1,0 +1,2036 @@
+{
+ "fps": 60,
+ "widthPx": 1920,
+ "heightPx": 1080,
+ "durationS": 706.5,
+ "chapters": [
+  {
+   "startS": 0,
+   "title": "Cold open: the two houses, Emma and the macaroni"
+  },
+  {
+   "startS": 61,
+   "title": "Two worlds (map, \"African Mom vs American Mom\")"
+  },
+  {
+   "startS": 110,
+   "title": "The sleepover"
+  },
+  {
+   "startS": 174,
+   "title": "Shopping"
+  },
+  {
+   "startS": 201,
+   "title": "Sick days"
+  },
+  {
+   "startS": 277,
+   "title": "Accidents"
+  },
+  {
+   "startS": 325,
+   "title": "School"
+  },
+  {
+   "startS": 344,
+   "title": "Report cards"
+  },
+  {
+   "startS": 387,
+   "title": "Visitors"
+  },
+  {
+   "startS": 432,
+   "title": "The door"
+  },
+  {
+   "startS": 479,
+   "title": "The boyfriend"
+  },
+  {
+   "startS": 516,
+   "title": "Leaving home"
+  },
+  {
+   "startS": 570,
+   "title": "The phone call"
+  },
+  {
+   "startS": 596,
+   "title": "Motherhood"
+  }
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "startS": 0.0,
+   "endS": 1.617,
+   "startFrame": 0,
+   "endFrame": 97,
+   "set": "street_us",
+   "characters": [],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "two houses, push-in on house 24",
+   "cutsInside": 1
+  },
+  {
+   "id": 2,
+   "startS": 1.617,
+   "endS": 5.967,
+   "startFrame": 97,
+   "endFrame": 358,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "mac and cheese plate",
+   "cutsInside": 3
+  },
+  {
+   "id": 3,
+   "startS": 5.967,
+   "endS": 8.833,
+   "startFrame": 358,
+   "endFrame": 530,
+   "set": "emma_bedroom",
+   "characters": [
+    "emma"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "headphones, laptop, planet poster",
+   "cutsInside": 2
+  },
+  {
+   "id": 4,
+   "startS": 8.833,
+   "endS": 11.767,
+   "startFrame": 530,
+   "endFrame": 706,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "mom close-ups",
+   "cutsInside": 3
+  },
+  {
+   "id": 5,
+   "startS": 11.767,
+   "endS": 15.917,
+   "startFrame": 706,
+   "endFrame": 955,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "clock insert, day to dusk to night",
+   "cutsInside": 3
+  },
+  {
+   "id": 6,
+   "startS": 15.917,
+   "endS": 17.35,
+   "startFrame": 955,
+   "endFrame": 1041,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "mom carries plate",
+   "cutsInside": 1
+  },
+  {
+   "id": 7,
+   "startS": 17.35,
+   "endS": 19.533,
+   "startFrame": 1041,
+   "endFrame": 1172,
+   "set": "kitchen_us",
+   "characters": [],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "plate insert",
+   "cutsInside": 2
+  },
+  {
+   "id": 8,
+   "startS": 19.533,
+   "endS": 24.0,
+   "startFrame": 1172,
+   "endFrame": 1440,
+   "set": "emma_bedroom",
+   "characters": [
+    "emma",
+    "mom_us"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "mom at door",
+   "cutsInside": 1
+  },
+  {
+   "id": 9,
+   "startS": 24.0,
+   "endS": 26.05,
+   "startFrame": 1440,
+   "endFrame": 1563,
+   "set": "emma_bedroom",
+   "characters": [
+    "emma"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "Emma angry",
+   "cutsInside": 1
+  },
+  {
+   "id": 10,
+   "startS": 26.05,
+   "endS": 29.0,
+   "startFrame": 1563,
+   "endFrame": 1740,
+   "set": "emma_hall_door",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "knock knock text",
+   "cutsInside": 1
+  },
+  {
+   "id": 11,
+   "startS": 29.0,
+   "endS": 30.0,
+   "startFrame": 1740,
+   "endFrame": 1800,
+   "set": "living_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "Ada birthday cake",
+   "cutsInside": 0
+  },
+  {
+   "id": 12,
+   "startS": 30.0,
+   "endS": 31.8,
+   "startFrame": 1800,
+   "endFrame": 1908,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "mom_ng close",
+   "cutsInside": 0
+  },
+  {
+   "id": 13,
+   "startS": 31.8,
+   "endS": 33.633,
+   "startFrame": 1908,
+   "endFrame": 2018,
+   "set": "hallway_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "Ada walks, goat",
+   "cutsInside": 1
+  },
+  {
+   "id": 14,
+   "startS": 33.633,
+   "endS": 33.633,
+   "startFrame": 2018,
+   "endFrame": 2018,
+   "set": "living_ng_corridor",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "",
+   "cutsInside": 0
+  },
+  {
+   "id": 15,
+   "startS": 33.633,
+   "endS": 49.7,
+   "startFrame": 2018,
+   "endFrame": 2982,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "remote handover, 11 cm insert",
+   "cutsInside": 6
+  },
+  {
+   "id": 16,
+   "startS": 49.7,
+   "endS": 51.867,
+   "startFrame": 2982,
+   "endFrame": 3112,
+   "set": "endcard_subscribe",
+   "characters": [],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "Moralisa Subscribed insert",
+   "cutsInside": 1
+  },
+  {
+   "id": 17,
+   "startS": 51.867,
+   "endS": 59.95,
+   "startFrame": 3112,
+   "endFrame": 3597,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "",
+   "cutsInside": 4
+  },
+  {
+   "id": 18,
+   "startS": 59.95,
+   "endS": 61.033,
+   "startFrame": 3597,
+   "endFrame": 3662,
+   "set": "kitchen_us",
+   "characters": [
+    "emma"
+   ],
+   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "note": "Emma birthday cake, balloons",
+   "cutsInside": 1
+  },
+  {
+   "id": 19,
+   "startS": 61.033,
+   "endS": 63.767,
+   "startFrame": 3662,
+   "endFrame": 3826,
+   "set": "map_atlantic",
+   "characters": [],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "animated map, pins, plane",
+   "cutsInside": 1
+  },
+  {
+   "id": 20,
+   "startS": 63.767,
+   "endS": 65.15,
+   "startFrame": 3826,
+   "endFrame": 3909,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "broccoli dinner",
+   "cutsInside": 1
+  },
+  {
+   "id": 21,
+   "startS": 65.15,
+   "endS": 66.517,
+   "startFrame": 3909,
+   "endFrame": 3991,
+   "set": "kitchen_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "jollof and plantain",
+   "cutsInside": 1
+  },
+  {
+   "id": 22,
+   "startS": 66.517,
+   "endS": 70.0,
+   "startFrame": 3991,
+   "endFrame": 4200,
+   "set": "title_graphic",
+   "characters": [
+    "mom_ng",
+    "mom_us"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "\"African Mom\" / \"American Mom\" cards over kitchens",
+   "cutsInside": 1
+  },
+  {
+   "id": 23,
+   "startS": 70.0,
+   "endS": 75.3,
+   "startFrame": 4200,
+   "endFrame": 4518,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "",
+   "cutsInside": 1
+  },
+  {
+   "id": 24,
+   "startS": 75.3,
+   "endS": 78.85,
+   "startFrame": 4518,
+   "endFrame": 4731,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "mom close-ups",
+   "cutsInside": 1
+  },
+  {
+   "id": 25,
+   "startS": 78.85,
+   "endS": 81.0,
+   "startFrame": 4731,
+   "endFrame": 4860,
+   "set": "globe_map",
+   "characters": [],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "globe Ohio to Lagos, zoom to Nigeria",
+   "cutsInside": 1
+  },
+  {
+   "id": 26,
+   "startS": 81.0,
+   "endS": 85.083,
+   "startFrame": 4860,
+   "endFrame": 5105,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "wide",
+   "cutsInside": 1
+  },
+  {
+   "id": 27,
+   "startS": 85.083,
+   "endS": 86.3,
+   "startFrame": 5105,
+   "endFrame": 5178,
+   "set": "insert_fan",
+   "characters": [],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "ceiling fan",
+   "cutsInside": 1
+  },
+  {
+   "id": 28,
+   "startS": 86.3,
+   "endS": 87.217,
+   "startFrame": 5178,
+   "endFrame": 5233,
+   "set": "insert_bird",
+   "characters": [],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "weaver bird",
+   "cutsInside": 1
+  },
+  {
+   "id": 29,
+   "startS": 87.217,
+   "endS": 88.567,
+   "startFrame": 5233,
+   "endFrame": 5314,
+   "set": "curtain_peek",
+   "characters": [
+    "aunt_ng"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "neighbour peeks through curtains",
+   "cutsInside": 1
+  },
+  {
+   "id": 30,
+   "startS": 88.567,
+   "endS": 89.717,
+   "startFrame": 5314,
+   "endFrame": 5383,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "angry close",
+   "cutsInside": 1
+  },
+  {
+   "id": 31,
+   "startS": 89.717,
+   "endS": 93.833,
+   "startFrame": 5383,
+   "endFrame": 5630,
+   "set": "living_ng_corridor",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "",
+   "cutsInside": 1
+  },
+  {
+   "id": 32,
+   "startS": 93.833,
+   "endS": 108.633,
+   "startFrame": 5630,
+   "endFrame": 6518,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "scolding, arrow overlay text",
+   "cutsInside": 7
+  },
+  {
+   "id": 33,
+   "startS": 108.633,
+   "endS": 112.217,
+   "startFrame": 6518,
+   "endFrame": 6733,
+   "set": "emma_bedroom",
+   "characters": [
+    "emma"
+   ],
+   "chapter": "Two worlds (map, \"African Mom vs American Mom\")",
+   "note": "packing sleepover bag",
+   "cutsInside": 3
+  },
+  {
+   "id": 34,
+   "startS": 112.217,
+   "endS": 115.933,
+   "startFrame": 6733,
+   "endFrame": 6956,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "The sleepover",
+   "note": "",
+   "cutsInside": 2
+  },
+  {
+   "id": 35,
+   "startS": 115.933,
+   "endS": 121.533,
+   "startFrame": 6956,
+   "endFrame": 7292,
+   "set": "street_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "The sleepover",
+   "note": "walk to neighbour, bag",
+   "cutsInside": 3
+  },
+  {
+   "id": 36,
+   "startS": 121.533,
+   "endS": 124.0,
+   "startFrame": 7292,
+   "endFrame": 7440,
+   "set": "street_us",
+   "characters": [],
+   "chapter": "The sleepover",
+   "note": "wide, dotted path, mailboxes",
+   "cutsInside": 0
+  },
+  {
+   "id": 37,
+   "startS": 124.0,
+   "endS": 127.417,
+   "startFrame": 7440,
+   "endFrame": 7645,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "The sleepover",
+   "note": "electricity bill",
+   "cutsInside": 0
+  },
+  {
+   "id": 38,
+   "startS": 127.417,
+   "endS": 129.183,
+   "startFrame": 7645,
+   "endFrame": 7751,
+   "set": "insert_bill",
+   "characters": [],
+   "chapter": "The sleepover",
+   "note": "bill on wooden desk, naira amount",
+   "cutsInside": 1
+  },
+  {
+   "id": 39,
+   "startS": 129.183,
+   "endS": 134.767,
+   "startFrame": 7751,
+   "endFrame": 8086,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "The sleepover",
+   "note": "",
+   "cutsInside": 3
+  },
+  {
+   "id": 40,
+   "startS": 134.767,
+   "endS": 138.05,
+   "startFrame": 8086,
+   "endFrame": 8283,
+   "set": "kitchen_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "The sleepover",
+   "note": "chores: dishes",
+   "cutsInside": 2
+  },
+  {
+   "id": 41,
+   "startS": 138.05,
+   "endS": 144.0,
+   "startFrame": 8283,
+   "endFrame": 8640,
+   "set": "living_ng",
+   "characters": [
+    "ada",
+    "mom_ng"
+   ],
+   "chapter": "The sleepover",
+   "note": "chores: sweeping; calendar flip insert at 141",
+   "cutsInside": 4
+  },
+  {
+   "id": 42,
+   "startS": 144.0,
+   "endS": 149.483,
+   "startFrame": 8640,
+   "endFrame": 8969,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "The sleepover",
+   "note": "",
+   "cutsInside": 1
+  },
+  {
+   "id": 43,
+   "startS": 149.483,
+   "endS": 163.1,
+   "startFrame": 8969,
+   "endFrame": 9786,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "The sleepover",
+   "note": "",
+   "cutsInside": 7
+  },
+  {
+   "id": 44,
+   "startS": 163.1,
+   "endS": 164.667,
+   "startFrame": 9786,
+   "endFrame": 9880,
+   "set": "kitchen_ng",
+   "characters": [
+    "dad_ng"
+   ],
+   "chapter": "The sleepover",
+   "note": "dad close",
+   "cutsInside": 1
+  },
+  {
+   "id": 45,
+   "startS": 164.667,
+   "endS": 170.05,
+   "startFrame": 9880,
+   "endFrame": 10203,
+   "set": "hallway_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "The sleepover",
+   "note": "Ada dances down hallway",
+   "cutsInside": 7
+  },
+  {
+   "id": 46,
+   "startS": 170.05,
+   "endS": 174.0,
+   "startFrame": 10203,
+   "endFrame": 10440,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada",
+    "dad_ng"
+   ],
+   "chapter": "The sleepover",
+   "note": "dad points",
+   "cutsInside": 0
+  },
+  {
+   "id": 47,
+   "startS": 174.0,
+   "endS": 185.617,
+   "startFrame": 10440,
+   "endFrame": 11137,
+   "set": "supermarket_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Shopping",
+   "note": "Shopping title, cereal box",
+   "cutsInside": 6
+  },
+  {
+   "id": 48,
+   "startS": 185.617,
+   "endS": 198.0,
+   "startFrame": 11137,
+   "endFrame": 11880,
+   "set": "bus_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Shopping",
+   "note": "BRT bus, ice cream cart, billboard",
+   "cutsInside": 8
+  },
+  {
+   "id": 49,
+   "startS": 198.0,
+   "endS": 201.0,
+   "startFrame": 11880,
+   "endFrame": 12060,
+   "set": "kitchen_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Shopping",
+   "note": "dissolve in; mixing batter",
+   "cutsInside": 0
+  },
+  {
+   "id": 50,
+   "startS": 201.0,
+   "endS": 209.6,
+   "startFrame": 12060,
+   "endFrame": 12576,
+   "set": "emma_bedroom",
+   "characters": [
+    "emma",
+    "mom_us"
+   ],
+   "chapter": "Sick days",
+   "note": "Sick days title",
+   "cutsInside": 4
+  },
+  {
+   "id": 51,
+   "startS": 209.6,
+   "endS": 215.333,
+   "startFrame": 12576,
+   "endFrame": 12920,
+   "set": "emma_bedroom",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Sick days",
+   "note": "mom on phone",
+   "cutsInside": 2
+  },
+  {
+   "id": 52,
+   "startS": 215.333,
+   "endS": 232.95,
+   "startFrame": 12920,
+   "endFrame": 13977,
+   "set": "ada_bedroom",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Sick days",
+   "note": "Ada sick, mom_ng angry",
+   "cutsInside": 13
+  },
+  {
+   "id": 53,
+   "startS": 232.95,
+   "endS": 235.25,
+   "startFrame": 13977,
+   "endFrame": 14115,
+   "set": "living_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Sick days",
+   "note": "phone: Moralisa 33% watched",
+   "cutsInside": 1
+  },
+  {
+   "id": 54,
+   "startS": 235.25,
+   "endS": 237.15,
+   "startFrame": 14115,
+   "endFrame": 14229,
+   "set": "insert_paper_phone",
+   "characters": [],
+   "chapter": "Sick days",
+   "note": "maths paper 42, phone 100% watched",
+   "cutsInside": 1
+  },
+  {
+   "id": 55,
+   "startS": 237.15,
+   "endS": 240.983,
+   "startFrame": 14229,
+   "endFrame": 14459,
+   "set": "ada_bedroom",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Sick days",
+   "note": "weather on phone, rain",
+   "cutsInside": 1
+  },
+  {
+   "id": 56,
+   "startS": 240.983,
+   "endS": 247.25,
+   "startFrame": 14459,
+   "endFrame": 14835,
+   "set": "kitchen_ng",
+   "characters": [],
+   "chapter": "Sick days",
+   "note": "Nigerian Pepper Soup title graphic, steam",
+   "cutsInside": 2
+  },
+  {
+   "id": 57,
+   "startS": 247.25,
+   "endS": 256.0,
+   "startFrame": 14835,
+   "endFrame": 15360,
+   "set": "ada_bedroom",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Sick days",
+   "note": "soup in bed",
+   "cutsInside": 4
+  },
+  {
+   "id": 58,
+   "startS": 256.0,
+   "endS": 269.0,
+   "startFrame": 15360,
+   "endFrame": 16140,
+   "set": "ada_bedroom_night",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Sick days",
+   "note": "hand fan; 11 PM, 2 AM, 5 AM labels",
+   "cutsInside": 4
+  },
+  {
+   "id": 59,
+   "startS": 269.0,
+   "endS": 276.0,
+   "startFrame": 16140,
+   "endFrame": 16560,
+   "set": "kitchen_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Sick days",
+   "note": "pounded yam",
+   "cutsInside": 0
+  },
+  {
+   "id": 60,
+   "startS": 276.0,
+   "endS": 277.433,
+   "startFrame": 16560,
+   "endFrame": 16646,
+   "set": "insert_floor",
+   "characters": [],
+   "chapter": "Sick days",
+   "note": "plate falls on wooden floor",
+   "cutsInside": 0
+  },
+  {
+   "id": 61,
+   "startS": 277.433,
+   "endS": 282.467,
+   "startFrame": 16646,
+   "endFrame": 16948,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Accidents",
+   "note": "Accidents title",
+   "cutsInside": 3
+  },
+  {
+   "id": 62,
+   "startS": 282.467,
+   "endS": 282.467,
+   "startFrame": 16948,
+   "endFrame": 16948,
+   "set": "insert_floor",
+   "characters": [],
+   "chapter": "Accidents",
+   "note": "broken plate shards",
+   "cutsInside": 0
+  },
+  {
+   "id": 63,
+   "startS": 282.467,
+   "endS": 295.167,
+   "startFrame": 16948,
+   "endFrame": 17710,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Accidents",
+   "note": "",
+   "cutsInside": 7
+  },
+  {
+   "id": 64,
+   "startS": 295.167,
+   "endS": 295.817,
+   "startFrame": 17710,
+   "endFrame": 17749,
+   "set": "insert_floor",
+   "characters": [],
+   "chapter": "Accidents",
+   "note": "plate falling",
+   "cutsInside": 1
+  },
+  {
+   "id": 65,
+   "startS": 295.817,
+   "endS": 299.55,
+   "startFrame": 17749,
+   "endFrame": 17973,
+   "set": "kitchen_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Accidents",
+   "note": "",
+   "cutsInside": 2
+  },
+  {
+   "id": 66,
+   "startS": 299.55,
+   "endS": 306.567,
+   "startFrame": 17973,
+   "endFrame": 18394,
+   "set": "kitchen_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Accidents",
+   "note": "goat",
+   "cutsInside": 4
+  },
+  {
+   "id": 67,
+   "startS": 306.567,
+   "endS": 308.75,
+   "startFrame": 18394,
+   "endFrame": 18525,
+   "set": "living_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Accidents",
+   "note": "",
+   "cutsInside": 1
+  },
+  {
+   "id": 68,
+   "startS": 308.75,
+   "endS": 312.117,
+   "startFrame": 18525,
+   "endFrame": 18727,
+   "set": "curtain_peek",
+   "characters": [
+    "aunt_ng"
+   ],
+   "chapter": "Accidents",
+   "note": "",
+   "cutsInside": 2
+  },
+  {
+   "id": 69,
+   "startS": 312.117,
+   "endS": 315.017,
+   "startFrame": 18727,
+   "endFrame": 18901,
+   "set": "silhouette_curtain",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Accidents",
+   "note": "shadow theatre behind curtain",
+   "cutsInside": 3
+  },
+  {
+   "id": 70,
+   "startS": 315.017,
+   "endS": 316.883,
+   "startFrame": 18901,
+   "endFrame": 19013,
+   "set": "hallway_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Accidents",
+   "note": "Ada walks, door latch insert",
+   "cutsInside": 4
+  },
+  {
+   "id": 71,
+   "startS": 316.883,
+   "endS": 325.867,
+   "startFrame": 19013,
+   "endFrame": 19552,
+   "set": "ada_bedroom",
+   "characters": [
+    "ada",
+    "mom_ng"
+   ],
+   "chapter": "Accidents",
+   "note": "Ada crying",
+   "cutsInside": 4
+  },
+  {
+   "id": 72,
+   "startS": 325.867,
+   "endS": 336.317,
+   "startFrame": 19552,
+   "endFrame": 20179,
+   "set": "street_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "School",
+   "note": "School title, school bus",
+   "cutsInside": 3
+  },
+  {
+   "id": 73,
+   "startS": 336.317,
+   "endS": 344.0,
+   "startFrame": 20179,
+   "endFrame": 20640,
+   "set": "school_street_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "School",
+   "note": "Primary School sign",
+   "cutsInside": 1
+  },
+  {
+   "id": 74,
+   "startS": 344.0,
+   "endS": 356.567,
+   "startFrame": 20640,
+   "endFrame": 21394,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Report cards",
+   "note": "Report cards title, grade C",
+   "cutsInside": 4
+  },
+  {
+   "id": 75,
+   "startS": 356.567,
+   "endS": 369.217,
+   "startFrame": 21394,
+   "endFrame": 22153,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Report cards",
+   "note": "Ada shows 97",
+   "cutsInside": 6
+  },
+  {
+   "id": 76,
+   "startS": 369.217,
+   "endS": 373.5,
+   "startFrame": 22153,
+   "endFrame": 22410,
+   "set": "infographic_grid",
+   "characters": [
+    "mom_us",
+    "mom_ng"
+   ],
+   "chapter": "Report cards",
+   "note": "97 vs 3 dot grid",
+   "cutsInside": 1
+  },
+  {
+   "id": 77,
+   "startS": 373.5,
+   "endS": 380.0,
+   "startFrame": 22410,
+   "endFrame": 22800,
+   "set": "insert_paper_desk",
+   "characters": [],
+   "chapter": "Report cards",
+   "note": "paper, magnifier, +1 cards, comment",
+   "cutsInside": 0
+  },
+  {
+   "id": 78,
+   "startS": 380.0,
+   "endS": 382.2,
+   "startFrame": 22800,
+   "endFrame": 22932,
+   "set": "living_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Report cards",
+   "note": "",
+   "cutsInside": 0
+  },
+  {
+   "id": 79,
+   "startS": 382.2,
+   "endS": 384.417,
+   "startFrame": 22932,
+   "endFrame": 23065,
+   "set": "insert_paper_desk",
+   "characters": [],
+   "chapter": "Report cards",
+   "note": "hands fold paper",
+   "cutsInside": 1
+  },
+  {
+   "id": 80,
+   "startS": 384.417,
+   "endS": 387.0,
+   "startFrame": 23065,
+   "endFrame": 23220,
+   "set": "insert_trash",
+   "characters": [],
+   "chapter": "Report cards",
+   "note": "paper into bin, blurred background",
+   "cutsInside": 0
+  },
+  {
+   "id": 81,
+   "startS": 387.0,
+   "endS": 398.083,
+   "startFrame": 23220,
+   "endFrame": 23885,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma",
+    "neighbour_us"
+   ],
+   "chapter": "Visitors",
+   "note": "Visitors title, table",
+   "cutsInside": 3
+  },
+  {
+   "id": 82,
+   "startS": 398.083,
+   "endS": 399.683,
+   "startFrame": 23885,
+   "endFrame": 23981,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "Visitors",
+   "note": "",
+   "cutsInside": 1
+  },
+  {
+   "id": 83,
+   "startS": 399.683,
+   "endS": 401.983,
+   "startFrame": 23981,
+   "endFrame": 24119,
+   "set": "kitchen_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Visitors",
+   "note": "chores",
+   "cutsInside": 2
+  },
+  {
+   "id": 84,
+   "startS": 401.983,
+   "endS": 403.633,
+   "startFrame": 24119,
+   "endFrame": 24218,
+   "set": "living_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Visitors",
+   "note": "mopping",
+   "cutsInside": 1
+  },
+  {
+   "id": 85,
+   "startS": 403.633,
+   "endS": 424.967,
+   "startFrame": 24218,
+   "endFrame": 25498,
+   "set": "living_ng",
+   "characters": [
+    "aunt_ng",
+    "ada",
+    "mom_ng"
+   ],
+   "chapter": "Visitors",
+   "note": "aunt visits",
+   "cutsInside": 8
+  },
+  {
+   "id": 86,
+   "startS": 424.967,
+   "endS": 427.85,
+   "startFrame": 25498,
+   "endFrame": 25671,
+   "set": "insert_money",
+   "characters": [
+    "aunt_ng",
+    "ada"
+   ],
+   "chapter": "Visitors",
+   "note": "N1000 note",
+   "cutsInside": 3
+  },
+  {
+   "id": 87,
+   "startS": 427.85,
+   "endS": 431.467,
+   "startFrame": 25671,
+   "endFrame": 25888,
+   "set": "living_ng",
+   "characters": [
+    "aunt_ng",
+    "ada",
+    "mom_ng"
+   ],
+   "chapter": "Visitors",
+   "note": "",
+   "cutsInside": 3
+  },
+  {
+   "id": 88,
+   "startS": 431.467,
+   "endS": 436.9,
+   "startFrame": 25888,
+   "endFrame": 26214,
+   "set": "emma_bedroom",
+   "characters": [
+    "emma"
+   ],
+   "chapter": "Visitors",
+   "note": "The door title, overlay dark door",
+   "cutsInside": 1
+  },
+  {
+   "id": 89,
+   "startS": 436.9,
+   "endS": 442.65,
+   "startFrame": 26214,
+   "endFrame": 26559,
+   "set": "emma_hall_door",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "The door",
+   "note": "",
+   "cutsInside": 2
+  },
+  {
+   "id": 90,
+   "startS": 442.65,
+   "endS": 448.817,
+   "startFrame": 26559,
+   "endFrame": 26929,
+   "set": "emma_bedroom",
+   "characters": [
+    "emma"
+   ],
+   "chapter": "The door",
+   "note": "cookie",
+   "cutsInside": 3
+  },
+  {
+   "id": 91,
+   "startS": 448.817,
+   "endS": 451.283,
+   "startFrame": 26929,
+   "endFrame": 27077,
+   "set": "emma_hall_door",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "The door",
+   "note": "",
+   "cutsInside": 2
+  },
+  {
+   "id": 92,
+   "startS": 451.283,
+   "endS": 455.233,
+   "startFrame": 27077,
+   "endFrame": 27314,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "The door",
+   "note": "",
+   "cutsInside": 2
+  },
+  {
+   "id": 93,
+   "startS": 455.233,
+   "endS": 457.283,
+   "startFrame": 27314,
+   "endFrame": 27437,
+   "set": "street_us",
+   "characters": [
+    "mom_us",
+    "neighbour_us"
+   ],
+   "chapter": "The door",
+   "note": "bride neighbour",
+   "cutsInside": 1
+  },
+  {
+   "id": 94,
+   "startS": 457.283,
+   "endS": 467.783,
+   "startFrame": 27437,
+   "endFrame": 28067,
+   "set": "hallway_ng_door",
+   "characters": [
+    "ada",
+    "mom_ng"
+   ],
+   "chapter": "The door",
+   "note": "door with hinges",
+   "cutsInside": 6
+  },
+  {
+   "id": 95,
+   "startS": 467.783,
+   "endS": 470.15,
+   "startFrame": 28067,
+   "endFrame": 28209,
+   "set": "insert_hinge",
+   "characters": [],
+   "chapter": "The door",
+   "note": "screwdriver on hinge",
+   "cutsInside": 3
+  },
+  {
+   "id": 96,
+   "startS": 470.15,
+   "endS": 473.3,
+   "startFrame": 28209,
+   "endFrame": 28398,
+   "set": "hallway_ng_door",
+   "characters": [
+    "dad_ng",
+    "ada"
+   ],
+   "chapter": "The door",
+   "note": "dad lifts door",
+   "cutsInside": 1
+  },
+  {
+   "id": 97,
+   "startS": 473.3,
+   "endS": 479.0,
+   "startFrame": 28398,
+   "endFrame": 28740,
+   "set": "hallway_ng_door",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "The door",
+   "note": "goat",
+   "cutsInside": 0
+  },
+  {
+   "id": 98,
+   "startS": 479.0,
+   "endS": 480.0,
+   "startFrame": 28740,
+   "endFrame": 28800,
+   "set": "hall_us",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "The boyfriend",
+   "note": "The boyfriend title",
+   "cutsInside": 0
+  },
+  {
+   "id": 99,
+   "startS": 480.0,
+   "endS": 487.05,
+   "startFrame": 28800,
+   "endFrame": 29223,
+   "set": "hall_us",
+   "characters": [
+    "mom_us",
+    "emma",
+    "boyfriend_us"
+   ],
+   "chapter": "The boyfriend",
+   "note": "",
+   "cutsInside": 0
+  },
+  {
+   "id": 100,
+   "startS": 487.05,
+   "endS": 493.417,
+   "startFrame": 29223,
+   "endFrame": 29605,
+   "set": "insert_photo",
+   "characters": [],
+   "chapter": "The boyfriend",
+   "note": "polaroid, album",
+   "cutsInside": 4
+  },
+  {
+   "id": 101,
+   "startS": 493.417,
+   "endS": 495.5,
+   "startFrame": 29605,
+   "endFrame": 29730,
+   "set": "insert_phone",
+   "characters": [],
+   "chapter": "The boyfriend",
+   "note": "Ada calling",
+   "cutsInside": 1
+  },
+  {
+   "id": 102,
+   "startS": 495.5,
+   "endS": 497.033,
+   "startFrame": 29730,
+   "endFrame": 29822,
+   "set": "study_boy",
+   "characters": [
+    "boyfriend_ng_father"
+   ],
+   "chapter": "The boyfriend",
+   "note": "phone call, bookshelf",
+   "cutsInside": 1
+  },
+  {
+   "id": 103,
+   "startS": 497.033,
+   "endS": 510.217,
+   "startFrame": 29822,
+   "endFrame": 30613,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "The boyfriend",
+   "note": "security check checklist",
+   "cutsInside": 8
+  },
+  {
+   "id": 104,
+   "startS": 510.217,
+   "endS": 513.917,
+   "startFrame": 30613,
+   "endFrame": 30835,
+   "set": "living_ng",
+   "characters": [
+    "ada",
+    "mom_ng"
+   ],
+   "chapter": "The boyfriend",
+   "note": "",
+   "cutsInside": 2
+  },
+  {
+   "id": 105,
+   "startS": 513.917,
+   "endS": 516.0,
+   "startFrame": 30835,
+   "endFrame": 30960,
+   "set": "study_boy",
+   "characters": [],
+   "chapter": "The boyfriend",
+   "note": "framed photo",
+   "cutsInside": 0
+  },
+  {
+   "id": 106,
+   "startS": 516.0,
+   "endS": 521.917,
+   "startFrame": 30960,
+   "endFrame": 31315,
+   "set": "emma_bedroom",
+   "characters": [
+    "emma"
+   ],
+   "chapter": "Leaving home",
+   "note": "Leaving home title, suitcase",
+   "cutsInside": 1
+  },
+  {
+   "id": 107,
+   "startS": 521.917,
+   "endS": 521.917,
+   "startFrame": 31315,
+   "endFrame": 31315,
+   "set": "ada_bedroom",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Leaving home",
+   "note": "suitcase",
+   "cutsInside": 0
+  },
+  {
+   "id": 108,
+   "startS": 521.917,
+   "endS": 529.483,
+   "startFrame": 31315,
+   "endFrame": 31769,
+   "set": "car_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Leaving home",
+   "note": "car window",
+   "cutsInside": 1
+  },
+  {
+   "id": 109,
+   "startS": 529.483,
+   "endS": 541.7,
+   "startFrame": 31769,
+   "endFrame": 32502,
+   "set": "ada_bedroom",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Leaving home",
+   "note": "packing yams",
+   "cutsInside": 7
+  },
+  {
+   "id": 110,
+   "startS": 541.7,
+   "endS": 546.383,
+   "startFrame": 32502,
+   "endFrame": 32783,
+   "set": "living_ng",
+   "characters": [
+    "dad_ng"
+   ],
+   "chapter": "Leaving home",
+   "note": "newspaper",
+   "cutsInside": 1
+  },
+  {
+   "id": 111,
+   "startS": 546.383,
+   "endS": 550.867,
+   "startFrame": 32783,
+   "endFrame": 33052,
+   "set": "yam_market",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Leaving home",
+   "note": "",
+   "cutsInside": 1
+  },
+  {
+   "id": 112,
+   "startS": 550.867,
+   "endS": 554.317,
+   "startFrame": 33052,
+   "endFrame": 33259,
+   "set": "kitchen_ng",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "Leaving home",
+   "note": "bowl",
+   "cutsInside": 1
+  },
+  {
+   "id": 113,
+   "startS": 554.317,
+   "endS": 557.383,
+   "startFrame": 33259,
+   "endFrame": 33443,
+   "set": "insert_sweater",
+   "characters": [],
+   "chapter": "Leaving home",
+   "note": "sweaters, I love you heart",
+   "cutsInside": 1
+  },
+  {
+   "id": 114,
+   "startS": 557.383,
+   "endS": 561.567,
+   "startFrame": 33443,
+   "endFrame": 33694,
+   "set": "living_ng_night",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "Leaving home",
+   "note": "night: phone, clock 11:55",
+   "cutsInside": 1
+  },
+  {
+   "id": 115,
+   "startS": 561.567,
+   "endS": 570.133,
+   "startFrame": 33694,
+   "endFrame": 34208,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "Leaving home",
+   "note": "remote, 11 cm",
+   "cutsInside": 5
+  },
+  {
+   "id": 116,
+   "startS": 570.133,
+   "endS": 572.55,
+   "startFrame": 34208,
+   "endFrame": 34353,
+   "set": "insert_phone",
+   "characters": [],
+   "chapter": "The phone call",
+   "note": "The phone call title, Mom calling",
+   "cutsInside": 1
+  },
+  {
+   "id": 117,
+   "startS": 572.55,
+   "endS": 580.517,
+   "startFrame": 34353,
+   "endFrame": 34831,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "The phone call",
+   "note": "socks joke",
+   "cutsInside": 4
+  },
+  {
+   "id": 118,
+   "startS": 580.517,
+   "endS": 584.0,
+   "startFrame": 34831,
+   "endFrame": 35040,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "The phone call",
+   "note": "",
+   "cutsInside": 1
+  },
+  {
+   "id": 119,
+   "startS": 584.0,
+   "endS": 590.067,
+   "startFrame": 35040,
+   "endFrame": 35404,
+   "set": "ada_bedroom",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "The phone call",
+   "note": "adult Ada on phone",
+   "cutsInside": 3
+  },
+  {
+   "id": 120,
+   "startS": 590.067,
+   "endS": 593.0,
+   "startFrame": 35404,
+   "endFrame": 35580,
+   "set": "insert_sweater",
+   "characters": [],
+   "chapter": "The phone call",
+   "note": "sweater packing",
+   "cutsInside": 0
+  },
+  {
+   "id": 121,
+   "startS": 593.0,
+   "endS": 596.0,
+   "startFrame": 35580,
+   "endFrame": 35760,
+   "set": "street_us_snow",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "The phone call",
+   "note": "snow, house 24/26",
+   "cutsInside": 0
+  },
+  {
+   "id": 122,
+   "startS": 596.0,
+   "endS": 597.383,
+   "startFrame": 35760,
+   "endFrame": 35843,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Motherhood",
+   "note": "Motherhood title",
+   "cutsInside": 0
+  },
+  {
+   "id": 123,
+   "startS": 597.383,
+   "endS": 599.75,
+   "startFrame": 35843,
+   "endFrame": 35985,
+   "set": "living_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Motherhood",
+   "note": "",
+   "cutsInside": 2
+  },
+  {
+   "id": 124,
+   "startS": 599.75,
+   "endS": 602.867,
+   "startFrame": 35985,
+   "endFrame": 36172,
+   "set": "kitchen_us",
+   "characters": [
+    "emma",
+    "mom_us"
+   ],
+   "chapter": "Motherhood",
+   "note": "adult Emma with child",
+   "cutsInside": 1
+  },
+  {
+   "id": 125,
+   "startS": 602.867,
+   "endS": 606.683,
+   "startFrame": 36172,
+   "endFrame": 36401,
+   "set": "kitchen_us_memory",
+   "characters": [
+    "mom_us"
+   ],
+   "chapter": "Motherhood",
+   "note": "desaturated vignette",
+   "cutsInside": 1
+  },
+  {
+   "id": 126,
+   "startS": 606.683,
+   "endS": 614.683,
+   "startFrame": 36401,
+   "endFrame": 36881,
+   "set": "living_ng_memory",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Motherhood",
+   "note": "desaturated",
+   "cutsInside": 4
+  },
+  {
+   "id": 127,
+   "startS": 614.683,
+   "endS": 621.983,
+   "startFrame": 36881,
+   "endFrame": 37319,
+   "set": "kitchen_us",
+   "characters": [
+    "emma",
+    "mom_us"
+   ],
+   "chapter": "Motherhood",
+   "note": "stick figure drawing",
+   "cutsInside": 4
+  },
+  {
+   "id": 128,
+   "startS": 621.983,
+   "endS": 630.0,
+   "startFrame": 37319,
+   "endFrame": 37800,
+   "set": "kitchen_us_memory",
+   "characters": [
+    "emma",
+    "mom_us"
+   ],
+   "chapter": "Motherhood",
+   "note": "",
+   "cutsInside": 3
+  },
+  {
+   "id": 129,
+   "startS": 630.0,
+   "endS": 631.0,
+   "startFrame": 37800,
+   "endFrame": 37860,
+   "set": "kitchen_us",
+   "characters": [
+    "emma",
+    "mom_us"
+   ],
+   "chapter": "Motherhood",
+   "note": "",
+   "cutsInside": 0
+  },
+  {
+   "id": 130,
+   "startS": 631.0,
+   "endS": 642.0,
+   "startFrame": 37860,
+   "endFrame": 38520,
+   "set": "living_ng",
+   "characters": [
+    "ada",
+    "grandma_ng"
+   ],
+   "chapter": "Motherhood",
+   "note": "Zina 97, handbag, grandma",
+   "cutsInside": 3
+  },
+  {
+   "id": 131,
+   "startS": 642.0,
+   "endS": 650.0,
+   "startFrame": 38520,
+   "endFrame": 39000,
+   "set": "living_ng_memory",
+   "characters": [
+    "grandma_ng"
+   ],
+   "chapter": "Motherhood",
+   "note": "handbag, 97 paper",
+   "cutsInside": 2
+  },
+  {
+   "id": 132,
+   "startS": 650.0,
+   "endS": 660.683,
+   "startFrame": 39000,
+   "endFrame": 39641,
+   "set": "living_ng",
+   "characters": [
+    "grandma_ng"
+   ],
+   "chapter": "Motherhood",
+   "note": "grandma close-ups",
+   "cutsInside": 2
+  },
+  {
+   "id": 133,
+   "startS": 660.683,
+   "endS": 664.383,
+   "startFrame": 39641,
+   "endFrame": 39863,
+   "set": "living_ng",
+   "characters": [
+    "grandma_ng",
+    "ada"
+   ],
+   "chapter": "Motherhood",
+   "note": "hug",
+   "cutsInside": 2
+  },
+  {
+   "id": 134,
+   "startS": 664.383,
+   "endS": 666.05,
+   "startFrame": 39863,
+   "endFrame": 39963,
+   "set": "kitchen_us",
+   "characters": [
+    "mom_us",
+    "emma"
+   ],
+   "chapter": "Motherhood",
+   "note": "drawing",
+   "cutsInside": 1
+  },
+  {
+   "id": 135,
+   "startS": 666.05,
+   "endS": 672.0,
+   "startFrame": 39963,
+   "endFrame": 40320,
+   "set": "ada_bedroom_night",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "Motherhood",
+   "note": "flashback fan",
+   "cutsInside": 1
+  },
+  {
+   "id": 136,
+   "startS": 672.0,
+   "endS": 678.55,
+   "startFrame": 40320,
+   "endFrame": 40713,
+   "set": "living_ng",
+   "characters": [
+    "grandma_ng"
+   ],
+   "chapter": "Motherhood",
+   "note": "",
+   "cutsInside": 3
+  },
+  {
+   "id": 137,
+   "startS": 678.55,
+   "endS": 679.5,
+   "startFrame": 40713,
+   "endFrame": 40770,
+   "set": "insert_bird",
+   "characters": [],
+   "chapter": "Motherhood",
+   "note": "bird",
+   "cutsInside": 1
+  },
+  {
+   "id": 138,
+   "startS": 679.5,
+   "endS": 690.0,
+   "startFrame": 40770,
+   "endFrame": 41400,
+   "set": "living_ng",
+   "characters": [
+    "grandma_ng",
+    "ada"
+   ],
+   "chapter": "Motherhood",
+   "note": "remote",
+   "cutsInside": 8
+  },
+  {
+   "id": 139,
+   "startS": 690.0,
+   "endS": 697.35,
+   "startFrame": 41400,
+   "endFrame": 41841,
+   "set": "insert_photo",
+   "characters": [],
+   "chapter": "Motherhood",
+   "note": "Me & Mum / Me & Mom polaroids, phone chat",
+   "cutsInside": 1
+  },
+  {
+   "id": 140,
+   "startS": 697.35,
+   "endS": 706.5,
+   "startFrame": 41841,
+   "endFrame": 42390,
+   "set": "endcard",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Motherhood",
+   "note": "\"What video should we make next?\"; More from Moralisa",
+   "cutsInside": 2
+  }
+ ]
+}
