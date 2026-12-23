@@ -7,8 +7,8 @@ Item 1 (silhouette) in `src/character/Character.tsx`, `proportions.ts`: thinner 
 no yellow band, no striped cuffs, real boots. Then item 2 (two-tone shade). Render `match-front` frames 0/20/40 after each.
 
 ## Steps
-- [ ] 1. Silhouette (shoulder cap, arm length/width, jacket hem, neck, boots)
-- [ ] 2. Two-tone shade instead of gradients (trunk, sleeves, arms, legs, neck)
+- [x] 1. Silhouette (shoulder cap, arm length/width, jacket hem, neck, boots)
+- [x] 2. Two-tone shade instead of gradients (trunk, sleeves, arms, legs, neck)
 - [ ] 3. Clothes detail (collar, cuffs, no yellow band, pocket flaps)
 - [ ] 4. Standing (less sway, hands never behind hip, `pocket` rest)
 - [ ] 5. Seated on the phone (`held`, `heldFar`)

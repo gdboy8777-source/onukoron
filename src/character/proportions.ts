@@ -35,8 +35,8 @@ export const RIG_HEIGHT = 860;
 
 const ADULT: Proportions = {
   hs: 0.42, thigh: 222, shin: 186, ankle: 30, hipHalf: 46, footHalf: 60, footScale: 1,
-  torsoLen: 238, shoulderHalf: 106, waistHalf: 84, hemHalf: 94, upper: 160, fore: 138,
-  limb: 1, hand: 0.92, neckW: 54, lean0: 0, strideLimit: 1.7,
+  torsoLen: 238, shoulderHalf: 106, waistHalf: 84, hemHalf: 94, upper: 124, fore: 108,
+  limb: 1, hand: 0.92, neckW: 46, lean0: 0, strideLimit: 1.7,
 };
 
 export const PROPORTIONS: Record<CharacterDesign["age"], Proportions> = {
@@ -47,8 +47,8 @@ export const PROPORTIONS: Record<CharacterDesign["age"], Proportions> = {
     limb: 0.88, hand: 0.78, neckW: 54, lean0: 0, strideLimit: 1.62,
   },
   elder: {
-    ...ADULT, shoulderHalf: 104, waistHalf: 92, hemHalf: 102, upper: 150, fore: 130, limb: 0.97,
-    lean0: 5, neckW: 52,
+    ...ADULT, shoulderHalf: 104, waistHalf: 92, hemHalf: 102, upper: 116, fore: 102, limb: 0.97,
+    lean0: 5, neckW: 46,
   },
 };
 
