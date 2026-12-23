@@ -1,6 +1,6 @@
 # Progress: agent 2, round 7
 
-State: IN PROGRESS
+State: SUBMITTED
 
 ## Next step
 Look again at the side view (eye a little thin) and the turn at about 1.5 (flat cheek); fit the new hair (agent 5) on `modelOf(design).ring/profile/back` once merged.
