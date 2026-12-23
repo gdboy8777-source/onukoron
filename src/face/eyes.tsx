@@ -66,7 +66,7 @@ export const Eye = ({ id, M, side, x, y, w, h, e, cover, blink, gaze, bias, fine
         {wet > 0.05 && <path d={curve(bottom)} fill="none" stroke="#e8f4fa" strokeWidth={6} opacity={0.5 * wet} />}
       </g>
       <path d={curve(bottom)} fill="none" stroke={c.line} strokeWidth={1.6} opacity={0.6} />
-      {wet > 0.05 && <path d={curve([[-30, low * 0.8 + 6], [0, low + 6], [30, low * 0.62 + 5]])} fill="none" stroke="#dff0f8" strokeWidth={3} strokeLinecap="round" opacity={0.7 * wet} />}
+      {wet > 0.05 && <path d={curve([[-30, low * 0.8 + 3], [0, low + 3], [30, low * 0.62 + 2]])} fill="none" stroke="#dff0f8" strokeWidth={2} strokeLinecap="round" opacity={0.45 * wet} />}
       <path d={curve(lid)} fill="none" stroke="#2a161a" strokeWidth={5.5 + (M.lashK > 0.5 ? 0.6 : 0)} strokeLinecap="round" />
       {Array.from({ length: lashes }, (_, i) => {
         const tt = 0.6 + (i / 5) * 0.4;

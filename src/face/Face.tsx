@@ -40,6 +40,7 @@ export const Face = (props: FaceProps & { outline?: number }) => {
   const mouthY = M.mouthY + st.jaw + laughY * 0.5;
   const smile = clamp((-e.m_cl - 1) / 16, 0, 1.2);
   const worry = clamp(-(e.bTilt + 3) / 20, 0, 1.2);
+  const ageK = (M.child ? 0.28 : 1) * (Math.max(M.wrinkles, M.age === "elder" ? 0.4 : 0) < 0.3 ? 0.7 : 1);
   const age = clamp(Math.max(M.wrinkles, M.age === "elder" ? 0.4 : 0), 0, 1);
 
   // ---- eyes and brows ----
@@ -48,11 +49,11 @@ export const Face = (props: FaceProps & { outline?: number }) => {
     const near = sd !== s;
     const w0 = V.wide(sd * M.eyeX);
     const w = near ? Math.max(w0, 0.44 * V.m) : w0;
-    if (w < 0.1) return null;
+    if (w < (near ? 0.1 : 0.28)) return null;
     const x = V.at([sd * M.eyeX, 0, M.eyeZ])[0] - s * 8 * V.m * (near ? 1 : 0);
     const asym = sd * 0.5 + seeded(`${design.id}|eye`, -1, 1);
     const eyeEl = (
-      <Eye id={id} M={M} side={sd} x={x} y={M.eyeY + sd * 0.6 * (seeded(`${design.id}|ey`, 0, 1) - 0.5)} w={w * M.eyeW * (1 + asym * 0.012)} h={0.93 * M.eyeH * lerp(1, 0.74, near ? V.m : 0)}
+      <Eye id={id} M={M} side={sd} x={x} y={M.eyeY + sd * 0.6 * (seeded(`${design.id}|ey`, 0, 1) - 0.5)} w={w * M.eyeW * (1 + asym * 0.012)} h={0.93 * M.eyeH * lerp(1, 0.84, near ? V.m : 0)}
         e={e} cover={cover} blink={st.blink} gaze={st.gaze} bias={s * 15 * V.m} fine={fine} asym={asym} />
     );
     if (near) return <g key={sd}>{eyeEl}</g>;
@@ -69,22 +70,22 @@ export const Face = (props: FaceProps & { outline?: number }) => {
     const w = V.wide(sd * (M.eyeX + 1));
     const near = sd !== s;
     const ww = near ? Math.max(w, 0.4 * V.m) : w;
-    if (ww < 0.1) return null;
+    if (ww < (near ? 0.1 : 0.28)) return null;
     const lift = (sd < 0 ? e.bYL + st.life.browL : e.bYR + st.life.browR) + st.emphasis - worry * 3 - smile * 2;
     const x = V.at([sd * (M.eyeX + 1), 0, M.browZ])[0] - s * 8 * V.m * (near ? 1 : 0);
     return <Brow key={sd} M={M} side={sd} x={x} y={M.browY} w={ww * Math.pow(M.eyeW, 0.6)} e={e} fine={fine} lift={lift} />;
   });
 
   // ---- folds: young faces only show them with a feeling; old faces always, a little ----
-  const folds = clamp(Math.max(e.crNasal * 0.9, age * 0.6), 0, 1) * (age < 0.3 ? 1 : 1);
+  const folds = clamp(Math.max(e.crNasal * 0.9, age * 0.6), 0, 1) * ageK * (age < 0.3 ? 0.65 : 1);
   const foldFor = (sd: -1 | 1) => {
     const w = V.wide(sd * 50);
     if (w < 0.2) return null;
     const pts: P[] = [V.at([sd * 33, 72, 100]), V.at([sd * (50 + smile * 6), 94, 88]), V.at([sd * (54 + smile * 8), mouthY - 6, 80])];
     return <Fold key={sd} M={M} d={curve(pts)} w={4 + age * 2} o={(0.06 + folds * 0.5 + worry * 0.12) * clamp(w, 0, 1)} />;
   };
-  const foreheadLines = clamp(Math.max(e.crForehead, age * 0.7), 0, 1);
-  const glab = clamp(Math.max(e.crGlab, age * 0.2), 0, 1);
+  const foreheadLines = clamp(Math.max(e.crForehead, age * 0.7), 0, 1) * ageK;
+  const glab = clamp(Math.max(e.crGlab, age * 0.2), 0, 1) * (M.child ? 0.5 : 1);
   const cheekAlpha = clamp(e.blush / 0.38, 0, 2.3);
 
   const tearSide = (s === 1 ? -1 : 1) as -1 | 1;
@@ -117,8 +118,8 @@ export const Face = (props: FaceProps & { outline?: number }) => {
         {([-1, 1] as const).map((sd) => {
           const w = V.wide(sd * M.eyeX);
           if (w < 0.25) return null;
-          const bags = clamp(Math.max(e.crBags * 0.5, age * 0.65), 0, 1);
-          const crow = clamp(Math.max(e.crCrow, age * 0.7), 0, 1);
+          const bags = clamp(Math.max(e.crBags * 0.5, age * 0.65), 0, 1) * ageK;
+          const crow = clamp(Math.max(e.crCrow, age * 0.7), 0, 1) * ageK;
           const [ex] = V.at([sd * M.eyeX, 0, 82]);
           return (
             <g key={sd}>
@@ -132,7 +133,7 @@ export const Face = (props: FaceProps & { outline?: number }) => {
 
       <g clipPath={`url(#${id}skin)`} opacity={op(V.vis)}>{eyeNodes}</g>
       <g opacity={op(V.vis)}>{browNodes}</g>
-      <Nose id={id} M={M} V={V} flare={e.noseFlare} fine={fine} />
+      <g clipPath={`url(#${id}skin)`}><Nose id={id} M={M} V={V} flare={e.noseFlare} fine={fine} /></g>
 
       {V.vis > 0.02 && e.wet > 0.2 && (() => {
         const side = tearSide;

@@ -61,7 +61,7 @@ export const Head = ({ layer, hairAngle, outline, light, ...face }: HeadSlot & O
         <ellipse cx={n2(mx)} cy={166} rx={24} ry={13} fill={`url(#${uid}glow)`} opacity={0.4 * V.vis} />
         {!fine && V.vis > 0.3 && Array.from({ length: 70 }, (_, i) => {
           const [x, y] = V.at([seeded(`${design.id}px${i}`, -108, 108), seeded(`${design.id}py${i}`, -120, 178), 60]);
-          return <circle key={i} cx={n2(x)} cy={n2(y)} r={n2(seeded(`pr${i}`, 0.7, 1.6))} fill={i % 3 ? c.shade : c.light} opacity={0.2 * V.vis} />;
+          return <circle key={i} cx={n2(x)} cy={n2(y)} r={n2(seeded(`pr${i}`, 0.7, 1.6))} fill={i % 3 ? c.shade : c.light} opacity={0.12 * V.vis} />;
         })}
         {light && light.strength > 0.01 ? (() => {
           const sd = light.side === "left" ? -1 : 1;
