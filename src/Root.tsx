@@ -6,13 +6,15 @@ import { reelLength, Showreel, type Reel } from "./showreel/Showreel";
 import { demos as character } from "./character/demos";
 import { demos as face } from "./face/demos";
 import { demos as scene } from "./scene/demos";
+import { demos as film } from "./film/demos";
+import { demos as combined } from "./check/demos";
 
 const reel: Reel = { who: "", title: "", subtitle: "", items: [], weak: [], next: [] };
 const sheet: SheetProps = { cells: [], columns: 4 };
 
 export const Root = () => (
   <>
-    {[...character, ...face, ...scene].map((demo) => (
+    {[...character, ...face, ...scene, ...film, ...combined].map((demo) => (
       <Composition key={demo.id} {...demo} fps={FPS} width={WIDTH} height={HEIGHT} />
     ))}
     <Composition

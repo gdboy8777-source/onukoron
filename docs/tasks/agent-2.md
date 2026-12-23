@@ -1,48 +1,52 @@
-# Agent 2: build the face and English lip sync
+# Agent 2: three different people, clearer speech
 
 Status: READY
-Round: 2
+Round: 3
 
 ## Goal
-Build a reusable `Face` in `src/face/`: expressive, alive, and speaking in time with English
-audio. Read `docs/SPEC.md`, your round 1 report, and `FaceProps` in `src/shared/types.ts`.
+Your face is the strongest part so far. Now make it belong to three different people, readable
+from a distance, on the real heads. Look first at `npm run sheet -- combined-talk work/a.jpg`,
+`combined-sets` and `combined-walk`: these put your face on the real characters in the real sets.
+Read your round 2 report and the new `features` in `src/shared/types.ts` and `cast.ts`.
 
-## Build
-1. `Face.tsx`, exported from `src/face/index.ts`, implementing `FaceProps`. It draws brows,
-   eyes, lids, nose, mouth, cheeks, creases and wrinkles, but **not** the head shape or hair.
-2. All 8 expressions, blended from keyframes, with `intensity`.
-3. One mouth with a dark inside, teeth and tongue that morphs between the 8 mouth shapes.
-4. Blinks from `seed`; gaze; `turn` that slides and slightly narrows the features.
-5. `listening`: small nods of the features, brow and gaze changes. Never frozen.
-6. Lip sync from `cues`:
-   - `npm run cues -- public/audio/<name>.wav` already makes Rhubarb cues from speech plus a
-     `.txt` with the words. Map shapes A-H and X to our mouth shapes.
-   - Closed sounds (m, b, p) must really close. Very short cues need smoothing, but smoothing
-     must not remove a closure.
-   - Speech combines with the expression: an angry line keeps angry brows and mouth corners.
+## Fix, in this order
+1. **Different faces.** All three are the same drawing in other colours. Use `design.features`
+   (eyes, iris, brows, lashes, nose, lips) and `age`. Leo: big eyes, small nose, soft brows, no
+   lash points. Rosa: smaller eyes with heavier lids, thinner lips. You may tune the
+   numbers: write the values you want under "Requests to manager" and use them in your demos.
+2. **Friendly at rest.** `neutral` looks grumpy, most of all on Rosa, and `sideEye` looks sleepy.
+   Neutral needs relaxed brows and a hint of a smile in the mouth corners.
+3. **Bigger speech.** In a wide shot the mouth hardly seems to move. Open sounds must open clearly
+   more, stressed syllables most of all, and the jaw side of the face should follow a little.
+   Closures must still close, and rests must still rest.
+4. **Head turn.** At +-1 the face looks like a sticker that slid sideways. Make a 3/4 view: nose
+   pointing to the side, far eye and brow narrower and partly behind the nose bridge, mouth
+   following the curve of the head, and lines of the near cheek.
+5. **Eyes.** Lower lid with thickness, a soft shadow under the upper lid, and pupils that meet on
+   a near point. Wide eyes must not look cut out.
+6. **`stress`.** Export `speechStress(cues, frame)` from `src/face/index.ts`: 0 to 1, how strongly
+   the voice is speaking now. Gestures and head nods will use it in round 4.
 
-Test line, already in the repo: `public/audio/test-line-en.wav`, with `.txt`, `.cues.json` and
-`.closures.json` (approximate times of every m, b and p, from the voice generator).
+You draw all face wrinkles; Agent 1 is removing the second set that the character draws.
 
-## Demos, in `src/face/demos.tsx` (replace the starter)
-`face-expressions` (all 8 on one frame), `face-talk` (the test line with its audio, 600 frames),
-`face-listen`, `face-turn`. Use `PlaceholderHead`, and show at least two cast members.
+## Demos, in `src/face/demos.tsx`
+Keep the ids of your demos, so the user can compare rounds. Add `face-people`: Nora, Leo and Rosa
+side by side, large, at rest and then in three expressions.
 
 ## Acceptance
-- [ ] `npm run check` passes, and all four demos render
-- [ ] Each expression is recognisable with the labels hidden
-- [ ] A test (`src/face/lipsync.test.ts`, run with `npx tsx`) shows, for every entry in
-      `.closures.json`, that the mouth is closed at some frame within 4 frames of the interval,
-      and prints how many passed
-- [ ] The mouth never changes fully in one frame
-- [ ] At turn -1 and 1 no feature leaves the head outline
-- [ ] `face-talk` rendered as video with sound, and compared frame by frame around three closures
-- [ ] One contact sheet per demo saved as `reports/agent-2/round-2/<demo>.jpg`
-- [ ] `REPORT.md` has a short usage example and an honest list of what still looks weak
-- [ ] `clips/` and `showreel.mp4` made for the user (AGENTS.md, section 5). If your session is
-      running out, submit without it and say so; the manager will make it
+- [ ] `npm run check` passes, and all demos render, `combined-*` too
+- [ ] With skin colour and hair removed, the three faces can still be told apart
+      (add a grey version to the contact sheet of `face-people`)
+- [ ] Both tests still pass: 8 of 8 closures, no feature outside the head at turn -1 to 1
+- [ ] Mouth opening measured before and after on the test line (average and largest, in px), and
+      readable on a `combined-talk` still at zoom 1; numbers in the report
+- [ ] One contact sheet per demo in `reports/agent-2/round-3/`; `REPORT.md` with an honest list of
+      what still looks weak
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from `../round-2/clips/` for
+      talking, turning and the expressions
 - [ ] `scripts/submit.sh` succeeds
 
 ## Manager review
-None yet for round 2. Round 1 accepted. The blink timing was confirmed. The lip-sync evidence
-was weak and most angles were estimates, so tune by eye and rely on the test above.
+Round 2 accepted; the lip sync and expressions work on the real characters without any change.
+Good: tests that can fail, and a check on the rendered video. Your showreel had a picture with 36
+tiny faces, which nobody can read: show one large face instead.
