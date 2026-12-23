@@ -5,7 +5,7 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Steps 1-7 done (clips rendered, sheets saved, closures compared). Now: 9 run `npm run reel -- reports/agent-2/round-2` (showreel.json is written), 8 REPORT.md, then 10 submit.
+All steps done; only `bash scripts/submit.sh 2 ...` is left (or finished). Old note: Steps 1-7 done (clips rendered, sheets saved, closures compared). Now: 9 run `npm run reel -- reports/agent-2/round-2` (showreel.json is written), 8 REPORT.md, then 10 submit.
 
 ## Steps
 - [x] 1. Pure logic: mouth shapes + morph, 8 expressions with blend, lip-sync weights (closures kept), blink/gaze/listen state
@@ -15,9 +15,9 @@ Steps 1-7 done (clips rendered, sheets saved, closures compared). Now: 9 run `np
 - [x] 5. `lipsync.test.ts` (closures, never changes fully in one frame, outline at turn +-1, expression kept while speaking)
 - [x] 6. Render face-talk with sound; compare frames around 3 closures
 - [x] 7. Contact sheet per demo -> `reports/agent-2/round-2/<demo>.jpg`
-- [ ] 8. REPORT.md (usage example, honest weak list)
-- [ ] 9. clips/, showreel.json, showreel.mp4
-- [ ] 10. `scripts/submit.sh`
+- [x] 8. REPORT.md (usage example, honest weak list)
+- [x] 9. clips/, showreel.json, showreel.mp4
+- [x] 10. `scripts/submit.sh`
 
 ## Where things are
 src/face/: color.ts, mouth.ts (shapes+paths), expressions.ts (8 expressions, blend), lipsync.ts (cue->weights, closures), state.ts (blink/gaze/listen), Face.tsx, demos.tsx (5 demos incl. face-expressions-plain), lipsync.test.ts (`npx tsx src/face/lipsync.test.ts`), outline.test.tsx (`npx tsx src/face/outline.test.tsx`). All finished first version; expressions grid looked at and tuned once.
