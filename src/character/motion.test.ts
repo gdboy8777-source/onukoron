@@ -13,7 +13,7 @@ import { TALK_REACH, solve } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
 
 const LIMIT_PX = 40;
-const ACTIONS: Action[] = ["stand", "talk", "point", "hold", "walk"];
+const ACTIONS: Action[] = ["stand", "talk", "point", "hold", "knock", "reach", "walk"];
 let failed = false;
 
 function points(design: CharacterDesign, keys: ActionKey[], f: number, scale: number) {

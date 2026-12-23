@@ -1,14 +1,21 @@
 import { useId } from "react";
 import type { StageProps } from "../shared";
+import { lightOf } from "./light";
 import { PARALLAX, SCREEN, layerTransform, resolveCamera } from "./geometry";
 import { GRADE, MemoryDefs, SET_HUE, Vignette } from "./moods";
 import { sanitize } from "./draw";
 import { livingRoom } from "./sets/livingRoom";
 import { kitchen } from "./sets/kitchen";
 import { street } from "./sets/street";
+import { diningRoom } from "./sets/diningRoom";
+import { houseNight } from "./sets/houseNight";
 import type { SetBuilder } from "./sets/types";
 
-const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street, diningRoom: livingRoom, houseNight: street /* stand-ins until round 4 builds them */ };
+const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street, diningRoom, houseNight,
+  bedroom: livingRoom, hallway: livingRoom /* stand-ins by the manager until round 5 builds them */ };
+
+/** `state`: numbers a set understands (`doorOpen`, `window`). `lightDir`: which way shadows fall (+1 right, -1 left); it also decides the side of the rim light. */
+export type StageExtras = { state?: Record<string, number>; lightDir?: 1 | -1 };
 
 const channel = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255;
 
@@ -22,10 +29,11 @@ const channel = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i 
  * Layers move at different speeds when the camera moves (see PARALLAX); the camera is clamped so
  * the empty area outside the set is never visible. Throws if a shot is shorter than 12 frames.
  */
-export const Stage = ({ set, frame, mood = "day", shots, children }: StageProps) => {
+export const Stage = ({ set, frame, mood = "day", shots, children, state, lightDir }: StageProps & StageExtras) => {
   const id = sanitize(useId());
   const { view } = resolveCamera(shots, frame);
-  const layers = SETS[set]({ frame, mood, uid: id });
+  const layers = SETS[set]({ frame, mood, uid: id, state });
+  const light = lightOf(set, mood, lightDir);
   const at = (p: number) => layerTransform(view, p);
   const grade = GRADE[mood];
   const hue = SET_HUE[mood];
@@ -43,7 +51,7 @@ export const Stage = ({ set, frame, mood = "day", shots, children }: StageProps)
         {hue && <rect width={SCREEN.w} height={SCREEN.h} fill={hue.color} opacity={hue.opacity} style={{ mixBlendMode: "color" }} />}
       </g>
       <g transform={at(PARALLAX.stage)}>{layers.lights}</g>
-      <g filter={k ? `url(#${id}grade)` : undefined}>
+      <g filter={k || light.rim ? `url(#${id}grade)` : undefined}>
         <g transform={at(PARALLAX.stage)}>{children}</g>
         {layers.foreground.map((l, i) => <g key={`fg${i}`} transform={at(l.p)}>{l.node}</g>)}
       </g>
@@ -53,10 +61,20 @@ export const Stage = ({ set, frame, mood = "day", shots, children }: StageProps)
   return (
     <svg width={SCREEN.w} height={SCREEN.h} viewBox={`0 0 ${SCREEN.w} ${SCREEN.h}`} style={{ display: "block", background: "#000" }}>
       {memory && <MemoryDefs id={id} />}
-      {k && (
+      {(k || light.rim) && (
         <defs>
+          {/* One filter for everybody in the picture: the night grade that keeps some colour, and a thin warm edge on the side the lamp is on. */}
           <filter id={`${id}grade`} filterUnits="userSpaceOnUse" x={0} y={0} width={SCREEN.w} height={SCREEN.h} colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values={`${k[0]} 0 0 0 0  0 ${k[1]} 0 0 0  0 0 ${k[2]} 0 0  0 0 0 1 0`} />
+            {k ? <feColorMatrix in="SourceGraphic" type="matrix" values={`${k[0]} 0 0 0 0  0 ${k[1]} 0 0 0  0 0 ${k[2]} 0 0  0 0 0 1 0`} result="graded" /> : <feOffset in="SourceGraphic" dx={0} result="graded" />}
+            {light.rim && (
+              <>
+                <feOffset in="SourceAlpha" dx={light.dir * light.rim.width} dy={0} result="shifted" />
+                <feComposite in="SourceAlpha" in2="shifted" operator="out" result="edge" />
+                <feFlood floodColor={light.rim.color} floodOpacity={light.rim.opacity} result="paint" />
+                <feComposite in="paint" in2="edge" operator="in" result="rim" />
+                <feMerge><feMergeNode in="graded" /><feMergeNode in="rim" /></feMerge>
+              </>
+            )}
           </filter>
         </defs>
       )}

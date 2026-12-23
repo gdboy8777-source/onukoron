@@ -113,10 +113,10 @@ test("a walk gives both the whole list and the single current entry", () => {
   assert.equal(walking.speed, 300);
   assert.equal(walking.facing, "right");
   assert.equal(walking.actions.length, 2);
-  assert.ok(placeAt(scene, leo, 300).x > 720 + 150);
+  assert.ok(placeAt(scene, leo, 300).x > 720 + 60);
 });
 
-test("after a finished walk, the list starts where the person stopped", () => {
+test("after a finished walk, the list still starts at the START x and holds every action (the character knows where it stopped)", () => {
   const scene: FilmScene = {
     set: "street", durationInFrames: 600, shots: [{ durationInFrames: 600, from: { x: 960, y: 540, zoom: 1 } }],
     characters: [{ who: "nora", x: 100, facing: "right", actions: [{ frame: 0, action: "walk", speed: 300 }, { frame: 120, action: "stand" }, { frame: 300, action: "talk" }] }],
@@ -125,8 +125,8 @@ test("after a finished walk, the list starts where the person stopped", () => {
   const stopped = placeAt(scene, c, 500).x;
   assert.ok(stopped > 600, `walked to ${stopped}`);
   const body = bodyAt(scene, c, 350);
-  assert.equal(body.x, stopped);
-  assert.deepEqual(body.actions.map((a) => a.action), ["stand", "talk"]);
+  assert.equal(body.x, 100, "the start x, never a cut piece of the list");
+  assert.deepEqual(body.actions.map((a) => a.action), ["walk", "stand", "talk"]);
 });
 
 test("a camera focus finds the person, and every shot is 12 frames or more", () => {

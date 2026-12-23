@@ -23,8 +23,8 @@ never copy a real post. Keep violence and sex off screen; show it by reactions, 
 | Round | Goal | Done when |
 |---|---|---|
 | 1-3 | Study, core parts, first film from a script | Done |
-| 4. Look | People that look right from every side, half-realistic heads, everyday clothes; films timed by the words of a narration | `film-thursday` renders from narration, and nobody looks odd in any view |
-| 5. Acting | Classic animation everywhere: a library of acting (sit, phone, hug, cry, argue, slam a door), more places and people | The feeling of a scene is clear without sound |
+| 4. Look | People that look right from every side, everyday clothes; films timed by the words of a narration | Done: `film-thursday` |
+| 5. Acting | Classic animation everywhere: a library of acting (sit, phone, laugh, cry, argue), better hair, hands and light, more places and people | The feeling of a scene is clear without sound |
 | 6. Director | `SKILL.md`, checks, examples, faster rendering | A fresh agent makes a 2-3 minute video from a new narration alone |
 
 Rounds 5 and 6 repeat until the user is satisfied. Every round also ends with something the user can

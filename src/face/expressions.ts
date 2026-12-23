@@ -33,6 +33,10 @@ export type ExprParams = {
   /** 0..1 strengths. */
   blush: number; crGlab: number; crForehead: number; crCrow: number; crNasal: number; crBags: number;
   noseFlare: number;
+  /** 0..1 wet eyes, tear and a trembling lip (cry). */
+  wet: number;
+  /** 0..1 the face shakes with laughter. */
+  shake: number;
 };
 
 const fromMouth = (m: MouthParams) => ({
@@ -51,7 +55,7 @@ export const NEUTRAL: ExprParams = {
   bYL: -2.5, bYR: -2.5, bTilt: -3, bArch: 7, bIn: 0,
   eOpen: 1.03, eCover: 0.08, eLower: 0.1, eTilt: 0, ePupil: 1, eIris: 1, gazeX: 0, gazeY: 0,
   ...fromMouth(MOUTH_REST), m_open: 1,
-  blush: 0.38, crGlab: 0, crForehead: 0, crCrow: 0, crNasal: 0, crBags: 0, noseFlare: 0,
+  blush: 0.38, crGlab: 0, crForehead: 0, crCrow: 0, crNasal: 0, crBags: 0, noseFlare: 0, wet: 0, shake: 0,
 };
 
 const MOUTH_OOH: MouthParams = { ...MOUTH_SHAPES.OO, w: 27, up: -17, lo: 22, tongue: 0.25 };
@@ -94,11 +98,33 @@ const DRAWN: Record<Drawn, Partial<ExprParams>> = {
   },
 };
 
-/** The last seven are stand-ins by the manager; round 4 replaces them with real drawings. */
-export const EXPRESSIONS: Record<Expression, Partial<ExprParams>> = {
-  ...DRAWN, sad: DRAWN.worry, cry: DRAWN.worry, fear: DRAWN.surprise, suspicious: DRAWN.sideEye,
-  disgust: DRAWN.anger, laugh: DRAWN.delight, think: DRAWN.sideEye,
+const MOUTH_SAD: MouthParams = { w: 39, cl: 11, up: 0.5, lo: -1.5, tu: 8, tl: 15, teeth: 0, teethLow: 0, tongue: 0 };
+const MOUTH_CRY: MouthParams = { w: 46, cl: 13, up: -3, lo: 15, tu: 8, tl: 13, teeth: 0.35, teethLow: 0, tongue: 0.2 };
+const MOUTH_FEAR: MouthParams = { w: 52, cl: 7, up: -6, lo: 24, tu: 6, tl: 8, teeth: 0.9, teethLow: 0.6, tongue: 0.1 };
+const MOUTH_SUSPECT: MouthParams = { w: 37, cl: 2.5, up: -0.5, lo: 0.5, tu: 8, tl: 12, teeth: 0, teethLow: 0, tongue: 0 };
+const MOUTH_DISGUST: MouthParams = { w: 45, cl: 9, up: -11, lo: 7, tu: 5, tl: 13, teeth: 1, teethLow: 0, tongue: 0 };
+const MOUTH_LAUGH: MouthParams = { w: 68, cl: -19, up: -7, lo: 46, tu: 7, tl: 9, teeth: 1, teethLow: 0.55, tongue: 0.85 };
+const MOUTH_THINK: MouthParams = { w: 29, cl: 3, up: -1.5, lo: 2, tu: 10, tl: 11, teeth: 0, teethLow: 0, tongue: 0 };
+
+/** The feelings. What makes each one readable is written in REPORT.md. */
+const FEELINGS: Record<"sad" | "cry" | "fear" | "suspicious" | "disgust" | "laugh" | "think", Partial<ExprParams>> = {
+  // Sad: inner brows pulled up and together, heavy lids, eyes down, corners down, chin pushed up.
+  sad: { bYL: 3, bYR: 2, bTilt: -15, bArch: 3, bIn: -2, eCover: 0.3, eLower: 0.04, eTilt: -4, gazeY: 0.45, ...fromMouth(MOUTH_SAD), m_open: 0.7, blush: 0.12, crGlab: 0.35, crBags: 0.55, crForehead: 0.3 },
+  // Cry: sad pushed further, eyes narrowed and wet, a tear, mouth open and trembling.
+  cry: { bYL: 4, bYR: 3, bTilt: -19, bArch: 2, bIn: -3, eCover: 0.4, eLower: 0.32, eTilt: -5, gazeY: 0.4, ...fromMouth(MOUTH_CRY), m_open: 0.9, blush: 0.55, crGlab: 0.7, crBags: 0.8, crNasal: 0.4, noseFlare: 0.3, wet: 1 },
+  // Fear: brows high and together, eyes wide with small pupils, lips pulled back flat.
+  fear: { bYL: -15, bYR: -14, bTilt: -17, bArch: 3, bIn: 4, eOpen: 1.34, eCover: 0, eLower: 0, ePupil: 0.62, eIris: 0.88, gazeY: -0.05, ...fromMouth(MOUTH_FEAR), m_open: 1.0, blush: 0, crForehead: 0.85, crGlab: 0.5, noseFlare: 0.3 },
+  // Suspicious: one brow low and one high, narrowed eyes, glance to the side, mouth pressed.
+  suspicious: { bYL: 7, bYR: -10, bTilt: 5, bArch: 6, eCover: 0.34, eLower: 0.4, eTilt: 3, gazeX: 0.9, gazeY: 0.05, ...fromMouth(MOUTH_SUSPECT), m_open: 0.8, blush: 0.2, crGlab: 0.4, crNasal: 0.2 },
+  // Disgust: nose wrinkled, upper lip lifted over the teeth, brows down, cheeks pushing the eyes narrow.
+  disgust: { bYL: 6, bYR: 6, bTilt: 12, bArch: 2, bIn: -5, eCover: 0.3, eLower: 0.5, eTilt: 5, gazeX: 0.3, ...fromMouth(MOUTH_DISGUST), m_open: 0.9, blush: 0.2, crGlab: 0.8, crNasal: 1, noseFlare: 1 },
+  // Laugh: eyes squeezed by the cheeks, mouth wide open, the whole face shakes.
+  laugh: { bYL: -8, bYR: -8, bTilt: -3, bArch: 11, eOpen: 0.95, eCover: 0.48, eLower: 0.9, ...fromMouth(MOUTH_LAUGH), m_open: 1, blush: 1, crNasal: 1, crCrow: 1, crBags: 0.6, shake: 1 },
+  // Think: one brow up, gaze up and to the side, small mouth pushed to one side.
+  think: { bYL: -12, bYR: 2, bTilt: 3, bArch: 8, eCover: 0.14, eLower: 0.1, gazeX: -0.55, gazeY: -0.7, ...fromMouth(MOUTH_THINK), m_open: 0.8, blush: 0.28, crForehead: 0.3 },
 };
+
+export const EXPRESSIONS: Record<Expression, Partial<ExprParams>> = { ...DRAWN, ...FEELINGS };
 
 export const targetParams = (expression: Expression, intensity = 1): ExprParams => {
   const out = { ...NEUTRAL };

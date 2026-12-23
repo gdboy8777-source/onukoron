@@ -23,5 +23,6 @@ export type SetLayers = {
   veil?: ReactNode;
 };
 
-export type SetArgs = { frame: number; mood: Mood; uid: string };
+/** `state`: numbers the film sets for a scene, e.g. `doorOpen` (see FilmScene.state). */
+export type SetArgs = { frame: number; mood: Mood; uid: string; state?: Record<string, number> };
 export type SetBuilder = (args: SetArgs) => SetLayers;

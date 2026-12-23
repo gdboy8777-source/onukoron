@@ -168,5 +168,13 @@ export const faceStateAt = (input: FaceInput): FaceState => {
   const gap = mouthGap(mouth);
   const emphasis = -(3.5 + 3 * stress) * clamp(gap / 40, 0, 1) * speaking;
   const jaw = clamp(gap * 0.12, 0, 9);
-  return { expr, mouth, speaking, blink: blinkAt(seed, input.frame), life, gaze, emphasis, stress, jaw };
+  // Anticipation: a quick blink as a strong new feeling begins (the eyes close before the face changes).
+  let anticipation = 0;
+  const keys = [...(input.expressions ?? [])].sort((a, b) => a.frame - b.frame);
+  for (let i = 1; i < keys.length; i++) {
+    const age = input.frame - keys[i].frame;
+    const strong = (keys[i].intensity ?? 1) >= 0.5 && keys[i].expression !== keys[i - 1].expression;
+    if (strong && age >= -3 && age < 7) anticipation = Math.max(anticipation, Math.sin((Math.PI * (age + 3)) / 10) * 0.85);
+  }
+  return { expr, mouth, speaking, blink: Math.max(blinkAt(seed, input.frame), anticipation), life, gaze, emphasis, stress, jaw };
 };

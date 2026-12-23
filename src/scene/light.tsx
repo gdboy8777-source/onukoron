@@ -1,4 +1,4 @@
-import type { Mood } from "../shared";
+import type { Mood, SetName } from "../shared";
 
 /** How much of each kind of light a mood has. 0 = off, 1 = full. */
 export type LightLevels = { lamp: number; window: number; windowColor: string; lampColor: string };
@@ -38,11 +38,31 @@ export const Beam = ({ uid, k, points, from, to, color, opacity = 1, soften = 26
           <stop offset="0" stopColor={color} stopOpacity={0.9} />
           <stop offset="1" stopColor={color} stopOpacity={0.05} />
         </linearGradient>
-        <filter id={`${id}f`} filterUnits="userSpaceOnUse" x={-1200} y={-1000} width={4800} height={3600}>
+        <filter id={`${id}f`} filterUnits="userSpaceOnUse" x={Math.min(...points.map((q) => q[0])) - soften * 4} y={Math.min(...points.map((q) => q[1])) - soften * 4} width={Math.max(...points.map((q) => q[0])) - Math.min(...points.map((q) => q[0])) + soften * 8} height={Math.max(...points.map((q) => q[1])) - Math.min(...points.map((q) => q[1])) + soften * 8}>
           <feGaussianBlur stdDeviation={soften} />
         </filter>
       </defs>
       <polygon points={points.map((p) => p.join(",")).join(" ")} fill={`url(#${id})`} opacity={opacity} filter={soften > 0 ? `url(#${id}f)` : undefined} />
     </g>
   );
+};
+
+/**
+ * The main light of a set: which way shadows fall (+1 right, -1 left) and the warm edge light on people.
+ * The edge is only drawn in the evening and at night; in the day there is none.
+ */
+export type MainLight = { dir: 1 | -1; rim: { color: string; opacity: number; width: number } | null };
+const SET_LIGHT: Record<SetName, { dir: 1 | -1; rim: string }> = {
+  livingRoom: { dir: 1, rim: "#ffc27a" },
+  kitchen: { dir: 1, rim: "#ffc27a" },
+  street: { dir: -1, rim: "#ffcf8a" },
+  diningRoom: { dir: -1, rim: "#ffc070" },
+  houseNight: { dir: -1, rim: "#ffbf6a" },
+  bedroom: { dir: 1, rim: "#ffc27a" },
+  hallway: { dir: 1, rim: "#ffc27a" },
+};
+export const lightOf = (set: SetName, mood: Mood, override?: 1 | -1): MainLight => {
+  const l = SET_LIGHT[set];
+  const strength = mood === "night" ? 0.85 : mood === "dusk" ? 0.55 : mood === "memory" ? 0 : set === "diningRoom" ? 0.35 : 0;
+  return { dir: override ?? l.dir, rim: strength > 0 ? { color: l.rim, opacity: strength, width: 3 } : null };
 };

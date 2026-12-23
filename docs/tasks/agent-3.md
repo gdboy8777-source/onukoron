@@ -1,80 +1,72 @@
-# Agent 3: a film that follows a narration
+# Agent 3: a second story, and pictures with depth
 
 Status: READY
-Round: 4
+Round: 5
 
 ## Goal
-This is what the user will really make: a narrator tells a dramatic story, and the pictures follow the
-voice, word by word. Build that into the film engine, and prove it with **`film-thursday`** (29.5 s).
-Places must reach the level of `docs/style/target-look.jpg`. Read `docs/PLAN.md` first.
+`film-thursday` proves it: the pictures follow the voice, and a stranger understands the story. Now show that the
+system can also be **funny**, make places as rich as `docs/style/target-look.jpg`, and direct with more variety.
+Watch `reports/agent-3/round-4/clips/film-thursday.mp4` first, with sound.
 
-Sound and data are ready: `public/audio/thursday.wav`, `.txt`, `.words.json` (when each word is spoken) and
-`.cues.json` (mouth shapes). Listen to it or read the word times before you plan.
+New narration: `public/audio/robot.wav` (53 s, `.txt`, `.words.json`, `.cues.json`). Agents 1 and 2 build, at the same
+time, `sit`, `lie`, `phone`, `laugh`, `coverFace`, `crossArms`, `shrug`, uniforms, pajamas and hats (`types.ts`). Use
+these names now; until the merge they fall back to standing. Do not judge their part.
 
 ## Build, in this order. Save after each
 
-1. **Walk and stop.** `bodyAt` in `src/film/plan.ts` cuts the list of actions, so feet jump 88-106 px in one
-   frame at a stop. Always pass the **whole** list and the start `x`; take positions from `actionsX` in
-   `../character`. Pass `stress={(f) => speechStress(cues, f)}` to whoever speaks. Take people from `PEOPLE`.
-2. **Narration in the script format.** `narration: { audio, words, cues }` on the film. Every time in a script
-   (scene, shot, action, expression, turn, prop, sound, caption) may be a frame **or a word**:
-   `{ word: "knocked", nth: 1, plus: -4 }`. Scenes and shots then last until the next one starts.
-   A word that does not exist gives a clear error. No lips move for the narrator; a scene can mark a
-   quote (`from` word, `to` word, `who`), and that person speaks it with the cues.
-   Same script, other recording: everything still fits. Test this with changed word times.
-3. **Views.** People who talk stand in `view: "quarter"`; walkers are in side view; `turn` goes from -4 to 4
-   (`Turn`). Pass `view` through; the drawings come from Agents 1 and 2 at the same time.
-   Do not wait for them, and do not judge their part.
-4. **`houseNight`**: a North American street of houses in the evening, one small blue house with porch, steps,
-   front door that **opens** and a lit window; a parked car. **`diningRoom`**: warm light, table for three.
-   Seen through the window from outside, too. Half-realistic: perspective, wood siding, one clear light
-   source, light that falls on the ground, depth in three planes. The other sets come later.
-5. **Light on people.** They look pasted on. A soft shadow that falls away from the main light, a warm edge
-   on the lamp side at night, a night grade that keeps some colour (now everything is one blue; SPEC:
-   17-41% lower luma). No stripes in dark windows.
-6. **The film `film-thursday`** (below), then **sound**: `sounds: [{ sound, start, volume }]`, made by your own
-   script with plain math (`src/film/sounds.mjs`, files in `public/sfx/`, under 300 KB each): steps,
-   knock, door, key, night, room tone. The narrator is always clearly louder.
-7. **Moving props**: keys for `x`, `y`, `rotate`, `scale`; from a hand and into a hand. Key, door, plates.
-   Give the cake plate a rim and crumbs.
-8. **Speed.** 25 seconds took 16 minutes on 2 CPUs at scale 0.67. Find the slowest layers (blur and filters?),
-   draw still things once, aim for half. Do this earlier if it slows you down.
+1. **Better staging in the engine.** People were in a row, all in quarter view, with half of the picture an empty wall.
+   Add helpers for: over the shoulder, two-shot, close-up with the person off centre and space to look into, low and
+   high angle feeling, foreground things (soft), a slow push in, a small camera shake. A close-up never shows another
+   face cut in half. People stand at different depths.
+2. **Places.** `bedroom` (night, a bed one can lie in, lamp, phone on the table) and `hallway` (day and night, front door
+   that opens, porch light outside); stand-ins are in `Stage.tsx`. Then improve `houseNight`: the rocking chair is cut
+   by the door, the plant is a green drop, the wall is flat; add railing, steps, bushes, light on the boards. The open
+   door has broken panel lines. `street` in the evening must look like evening. No wallpaper stripes over the window
+   (`livingRoom`). Seats and mattress heights in the report.
+3. **Light.** Pass `light` to `Head` (Agent 2 adds it) and to the shadow. People in a door with light behind them
+   have a warm edge and are never grey. At night darker corners, warm pools, a colour that is not one flat blue.
+4. **Props that act** (task 7 of round 4): keys for `x`, `y`, `rotate`, `scale`, from hand to hand. Robot vacuum with
+   two lights that look like eyes, slipper, phone, tiny knitted sweater for the robot.
+5. **The film `film-robot`** (below), with sounds. No music.
+6. **`film-thursday`, second cut**: people at the table sit; Nora's last close-up is alone in the frame; the
+   picture of the door is less crowded. Keep the times.
+7. **Speed.** `npm run video` still needs many minutes. Measure the slowest layers and halve the time. `houseNight` logs a
+   console line in every frame (a wrong SVG attribute): find and fix it.
+8. **`src/film/GUIDE.md`**: how a new agent turns a narration into a script, step by step, with a table of all sets,
+   people, actions, expressions, props, sounds and shot helpers. It becomes our director skill in round 6.
 
-If you run out of time, 1-6 done well beat all eight done badly.
+If you run out of time, 1-5 and 8 done well beat all of it done badly.
 
-## `film-thursday`: what we see
-You are the director: 10 to 16 shots, your own ideas, close-ups for feelings. The words decide the cuts.
+## `film-robot`: what we see
+About 20-28 shots. Comedy needs **timing**: set up, wait, then the picture. Hold the funny pictures 40-60 frames.
 
 | Words | Picture |
 |---|---|
-| My husband says he works late every Thursday | Home: Sam puts on his jacket, a quick smile; Nora watches him, not sure |
-| Last Thursday, I followed him ... office | Evening street: Sam walks, Nora far behind, careful |
-| He parked outside a small blue house, took out a key, and walked right in | The house, the car; close on the key **on the word** "key"; the door closes |
-| Through the window ... three. A woman. A little boy. | Nora's back in front of the lit window; one cut or move for **each** of the three |
-| And my husband, laughing ... with me | Sam laughs, warm; then Nora's face, cold light |
-| So I knocked. The woman opened the door, and she smiled at me | Knock on the word; door; Jess smiles, light falls on Nora |
-| You must be Nora, she said. | Jess speaks this (lip sync) |
-| He told us you were dead. | Jess speaks; slow push in to Nora; behind Jess, Sam stands still. Hold the silence |
-
-The boy is `LEO` with other clothes and hair colour (a new design in the script, only data). Follow the
-principles in `docs/ANIMATION.md`, above all staging, timing and reactions **after** the cause.
-Restraint: this is a dark story, so few and small movements at the end.
+| Last winter ... vacuum cleaner | Police light on the house; Rosa in pajamas at the door, very serious; then the small robot |
+| It was a gift from my brother Tyler ... Nobody told Grandma | Tyler puts it on the floor, proud; Rosa sleeps in a chair |
+| At two in the morning ... kitchen | Dark hallway, two small lights glide by. She opens her eyes |
+| She sat up ... slipper ... phone ... whispered | One picture **on each word**; the slipper held like a sword |
+| there is a man in my house, and he is humming | Rosa speaks (quote, lip sync), whispering; behind her the robot passes slowly |
+| Ten minutes later, two officers ... Grandma pointed | Two officers, one tall, one short; she points with the slipper |
+| looked at the robot ... bumped into his boot | Low camera at the floor. Silence. Bump |
+| Ma'am, he said, I believe he is unarmed | The officer speaks (quote), completely calm |
+| We laughed until we cried | Nora, Tyler and Rosa laugh |
+| But the next morning ... sweater | Morning light; the robot turns the corner in its sweater. Hold it |
+| I asked her why ... strange one | Nora; Rosa's look |
+| It gets cold at night, she said. And he works so hard | Rosa speaks, tender; she pats the robot; last picture is the robot |
 
 ## Acceptance
-- [ ] `npm run check` and `npm test` pass; `film-cake` and `combined-*` still play
-- [ ] Test: film position equals `actionsX` in every frame of walk, stop, turn, walk; no foot moves over 40 px
-- [ ] Sync table in the report: 12 or more words, the frame of the word, the frame of the picture. Within
-      -6 and +3 frames
-- [ ] `film-thursday` is one data file; the report lists engine code you had to add for it
-- [ ] Contact sheet with 40 or more frames; written as a stranger: what happens, and what is unclear?
-- [ ] Render time of 120 frames of `film-cake` before and after
-- [ ] Stills at full size of both new sets next to `docs/style/target-look.jpg`; write what still looks weak
-- [ ] Sheets in `reports/agent-3/round-4/`; `REPORT.md` with "how to turn a narration into a script", so clear
-      that another agent can do it. It becomes the base of our skill in round 6
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5): the film with sound; `before` from
-      `../round-3/clips/` where it fits
+- [ ] `npm run check` and `npm test` pass; `film-thursday`, `film-cake` and `combined-*` still play
+- [ ] Sync test for `film-robot`: every picture within -6 and +3 frames of its word
+- [ ] `film-robot` is one data file; the report lists engine code you had to add for it
+- [ ] Contact sheet with 60 or more frames; written as a stranger: what happens, where do I laugh, what is unclear?
+- [ ] Stills of all changed sets at full size beside `docs/style/target-look.jpg`
+- [ ] Render time of 120 frames of `film-thursday` before and after
+- [ ] Sheets in `reports/agent-3/round-5/`; `REPORT.md`; `src/film/GUIDE.md`
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5): the film with sound (scale 0.5 is enough)
 - [ ] `scripts/submit.sh` succeeds. **Render the reel before you add extras**
 
-## Manager review of round 3
-Accepted. The script format is clear, wrong scripts give useful errors, the light on faces is fixed. The session
-ended before the reel and pull request; your PROGRESS.md was good enough to finish from. Submit early.
+## Manager review of round 4
+Accepted; the best result of the round. Word times in the script, clear errors, a sync table, own sounds. The manager
+finished it: Sam reaches for the door with the key, nobody fades in like a ghost, shadows touch the feet, and the
+last seconds belong to Nora. Reel, report and pull request were missing.

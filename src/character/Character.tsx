@@ -1,30 +1,74 @@
 import { useId } from "react";
 import type { ReactNode } from "react";
-import { BODY_HEIGHT, NECK_PIVOT } from "../shared";
-import type { Action, CharacterProps } from "../shared";
+import { BODY_HEIGHT, NECK_EDGES, NECK_PIVOT } from "../shared";
+import type { Action, ActionKey, BodyView, CharacterProps, Outfit } from "../shared";
 import { Hand } from "./hands";
 import { buildTimeline } from "./actions";
+import type { ActionKeyX } from "./actions";
+import { cutSecs, extent, frontPoint, limb, outline, poly, pt, secAt, curve, bendSide } from "./geometry";
+import type { Sec, Stn } from "./geometry";
 import { add, clamp, lerp, mix, rot, safeId, smooth, v } from "./math";
+import type { V } from "./math";
+import type { WalkMood } from "./moods";
 import { solve } from "./pose";
 import type { Solved } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
-import { capsule } from "./shapes";
 
 /**
- * CharacterProps plus `fromAction`: the action before this one, so the blend starts from it, and
- * `fromActionStartFrame`: when that action started (default 0), so the blend starts from the pose that
- * was really on screen. With `actions` you need neither.
+ * CharacterProps plus: `fromAction` (the action before this one, so the blend starts from it),
+ * `fromActionStartFrame`, `view` (side of the body we see while standing, default "quarter"), `mood` of
+ * walks, and `actions` with an optional `mood` per key. With `actions` you need no `fromAction`.
  */
-export type RigProps = CharacterProps & { fromAction?: Action; fromActionStartFrame?: number };
+export type RigProps = Omit<CharacterProps, "actions"> & {
+  fromAction?: Action;
+  fromActionStartFrame?: number;
+  view?: BodyView;
+  mood?: WalkMood;
+  actions?: (ActionKey | ActionKeyX)[];
+};
 
 /** Frames the hair lags behind the head. */
 const HAIR_LAG = 3;
 const dark = (c: string, k = 0.16) => mix(c, "#000000", k);
+const light = (c: string, k = 0.2) => mix(c, "#ffffff", k);
+
+type TopKind = Outfit["top"]["kind"];
+type LayerKind = NonNullable<Outfit["layer"]>["kind"];
+const TOPS: Record<TopKind, { hem: number; g: number; sleeve: number; sg: number; band: boolean }> = {
+  tee: { hem: 30, g: 3, sleeve: 0.62, sg: 4, band: false },
+  longSleeve: { hem: 30, g: 3, sleeve: 1.95, sg: 3, band: false },
+  hoodie: { hem: 46, g: 9, sleeve: 1.97, sg: 9, band: true },
+  sweater: { hem: 40, g: 6, sleeve: 1.97, sg: 6, band: true },
+  blouse: { hem: 34, g: 3, sleeve: 1.93, sg: 3, band: false },
+  uniform: { hem: 34, g: 3, sleeve: 1.93, sg: 3, band: false }, pajamas: { hem: 34, g: 3, sleeve: 1.93, sg: 3, band: false }, // stand-ins by the manager until round 5
+};
+const LAYERS: Record<LayerKind, { hem: number; g: number; sleeve: number; sg: number; gap: number; band: boolean }> = {
+  flannel: { hem: 60, g: 8, sleeve: 1.9, sg: 6, gap: 0.2, band: false },
+  denimJacket: { hem: 16, g: 10, sleeve: 1.74, sg: 7, gap: 0.24, band: true },
+  cardigan: { hem: 66, g: 9, sleeve: 1.95, sg: 6, gap: 0.2, band: true },
+};
+const BOTTOMS = {
+  jeans: { g: 3, hem: 1.93, taper: 0 },
+  chinos: { g: 5, hem: 1.93, taper: 0 }, pajamas: { g: 5, hem: 1.93, taper: 0 },
+  leggings: { g: 0.5, hem: 1.95, taper: 0 },
+  joggers: { g: 9, hem: 1.93, taper: 0.45 },
+  shorts: { g: 7, hem: 0.74, taper: 0 },
+} as const;
+
+/** Fallback when a design has no `outfit`: build one from the flat colours. */
+function outfitOf(design: CharacterProps["design"]): Outfit {
+  if (design.outfit) return design.outfit;
+  return {
+    top: { kind: "tee", color: design.top, shade: design.topShade, pattern: design.topPattern },
+    bottom: { kind: "jeans", color: design.bottom, shade: dark(design.bottom, 0.25) },
+    shoes: { kind: "sneakers", color: design.shoes, shade: dark(design.shoes, 0.25) },
+  };
+}
 
 /**
  * One rig for every character. Returns SVG elements (a <g>) in stage px.
- * Draw order: back hair, neck, legs, far arm, body, head (all of it comes from `head`), near arm, held item.
- * `held` is drawn in stage px (not rig units), with its origin at the grip point and kept upright.
+ * Draw order: back hair, far arm, shoes and legs, neck, shirt, layer, head, near arm and held item.
+ * Every view (front, quarter, side, back) is drawn from the same cross-sections of the body (geometry.ts).
  */
 export const Character = (props: RigProps) => {
   const { design, frame, x, y, scale = 1, facing = "right", action = "stand", actionStartFrame = 0, speed = 360, headRoll = 0, held, head, fromAction, fromActionStartFrame = 0, actions, shadow = true } = props;
@@ -32,8 +76,8 @@ export const Character = (props: RigProps) => {
   const d = derive(design.age);
   const { p } = d;
   const ssc = (BODY_HEIGHT[design.age] / RIG_HEIGHT) * scale;
-  const timeline = buildTimeline(design, actions ?? [{ frame: actionStartFrame, action, speed }], {
-    x, facing, scale, speed,
+  const timeline = buildTimeline(design, (actions as ActionKeyX[] | undefined) ?? [{ frame: actionStartFrame, action, speed }], {
+    x, facing, scale, speed, view: props.view, mood: props.mood, stress: props.stress,
     before: !actions && fromAction && fromAction !== "walk" ? { action: fromAction, start: fromActionStartFrame } : undefined,
   });
   const now = timeline.at(frame);
@@ -42,17 +86,17 @@ export const Character = (props: RigProps) => {
   const dir = now.dir;
 
   const ow = 2 / ssc; // outline: 2 px on the stage
+  const outfit = outfitOf(design);
+  const fem = (design.figure ?? "feminine") === "feminine";
   const skin = design.skin;
-  const farSkin = mix(design.skin, design.skinShade, 0.55);
-  const top = design.top;
-  const farTop = dark(design.top, 0.1);
-  const bottom = design.bottom;
-  const farBottom = dark(design.bottom, 0.22);
+  const farSkin = mix(design.skin, design.skinShade, 0.5);
   const line = design.line;
-  const topLine = dark(design.top, 0.42);
-  const bottomLine = dark(design.bottom, 0.45);
   const hs = p.hs;
-  const baseTurn = props.turn ?? dir * 0.75 * S.side;
+  const sinY = Math.sin((S.yaw * Math.PI) / 180);
+  const cosY = Math.cos((S.yaw * Math.PI) / 180);
+  // Head turn (viewer sense): follows the body unless told otherwise.
+  const bodyTurn = dir * (S.yaw > 100 ? 4 : 2 * S.side);
+  const baseTurn = props.turn ?? bodyTurn;
   const viewerTurn = clamp(now.headTurn ? lerp(baseTurn, now.headTurn.value, now.headTurn.weight) : baseTurn, -4, 4);
   const headAngle = S.headAngle + headRoll * dir;
   const hairAngle = lag.headAngle + headRoll * dir;
@@ -60,78 +104,166 @@ export const Character = (props: RigProps) => {
   const id = (name: string) => `${uid}-${name}`;
   const url = (name: string) => `url(#${id(name)})`;
 
-  // ---------- body parts ----------
+  // ---------- body measurements ----------
   const T = p.torsoLen;
-  const sh = p.shoulderHalf * 1.07;
-  const wa = p.waistHalf;
-  const hm = p.hemHalf;
-  const nk = p.neckW * 0.55;
-  const torsoPath =
-    `M ${-nk} ${-T - 6} C ${-sh * 0.62} ${-T - 8} ${-sh * 1.02} ${-T - 3} ${-sh} ${-T + 44} ` +
-    `C ${-sh} ${-T * 0.62} ${-wa} ${-T * 0.52} ${-wa} ${-T * 0.36} C ${-wa} ${-T * 0.14} ${-hm} -14 ${-hm} 24 ` +
-    `Q 0 46 ${hm} 24 C ${hm} -14 ${wa} ${-T * 0.14} ${wa} ${-T * 0.36} ` +
-    `C ${wa} ${-T * 0.52} ${sh} ${-T * 0.62} ${sh} ${-T + 44} C ${sh * 1.02} ${-T - 3} ${sh * 0.62} ${-T - 8} ${nk} ${-T - 6} ` +
-    `Q 0 ${-T + 24} ${-nk} ${-T - 6} Z`;
-  const neckTop = S.pivot;
-  const neckBottom = add(S.pelvis, rot(v(0, -(T - 20) * S.torsoSy), S.lean));
-
-  const legPaths = ([0, 1] as const).map((i) => {
-    const r = p.limb;
-    return capsule(S.hips[i], 46 * r, S.knees[i], 37 * r) + " " + capsule(S.knees[i], 36 * r, S.ankles[i], 26 * r);
-  });
-  const pelvisPath = capsule(S.hips[0], 46 * p.limb, S.hips[1], 46 * p.limb);
-
-  const sleeveEnds = ([0, 1] as const).map((i) => v(lerp(S.shoulders[i].x, S.elbows[i].x, 0.6), lerp(S.shoulders[i].y, S.elbows[i].y, 0.6)));
-  const armPaths = ([0, 1] as const).map((i) => {
-    const r = p.limb;
-    return {
-      arm: capsule(S.shoulders[i], 31 * r, S.elbows[i], 26 * r) + " " + capsule(S.elbows[i], 25 * r, S.wrists[i], 19 * r),
-      // The sleeve starts a little lower than the top of the shoulder, so it grows out of the shirt.
-      sleeve: capsule(S.shoulders[i], 31 * r, sleeveEnds[i], 28 * r),
-    };
-  });
-  /** The rounded end of a sleeve (the cuff), the only part of its outline that is drawn on top. */
-  const cuff = (i: 0 | 1) => {
-    const r = 28 * p.limb;
-    const c = sleeveEnds[i];
-    const a = Math.atan2(S.elbows[i].y - S.shoulders[i].y, S.elbows[i].x - S.shoulders[i].x);
-    return Array.from({ length: 13 }, (_, n) => {
-      const th = a - Math.PI / 2 + (Math.PI * n) / 12;
-      return `${n ? "L" : "M"} ${(c.x + r * Math.cos(th)).toFixed(2)} ${(c.y + r * Math.sin(th)).toFixed(2)}`;
-    }).join(" ");
-  };
+  const k = p.shoulderHalf / 106;
+  const sh = p.shoulderHalf * (fem ? 0.8 : 0.88);
+  const wa = p.waistHalf * (fem ? 0.9 : 0.98);
+  const hm = p.hemHalf * (fem ? 0.9 : 0.88);
+  const nk = p.neckW * 0.5;
+  /** Cross-sections of the trunk from the neck down to the thigh, in torso space (origin at the pelvis). */
+  const SECS: Sec[] = [
+    { y: -T - 8, a: nk * 1.4, f: 30 * k, b: 34 * k, c: 5 },
+    { y: -T + 12, a: sh * 0.5, f: 38 * k, b: 36 * k, c: 3 },
+    { y: -T + 30, a: sh * 0.8, f: 42 * k, b: 40 * k, c: 1 },
+    { y: -T + 50, a: sh * 0.97, f: 46 * k, b: 42 * k, c: 0 },
+    { y: -T + 80, a: sh * 0.97, f: (fem ? 58 : 54) * k, b: 46 * k, c: 2 },
+    { y: -T * 0.58, a: lerp(sh, wa, 0.5), f: (fem ? 62 : 58) * k, b: 48 * k, c: 2 },
+    { y: -T * 0.34, a: wa, f: 46 * k, b: 44 * k, c: 0 },
+    { y: -T * 0.1, a: lerp(wa, hm, 0.6), f: 50 * k, b: 52 * k, c: 0 },
+    { y: 16, a: hm, f: 52 * k, b: (fem ? 68 : 58) * k, c: 0 },
+    { y: 44, a: hm * 0.98, f: 48 * k, b: (fem ? 64 : 56) * k, c: 0 },
+    { y: 72, a: hm * 0.9, f: 44 * k, b: 54 * k, c: 0 },
+  ];
+  const yawAt = (yy: number) => lerp(S.yawChest, S.yawPelvis, clamp((yy + T) / (T + 30), 0, 1));
   const torsoT = `translate(${S.pelvis.x} ${S.pelvis.y}) rotate(${S.lean}) scale(${S.torsoSx} ${S.torsoSy})`;
+  /** A point in torso space to rig space. */
+  const toRig = (q: V) => add(S.pelvis, rot(v(q.x * S.torsoSx, q.y * S.torsoSy), S.lean));
 
-  const shoe = (i: 0 | 1, shade: boolean) => {
+  // ---------- colours ----------
+  const top = outfit.top;
+  const layer = outfit.layer;
+  const bot = outfit.bottom;
+  const shoes = outfit.shoes;
+  const topLine = dark(top.color, 0.42);
+  const layerLine = layer ? dark(layer.color, 0.42) : topLine;
+  const botLine = dark(bot.color, 0.45);
+  const farBot = dark(bot.color, 0.2);
+  const lightLeft = dir > 0 ? { x1: 0, x2: 1 } : { x1: 1, x2: 0 };
+
+  // ---------- legs ----------
+  const legSt = (lowT: number): Stn[] => {
+    const r = p.limb * (fem ? 0.97 : 1.03);
+    const st: [number, number, number][] = [
+      [-0.1, 38, 40], [0, 41, 43], [0.5, 36, 38], [0.92, 28, 28], [1, 30, 25], [1.12, 27, 26],
+      [1.38, 24, 32], [1.75, 19, 21], [1.95, 17.5, 17.5], [2, 17, 17],
+    ];
+    return st
+      .filter((s) => s[0] <= lowT + 1e-6 || s[0] === 2)
+      .map(([t, a, b]) => ({ t, a: lerp((a + b) / 2 * 0.96, a, sinY) * r, b: lerp((a + b) / 2 * 0.96, b, sinY) * r }));
+  };
+  const legOf = (i: 0 | 1, g: number, hemT: number) => {
+    const st = legSt(hemT);
+    // the leg ends exactly at hemT
+    const last = st[st.length - 1];
+    if (last.t !== hemT) {
+      const prev = st[st.length - 2] ?? last;
+      const w = (hemT - prev.t) / (last.t - prev.t || 1);
+      st.splice(st.length - 1, 1, { t: hemT, a: lerp(prev.a, last.a, w), b: lerp(prev.b, last.b, w) });
+    }
+    return limb(S.hips[i], S.knees[i], S.ankles[i], st, g);
+  };
+  const bk = BOTTOMS[bot.kind];
+  const legCloth = ([0, 1] as const).map((i) => {
+    const hemT = Math.min(bk.hem, 1.97);
+    const l = legOf(i, bk.g, hemT);
+    return l;
+  });
+  const legSkin = ([0, 1] as const).map((i) => legOf(i, 0, 1.97));
+
+  // ---------- trunk ----------
+  const pelvisO = outline(cutSecs(SECS, 72, -T * 0.16), yawAt, bot.kind === "joggers" ? 4 : bk.g, 4);
+  const topCfg = TOPS[top.kind];
+  const topO = outline(cutSecs(SECS, topCfg.hem), yawAt, topCfg.g, 8);
+  const layerCfg = layer ? LAYERS[layer.kind] : undefined;
+  const layerO = layerCfg ? outline(cutSecs(SECS, layerCfg.hem), yawAt, layerCfg.g, 8) : undefined;
+  const outerO = layerO ?? topO;
+
+  // ---------- arms ----------
+  const armSt = (): Stn[] => {
+    const r = p.limb * (fem ? 0.95 : 1.04);
+    const st: [number, number, number][] = [
+      [-0.26, 10, 10], [-0.14, 24, 24], [0, 30, 30], [0.45, 28, 27], [0.95, 22, 21], [1, 22, 25], [1.2, 24, 23], [1.6, 20, 20], [2, 15, 15],
+    ];
+    return st.map(([t, a, b]) => ({ t, a: a * r, b: b * r }));
+  };
+  const armTo = (i: 0 | 1, g: number, endT: number) => {
+    const st = armSt().filter((s) => s.t <= endT);
+    const last = st[st.length - 1];
+    if (last.t < endT) {
+      const nx = armSt().find((s) => s.t > endT)!;
+      const w = (endT - last.t) / (nx.t - last.t);
+      st.push({ t: endT, a: lerp(last.a, nx.a, w), b: lerp(last.b, nx.b, w) });
+    }
+    return limb(S.shoulders[i], S.elbows[i], S.wrists[i], st, g);
+  };
+  const armSkin = ([0, 1] as const).map((i) => armTo(i, 0, 2));
+  const sleeveBase = ([0, 1] as const).map((i) => armTo(i, topCfg.sg, topCfg.sleeve));
+  const sleeveLayer = ([0, 1] as const).map((i) => (layerCfg ? armTo(i, layerCfg.sg, layerCfg.sleeve) : undefined));
+
+  // ---------- neck ----------
+  const headPoint = (hx: number, hy: number): V => {
+    const q = rot(v(hs * (dir * hx - NECK_PIVOT.x), hs * (hy - NECK_PIVOT.y)), S.headAngle);
+    return add(S.pivot, q);
+  };
+  const edges = (() => {
+    const t = Math.abs(viewerTurn);
+    const e = (a: { back: number; front: number }, b: { back: number; front: number }, w: number) => ({ back: lerp(a.back, b.back, w), front: lerp(a.front, b.front, w) });
+    let r = t <= 1 ? e(NECK_EDGES.front, NECK_EDGES.quarter, t) : t <= 2 ? e(NECK_EDGES.quarter, NECK_EDGES.side, t - 1) : e(NECK_EDGES.side, NECK_EDGES.front, clamp((t - 2) / 2, 0, 1));
+    if (viewerTurn < 0) r = { back: -r.front, front: -r.back };
+    return viewerTurn >= 0 ? { x0: r.back, x1: r.front } : { x0: r.back, x1: r.front };
+  })();
+  const neckSec: Sec = { y: -T - 4, a: nk * 0.98, f: 24, b: 27, c: 9 };
+  const [nl, nr] = extent(neckSec, S.yawChest);
+  const neckBL = toRig(v(nl - 6, -T + 12));
+  const neckBR = toRig(v(nr + 6, -T + 12));
+  const neckTL = headPoint(Math.min(edges.x0, edges.x1), 150);
+  const neckTR = headPoint(Math.max(edges.x0, edges.x1), 150);
+  // the neck of the left/right order on screen: sort the top points by their x in rig space
+  const [tl, tr] = neckTL.x * dir <= neckTR.x * dir ? [neckTL, neckTR] : [neckTR, neckTL];
+  const [bl, br] = neckBL.x <= neckBR.x ? [neckBL, neckBR] : [neckBR, neckBL];
+  const [tL, tR] = tl.x <= tr.x ? [tl, tr] : [tr, tl];
+  const neckD = `M ${pt(bl)} C ${pt(v(bl.x, lerp(bl.y, tL.y, 0.5)))} ${pt(v(tL.x, lerp(bl.y, tL.y, 0.55)))} ${pt(tL)} L ${pt(tR)} C ${pt(v(tR.x, lerp(br.y, tR.y, 0.55)))} ${pt(v(br.x, lerp(br.y, tR.y, 0.5)))} ${pt(br)} Z`;
+
+  // ---------- shoes ----------
+  const shoeEl = (i: 0 | 1, shade: boolean) => {
     const fs = p.footScale;
-    const fx = lerp(0.62, 1, S.side);
-    const c = shade ? dark(design.shoes, 0.22) : design.shoes;
+    const fx = lerp(0.6, 1, sinY);
+    const c = shade ? dark(shoes.color, 0.2) : shoes.color;
+    const outl = dark(shoes.color, 0.5);
+    const sole = shoes.kind === "sneakers" ? "#efe9dc" : dark(shoes.color, 0.45);
+    const sw = ow / (fs * fx);
+    const body =
+      shoes.kind === "boots"
+        ? "M -26 -74 L 30 -74 C 32 -50 32 -36 34 -24 C 48 -16 70 -8 88 4 C 98 12 94 30 76 30 L -22 30 C -30 30 -32 20 -30 8 C -30 -20 -28 -50 -26 -74 Z"
+        : shoes.kind === "flats"
+          ? "M -24 -10 C -28 8 -28 22 -23 30 L 62 30 C 88 30 94 16 86 8 C 76 0 56 0 42 -8 C 30 -14 22 -12 8 -14 Z"
+          : "M -24 -16 C -29 4 -29 24 -23 30 L 64 30 C 92 30 98 14 88 5 C 78 -3 56 -2 42 -12 C 32 -20 22 -24 14 -36 Z";
+    const pt0 = S.ankles[i];
     return (
-      <g key={`shoe${i}`} transform={`translate(${S.ankles[i].x} ${S.ankles[i].y}) rotate(${S.footAngle[i]}) scale(${fs * fx} ${fs})`}>
-        <path
-          d="M -24 -16 C -29 4 -29 24 -23 30 L 64 30 C 92 30 98 14 88 5 C 78 -3 56 -2 42 -12 C 32 -20 22 -24 14 -36 Z"
-          fill={c} stroke={dark(design.shoes, 0.5)} strokeWidth={ow / (fs * fx)} strokeLinejoin="round"
-        />
-        <path d="M -23 22 L 70 22" stroke={dark(design.shoes, 0.35)} strokeWidth={4} strokeLinecap="round" opacity={0.55} />
-        <path d="M 40 -10 L 52 -2 M 30 -16 L 42 -8" stroke={dark(design.shoes, 0.4)} strokeWidth={3.5} strokeLinecap="round" opacity={0.6} />
+      <g key={`shoe${i}`} transform={`translate(${pt0.x} ${pt0.y}) rotate(${S.footAngle[i]}) scale(${fs * fx} ${fs})`}>
+        {shoes.kind === "flats" && <path d="M -20 -40 L 22 -40 L 24 -8 L -22 -8 Z" fill={shade ? farSkin : skin} />}
+        <path d={body} fill={c} stroke={outl} strokeWidth={sw * 2} paintOrder="stroke" strokeLinejoin="round" />
+        {/* sole */}
+        <path d="M -23 21 L 74 21 L 76 30 L -22 30 Z" fill={sole} opacity={shoes.kind === "flats" ? 0.7 : 1} />
+        {shoes.kind === "boots" && <path d="M -26 -60 L 30 -60" stroke={dark(shoes.color, 0.35)} strokeWidth={4} opacity={0.6} />}
+        {shoes.kind === "boots" && <path d="M -24 12 L -24 30 L -2 30 L -2 20 Z" fill={dark(shoes.color, 0.4)} />}
+        {shoes.kind === "sneakers" && (
+          <>
+            <path d="M 44 -10 C 56 -2 72 -2 86 6" fill="none" stroke={dark(shoes.color, 0.3)} strokeWidth={3.5} strokeLinecap="round" opacity={0.7} />
+            <path d="M 30 -14 L 40 -6 M 22 -19 L 32 -11 M 14 -25 L 24 -17" stroke={dark(shoes.color, 0.35)} strokeWidth={3} strokeLinecap="round" />
+            <path d="M -24 6 C -20 -8 -8 -14 0 -10" fill="none" stroke={dark(shoes.color, 0.3)} strokeWidth={3} strokeLinecap="round" opacity={0.6} />
+          </>
+        )}
+        <path d="M -26 -6 C -28 6 -26 18 -22 22" fill="none" stroke={light(shoes.color, 0.3)} strokeWidth={3} opacity={0.35} strokeLinecap="round" />
       </g>
     );
   };
 
-  const armSkin = (i: 0 | 1, near: boolean) => {
-    const skinC = near ? skin : farSkin;
-    return (
-      <g>
-        <g fill={line} stroke={line} strokeWidth={2 * ow} strokeLinejoin="round">
-          <path d={armPaths[i].arm} />
-        </g>
-        <path d={armPaths[i].arm} fill={skinC} />
-      </g>
-    );
-  };
+  // ---------- hands ----------
   const hand = (i: 0 | 1, near: boolean) => {
     const skinC = near ? skin : farSkin;
-    const ts: 1 | -1 = S.side > 0.5 ? 1 : i === 0 ? -1 : 1;
+    const ts: 1 | -1 = sinY > 0.7 ? 1 : i === 0 ? 1 : -1;
     const theta = S.handAngle[i];
     const heldTransform = `scale(${1 / ssc}) rotate(${-theta}) scale(${dir} 1)`;
     return (
@@ -144,50 +276,215 @@ export const Character = (props: RigProps) => {
       </g>
     );
   };
-  const sleeveFill = (i: 0 | 1, near: boolean) => (
-    <g>
-      <path d={armPaths[i].sleeve} fill={near ? top : farTop} />
-      <path d={armPaths[i].sleeve} fill={url("pat")} opacity={near ? 1 : 0.8} />
-      <path d={cuff(i)} fill="none" stroke={topLine} strokeWidth={ow} strokeLinecap="round" />
+
+  // ---------- garment helpers ----------
+  const front = (yy: number, u: number, g: number) => {
+    const s = secAt(SECS, yy);
+    const r = frontPoint(s, u, yawAt(yy), g);
+    return { p: v(r.x, yy), vis: r.vis };
+  };
+  const frontLine = (ys: number[], u: number, g: number) => ys.map((yy) => front(yy, u, g));
+  const seen = (arr: { vis: number }[]) => arr.every((q) => q.vis > 0.04);
+
+  /** A cuff band across a sleeve at `t`, in the colour `c`, with an outline. */
+  const cuffBand = (l: ReturnType<typeof limb>, st: Stn[], t0: number, t1: number, c: string, lc: string, g: number) => {
+    const w = (t: number) => {
+      const lo = [...st].reverse().find((s) => s.t <= t) ?? st[0];
+      const hi = st.find((s) => s.t >= t) ?? st[st.length - 1];
+      const m = hi.t === lo.t ? 0 : (t - lo.t) / (hi.t - lo.t);
+      return { a: lerp(lo.a, hi.a, m) + g, b: lerp(lo.b, hi.b, m) + g };
+    };
+    const ends = [t0, t1].map((t) => {
+      const q = l.at(t);
+      const n = l.normalAt(t);
+      const ww = w(t);
+      return [v(q.x + n.x * ww.a, q.y + n.y * ww.a), v(q.x - n.x * ww.b, q.y - n.y * ww.b)];
+    });
+    return (
+      <g>
+        <path d={poly([ends[0][0], ends[1][0], ends[1][1], ends[0][1]])} fill={c} stroke={lc} strokeWidth={ow * 1.1} strokeLinejoin="round" />
+      </g>
+    );
+  };
+
+  /** A sleeve: fill with the outline outside the trunk only (so it is one shape with the shoulder), folds, cuff. */
+  const sleeveEl = (
+    i: 0 | 1, l: ReturnType<typeof limb>, color: string, shade: string, lc: string, pat: string | undefined,
+    endT: number, g: number, band: boolean, rolled: boolean, near: boolean, maskIt: boolean,
+  ) => {
+    const dim = near ? 1 : 0.9;
+    const bs = bendSide(S.shoulders[i], S.elbows[i], S.wrists[i]);
+    const nEl = l.normalAt(1);
+    const el = l.at(1);
+    const folds = [-9, 0, 9].map((o2) => {
+      const q0 = v(el.x + nEl.x * bs * (18 + g), el.y + nEl.y * bs * (18 + g) + o2);
+      const q1 = v(q0.x - nEl.x * bs * 20, q0.y - nEl.y * bs * 20 + 3);
+      return `M ${pt(q0)} L ${pt(q1)}`;
+    });
+    const bend = Math.abs((S.elbows[i].x - S.shoulders[i].x) * (S.wrists[i].y - S.elbows[i].y) - (S.elbows[i].y - S.shoulders[i].y) * (S.wrists[i].x - S.elbows[i].x));
+    const foldOp = clamp(bend / 9000, 0, 0.55);
+    return (
+      <g key={`sl${i}${color}`}>
+        <path d={l.d} fill="none" stroke={lc} strokeWidth={ow * 2} strokeLinejoin="round" mask={maskIt ? url("outside") : undefined} />
+        <path d={l.d} fill={dim < 1 ? dark(color, 0.1) : color} />
+        {pat && <path d={l.d} fill={pat} opacity={near ? 1 : 0.85} />}
+        <path d={l.d} fill={url(near ? "shadeSleeve" : "shadeSleeveFar")} />
+        <path d={folds.join(" ")} stroke={shade} strokeWidth={4} strokeLinecap="round" fill="none" opacity={foldOp} />
+        {band && cuffBand(l, armSt(), endT - 0.1, endT, mix(color, shade, 0.5), lc, g)}
+        {rolled && cuffBand(l, armSt(), endT - 0.17, endT, light(color, 0.12), lc, g + 3)}
+        {near && <path d={l.edgeA} fill="none" stroke={lc} strokeWidth={ow * 0.9} opacity={0.7} strokeLinecap="round" />}
+        {near && <path d={l.edgeB} fill="none" stroke={lc} strokeWidth={ow * 0.9} opacity={0.7} strokeLinecap="round" />}
+      </g>
+    );
+  };
+
+  /** A whole arm: skin, shirt sleeve, layer sleeve, hand. Skin shows only where the sleeve is short. */
+  const arm = (i: 0 | 1, near: boolean) => {
+    const skinC = near ? skin : farSkin;
+    const patTop = top.pattern && top.pattern !== "plain" ? url("patTop") : undefined;
+    const patLayer = layer?.pattern && layer.pattern !== "plain" ? url("patLayer") : undefined;
+    const fa = farSkin;
+    return (
+      <g>
+        <path d={armSkin[i].d} fill={line} stroke={line} strokeWidth={ow * 2} strokeLinejoin="round" />
+        <path d={armSkin[i].d} fill={skinC} />
+        {/* the arm is a little darker under the sleeve */}
+        <path d={armSkin[i].d} fill={url("shadeArm")} opacity={near ? 0.6 : 0.9} />
+        {sleeveEl(i, sleeveBase[i], top.color, top.shade, topLine, patTop, topCfg.sleeve, topCfg.sg, topCfg.band || top.kind === "longSleeve" || top.kind === "blouse", false, near, !layer && near)}
+        {layerCfg && layer && sleeveLayer[i] && sleeveEl(i, sleeveLayer[i]!, layer.color, layer.shade, layerLine, patLayer, layerCfg.sleeve, layerCfg.sg, layer.kind !== "denimJacket", layer.kind === "denimJacket", near, near)}
+        {void fa}
+        {hand(i, near)}
+      </g>
+    );
+  };
+
+  // ---------- trunk details, in torso space ----------
+  const gapOf = (yy: number) => {
+    const g0 = layerCfg?.gap ?? 0.2;
+    return lerp(0.58, g0, smooth((yy + T - 4) / (T * 0.7)));
+  };
+  const yStrip = [-T + 4, -T + 34, -T + 80, -T * 0.58, -T * 0.34, -T * 0.1, 16, 44].filter((yy) => !layerCfg || yy < layerCfg.hem);
+  const stripEdge = (u: number) => yStrip.map((yy) => front(yy, u * gapOf(yy), layerCfg!.g).p);
+
+  const neckline = (kindTop: TopKind) => {
+    const dip = kindTop === "blouse" ? 26 : kindTop === "hoodie" ? 14 : kindTop === "sweater" ? 12 : 17;
+    const ring = Array.from({ length: 9 }, (_, n) => {
+      const u = -1 + n * 0.25;
+      const s: Sec = { y: -T + 2, a: nk * 1.12, f: 26, b: 28, c: 9 };
+      const fp = frontPoint(s, u, S.yawChest, topCfg.g);
+      return v(fp.x, -T + 2 + dip * (1 - u * u) * (S.yawChest < 100 ? 1 : 0.15));
+    });
+    const visible = S.yawChest < 108;
+    return { ring, visible };
+  };
+  const nl2 = neckline(top.kind);
+  const skinGrad = url("chest");
+
+  const topPat = top.pattern && top.pattern !== "plain" ? url("patTop") : undefined;
+  const layerPat = layer?.pattern && layer.pattern !== "plain" ? url("patLayer") : undefined;
+
+  const garment = (o: ReturnType<typeof outline>, color: string, shade: string, lc: string, pat: string | undefined, name: string) => (
+    <g key={name}>
+      <path d={o.d} fill={color} stroke={lc} strokeWidth={ow * 2} paintOrder="stroke" strokeLinejoin="round" />
+      {pat && <path d={o.d} fill={pat} />}
+      <path d={o.d} fill={url("shadeTop")} />
+      {void shade}
     </g>
   );
 
-  // ---------- head ----------
+  /** Rib band at the bottom of a garment (hoodie, sweater, cardigan, denim waistband). */
+  const hemBand = (cfgHem: number, g: number, color: string, lc: string, h: number) => {
+    const s0 = secAt(SECS, cfgHem - h);
+    const s1 = secAt(SECS, cfgHem);
+    const [l0, r0] = extent(s0, yawAt(cfgHem - h), g);
+    const [l1, r1] = extent(s1, yawAt(cfgHem), g);
+    const mx = (l1 + r1) / 2;
+    return (
+      <g>
+        <path d={`M ${l0.toFixed(1)} ${cfgHem - h} L ${r0.toFixed(1)} ${cfgHem - h} L ${r1.toFixed(1)} ${cfgHem} Q ${mx.toFixed(1)} ${cfgHem + 8} ${l1.toFixed(1)} ${cfgHem} Z`} fill={color} stroke={lc} strokeWidth={ow * 1.1} strokeLinejoin="round" />
+        {Array.from({ length: 14 }, (_, n) => {
+          const t = (n + 0.5) / 14;
+          const xa = lerp(l0, r0, t);
+          const xb = lerp(l1, r1, t);
+          return <path key={n} d={`M ${xa.toFixed(1)} ${cfgHem - h + 2} L ${xb.toFixed(1)} ${cfgHem - 2}`} stroke={lc} strokeWidth={1.6} opacity={0.35} />;
+        })}
+      </g>
+    );
+  };
+
+  const pocketQuad = (yy: number, u: number, wU: number, hh: number, g: number) => {
+    const a = front(yy, u - wU, g);
+    const b = front(yy, u + wU, g);
+    const c = front(yy + hh, u + wU * 0.9, g);
+    const e = front(yy + hh, u - wU * 0.9, g);
+    return { pts: [a.p, b.p, c.p, e.p], vis: Math.min(a.vis, b.vis, c.vis, e.vis) };
+  };
+
+  // ---------- hair, head ----------
   const headTransform = (angle: number, s: Solved) =>
     `translate(${s.pivot.x} ${s.pivot.y}) rotate(${angle}) scale(${hs}) translate(${-NECK_PIVOT.x} ${-NECK_PIVOT.y})`;
   const owH = ow / hs;
   const wr = design.wrinkles;
   const wrinkleColor = mix(design.skinShade, design.line, 0.45);
   /** The head is not mirrored with the body: it gets its own direction in `turn`. */
-  const headLayer = (layer: "back" | "front") => (
+  const headLayer = (layerName: "back" | "front") => (
     <g transform={`${headTransform(headAngle, S)} scale(${dir} 1)`}>
-      {head?.({ layer, design, frame, turn: viewerTurn, hairAngle: (hairAngle - headAngle) * dir, outline: owH })}
+      {head?.({ layer: layerName, design, frame, turn: viewerTurn, hairAngle: (hairAngle - headAngle) * dir, outline: owH })}
     </g>
   );
+
+  // near/far assignments: index 0 is near
+  const hoodUp = top.kind === "hoodie";
 
   return (
     <g transform={`translate(${now.x} ${y}) scale(${dir * ssc} ${ssc})`}>
       <defs>
-        <linearGradient id={id("neck")} gradientUnits="userSpaceOnUse" x1={neckTop.x} y1={neckTop.y} x2={neckBottom.x} y2={neckBottom.y}>
-          <stop offset="0.1" stopColor={design.skinShade} />
-          <stop offset="0.75" stopColor={mix(skin, design.skinShade, 0.35)} />
+        <linearGradient id={id("neck")} gradientUnits="userSpaceOnUse" x1={S.pivot.x} y1={S.pivot.y} x2={S.pivot.x} y2={S.pivot.y + 120}>
+          <stop offset="0.0" stopColor={design.skinShade} />
+          <stop offset="0.45" stopColor={mix(skin, design.skinShade, 0.45)} />
+          <stop offset="1" stopColor={mix(skin, design.skinShade, 0.2)} />
         </linearGradient>
-        <linearGradient id={id("torso")} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.14" />
+        <linearGradient id={id("chest")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={mix(skin, design.skinShade, 0.45)} />
+          <stop offset="1" stopColor={skin} />
+        </linearGradient>
+        <linearGradient id={id("shadeTop")} x1={lightLeft.x1} y1="0" x2={lightLeft.x2} y2="0">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.15" />
           <stop offset="0.5" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="1" stopColor={design.topShade} stopOpacity="0.55" />
+          <stop offset="1" stopColor="#000000" stopOpacity="0.2" />
         </linearGradient>
-        <clipPath id={id("clipTorso")}>
-          <path d={torsoPath} transform={torsoT} />
-        </clipPath>
-        <pattern id={id("pat")} patternUnits="userSpaceOnUse" width="120" height="48">
-          {design.topPattern === "stripes" && <rect x="0" y="0" width="120" height="17" fill={design.topShade} opacity="0.6" />}
-          {design.topPattern === "dots" && (
+        <linearGradient id={id("shadeSleeve")} x1={lightLeft.x1} y1="0" x2={lightLeft.x2} y2="0">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.12" />
+          <stop offset="1" stopColor="#000000" stopOpacity="0.22" />
+        </linearGradient>
+        <linearGradient id={id("shadeSleeveFar")} x1={lightLeft.x1} y1="0" x2={lightLeft.x2} y2="0">
+          <stop offset="0" stopColor="#000000" stopOpacity="0.1" />
+          <stop offset="1" stopColor="#000000" stopOpacity="0.28" />
+        </linearGradient>
+        <linearGradient id={id("shadeArm")} x1={lightLeft.x1} y1="0" x2={lightLeft.x2} y2="0">
+          <stop offset="0" stopColor="#000000" stopOpacity="0" />
+          <stop offset="1" stopColor={design.skinShade} stopOpacity="0.5" />
+        </linearGradient>
+        <linearGradient id={id("shadeLeg")} x1={lightLeft.x1} y1="0" x2={lightLeft.x2} y2="0">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.1" />
+          <stop offset="1" stopColor="#000000" stopOpacity="0.22" />
+        </linearGradient>
+        <mask id={id("outside")} maskUnits="userSpaceOnUse" x={-900} y={-1400} width={1800} height={1800}>
+          <rect x={-900} y={-1400} width={1800} height={1800} fill="#ffffff" />
+          <g transform={torsoT}><path d={outerO.d} fill="#000000" /></g>
+        </mask>
+        <pattern id={id("patTop")} patternUnits="userSpaceOnUse" width="120" height="48">
+          {top.pattern === "stripes" && <rect x="0" y="0" width="120" height="17" fill={top.shade} opacity="0.7" />}
+          {top.pattern === "dots" && (
             <>
-              <circle cx="12" cy="12" r="6.5" fill={mix(top, "#ffffff", 0.6)} opacity="0.85" />
-              <circle cx="36" cy="36" r="6.5" fill={mix(top, "#ffffff", 0.6)} opacity="0.85" />
+              <circle cx="12" cy="12" r="6.5" fill={mix(top.color, "#ffffff", 0.6)} opacity="0.85" />
+              <circle cx="36" cy="36" r="6.5" fill={mix(top.color, "#ffffff", 0.6)} opacity="0.85" />
             </>
           )}
+          {top.pattern === "plaid" && <PlaidParts c={top.color} s={top.shade} />}
+        </pattern>
+        <pattern id={id("patLayer")} patternUnits="userSpaceOnUse" width="64" height="64">
+          {layer?.pattern === "plaid" && <PlaidParts c={layer.color} s={layer.shade} big />}
         </pattern>
       </defs>
 
@@ -196,7 +493,7 @@ export const Character = (props: RigProps) => {
         const a = S.footAngle[i] * (Math.PI / 180);
         const sole = -(S.ankles[i].y + 30 * Math.cos(a) + Math.max(-23 * Math.sin(a), 64 * Math.sin(a)));
         const up = smooth(Math.max(0, sole - 2) / 46);
-        const fx = lerp(0.62, 1, S.side);
+        const fx = lerp(0.6, 1, sinY);
         return (
           <ellipse
             key={`sh${i}`} cx={S.ankles[i].x + 18 * p.footScale * fx} cy={3} rx={(62 * p.footScale * fx) * (1 - 0.35 * up)} ry={9 * p.footScale * (1 - 0.3 * up)}
@@ -208,10 +505,59 @@ export const Character = (props: RigProps) => {
       {/* long hair, behind the neck and body */}
       {headLayer("back")}
 
+      {/* far arm: behind the body */}
+      {arm(1, false)}
+
+      {/* far shoe and leg, pelvis, near shoe and leg: one outline for the whole lower body so hips have no seams */}
+      {shoeEl(1, true)}
+      <g>
+        <g fill={botLine} stroke={botLine} strokeWidth={ow * 2} strokeLinejoin="round">
+          {bot.kind === "shorts" && <path d={legSkin[1].d} fill={line} stroke={line} />}
+          <path d={legCloth[1].d} />
+          <g transform={torsoT}><path d={pelvisO.d} /></g>
+        </g>
+        {bot.kind === "shorts" && <path d={legSkin[1].d} fill={mix(farSkin, "#000", 0.08)} />}
+        <path d={legCloth[1].d} fill={farBot} />
+      </g>
+      {shoeEl(0, false)}
+      <g>
+        <g transform={torsoT}>
+          <path d={pelvisO.d} fill={botLine} stroke={botLine} strokeWidth={ow * 2} strokeLinejoin="round" />
+          <path d={pelvisO.d} fill={bot.color} />
+          <path d={pelvisO.d} fill={url("shadeLeg")} />
+          {bot.kind === "jeans" && S.yaw < 100 && (
+            <g fill="none" stroke={dark(bot.color, 0.3)} strokeWidth={2} opacity={0.7} strokeLinecap="round">
+              <path d={curve(frontLine([30, 46, 62], 0.02, bk.g).map((q) => q.p))} />
+              <path d={curve(frontLine([22, 34, 44], -0.5, bk.g).map((q) => q.p))} />
+            </g>
+          )}
+          {S.yaw > 120 && bot.kind !== "leggings" && (
+            <g fill="none" stroke={dark(bot.color, 0.3)} strokeWidth={2} opacity={0.7}>
+              <path d={poly([v(-52, 18), v(-12, 18), v(-14, 50), v(-34, 56), v(-52, 50)])} />
+              <path d={poly([v(12, 18), v(52, 18), v(52, 50), v(34, 56), v(14, 50)])} />
+            </g>
+          )}
+        </g>
+        <g fill={botLine} stroke={botLine} strokeWidth={ow * 2} strokeLinejoin="round">
+          {bot.kind === "shorts" && <path d={legSkin[0].d} fill={line} stroke={line} />}
+          <path d={legCloth[0].d} />
+        </g>
+        {bot.kind === "shorts" && <path d={legSkin[0].d} fill={skin} />}
+        <path d={legCloth[0].d} fill={bot.color} />
+        <path d={legCloth[0].d} fill={url("shadeLeg")} />
+        {/* near leg: its edges give it form against the other leg, knee and cuff */}
+        {[0, 1].map((n) => (
+          <path key={n} d={n === 0 ? legCloth[0].edgeA : legCloth[0].edgeB} fill="none" stroke={botLine} strokeWidth={ow * 0.9} opacity={0.65} strokeLinecap="round" />
+        ))}
+        {bot.kind !== "leggings" && bot.kind !== "shorts" && <LegFolds l={legCloth[0]} hips={S.hips[0]} knee={S.knees[0]} ankle={S.ankles[0]} color={dark(bot.color, 0.35)} />}
+        {bot.kind === "joggers" && cuffBand(legCloth[0], legSt(2), 1.78, 1.94, mix(bot.color, bot.shade, 0.5), botLine, bk.g - 2)}
+        {(bot.kind === "jeans" || bot.kind === "chinos") && layer?.kind === "denimJacket" && cuffBand(legCloth[0], legSt(2), 1.82, 1.93, light(bot.color, 0.1), botLine, bk.g + 2)}
+      </g>
+
       {/* neck */}
       <g>
-        <path d={capsule(neckTop, p.neckW / 2, neckBottom, p.neckW / 2 + 4)} fill={line} stroke={line} strokeWidth={2 * ow} strokeLinejoin="round" />
-        <path d={capsule(neckTop, p.neckW / 2, neckBottom, p.neckW / 2 + 4)} fill={url("neck")} />
+        <path d={neckD} fill={line} stroke={line} strokeWidth={ow * 2} strokeLinejoin="round" />
+        <path d={neckD} fill={url("neck")} />
         {wr > 0.05 && (
           <path
             d={`M ${S.pivot.x - 26} ${S.pivot.y + 30} Q ${S.pivot.x} ${S.pivot.y + 40} ${S.pivot.x + 26} ${S.pivot.y + 30} M ${S.pivot.x - 22} ${S.pivot.y + 44} Q ${S.pivot.x} ${S.pivot.y + 53} ${S.pivot.x + 22} ${S.pivot.y + 44}`}
@@ -220,55 +566,198 @@ export const Character = (props: RigProps) => {
         )}
       </g>
 
-      {/* legs, pelvis, shoes: one outline for the whole lower body so hips have no seams */}
-      <g>
-        <g fill={bottomLine} stroke={bottomLine} strokeWidth={2 * ow} strokeLinejoin="round">
-          <path d={legPaths[1]} />
-          <path d={legPaths[0]} />
-          <path d={pelvisPath} />
-        </g>
-        <path d={legPaths[1]} fill={farBottom} />
-        {shoe(1, true)}
-        <path d={pelvisPath} fill={bottom} />
-        <path d={legPaths[0]} fill={bottom} />
-        {shoe(0, false)}
-      </g>
-
-      {/* far arm: skin and hand first, then the shirt over it */}
-      {armSkin(1, false)}
-      {hand(1, false)}
-
-      {/*
-        Shirt: one silhouette. The outline of the body and of both sleeves is drawn first, as one wide
-        stroke; the fills come after and cover every outline line inside, so there is no seam
-        between sleeve and body, with the arm down, forward or raised.
-      */}
-      <g fill={topLine} stroke={topLine} strokeWidth={2 * ow} strokeLinejoin="round">
-        <path d={torsoPath} transform={torsoT} />
-        <path d={armPaths[1].sleeve} />
-        <path d={armPaths[0].sleeve} />
-      </g>
-      {sleeveFill(1, false)}
+      {/* shirt, then the layer over it */}
       <g transform={torsoT}>
-        <path d={torsoPath} fill={top} />
-        <path d={torsoPath} fill={url("pat")} />
-        <path d={torsoPath} fill={url("torso")} />
-        <path d={`M ${-nk} ${-T - 6} Q 0 ${-T + 24} ${nk} ${-T - 6}`} fill="none" stroke={topLine} strokeWidth={ow} />
-        <path d={`M ${-hm + 6} 14 Q 0 36 ${hm - 6} 14`} fill="none" stroke={design.topShade} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
-        <path d={`M ${-wa * 0.5} ${-T * 0.34} q 18 -26 14 -60 M ${wa * 0.45} ${-T * 0.3} q -14 -22 -10 -52`} fill="none" stroke={design.topShade} strokeWidth={4} strokeLinecap="round" opacity={0.45} />
+        {/* hood: lies on the back of the shoulders */}
+        {hoodUp && <HoodBack S={S} T={T} color={top.color} lc={topLine} shade={top.shade} ow={ow} />}
+        {garment(topO, top.color, top.shade, topLine, topPat, "top")}
+        {top.kind === "sweater" && hemBand(topCfg.hem, topCfg.g, mix(top.color, top.shade, 0.35), topLine, 14)}
+        {top.kind === "hoodie" && hemBand(topCfg.hem, topCfg.g, mix(top.color, top.shade, 0.4), topLine, 16)}
+        {/* folds at the waist and under the chest */}
+        {(() => {
+          const l1 = frontLine([-T * 0.4, -T * 0.3, -T * 0.2], -0.45, topCfg.g);
+          const l2 = frontLine([-T * 0.36, -T * 0.26, -T * 0.16], 0.4, topCfg.g);
+          return seen([...l1, ...l2]) ? (
+            <g fill="none" stroke={top.shade} strokeWidth={4} strokeLinecap="round" opacity={0.4}>
+              <path d={curve(l1.map((q) => q.p))} />
+              <path d={curve(l2.map((q) => q.p))} />
+            </g>
+          ) : (
+            <path d={`M ${lerp(-30, 10, sinY)} ${-T * 0.3} q 14 -8 30 0`} fill="none" stroke={top.shade} strokeWidth={4} strokeLinecap="round" opacity={0.4} />
+          );
+        })()}
+        {layerO && layer && layerCfg && garment(layerO, layer.color, layer.shade, layerLine, layerPat, "layer")}
+        {/* the shirt under an open layer */}
+        {layerO && layer && layerCfg && cosY * 0 + (S.yawChest < 104 ? 1 : 0) > 0 && (() => {
+          const L = stripEdge(-1);
+          const R = stripEdge(1);
+          const [A, B] = L[L.length - 1].x <= R[R.length - 1].x ? [L, R] : [R, L];
+          const vis = front(-T * 0.3, 0, layerCfg.g).vis;
+          if (vis < 0.05) return null;
+          const shape = `M ${pt(A[0])}${curve(A).slice(curve(A).indexOf("C"))} L ${pt(B[B.length - 1])}${curve([...B].reverse()).slice(curve([...B].reverse()).indexOf("C"))} Z`;
+          const hemY = A[A.length - 1].y;
+          return (
+            <g>
+              <path d={shape} fill={top.color} />
+              {topPat && <path d={shape} fill={topPat} />}
+              <path d={shape} fill={url("shadeTop")} />
+              <path d={shape} fill="none" stroke={layerLine} strokeWidth={ow * 1.2} strokeLinejoin="round" />
+              {/* seam, buttons or opening of the layer */}
+              {void hemY}
+              {layer.kind !== "denimJacket" && layer.kind !== "flannel" ? null : (
+                [0.35, 0.62, 0.86].map((tt, n) => {
+                  const yy = lerp(-T * 0.55, 16, tt);
+                  const q = front(yy, 0.28 * gapOf(yy) + (layer.kind === "denimJacket" ? 0.7 : 0.9) * 0, layerCfg.g);
+                  return <circle key={n} cx={q.p.x + (S.yawChest < 90 ? 4 : 0)} cy={yy} r={3.4} fill={dark(layer.color, 0.25)} stroke={layerLine} strokeWidth={1} opacity={q.vis > 0 ? 1 : 0} />;
+                })
+              )}
+            </g>
+          );
+        })()}
+        {/* neckline of the shirt: skin shows inside the collar */}
+        {nl2.visible && (
+          <g>
+            <path d={`M ${pt(nl2.ring[0])}${curve(nl2.ring).slice(curve(nl2.ring).indexOf("C"))} L ${pt(v(nl2.ring[8].x, -T - 12))} L ${pt(v(nl2.ring[0].x, -T - 12))} Z`} fill={skinGrad} />
+            <path d={curve(nl2.ring)} fill="none" stroke={top.kind === "blouse" ? topLine : mix(top.color, top.shade, 0.5)} strokeWidth={top.kind === "hoodie" || top.kind === "sweater" ? 9 : 6} strokeLinecap="round" />
+            <path d={curve(nl2.ring)} fill="none" stroke={topLine} strokeWidth={ow * 0.9} strokeLinecap="round" opacity={0.6} transform="translate(0 3)" />
+          </g>
+        )}
+        {S.yawChest >= 104 && (
+          <path d={`M ${extent({ y: -T, a: nk * 1.1, f: 26, b: 28, c: 9 }, S.yawChest, 0)[0] - 2} ${-T - 2} q ${nk * 1.1 + 2} ${10} ${nk * 2.2 + 4} 0`} fill="none" stroke={mix(top.color, top.shade, 0.5)} strokeWidth={6} strokeLinecap="round" />
+        )}
+        {/* collar flaps of the layer and of a blouse */}
+        {(layer?.kind === "denimJacket" || layer?.kind === "flannel" || top.kind === "blouse") && S.yawChest < 150 && (() => {
+          const c = layer ? layer.color : top.color;
+          const lc = layer ? layerLine : topLine;
+          const g = layerCfg ? layerCfg.g : topCfg.g;
+          const flaps = ([-1, 1] as const).map((sgn) => {
+            const a = front(-T + 6, sgn * 0.42, g);
+            const b = front(-T + 6, sgn * 0.98, g);
+            const e = front(-T + 46, sgn * 0.62, g);
+            return { a, b, e };
+          });
+          return (
+            <g>
+              {flaps.map((fl, n) => fl.a.vis > -0.1 && (
+                <path key={n} d={poly([v(fl.a.p.x, -T - 6), v(fl.b.p.x, -T - 4), fl.e.p])} fill={c} stroke={lc} strokeWidth={ow * 1.1} strokeLinejoin="round" />
+              ))}
+            </g>
+          );
+        })()}
+        {/* pockets, seams, drawstrings: only when that side of the body faces us */}
+        {(() => {
+          const items: ReactNode[] = [];
+          if (S.yawChest > 120) {
+            // back: a yoke seam on a denim jacket, the hood on a hoodie
+            if (layer?.kind === "denimJacket") items.push(<path key="yoke" d={`M ${-sh * 0.8} ${-T + 56} Q 0 ${-T + 70} ${sh * 0.8} ${-T + 56}`} fill="none" stroke={layerLine} strokeWidth={2} opacity={0.6} />);
+            return items;
+          }
+          const gg = layerCfg ? layerCfg.g : topCfg.g;
+          const pc = layer ?? top;
+          if (layer?.kind === "denimJacket") {
+            for (const sgn of [-1, 1]) {
+              const q = pocketQuad(-T * 0.7, sgn * 0.5, 0.2, 38, gg);
+              if (q.vis > 0.03) {
+                items.push(
+                  <g key={`p${sgn}`}>
+                    <path d={poly(q.pts)} fill="none" stroke={layerLine} strokeWidth={ow} opacity={0.8} strokeLinejoin="round" />
+                    <path d={`M ${pt(q.pts[0])} L ${pt(q.pts[1])}`} stroke={layerLine} strokeWidth={ow * 2.2} opacity={0.5} />
+                    <circle cx={(q.pts[0].x + q.pts[1].x) / 2} cy={q.pts[0].y + 8} r={2.6} fill={dark(layer.color, 0.3)} />
+                  </g>,
+                );
+              }
+            }
+            const seam = frontLine([-T + 70, -T * 0.55, -T * 0.3, hmFlat(layerCfg!.hem)], -0.92, gg);
+            if (seen(seam)) items.push(<path key="seam" d={curve(seam.map((q) => q.p))} fill="none" stroke={layerLine} strokeWidth={1.8} strokeDasharray="5 4" opacity={0.55} />);
+          }
+          if (top.kind === "hoodie" && !layer) {
+            const q = pocketQuad(-T * 0.22, 0, 0.62, 44, gg);
+            if (q.vis > 0.03) items.push(<path key="kp" d={poly(q.pts)} fill="none" stroke={topLine} strokeWidth={ow * 1.1} opacity={0.75} strokeLinejoin="round" />);
+            for (const sgn of [-1, 1]) {
+              const s1 = front(-T + 30, sgn * 0.14, gg);
+              const s2 = front(-T * 0.38, sgn * 0.17, gg);
+              if (s1.vis > 0.03) items.push(<path key={`ds${sgn}`} d={`M ${pt(s1.p)} L ${pt(s2.p)}`} stroke={light(top.color, 0.55)} strokeWidth={3} strokeLinecap="round" />);
+            }
+          }
+          if (layer?.kind === "flannel" || layer?.kind === "cardigan") {
+            for (const sgn of [-1, 1]) {
+              const q = pocketQuad(layer.kind === "cardigan" ? -T * 0.1 : -T * 0.62, sgn * 0.52, 0.22, layer.kind === "cardigan" ? 40 : 34, gg);
+              if (q.vis > 0.03) items.push(<path key={`fp${sgn}`} d={poly(q.pts)} fill="none" stroke={layerLine} strokeWidth={ow} opacity={0.65} strokeLinejoin="round" />);
+            }
+          }
+          if (layer?.kind === "cardigan") {
+            const e = [-T + 20, -T * 0.4, 10, layerCfg!.hem].map((yy) => front(yy, 0, gg));
+            void e;
+          }
+          void pc;
+          return items;
+        })()}
+        {layerCfg && layer && layerCfg.band && layer.kind === "denimJacket" && hemBand(layerCfg.hem, layerCfg.g, mix(layer.color, layer.shade, 0.25), layerLine, 12)}
+        {layerCfg && layer && layer.kind === "cardigan" && hemBand(layerCfg.hem, layerCfg.g, mix(layer.color, layer.shade, 0.3), layerLine, 14)}
       </g>
 
       {/* head, face, front hair */}
       {headLayer("front")}
 
       {/* near arm and held item; a soft shade on the body next to the sleeve keeps the arm readable */}
-      <g clipPath={url("clipTorso")}>
-        <path d={armPaths[0].sleeve} fill="none" stroke={design.topShade} strokeWidth={16} opacity={0.32} strokeLinejoin="round" />
+      <g transform={torsoT}>
+        <g clipPath={undefined} />
       </g>
-      {armSkin(0, true)}
-      {sleeveFill(0, true)}
-      {hand(0, true)}
+      {arm(0, true)}
+    </g>
+  );
+
+  function hmFlat(h: number) {
+    return h - 6;
+  }
+};
+
+/** Lines of the plaid shirt pattern. */
+const PlaidParts = ({ c, s, big }: { c: string; s: string; big?: boolean }) => {
+  const w = big ? 64 : 120;
+  const h = big ? 64 : 48;
+  return (
+    <>
+      <rect x="0" y="0" width={w} height={h} fill={c} />
+      <rect x="0" y="0" width={w} height={big ? 14 : 10} fill={s} opacity="0.7" />
+      <rect x="0" y={big ? 32 : 24} width={w} height="4" fill={s} opacity="0.4" />
+      <rect x="0" y="0" width={big ? 14 : 18} height={h} fill={s} opacity="0.55" />
+      <rect x={big ? 36 : 60} y="0" width="4" height={h} fill={mix(c, "#ffffff", 0.25)} opacity="0.35" />
+    </>
+  );
+};
+
+/** Hood of a hoodie, lying behind the neck. */
+const HoodBack = ({ S, T, color, lc, shade, ow }: { S: Solved; T: number; color: string; lc: string; shade: string; ow: number }) => {
+  const sn = Math.sin((S.yawChest * Math.PI) / 180);
+  const cs = Math.cos((S.yawChest * Math.PI) / 180);
+  const rx = Math.sqrt((58 * cs) ** 2 + (60 * sn) ** 2);
+  const cx = -16 * sn;
+  const back = S.yawChest > 100;
+  return (
+    <g>
+      <ellipse cx={cx} cy={-T + 4} rx={rx + 6} ry={back ? 34 : 24} fill={color} stroke={lc} strokeWidth={ow * 2} paintOrder="stroke" />
+      <ellipse cx={cx} cy={-T + 8} rx={Math.max(8, rx - 20)} ry={back ? 22 : 12} fill={shade} opacity={0.45} />
     </g>
   );
 };
 
+/** Wrinkles at the knee and the shin, and creases at the thigh: more where the leg bends. */
+const LegFolds = ({ l, hips, knee, ankle, color }: { l: ReturnType<typeof limb>; hips: V; knee: V; ankle: V; color: string }) => {
+  const bs = bendSide(hips, knee, ankle);
+  const n = l.normalAt(1);
+  const k = l.at(1);
+  const bend = Math.abs((knee.x - hips.x) * (ankle.y - knee.y) - (knee.y - hips.y) * (ankle.x - knee.x)) / (Math.hypot(knee.x - hips.x, knee.y - hips.y) * Math.hypot(ankle.x - knee.x, ankle.y - knee.y));
+  const op = clamp(0.25 + bend * 2.2, 0.25, 0.8);
+  const lines = [-14, -3, 8].map((o) => {
+    const a = v(k.x + n.x * bs * 22, k.y + n.y * bs * 22 + o);
+    const b = v(a.x - n.x * bs * 24, a.y - n.y * bs * 24 + 4);
+    return `M ${pt(a)} L ${pt(b)}`;
+  });
+  const front = [-8, 8].map((o) => {
+    const a = v(k.x - n.x * bs * 26, k.y - n.y * bs * 26 + o);
+    const b = v(a.x + n.x * bs * 14, a.y + n.y * bs * 14 + 3);
+    return `M ${pt(a)} L ${pt(b)}`;
+  });
+  return <path d={[...lines, ...front].join(" ")} fill="none" stroke={color} strokeWidth={3.5} strokeLinecap="round" opacity={op} />;
+};
