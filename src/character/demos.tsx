@@ -1,7 +1,7 @@
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Head } from "../face";
-import { GROUND_Y, HEIGHT, LEO, NORA, ROSA, WIDTH, tween } from "../shared";
-import type { Action, ActionKey, Demo, HeadSlot } from "../shared";
+import { GROUND_Y, HEIGHT, LEO, NORA, PEOPLE, ROSA, WIDTH, tween } from "../shared";
+import type { Action, ActionKey, BodyView, CharacterDesign, Demo, HeadSlot, Outfit } from "../shared";
 import { Character } from "./Character";
 import { actionsX } from "./actions";
 
@@ -151,6 +151,78 @@ const Zoom = () => {
   );
 };
 
+
+// ---------- 7. views: every person from the front, in quarter, side and back view ----------
+const VIEWS: BodyView[] = ["front", "quarter", "side", "back"];
+const Views = () => {
+  const frame = useCurrentFrame();
+  const page = Math.min(2, Math.floor(frame / 60));
+  const people = PEOPLE.slice(page * 2, page * 2 + 2);
+  return (
+    <Room>
+      {people.flatMap((design, r) =>
+        VIEWS.map((view, c) => (
+          <Character
+            key={`${design.id}-${view}`} design={design} frame={frame} x={170 + c * 215 + r * 930} y={GROUND_Y} scale={0.86}
+            view={view} head={head}
+          />
+        )),
+      )}
+    </Room>
+  );
+};
+
+// ---------- 8. outfits: the clothes of the Outfit type, on one body ----------
+type Mix = { label: string; outfit: Outfit };
+const J = { kind: "jeans", color: "#35516e", shade: "#26394f" } as const;
+const SNK = { kind: "sneakers", color: "#e9e2d2", shade: "#b9b09b" } as const;
+const OUTFITS: Mix[][] = [
+  [
+    { label: "tee", outfit: { top: { kind: "tee", color: "#c8553d", shade: "#9b3e2b" }, bottom: J, shoes: SNK } },
+    { label: "long sleeve", outfit: { top: { kind: "longSleeve", color: "#e0a526", shade: "#b97f14", pattern: "stripes" }, bottom: J, shoes: SNK } },
+    { label: "hoodie", outfit: { top: { kind: "hoodie", color: "#5a6f8f", shade: "#41526c" }, bottom: J, shoes: SNK } },
+    { label: "sweater", outfit: { top: { kind: "sweater", color: "#8a5a44", shade: "#69402f" }, bottom: J, shoes: SNK } },
+    { label: "blouse", outfit: { top: { kind: "blouse", color: "#e8dfd0", shade: "#c4b8a3", pattern: "dots" }, bottom: J, shoes: SNK } },
+  ],
+  [
+    { label: "flannel", outfit: { top: { kind: "tee", color: "#e8e4da", shade: "#c5bfb0" }, layer: { kind: "flannel", color: "#8f3b35", shade: "#5f2624", pattern: "plaid" }, bottom: J, shoes: SNK } },
+    { label: "denim jacket", outfit: { top: { kind: "longSleeve", color: "#e0a526", shade: "#b97f14", pattern: "stripes" }, layer: { kind: "denimJacket", color: "#6d8fb0", shade: "#4d6c8c" }, bottom: J, shoes: SNK } },
+    { label: "cardigan", outfit: { top: { kind: "tee", color: "#f3efe6", shade: "#cfc8b9" }, layer: { kind: "cardigan", color: "#6f8a7a", shade: "#54695d" }, bottom: J, shoes: SNK } },
+    { label: "hoodie + denim", outfit: { top: { kind: "hoodie", color: "#4b5563", shade: "#353d49" }, layer: { kind: "denimJacket", color: "#6d8fb0", shade: "#4d6c8c" }, bottom: J, shoes: SNK } },
+    { label: "sweater + flannel", outfit: { top: { kind: "sweater", color: "#d9d0bd", shade: "#b3a88f" }, layer: { kind: "flannel", color: "#3f6a55", shade: "#2b4a3b", pattern: "plaid" }, bottom: J, shoes: SNK } },
+  ],
+  [
+    { label: "jeans", outfit: { top: { kind: "tee", color: "#e8e4da", shade: "#c5bfb0" }, bottom: J, shoes: SNK } },
+    { label: "chinos", outfit: { top: { kind: "tee", color: "#e8e4da", shade: "#c5bfb0" }, bottom: { kind: "chinos", color: "#b79f7a", shade: "#8d7a5a" }, shoes: SNK } },
+    { label: "leggings", outfit: { top: { kind: "tee", color: "#e8e4da", shade: "#c5bfb0" }, bottom: { kind: "leggings", color: "#2f3540", shade: "#1f242d" }, shoes: { kind: "flats", color: "#c9a27e", shade: "#9b7857" } } },
+    { label: "joggers", outfit: { top: { kind: "hoodie", color: "#4b5563", shade: "#353d49" }, bottom: { kind: "joggers", color: "#6d6a60", shade: "#504d45" }, shoes: SNK } },
+    { label: "shorts", outfit: { top: { kind: "tee", color: "#c8553d", shade: "#9b3e2b" }, bottom: { kind: "shorts", color: "#7a8a5a", shade: "#5a683f" }, shoes: SNK } },
+  ],
+  [
+    { label: "sneakers", outfit: { top: { kind: "tee", color: "#e8e4da", shade: "#c5bfb0" }, bottom: { kind: "chinos", color: "#b79f7a", shade: "#8d7a5a" }, shoes: SNK } },
+    { label: "boots", outfit: { top: { kind: "tee", color: "#e8e4da", shade: "#c5bfb0" }, bottom: J, shoes: { kind: "boots", color: "#7a3b2e", shade: "#592a20" } } },
+    { label: "flats", outfit: { top: { kind: "tee", color: "#e8e4da", shade: "#c5bfb0" }, bottom: { kind: "shorts", color: "#35516e", shade: "#26394f" }, shoes: { kind: "flats", color: "#c9a27e", shade: "#9b7857" } } },
+  ],
+];
+const Outfits = () => {
+  const frame = useCurrentFrame();
+  const page = Math.min(OUTFITS.length - 1, Math.floor(frame / 60));
+  const list = OUTFITS[page];
+  return (
+    <Room>
+      {list.map((m, n) => {
+        const design: CharacterDesign = { ...(n % 2 ? NORA : { ...NORA, figure: "masculine" as const }), outfit: m.outfit };
+        return (
+          <Character
+            key={m.label} design={design} frame={frame} x={250 + n * 355} y={GROUND_Y} scale={0.92}
+            view={n % 2 ? "quarter" : "side"} head={head}
+          />
+        );
+      })}
+    </Room>
+  );
+};
+
 export const demos: Demo[] = [
   { id: "character-cast", component: Cast, durationInFrames: 120 },
   { id: "character-idle", component: Idle, durationInFrames: 360 },
@@ -158,4 +230,6 @@ export const demos: Demo[] = [
   { id: "character-walk", component: Walk, durationInFrames: 300 },
   { id: "character-actions", component: Actions, durationInFrames: 900 },
   { id: "character-zoom", component: Zoom, durationInFrames: 180 },
+  { id: "character-views", component: Views, durationInFrames: 180 },
+  { id: "character-outfits", component: Outfits, durationInFrames: 240 },
 ];

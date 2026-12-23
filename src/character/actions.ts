@@ -10,17 +10,19 @@
 // A walk that ends slows down to the next moment when the standing foot is under the hip and the
 // other foot is passing; then the character settles into a standing pose with both feet planted.
 import { BODY_HEIGHT } from "../shared";
-import type { Action, ActionKey, CharacterDesign } from "../shared";
+import type { Action, ActionKey, BodyView, CharacterDesign } from "../shared";
 import { BLEND_FRAMES, MID_STANCE, START_PHASE, footState, gaitFor, walkUnits } from "./gait";
 import type { Gait } from "./gait";
 import { blend, clamp, lerp, smooth } from "./math";
-import { makeCtx, paramsFor, standParams, walkParams } from "./pose";
+import { MOODS } from "./moods";
+import type { WalkMood } from "./moods";
+import { VIEW_PARAMS, makeCtx, paramsFor, standAt, walkParams } from "./pose";
 import type { Ctx, Params } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
 
 /** Frames of a turn round, and the frame in it where the character is mirrored. */
-export const TURN_FRAMES = 36;
-const TURN_FLIP = 26;
+export const TURN_FRAMES = 52;
+const TURN_FLIP = 28;
 /** Cross-fade lengths in frames. */
 const BLEND_IDLE = 16;
 const BLEND_AFTER_WALK = 24;
@@ -32,8 +34,8 @@ type Anchor = { foot: 0 | 1; ref: number };
 
 type Stop = { t: number; phiE: number; phiC: number; delta: number; N: number };
 type Common = { t0: number; blendIn: number; ctx: Ctx; xBase: number; anchor?: Anchor };
-type IdleSeg = Common & { kind: "idle"; action: Exclude<Action, "walk">; dir: Dir };
-type TurnSeg = Common & { kind: "turn"; dirFrom: Dir; dirTo: Dir };
+type IdleSeg = Common & { kind: "idle"; action: Exclude<Action, "walk">; dir: Dir; view: BodyView };
+type TurnSeg = Common & { kind: "turn"; dirFrom: Dir; dirTo: Dir; viewFrom: BodyView; viewTo: BodyView };
 type WalkSeg = Common & {
   kind: "walk"; dir: Dir; gait: Gait; stop?: Stop;
   /** Set when the walk has ended: where it stopped and which foot stands. */
@@ -41,7 +43,16 @@ type WalkSeg = Common & {
 };
 type Seg = IdleSeg | TurnSeg | WalkSeg;
 
+/** An action key with a mood for walking (the manager may move `mood` to the shared type). */
+export type ActionKeyX = ActionKey & { mood?: WalkMood };
+
 export type PerformanceOptions = {
+  /** View of the body while standing when a key has none. Default "quarter". */
+  view?: BodyView;
+  /** Mood of walks when a key has none. */
+  mood?: WalkMood;
+  /** Voice strength 0..1 per frame: talk follows it. */
+  stress?: (frame: number) => number;
   /** Stage x of the point between the feet at the start. */
   x: number;
   facing: "left" | "right";
@@ -67,23 +78,34 @@ export type PerformanceFrame = {
 
 const dirOf = (f: "left" | "right") => (f === "left" ? -1 : 1) as Dir;
 
-function turnParams(f: number, t: number, ctx: Ctx): Params {
-  // A calm, symmetric pose, so mirroring the character in the middle of the turn does not show.
-  const base = standParams(f, ctx);
+function turnParams(f: number, t: number, ctx: Ctx, from: BodyView, to: BodyView): Params {
+  // Through the front: the body goes from its first view to the front view (the flip happens there, where
+  // both halves are the same), then on to the new view. Feet shuffle and the weight shifts on the way.
+  const A = VIEW_PARAMS[from];
+  const B = VIEW_PARAMS[to];
+  const e1 = smooth(t / TURN_FLIP);
+  const e2 = smooth((t - TURN_FLIP) / (TURN_FRAMES - TURN_FLIP));
+  const side = t < TURN_FLIP ? lerp(A.side, 0, e1) : lerp(0, B.side, e2);
+  const back = t < TURN_FLIP ? lerp(A.back, 0, e1) : lerp(0, B.back, e2);
+  const base = standAt(f, ctx, { side, back });
   const rest = { ...base.arm[0], tx: 0.1, ty: 0.965, wrist: 0 };
-  const lobe = t < TURN_FLIP
-    ? Math.sin(Math.PI * clamp(t / TURN_FLIP, 0, 1))
-    : Math.sin(Math.PI * clamp((t - TURN_FLIP) / (TURN_FRAMES - TURN_FLIP), 0, 1));
+  const lobe = Math.sin(Math.PI * clamp(t / TURN_FRAMES, 0, 1));
+  const step = (at: number) => Math.exp(-(((t - at) / 5.5) ** 2));
+  const flipArms = smooth((t - 4) / 10) * (1 - smooth((t - (TURN_FRAMES - 10)) / 10));
   return {
     ...base,
-    side: 0.3 * lobe,
-    px: 0,
-    hipH: ctx.d.hipStand,
+    px: 6 * lobe * (t < TURN_FLIP ? 1 : -1),
+    hipH: ctx.d.hipStand - 4 * lobe,
     // An elder's stoop would point the other way after the mirror: stand straight at that moment.
-    lean: ctx.d.p.lean0 * (1 - Math.exp(-(((t - TURN_FLIP) / 9) ** 2))),
+    lean: ctx.d.p.lean0 * (1 - Math.exp(-(((t - TURN_FLIP) / 9) ** 2))) + 1.2 * Math.sin(Math.PI * smooth(t / 12)) * (1 - e1),
     roll: 0,
     hx: 0,
-    arm: [rest, { ...rest }],
+    hy: base.hy + 6 * lobe,
+    arm: [blend(base.arm[0], rest, flipArms), blend(base.arm[1], { ...rest }, flipArms)],
+    foot: [
+      { x: base.foot[0].x, lift: 15 * step(14), angle: 0 },
+      { x: base.foot[1].x, lift: 15 * step(40), angle: 0 },
+    ],
   };
 }
 
@@ -92,7 +114,7 @@ export type Timeline = {
   segments: readonly Seg[];
 };
 
-export function buildTimeline(design: CharacterDesign, keys: ActionKey[], o: PerformanceOptions): Timeline {
+export function buildTimeline(design: CharacterDesign, keys: ActionKeyX[], o: PerformanceOptions): Timeline {
   const d = derive(design.age);
   const ssc = (BODY_HEIGHT[design.age] / RIG_HEIGHT) * o.scale;
   const segs: Seg[] = [];
@@ -131,7 +153,7 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKey[], o: Per
   const ownPose = (s: Seg, f: number): Params => {
     switch (s.kind) {
       case "walk": return walkParams(f, phiOf(s, f), s.ctx);
-      case "turn": return turnParams(f, f - s.t0, s.ctx);
+      case "turn": return turnParams(f, f - s.t0, s.ctx, s.viewFrom, s.viewTo);
       default: return paramsFor(s.action, f, f - s.t0, s.ctx);
     }
   };
@@ -142,6 +164,7 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKey[], o: Per
     const before = poseOf(i - 1, f);
     return t <= 0 ? before : blend(before, ownPose(s, f), smooth(t / s.blendIn));
   };
+  const endView = (sg: Seg): BodyView => (sg.kind === "idle" ? sg.view : sg.kind === "turn" ? sg.viewTo : "side");
   const dirAt = (s: Seg, f: number): Dir =>
     s.kind === "turn" ? (f < s.t0 + TURN_FLIP ? s.dirFrom : s.dirTo) : s.dir;
   const xOf = (i: number, f: number): number => {
@@ -158,7 +181,8 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKey[], o: Per
   let dir = dirOf(o.facing);
   const first: IdleSeg = {
     kind: "idle", action: o.before && o.before.action !== "walk" ? o.before.action : "stand",
-    t0: o.before ? o.before.start : -100000, blendIn: 0, ctx: makeCtx(design, 0), xBase: o.x, dir,
+    t0: o.before ? o.before.start : -100000, blendIn: 0, xBase: o.x, dir,
+    view: o.view ?? "quarter", ctx: makeCtx(design, 0, false, o.view ?? "quarter", o.mood, o.stress),
   };
   segs.push(first);
 
@@ -186,8 +210,9 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKey[], o: Per
     const want = key.facing ? dirOf(key.facing) : dir;
     if (want !== dir) {
       segs.push({
-        kind: "turn", t0: t, blendIn: afterWalk ? BLEND_AFTER_WALK : BLEND_TURN, ctx: makeCtx(design, 0, swap),
-        xBase, anchor, dirFrom: dir, dirTo: want,
+        kind: "turn", t0: t, blendIn: afterWalk ? BLEND_AFTER_WALK : BLEND_TURN,
+        ctx: makeCtx(design, 0, swap, "front", "normal", o.stress),
+        xBase, anchor, dirFrom: dir, dirTo: want, viewFrom: endView(last), viewTo: key.action === "walk" ? "side" : key.view ?? o.view ?? "quarter",
       });
       t += TURN_FRAMES;
       // After the turn the shift of the standing foot is complete; it becomes the new base.
@@ -199,14 +224,15 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKey[], o: Per
     }
     if (key.action === "walk") {
       const speed = key.speed ?? o.speed;
+      const mood = key.mood ?? o.mood ?? "normal";
       segs.push({
-        kind: "walk", t0: t, blendIn: BLEND_INTO_WALK, ctx: makeCtx(design, speed / ssc), xBase: curX, dir,
-        gait: gaitFor(speed / ssc, d),
+        kind: "walk", t0: t, blendIn: BLEND_INTO_WALK, ctx: makeCtx(design, speed / ssc, false, "side", mood, o.stress), xBase: curX, dir,
+        gait: gaitFor(speed / ssc, d, MOODS[mood]),
       });
     } else {
       segs.push({
         kind: "idle", action: key.action, t0: t, blendIn: afterWalk ? BLEND_AFTER_WALK : BLEND_IDLE,
-        ctx: makeCtx(design, 0, swap), xBase, anchor, dir,
+        view: key.view ?? o.view ?? "quarter", ctx: makeCtx(design, 0, swap, key.view ?? o.view ?? "quarter", "normal", o.stress), xBase, anchor, dir,
       });
     }
   }
@@ -221,10 +247,12 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKey[], o: Per
       out.walking = frame < walkEndFrame(s);
     }
     if (s.kind === "turn") {
+      // The head leads: it is ahead of the body by about 6 frames, and it is the first to come back.
       const t = frame - s.t0;
-      const e = smooth((t - 4) / (TURN_FRAMES - 8));
-      const weight = smooth(t / 10) * (1 - smooth((t - (TURN_FRAMES - 10)) / 10));
-      out.headTurn = { value: lerp(s.dirFrom, s.dirTo, e) * 0.6, weight };
+      const tv = (v: BodyView, d: Dir) => d * (VIEW_PARAMS[v].back ? 4 : 2 * VIEW_PARAMS[v].side);
+      const e = smooth((t - 1) / (TURN_FRAMES - 14));
+      const weight = smooth(t / 6) * (1 - smooth((t - (TURN_FRAMES - 4)) / 6));
+      out.headTurn = { value: lerp(tv(s.viewFrom, s.dirFrom), tv(s.viewTo, s.dirTo), e), weight };
     }
     return out;
   };

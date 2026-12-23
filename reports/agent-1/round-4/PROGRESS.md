@@ -5,12 +5,12 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 1: new body drawing `src/character/body.tsx` (real silhouettes from cross-sections, yaw 0..180), then wire it into `Character.tsx`.
+Steps 1-3 saved (see below). Next: demo `character-acting` + tests for stops/turns/knock/reach (new file `src/character/stop.test.ts`), then path drawings, REPORT.md, clips, showreel.
 
 ## Steps
-- [ ] 1. Four real views (front, quarter, side, back): torso, neck, hips, arms, legs, shoes
-- [ ] 2. Clothes from `Outfit` (tee, long sleeve, hoodie, sweater, blouse; flannel, denim, cardigan; jeans, chinos, leggings, joggers, shorts; sneakers, boots, flats)
-- [ ] 3. Walk: step ~0.38 of height, 1.7-2.1 steps/s, counter-rotation, moods (normal, tired, angry, careful)
+- [x] 1. Four real views (front, quarter, side, back): torso, neck, hips, arms, legs, shoes
+- [x] 2. Clothes from `Outfit` (tee, long sleeve, hoodie, sweater, blouse; flannel, denim, cardigan; jeans, chinos, leggings, joggers, shorts; sneakers, boots, flats)
+- [x] 3. Walk: step ~0.38 of height, 1.7-2.1 steps/s, counter-rotation, moods (normal, tired, angry, careful)
 - [ ] 4. Start, stop, turn through quarter/front, feet apart after a stop
 - [ ] 5. ANIMATION.md rules in actions; talk with stress, 6+ gestures, weight shift
 - [ ] 6. New actions: knock, reach
@@ -19,7 +19,12 @@ Step 1: new body drawing `src/character/body.tsx` (real silhouettes from cross-s
 - [ ] 9. Sheets, REPORT.md, clips, showreel.json, showreel.mp4, submit
 
 ## Where things are
-(file or folder: what it holds, and whether it is finished or half done)
+- `src/character/geometry.ts`: cross-section silhouettes, limbs with form (done)
+- `src/character/Character.tsx`: whole new body + all outfits (done, first version; weak spots in REPORT)
+- `src/character/pose.ts`: yaw/views, talk with stress (9 gestures), knock, reach, moods in walk (done)
+- `src/character/actions.ts`: views per segment, turns through front, mood (done; tests not yet written for turns)
+- `src/character/moods.ts`, `gait.ts`: step ~0.38 of height (done)
+- `src/character/demos.tsx`: character-views, character-outfits added; character-acting TODO
 
 ## Problems and errors
 - Tools: file tools see only /home/user/sandbox; repo is in /tmp/onukoron (symlinked as `onukoron/` in the sandbox). Machine has 2 CPUs, 2 GB RAM: renders are slow.

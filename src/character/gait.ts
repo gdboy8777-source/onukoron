@@ -4,6 +4,8 @@
 // exactly the speed of the body, so on the stage it stands still. Heel strike rolls about the heel,
 // toe-off rolls about the ball of the foot, and in between the whole foot is flat.
 import { clamp, lerp, rot, sineInOut, smooth, v } from "./math";
+import type { MoodSet } from "./moods";
+import { MOODS } from "./moods";
 import type { Derived } from "./proportions";
 
 export const STRIDE_FRAMES = 22.5; // fastest cadence, measured in the reference (two steps)
@@ -28,15 +30,23 @@ export type Gait = {
   ankle: number;
 };
 
-/** Gait for a body speed in rig units per second. */
-export function gaitFor(speedRig: number, d: Derived): Gait {
+/**
+ * Gait for a body speed in rig units per second. A person of normal build takes steps of about 0.38 of
+ * the body height at about 1.9 steps a second (children: shorter and quicker). Slower walking has
+ * both shorter steps and a lower cadence: cadence follows speed to the power 0.55, as in people.
+ */
+export function gaitFor(speedRig: number, d: Derived, mood: MoodSet = MOODS.normal): Gait {
   const speed = Math.max(1, speedRig);
-  const preferred = 0.7 * d.legReach;
+  const child = d.p.hs > 0.5;
+  const stepN = 0.8 * d.legReach * mood.step; // normal step, rig units
+  const c0 = (child ? 2.3 : 1.9) * mood.cadence; // steps a second at normal speed
+  const s0 = stepN * c0;
+  const cadence = clamp(c0 * Math.pow(speed / s0, 0.55), 0.9, 3.6); // steps a second
   const longest = d.p.strideLimit * d.legReach;
-  let T = clamp((preferred / speed) * 60, STRIDE_FRAMES, 70);
+  let T = clamp((2 * 60) / cadence, STRIDE_FRAMES, 90);
   T = Math.max(12, Math.min(T, (longest / speed) * 60));
   const fs = d.p.footScale;
-  return { T, L: (speed * T) / 60, lift: 42 * fs, dip: 0.04 * d.legReach, heel: 22 * fs, ball: 58 * fs, ankle: d.p.ankle };
+  return { T, L: (speed * T) / 60, lift: 42 * fs * mood.lift, dip: 0.04 * d.legReach, heel: 22 * fs, ball: 58 * fs, ankle: d.p.ankle };
 }
 
 export type FootState = {
