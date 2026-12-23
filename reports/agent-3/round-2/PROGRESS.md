@@ -5,22 +5,22 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 3-5: moods are coded in Stage/moods.tsx (needs tuning by measurement); write Caption, Transition, kitchen, street, demos.
+Step 7: make contact sheets for each demo (npm run sheet), look at them, fix empty edges / tune moods; then step 8 measurements (night luma, memory saturation, feet cross in scene-feet), then clips + showreel + REPORT.
 
 ## Steps
 - [x] 1. Core: `geometry.ts` (world bounds, camera maths, shot validation), `draw.tsx` helpers, one set (`livingRoom`), `Stage.tsx`, `index.ts`
 - [x] 2. Camera: shots, eased moves, clamping, `shots.test.ts` (5-frame shot must throw)
-- [ ] 3. Moods: day / dusk / night / memory, lamp + window light
-- [ ] 4. `Caption.tsx` and `Transition.tsx` (dissolve, slanted wipe)
-- [ ] 5. Sets `kitchen` and `street`
-- [ ] 6. Demos: scene-sets, scene-camera, scene-moods, scene-transitions; `npm run check`
+- [x] 3. Moods: day / dusk / night / memory, lamp + window light
+- [x] 4. `Caption.tsx` and `Transition.tsx` (dissolve, slanted wipe)
+- [x] 5. Sets `kitchen` and `street`
+- [x] 6. Demos: scene-sets, scene-camera, scene-moods, scene-transitions; `npm run check`
 - [ ] 7. Contact sheets (one per demo) saved to the round folder and looked at; fix empty edges
 - [ ] 8. Measurements: night brightness, memory saturation, feet on the same floor point
 - [ ] 9. Clips, `showreel.json`, `showreel.mp4` (Bengali text)
 - [ ] 10. `REPORT.md`, final save, `scripts/submit.sh`
 
 ## Where things are
-src/scene/: geometry.ts (camera, done, tested), draw.tsx, light.tsx, sky.tsx, moods.tsx, Stage.tsx, sets/livingRoom.tsx (done, looks good), shots.test.ts (passes). Caption.tsx and Transition.tsx are EMPTY STUBS. Stage maps kitchen and street to livingRoom for now. demos.tsx is a temporary single demo.
+src/scene/: geometry.ts (camera, done, tested), draw.tsx, light.tsx, sky.tsx, moods.tsx, Stage.tsx, sets/livingRoom.tsx (done, looks good), shots.test.ts (passes). Caption.tsx, Transition.tsx, sets/kitchen.tsx, sets/street.tsx done. demos.tsx has 5 demos (4 required + scene-feet used for the floor-point measurement). npm run check passes.
 Tip: image viewer can only read inside the sandbox root; copy renders to /home/user/sandbox/view/.
 
 ## Problems and errors

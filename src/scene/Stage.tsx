@@ -4,9 +4,11 @@ import { PARALLAX, SCREEN, layerTransform, resolveCamera } from "./geometry";
 import { GRADE, MemoryDefs, Vignette } from "./moods";
 import { sanitize } from "./draw";
 import { livingRoom } from "./sets/livingRoom";
+import { kitchen } from "./sets/kitchen";
+import { street } from "./sets/street";
 import type { SetBuilder } from "./sets/types";
 
-const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen: livingRoom, street: livingRoom };
+const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street };
 
 /**
  * A set seen through a camera. Draw order: far background, back wall, furniture, `children`,
