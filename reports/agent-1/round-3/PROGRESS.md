@@ -5,7 +5,7 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Steps 1-10 done and saved; clips/ and showreel.json written. Next: `npm run reel -- reports/agent-1/round-3` (several minutes), look at frames, write REPORT.md (copy reports/REPORT_TEMPLATE.md), save, run scripts/submit.sh 1.
+All done. Submitted with scripts/submit.sh; wait for the manager's review.
 
 ## Steps
 - [x] 1. Walk: planted-leg knee >= 165 deg at heel strike and mid-stance; swing 110-130; hips raised; tune arms and bob
@@ -18,8 +18,8 @@ Steps 1-10 done and saved; clips/ and showreel.json written. Next: `npm run reel
 - [x] 8. Tests: walk.test.ts (knee) and motion.test.ts (pairs of actions) both pass
 - [x] 9. Demo `character-actions` added; keep other 4 demos
 - [x] 10. Stills at zoom 2 (arm down/forward/raised); contact sheet per demo in round folder
-- [ ] 11. REPORT.md, clips/, showreel.json, showreel.mp4 (before from ../round-2/clips/)
-- [ ] 12. scripts/save.sh then scripts/submit.sh
+- [x] 11. REPORT.md, clips/, showreel.json, showreel.mp4 (before from ../round-2/clips/)
+- [x] 12. scripts/save.sh then scripts/submit.sh
 
 ## Where things are
 Work is in /tmp/onukoron (branch agent-1/round-3). Code: src/character/.
