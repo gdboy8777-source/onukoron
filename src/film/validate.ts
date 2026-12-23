@@ -1,4 +1,5 @@
-import { CAST, FPS } from "../shared";
+import { FPS } from "../shared";
+import { knownNames, useDesigns } from "./cast";
 import { MIN_SHOT_FRAMES, validateShots } from "../scene";
 import type { FilmCharacter, FilmLine, FilmScene, FilmScript } from "./types";
 
@@ -10,9 +11,11 @@ export class FilmError extends Error {
   }
 }
 
-export const KNOWN_SETS = ["livingRoom", "kitchen", "street"] as const;
-export const KNOWN_PROPS = ["cake", "plate"] as const;
-export const KNOWN_NAMES = CAST.map((c) => c.id);
+export const KNOWN_SETS = ["livingRoom", "kitchen", "street", "diningRoom", "houseNight"] as const;
+export const KNOWN_PROPS = ["cake", "plate", "key"] as const;
+export const KNOWN_ACTIONS = ["stand", "talk", "point", "hold", "walk", "sit", "knock", "reach"] as const;
+export const KNOWN_VIEWS = ["front", "quarter", "side", "back"] as const;
+export const KNOWN_STATE = ["doorOpen", "window"] as const;
 
 /** Length of a line in frames: from `audioFrom` to `audioTo`, or to the end of the last cue. */
 export const lineFrames = (line: FilmLine) => {
@@ -27,8 +30,8 @@ const where = (scene: FilmScene, s: number) => `Scene ${s}${scene.id ? ` ("${sce
 
 const checkName = (who: string, scene: FilmScene, s: number, what: string) => {
   const here = scene.characters.map((c) => c.who);
-  if (!KNOWN_NAMES.includes(who)) {
-    throw new FilmError(`${where(scene, s)}: ${what} names "${who}", but there is no such character. Known names: ${KNOWN_NAMES.join(", ")}.`);
+  if (!knownNames().includes(who)) {
+    throw new FilmError(`${where(scene, s)}: ${what} names "${who}", but there is no such character. Known names: ${knownNames().join(", ")}.`);
   }
   if (!here.includes(who)) {
     throw new FilmError(`${where(scene, s)}: ${what} names "${who}", who is not in this scene. Add "${who}" to the scene's characters (now: ${here.join(", ") || "nobody"}).`);
@@ -36,8 +39,8 @@ const checkName = (who: string, scene: FilmScene, s: number, what: string) => {
 };
 
 const checkCharacter = (c: FilmCharacter, scene: FilmScene, s: number) => {
-  if (!KNOWN_NAMES.includes(c.who)) {
-    throw new FilmError(`${where(scene, s)}: character "${c.who}" is unknown. Known names: ${KNOWN_NAMES.join(", ")}.`);
+  if (!knownNames().includes(c.who)) {
+    throw new FilmError(`${where(scene, s)}: character "${c.who}" is unknown. Known names: ${knownNames().join(", ")}.`);
   }
   if (!Number.isFinite(c.x)) throw new FilmError(`${where(scene, s)}: character "${c.who}" has no start position x.`);
   for (const p of c.held ?? []) {
@@ -51,6 +54,7 @@ const checkCharacter = (c: FilmCharacter, scene: FilmScene, s: number) => {
  */
 export const validateFilm = (script: FilmScript) => {
   if (!script.scenes?.length) throw new FilmError("The film has no scenes.");
+  useDesigns(script.designs);
   script.scenes.forEach((scene, s) => {
     if (!(KNOWN_SETS as readonly string[]).includes(scene.set)) {
       throw new FilmError(`${where(scene, s)}: unknown set "${scene.set}". Sets: ${KNOWN_SETS.join(", ")}.`);
@@ -61,8 +65,11 @@ export const validateFilm = (script: FilmScript) => {
     scene.characters.forEach((c) => checkCharacter(c, scene, s));
     scene.characters.forEach((c) => {
       for (const a of c.actions ?? []) {
-        if (!["stand", "talk", "point", "hold", "walk"].includes(a.action)) throw new FilmError(`${where(scene, s)}: "${c.who}" has an unknown action "${a.action}".`);
+        if (!(KNOWN_ACTIONS as readonly string[]).includes(a.action)) throw new FilmError(`${where(scene, s)}: "${c.who}" has an unknown action "${a.action}". Actions: ${KNOWN_ACTIONS.join(", ")}.`);
+        if (a.view && !(KNOWN_VIEWS as readonly string[]).includes(a.view)) throw new FilmError(`${where(scene, s)}: "${c.who}" has an unknown view "${a.view}". Views: ${KNOWN_VIEWS.join(", ")}.`);
       }
+      const turns = typeof c.turn === "number" ? [c.turn] : (c.turn ?? []).map((k) => k.value);
+      for (const t of turns) if (!(t >= -4 && t <= 4)) throw new FilmError(`${where(scene, s)}: "${c.who}" has a turn of ${t}. A turn goes from -4 to 4 (0 = front, 2 = profile, 4 = from behind).`);
     });
 
     // Shots: each at least 12 frames. Say which scene it is in.
@@ -92,6 +99,9 @@ export const validateFilm = (script: FilmScript) => {
       }
     });
 
+    for (const name of Object.keys(scene.state ?? {})) {
+      if (!(KNOWN_STATE as readonly string[]).includes(name)) throw new FilmError(`${where(scene, s)}: the set state "${name}" does not exist. State: ${KNOWN_STATE.join(", ")}.`);
+    }
     for (const p of scene.props ?? []) {
       if (!(KNOWN_PROPS as readonly string[]).includes(p.prop)) throw new FilmError(`${where(scene, s)}: prop "${p.prop}" does not exist. Props: ${KNOWN_PROPS.join(", ")}.`);
     }

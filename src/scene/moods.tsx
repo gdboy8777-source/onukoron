@@ -6,7 +6,7 @@ export type Grade = { color: string; opacity: number } | null;
 export const GRADE: Record<Mood, Grade> = {
   day: null,
   dusk: { color: "#f2a07a", opacity: 0.3 },
-  night: { color: "#1c3a9c", opacity: 0.52 },
+  night: { color: "#6a6fa6", opacity: 0.46 },
   memory: null,
 };
 
@@ -15,7 +15,7 @@ export const GRADE: Record<Mood, Grade> = {
  * and dark of the walls but turns their hue to deep blue, so night walls are not grey-lilac.
  */
 export const SET_HUE: Record<Mood, { color: string; opacity: number; shade?: { color: string; opacity: number } } | null> = {
-  day: null, dusk: null, night: { color: "#1b3aa6", opacity: 0.72, shade: { color: "#1b2c7a", opacity: 0.5 } }, memory: null,
+  day: null, dusk: null, night: { color: "#3b4f9c", opacity: 0.14, shade: { color: "#2e3566", opacity: 0.2 } }, memory: null,
 };
 
 /** Soft darker or lavender frame edge. */

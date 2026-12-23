@@ -1,34 +1,75 @@
+import { useId } from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Character } from "../character";
 import type { RigProps } from "../character";
-import { Head } from "../face";
-import { Caption, Stage, Transition } from "../scene";
-import { GROUND_Y } from "../shared";
+import { Head, speechStress } from "../face";
+import { Caption, Stage, Transition, lightOf } from "../scene";
+import { BODY_HEIGHT, GROUND_Y } from "../shared";
+import sfxManifest from "../../public/sfx/manifest.json";
 import { PROPS } from "./props";
-import { bodyAt, cuesOf, designOf, expressionsOf, gazeAt, heldAt, listeningAt, resolveShots, sceneStarts, filmLength, transitionFrames, turnAt } from "./plan";
-import type { FilmCharacter, FilmScene, FilmScript } from "./types";
+import { allSounds, bodyAt, cuesOf, designOf, expressionsOf, gazeAt, heldAt, listeningAt, placeAt, propAt, resolveShots, sceneStarts, filmLength as lengthOf, stateAt, transitionFrames, turnAt, useDesigns } from "./plan";
+import { plainScript } from "./narration";
+import type { FilmCharacter, FilmScene, FilmScript, NarratedScript } from "./types";
 import { lineFrames, validateFilm } from "./validate";
 
-export { filmLength };
+/** Length of a film in frames. Accepts a plain script or one timed by a narration. */
+export const filmLength = (script: FilmScript | NarratedScript) => { const plain = plainScript(script); useDesigns(plain.designs); return lengthOf(plain); };
+
+/** Sound files made by `src/film/sounds.mjs`: their length in frames. */
+const SFX = sfxManifest as Record<string, { frames: number }>;
+
+/** A soft shadow on the floor, stretched away from the main light of the set. */
+const FloorShadow = ({ id, x, y, height, dir, night }: { id: string; x: number; y: number; height: number; dir: 1 | -1; night: boolean }) => {
+  const rx = height * 0.3;
+  return (
+    <g>
+      <defs>
+        <radialGradient id={id}>
+          <stop offset="0" stopColor="#120a1c" stopOpacity={night ? 0.5 : 0.36} />
+          <stop offset="0.6" stopColor="#120a1c" stopOpacity={night ? 0.28 : 0.18} />
+          <stop offset="1" stopColor="#120a1c" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <ellipse cx={x + dir * rx * 0.6} cy={y + 4} rx={rx} ry={height * 0.034} fill={`url(#${id})`} />
+    </g>
+  );
+};
 
 /** One scene at scene-local `frame`: the set, the props, and every person with the face they need. */
 const SceneView = ({ scene, frame }: { scene: FilmScene; frame: number }) => {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const shots = resolveShots(scene);
   const people = scene.characters.map((c, i) => ({ c, i, y: c.y ?? GROUND_Y }));
   // Further away (smaller y) is drawn first; the script order decides between equals.
   people.sort((a, b) => a.y - b.y || a.i - b.i);
+  const mood = scene.mood ?? "day";
+  const light = lightOf(scene.set, mood, scene.lightDir);
   return (
-    <Stage set={scene.set} mood={scene.mood ?? "day"} frame={frame} shots={shots}>
+    <Stage set={scene.set} mood={mood} frame={frame} shots={shots} state={stateAt(scene, frame)} lightDir={scene.lightDir}>
       {(scene.props ?? []).map((p, i) => {
         if (frame < (p.from ?? 0) || frame >= (p.to ?? Infinity)) return null;
-        return <g key={`prop${i}`} transform={`translate(${p.x} ${p.y}) scale(${p.scale ?? 1})`}>{PROPS[p.prop]()}</g>;
+        const now = propAt(p, frame);
+        return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop]()}</g>;
       })}
+      {people.filter(({ c }) => presence(c, frame) > 0).map(({ c, y }) => (
+        <FloorShadow key={`sh${c.who}`} id={`${uid}sh${c.who}`} x={placeAt(scene, c, frame).x} y={y} height={BODY_HEIGHT[designOf(c.who).age] * (c.scale ?? 1)} dir={light.dir} night={mood !== "day"} />
+      ))}
       {people.map(({ c }) => <Person key={c.who} scene={scene} c={c} frame={frame} />)}
     </Stage>
   );
 };
 
+/** 1 while the person is on screen; fades over 8 frames at both ends (`showFrom`, `hideFrom`). */
+const FADE = 8;
+export const presence = (c: FilmCharacter, frame: number) => {
+  const inK = c.showFrom === undefined ? 1 : Math.min(1, Math.max(0, (frame - c.showFrom) / FADE));
+  const outK = c.hideFrom === undefined ? 1 : Math.min(1, Math.max(0, (c.hideFrom - frame) / FADE));
+  return Math.min(inK, outK);
+};
+
 const Person = ({ scene, c, frame }: { scene: FilmScene; c: FilmCharacter; frame: number }) => {
+  const visible = presence(c, frame);
+  if (visible <= 0) return null;
   const design = designOf(c.who);
   const body = bodyAt(scene, c, frame);
   const turn = turnAt(scene, c, frame);
@@ -38,16 +79,17 @@ const Person = ({ scene, c, frame }: { scene: FilmScene; c: FilmCharacter; frame
   const expressions = expressionsOf(c);
   const listening = listeningAt(scene, c, frame);
   const props: RigProps = {
-    design, frame, x: body.x, y: c.y ?? GROUND_Y, scale: c.scale, facing: body.facing, turn,
-    // The whole performance, and also the single entry that is playing now (older characters read only these).
+    design, frame, x: body.x, y: c.y ?? GROUND_Y, scale: c.scale, facing: body.startFacing, turn,
+    // The whole performance and the START x: the character knows where each walk stops.
     actions: body.actions,
     action: body.action, actionStartFrame: body.actionStartFrame, fromAction: body.fromAction, speed: body.speed,
+    stress: cues.length ? (f: number) => speechStress(cues, f) : undefined,
     held: heldName ? PROPS[heldName]() : undefined,
     head: (slot) => (
       <Head {...slot} cues={cues.length ? cues : undefined} expressions={expressions} listening={listening} gaze={gaze} />
     ),
   };
-  return <Character {...props} />;
+  return visible < 1 ? <g opacity={visible}><Character {...props} /></g> : <Character {...props} />;
 };
 
 /**
@@ -56,8 +98,9 @@ const Person = ({ scene, c, frame }: { scene: FilmScene; c: FilmCharacter; frame
  * composition as `<Film script={script} />` with `durationInFrames = filmLength(script)`.
  * Throws a FilmError for a bad script (unknown name, a line longer than its scene, a shot under 12 frames).
  */
-export const Film = ({ script }: { script: FilmScript }) => {
+export const Film = ({ script: given }: { script: FilmScript | NarratedScript }) => {
   const frame = useCurrentFrame();
+  const script = plainScript(given);
   validateFilm(script);
   const starts = sceneStarts(script);
   const view = (i: number, f = frame) => <SceneView scene={script.scenes[i]} frame={f - starts[i]} />;
@@ -78,7 +121,15 @@ export const Film = ({ script }: { script: FilmScript }) => {
       {script.scenes.map((scene, i) => scene.caption && (
         <Caption key={`cap${i}`} text={scene.caption.text} sub={scene.caption.sub} frame={frame} start={starts[i] + scene.caption.start} durationInFrames={scene.caption.durationInFrames} />
       ))}
-      {script.scenes.flatMap((scene, i) => (scene.lines ?? []).map((line, n) => (
+      {script.narration && (
+        <Audio src={staticFile(script.narration.audio)} volume={script.narration.volume ?? 1} />
+      )}
+      {allSounds(script).map((snd, n) => (
+        <Sequence key={`sfx${n}`} from={snd.start} durationInFrames={snd.durationInFrames ?? SFX[snd.sound]?.frames ?? 120} layout="none">
+          <Audio src={staticFile(snd.sound)} volume={snd.volume ?? 0.3} loop={snd.loop} />
+        </Sequence>
+      ))}
+      {script.scenes.flatMap((scene, i) => (scene.lines ?? []).filter((line) => !line.silent).map((line, n) => (
         <Sequence key={`line${i}-${n}`} from={starts[i] + line.start} durationInFrames={lineFrames(line) ?? 1} layout="none">
           <Audio src={staticFile(line.audio)} trimBefore={line.audioFrom ?? 0} />
         </Sequence>

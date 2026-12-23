@@ -1,4 +1,4 @@
-import type { ActionKey, CameraView, ExpressionKey, Mood, RhubarbCue, StageProps } from "../shared";
+import type { ActionKey, BodyView, CameraView, CharacterDesign, ExpressionKey, Mood, RhubarbCue, StageProps } from "../shared";
 
 /**
  * A film is data. Everything here is plain JSON (numbers, strings, lists), so a script can be
@@ -7,7 +7,7 @@ import type { ActionKey, CameraView, ExpressionKey, Mood, RhubarbCue, StageProps
  */
 
 /** Things the film can draw. Held in a hand (`held`) or placed on a set (`props`). */
-export type PropName = "cake" | "plate";
+export type PropName = "cake" | "plate" | "key";
 
 /** A value that changes over time: `value` from `frame` on, eased over a few frames. */
 export type Key<T> = { frame: number } & T;
@@ -47,6 +47,11 @@ export type FilmCharacter = {
   held?: { prop: PropName; from?: number; to?: number }[];
   /** Small listening reactions while others speak. Default true. */
   listen?: boolean;
+  /** Side of the body we see, for every action that does not say its own. Default: "side" walking, else "quarter". */
+  view?: BodyView;
+  /** The person is on screen from `showFrom` and until `hideFrom` (it fades over 8 frames). Default: always. */
+  showFrom?: number;
+  hideFrom?: number;
 };
 
 /**
@@ -65,6 +70,8 @@ export type FilmLine = {
   cues?: RhubarbCue[];
   /** What is said. Not played, only for reading the script. */
   text?: string;
+  /** Only the mouth moves: the sound is already playing (the narration). */
+  silent?: boolean;
 };
 
 export type FilmTransition = { kind: "cut" | "dissolve" | "wipe"; durationInFrames?: number };
@@ -82,8 +89,93 @@ export type FilmScene = {
   caption?: { text: string; sub?: string; start: number; durationInFrames: number };
   characters: FilmCharacter[];
   /** Things standing on the set, in stage px; `(x, y)` is the base of the object. */
-  props?: { prop: PropName; x: number; y: number; scale?: number; from?: number; to?: number }[];
+  props?: { prop: PropName; x: number; y: number; scale?: number; from?: number; to?: number; rotate?: number; keys?: PropKey[] }[];
   lines?: FilmLine[];
+  /**
+   * Numbers a set understands: `doorOpen` (0 closed .. 1 wide), `window` (1 = the picture is seen
+   * through a window pane). Either a number, or keys that ease over 10 frames.
+   */
+  state?: Record<string, number | Key<{ value: number }>[]>;
+  /** Which way the main light falls: +1 shadows go to the right, -1 to the left. Default: the set's own. */
+  lightDir?: 1 | -1;
 };
 
-export type FilmScript = { title: string; scenes: FilmScene[] };
+/** A sound effect. `start` is a FILM frame. Files are in `public/`, made by `src/film/sounds.mjs`. */
+export type FilmSound = { sound: string; start: number; volume?: number; loop?: boolean; durationInFrames?: number };
+
+/** The narrator: one recording for the whole film, played from film frame 0 (or `offset`). */
+export type FilmNarration = { audio: string; volume?: number };
+
+export type FilmScript = {
+  title: string;
+  scenes: FilmScene[];
+  /** People that are not in the shared cast: only data, e.g. the boy = LEO with other hair and clothes. */
+  designs?: CharacterDesign[];
+  narration?: FilmNarration;
+  sounds?: FilmSound[];
+  /** Footsteps of every walk are added by the engine. Default true. */
+  autoSteps?: boolean;
+};
+
+// ---------- a film timed by a narration ----------
+export type WordTime = { word: string; startS: number; endS: number };
+
+/**
+ * A moment named by a spoken word: `{ word: "knocked" }` is the start of "knocked";
+ * `nth` picks the 2nd, 3rd ... time the word is spoken (default 1); `plus` moves it by frames
+ * (negative = earlier); `end` means the end of the word.
+ */
+export type WordRef = { word: string; nth?: number; plus?: number; end?: boolean };
+/** A frame, or a word. */
+export type When = number | WordRef;
+
+export type Narration = {
+  audio: string;
+  words: WordTime[];
+  cues: RhubarbCue[];
+  volume?: number;
+  /** Frame at which the recording starts. Default 0. */
+  offset?: number;
+};
+
+type Timed<T extends { frame: number }> = Omit<T, "frame"> & { frame: When };
+
+export type NarratedCharacter = Omit<FilmCharacter, "actions" | "expressions" | "turn" | "gaze" | "held" | "showFrom" | "hideFrom"> & {
+  showFrom?: When;
+  hideFrom?: When;
+  actions?: Timed<ActionKey>[];
+  expressions?: Timed<ExpressionKey>[];
+  turn?: number | Timed<Key<{ value: number }>>[];
+  gaze?: { x: number; y: number } | Timed<Key<{ x: number; y: number }>>[];
+  held?: { prop: PropName; from?: When; to?: When }[];
+};
+
+/** A shot starts at `at` (a frame of the scene, or a word) and lasts until the next one starts. */
+export type NarratedShot = Omit<FilmShot, "durationInFrames"> & { at?: When; durationInFrames?: number };
+
+/** `who` speaks the narration from the word `from` to the end of the word `to`: the lips follow the voice. */
+export type Quote = { who: string; from: WordRef; to: WordRef };
+
+export type NarratedScene = Omit<FilmScene, "durationInFrames" | "shots" | "characters" | "props" | "caption" | "lines" | "state"> & {
+  /** FILM time: a frame, or the word at which the scene starts. Default for the first scene: 0. The scene lasts until the next one starts. */
+  start?: When;
+  shots: NarratedShot[];
+  characters: NarratedCharacter[];
+  props?: (Omit<NonNullable<FilmScene["props"]>[number], "from" | "to" | "keys"> & { from?: When; to?: When; keys?: Timed<PropKey>[] })[];
+  caption?: { text: string; sub?: string; start: When; durationInFrames: number };
+  quotes?: Quote[];
+  state?: Record<string, number | Timed<Key<{ value: number }>>[]>;
+};
+
+export type NarratedScript = {
+  title: string;
+  narration: Narration;
+  /** FILM time at which the film ends. Default: a moment after the last word. */
+  end?: When;
+  designs?: CharacterDesign[];
+  scenes: NarratedScene[];
+  sounds?: (Omit<FilmSound, "start"> & { start: When })[];
+  autoSteps?: boolean;
+};
+
+export type PropKey = { frame: number; x?: number; y?: number; rotate?: number; scale?: number };

@@ -1,0 +1,38 @@
+{
+  "sfx/step.wav": {
+    "frames": 18,
+    "kb": 13
+  },
+  "sfx/knock.wav": {
+    "frames": 66,
+    "kb": 47
+  },
+  "sfx/door-open.wav": {
+    "frames": 114,
+    "kb": 82
+  },
+  "sfx/door-close.wav": {
+    "frames": 48,
+    "kb": 34
+  },
+  "sfx/key.wav": {
+    "frames": 96,
+    "kb": 69
+  },
+  "sfx/car-door.wav": {
+    "frames": 54,
+    "kb": 39
+  },
+  "sfx/night.wav": {
+    "frames": 360,
+    "kb": 258
+  },
+  "sfx/room.wav": {
+    "frames": 360,
+    "kb": 258
+  },
+  "sfx/dread.wav": {
+    "frames": 330,
+    "kb": 237
+  }
+}
