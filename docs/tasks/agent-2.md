@@ -1,6 +1,6 @@
 # Agent 2: a face that matches the picture
 
-Status: READY
+Status: WAITING
 Round: 6
 
 ## Goal

@@ -34,12 +34,10 @@ input data, so another language can be added later without changing components.
 - **Clothes** (`Outfit`): what people wear on a normal day in the USA or Canada: tees, hoodies, open
   flannel shirts, denim jackets, cardigans, jeans, joggers, leggings, sneakers, boots. No logos.
 - Places look like North America too: suburban houses, apartments, diners, parking lots, offices.
-- **`docs/style/` is the look the user chose**: `target-look.jpg` (whole scene), `target-side-view.jpg`
-  (body and head in profile) and `target-face.jpg` (quarter view, light, feeling). Aim for that level.
-  `target-nora-front.jpg`, `target-nora-back.jpg`, `target-sam.jpg` and `target-rosa.jpg` show bodies, hands and age.
-  They are our own pictures: measure them and trace their proportions and curves. The image files themselves
-  never appear in a film. The `match-*` demos (`src/check/match.tsx`) put target and render side by side.
-  Names, clothes and colours come from `cast.ts`. **Head and hair: the numbers are in [style/HEAD.md](style/HEAD.md)**.
+- **Everything is drawn by code (user's rule, 2026-12-23).** People, clothes, places and things are shapes and
+  numbers written in Remotion. No AI-generated pictures or videos anywhere: not in a film, not traced into
+  curves, not as a target to measure, not in reports. If a session has an image or video generator, do not use it.
+- Head and hair must fit together: the numbers are in [style/HEAD.md](style/HEAD.md).
 - Outline: 2 px on characters, 3-4 px on props, always a darker tone of the fill, never black.
 - Font: Rubik 800 for titles, 500 for labels (`FONT`).
 - Use the original designs in `src/shared/cast.ts`. Nothing may resemble the reference cast,

@@ -1,6 +1,6 @@
 # Agent 3: places that match the picture
 
-Status: READY
+Status: WAITING
 Round: 6
 
 ## Goal

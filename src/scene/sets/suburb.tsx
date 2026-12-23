@@ -3,7 +3,7 @@ import { SKY, dark, ink, light, mix, times } from "../draw";
 import type { SetBuilder } from "./types";
 
 /**
- * A North American suburban street, day or evening (target: docs/style/target-side-view.jpg).
+ * A North American suburban street, day or evening.
  * Scale: 1 m = 305 px. People walk on the pavement in front: feet at y = 960. The street runs away to a point near (960, 600):
  * a road on the left, a lawn in the middle, two rows of houses that get smaller towards the middle.
  * Each house is lit from the left: a light face, a shaded right part with a hard edge, a shaded half of the roof.

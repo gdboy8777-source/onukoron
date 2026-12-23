@@ -1,6 +1,6 @@
 # Agent 5: hair and hands that match the picture
 
-Status: READY
+Status: WAITING
 Round: 6
 
 ## Goal

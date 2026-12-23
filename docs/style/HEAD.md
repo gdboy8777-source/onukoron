@@ -1,12 +1,12 @@
 # Model sheet of the heads
 
 Two agents draw one head in the same round: Agent 2 skull, ears and face, Agent 5 hair and hats. **This sheet is
-their contract**: if both follow it, the parts fit without talking. The picture is `model-sheet-heads.jpg` (targets
-with a grid); `model-sheet-heads-round-5.jpg` is our own drawing on the same grid. The demo is `match-heads`:
-frame 0 targets, 20 target over ours, 40 ours.
+their contract**: if both follow it, the parts fit without talking. The demo `match-heads` shows our heads on the grid.
+
+The numbers were measured in round 6 on AI-generated pictures, which are now removed. The user decides whether they stay.
 
 Units are head space (`src/shared/head.ts`): x = 0 is the axis of the neck, y down, **chin at y = 190**. For turns to the left
-mirror x. Read from the grid by the manager, accurate to about 5 units. If the grid and a number disagree, the grid wins.
+mirror x. Accurate to about 5 units.
 
 ## Nora
 

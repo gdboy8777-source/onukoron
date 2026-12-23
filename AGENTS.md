@@ -146,9 +146,13 @@ it. If it leaks, tell the user at once to revoke it on GitHub.
 
 ## 8. Quality
 
+**Everything is drawn by code (user's rule, 2026-12-23).** People, clothes, places and things are shapes and
+numbers written in Remotion. No AI-generated pictures or videos anywhere: not in a film, not traced into
+curves, not as a target to measure, not in reports. If a session has an image or video generator, do not use it.
+
 - **Look with the eyes of a viewer.** After each change render it, open the picture at full size, and
   ask: does anything look odd, crooked, stiff or creepy? The user judges only by eye. A passed test
-  does not make an ugly picture good. Compare with `docs/style/` and the reference.
+  does not make an ugly picture good. Compare with the reference video and the round before.
 - Work in passes: get one thing really good before you start the next, and save. Three finished
   things are better than eight half-finished ones; say honestly what you did not reach.
 - Do not claim something works unless you ran it. Say what you ran and what you saw.

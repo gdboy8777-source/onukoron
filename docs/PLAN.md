@@ -18,6 +18,10 @@ The finished product is a **skill**: the user gives an AI agent this project and
 So everything we build must be reusable data and parts, not a trick for one film. The stories are our own:
 never copy a real post. Keep violence and sex off screen; show it by reactions, shadows and sound.
 
+**Everything is drawn by code (user's rule, 2026-12-23).** People, clothes, places and things are shapes and
+numbers written in Remotion. No AI-generated pictures or videos anywhere: not in a film, not traced into
+curves, not as a target to measure, not in reports. If a session has an image or video generator, do not use it.
+
 ## Rounds
 
 | Round | Goal | Done when |
@@ -25,10 +29,10 @@ never copy a real post. Keep violence and sex off screen; show it by reactions, 
 | 1-3 | Study, core parts, first film from a script | Done |
 | 4. Look | People that look right from every side, everyday clothes; films timed by the words of a narration | Done: `film-thursday` |
 | 5. Acting | Done: `film-robot`. Classic animation everywhere: a library of acting (sit, phone, laugh, cry, argue), better hair, hands and light, more places and people | The feeling of a scene is clear without sound |
-| 6. Match the picture | Heads, hair, bodies and places as in `docs/style/`; first version of `SKILL.md`; faster rendering | In the `match-*` demos target and render look like the same style |
-| 7. Director | `SKILL.md` tested by a fresh agent, repaired where it got stuck | A fresh agent makes a 2-3 minute video from a new narration alone |
+| 6. Better drawing | Heads, hair, bodies and places; first version of `SKILL.md` | Done in part: places and `SKILL.md` good; people still stiff and flat |
+| 7. | Waits for the user's decision on the look | |
 
-Rounds 6 and 7 repeat until the user is satisfied. Every round also ends with something the user can
+Rounds repeat until the user is satisfied. Every round also ends with something the user can
 **watch**: a showreel from each agent (`AGENTS.md`, section 5) and one from the manager.
 
 ## Areas

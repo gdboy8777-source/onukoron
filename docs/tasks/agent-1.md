@@ -1,6 +1,6 @@
 # Agent 1: a body that matches the picture
 
-Status: READY
+Status: WAITING
 Round: 6
 
 ## Goal

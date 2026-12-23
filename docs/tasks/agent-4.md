@@ -1,6 +1,6 @@
 # Agent 4: the director skill, speed, better shots
 
-Status: READY
+Status: WAITING
 Round: 6
 
 ## Goal
