@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.ts",
+    "test": "bash scripts/test.sh",
     "check": "tsc --noEmit && node scripts/remotion.mjs check",
     "still": "node scripts/remotion.mjs still",
     "sheet": "node scripts/remotion.mjs sheet",

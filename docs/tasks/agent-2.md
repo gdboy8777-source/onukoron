@@ -1,52 +1,55 @@
-# Agent 2: three different people, clearer speech
+# Agent 2: a better side view, more feelings, two new faces
 
 Status: READY
-Round: 3
+Round: 4
 
 ## Goal
-Your face is the strongest part so far. Now make it belong to three different people, readable
-from a distance, on the real heads. Look first at `npm run sheet -- combined-talk work/a.jpg`,
-`combined-sets` and `combined-walk`: these put your face on the real characters in the real sets.
-Read your round 2 report and the new `features` in `src/shared/types.ts` and `cast.ts`.
+The three faces are now three people, and speech is easy to see. Make the 3/4 view as good as the
+front view, because the film uses it all the time. Then give stories more feelings. Look first at
+`npm run sheet -- film-cake work/a.jpg` and `combined-talk`. Read the new notes in
+`src/shared/types.ts`, `cast.ts` and `HEAD_TURN` in `head.ts`.
 
 ## Fix, in this order
-1. **Different faces.** All three are the same drawing in other colours. Use `design.features`
-   (eyes, iris, brows, lashes, nose, lips) and `age`. Leo: big eyes, small nose, soft brows, no
-   lash points. Rosa: smaller eyes with heavier lids, thinner lips. You may tune the
-   numbers: write the values you want under "Requests to manager" and use them in your demos.
-2. **Friendly at rest.** `neutral` looks grumpy, most of all on Rosa, and `sideEye` looks sleepy.
-   Neutral needs relaxed brows and a hint of a smile in the mouth corners.
-3. **Bigger speech.** In a wide shot the mouth hardly seems to move. Open sounds must open clearly
-   more, stressed syllables most of all, and the jaw side of the face should follow a little.
-   Closures must still close, and rests must still rest.
-4. **Head turn.** At +-1 the face looks like a sticker that slid sideways. Make a 3/4 view: nose
-   pointing to the side, far eye and brow narrower and partly behind the nose bridge, mouth
-   following the curve of the head, and lines of the near cheek.
-5. **Eyes.** Lower lid with thickness, a soft shadow under the upper lid, and pupils that meet on
-   a near point. Wide eyes must not look cut out.
-6. **`stress`.** Export `speechStress(cues, frame)` from `src/face/index.ts`: 0 to 1, how strongly
-   the voice is speaking now. Gestures and head nods will use it in round 4.
+1. **3/4 view.** The nose becomes a long straight line down the middle, and the far eye and brow are
+   cut off by a hard vertical edge. Draw a short nose with a tip and a nostril, and let the
+   far eye be narrower without a visible cut. Agent 1 is now shaping the head: at turn 1 the far
+   edge is at x = 176 at eye height (`HEAD_TURN`). Keep a margin of 8 px inside it.
+2. **Small turns.** The film mostly uses 0.3 to 0.6. Check these as carefully as 1.
+3. **Yawns.** The loudest vowels look like yawns (`film-cake`, frames 589, 720 and 762). Make them
+   wider and less tall, with upper teeth, and let the brows and cheeks take part. Average opening
+   on the test line stays above 28 px.
+4. **Cheerful Rosa.** Her eyes nearly vanish when she laughs or turns. Keep the iris visible in
+   `smile` and `delight` at medium strength.
 
-You draw all face wrinkles; Agent 1 is removing the second set that the character draws.
+## New
+5. **Four expressions**: `sad`, `laugh`, `think`, `sleepy`. The manager put stand-ins in
+   `expressions.ts`; replace them. `laugh` moves (eyes, cheeks, a rhythm of the jaw), `sad` has a
+   lower lip that may tremble, `think` looks up to a side, `sleepy` has slow, heavy blinks.
+6. **Beard and glasses** (`beard`, `glasses` in the design), turning with the face. The mouth must
+   stay readable in a beard; glasses must not hide the look of the eyes. They work on anyone.
+7. **`speechStress` from the sound, if you can.** Now it is guessed from mouth shapes. A script may
+   write loudness into the cues folder data (`public/audio/` is the manager's: put a proposal and
+   sample file in your report folder). Optional; the present signature must keep working.
+
+Do 1-4 first and save; they matter most.
 
 ## Demos, in `src/face/demos.tsx`
-Keep the ids of your demos, so the user can compare rounds. Add `face-people`: Nora, Leo and Rosa
-side by side, large, at rest and then in three expressions.
+Keep the ids. Add `face-feelings` (the four new expressions, large, each for 2 seconds) and
+`face-cast` (all five of `PEOPLE`, talking and turning).
 
 ## Acceptance
-- [ ] `npm run check` passes, and all demos render, `combined-*` too
-- [ ] With skin colour and hair removed, the three faces can still be told apart
-      (add a grey version to the contact sheet of `face-people`)
-- [ ] Both tests still pass: 8 of 8 closures, no feature outside the head at turn -1 to 1
-- [ ] Mouth opening measured before and after on the test line (average and largest, in px), and
-      readable on a `combined-talk` still at zoom 1; numbers in the report
-- [ ] One contact sheet per demo in `reports/agent-2/round-3/`; `REPORT.md` with an honest list of
+- [ ] `npm run check` and `npm test` pass; you looked at `combined-*` and `film-cake`
+- [ ] Turn sheet: 0, 0.3, 0.45, 0.6, 1 in both directions for five people at large size, before and
+      after next to each other
+- [ ] Tests still pass: 8 of 8 closures; no feature outside the outline, now also outside
+      `HEAD_TURN` minus 8 px at turn 1; both also for Sam's beard and glasses
+- [ ] The new expressions can be named without a caption: write for each what makes it readable
+- [ ] One contact sheet per demo in `reports/agent-2/round-4/`; `REPORT.md` with an honest list of
       what still looks weak
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from `../round-2/clips/` for
-      talking, turning and the expressions
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from `../round-3/clips/`
 - [ ] `scripts/submit.sh` succeeds
 
 ## Manager review
-Round 2 accepted; the lip sync and expressions work on the real characters without any change.
-Good: tests that can fail, and a check on the rendered video. Your showreel had a picture with 36
-tiny faces, which nobody can read: show one large face instead.
+Round 3 accepted; the best result of the round. The faces can be told apart also in grey, mouth
+opening went from 18.7 to 34.4 px, and your list of weak points was exact. Your wishes for Leo and
+Rosa are in `cast.ts` now, and Agent 1 has the task to turn the head.

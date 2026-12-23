@@ -28,9 +28,10 @@ For code tasks, install once per session with `npm ci`, then:
 | Command | What it does |
 |---|---|
 | `npm run check` | Checks types and test-renders the middle frame of every demo |
+| `npm test` | Runs all test files |
 | `npm run sheet -- <id> work/a.jpg [from] [to] [count]` | Many frames in one image. **Look at it** after each change |
 | `npm run still -- <id> <frame> work/a.png` | One full-size frame |
-| `npm run video -- <id> work/a.mp4 [scale]` | Video; scale 0.5 is faster |
+| `npm run video -- <id> work/a.mp4 [scale] [from] [to]` | Video, or a part of it; scale 0.5 is faster |
 | `npm run cues -- public/audio/x.wav` | Mouth shapes from English speech |
 | `npm run reel -- reports/agent-<N>/round-<R>` | Showreel for the user, see section 5 |
 
@@ -95,7 +96,9 @@ and what got better. It is required from round 3, and wanted in round 2.
 ```
 
    All options are in `src/showreel/Showreel.tsx`: `rate` (slow motion), `startS`, `sound`, images.
-3. Run `npm run reel -- reports/agent-<N>/round-<R>`. It takes several minutes, so save first
+3. **Render clips and reel early**; an agent was cut off here in round 3. If time is left,
+   improve and render again.
+   Run `npm run reel -- reports/agent-<N>/round-<R>`. It takes several minutes, so save first
    and run it in the background if your commands time out. Then watch it, or look at frames of it.
 
 Rules:

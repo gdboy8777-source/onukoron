@@ -12,6 +12,8 @@ dist/
 # Our own speech is part of the project. Never commit the reference video's audio.
 !public/audio/*.wav
 !public/audio/*.mp3
+!public/sfx/*.wav
+!public/sfx/*.mp3
 google_drive/
 # Showreels of our own work, and the clips in them.
 !reports/**/showreel.mp4

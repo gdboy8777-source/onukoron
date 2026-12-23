@@ -38,7 +38,10 @@ input data, so another language can be added later without changing components.
 | Knee of the leg on the ground | at least 165 degrees at heel strike and mid-stance | our choice, after round 2 |
 | Settle after a move | ease out, no large overshoot | measured |
 | Hair follows the head | 2-4 frames later | estimated |
-| Head turn | features slide up to 10% of head width | estimated |
+| Head turn | a rotation of up to 41 degrees at turn 1; the outline turns too (`HEAD_TURN`) | our choice, after round 3 |
+| Stop after a walk | feet apart, never crossed; the character decides where it stops (`actionsX`) | our choice, after round 3 |
+| Any body part | at most 40 px in one frame, except in a fast walk | our choice, checked by tests |
+| Voice | hand beats and nods of 2-4 degrees on strong syllables (`stress`) | our choice |
 | Blink | 3 closing, 4 closed, 4 opening frames; every 2-4 s | one blink measured; interval is our choice |
 | Mouth change | 3-4 frames, always with in-between shapes | our choice, softer than the reference |
 | Expression change | mouth first; brows and lids settle in 8-12 frames | measured on one shot |
@@ -56,6 +59,11 @@ input data, so another language can be added later without changing components.
 | Dissolve | 12-24 frames | measured on two, others estimated |
 | Wipe between places | slanted edge, 11 frames | measured |
 | Caption | own top layer; in 8, out 12 frames; may cross a cut | measured |
+
+## Sound
+
+Speech first, always the loudest. Footsteps, room tone and small effects are made by our own script
+into `public/sfx/`. No music and no downloaded sounds for now.
 
 ## Where we must be better than the reference
 

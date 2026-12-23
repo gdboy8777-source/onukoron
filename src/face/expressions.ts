@@ -60,7 +60,8 @@ const MOUTH_WORRY: MouthParams = { w: 38, cl: 10, up: -2, lo: 3, tu: 8, tl: 12, 
 const MOUTH_SIDE: MouthParams = { w: 41, cl: -1, up: -0.5, lo: 0.5, tu: 8, tl: 11, teeth: 0, teethLow: 0, tongue: 0 };
 
 /** Differences from neutral. */
-export const EXPRESSIONS: Record<Expression, Partial<ExprParams>> = {
+type Drawn = Exclude<Expression, "sad" | "laugh" | "think" | "sleepy">;
+const DRAWN: Record<Drawn, Partial<ExprParams>> = {
   neutral: {},
   surprise: {
     bYL: -18, bYR: -18, bTilt: -2, bArch: 10, eOpen: 1.3, eCover: 0, eLower: 0, ePupil: 0.72, eIris: 0.9,
@@ -91,6 +92,11 @@ export const EXPRESSIONS: Record<Expression, Partial<ExprParams>> = {
     bYL: -11, bYR: 1, bTilt: -1, bArch: 8, eOpen: 1.05, eCover: 0.1, eLower: 0.14, eTilt: 0, gazeX: 1, gazeY: 0.05,
     ...fromMouth(MOUTH_SIDE), m_open: 0.85, blush: 0.25,
   },
+};
+
+/** The last four are stand-ins by the manager; round 4 replaces them with real drawings. */
+export const EXPRESSIONS: Record<Expression, Partial<ExprParams>> = {
+  ...DRAWN, sad: DRAWN.worry, laugh: DRAWN.delight, think: DRAWN.sideEye, sleepy: DRAWN.neutral,
 };
 
 export const targetParams = (expression: Expression, intensity = 1): ExprParams => {

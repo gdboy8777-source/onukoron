@@ -21,5 +21,11 @@ export const FACE = {
 /** At turn = 1 or -1 the features slide this far sideways. */
 export const TURN_SLIDE = HEAD.width * 0.1;
 
+/**
+ * Head outline in a 3/4 view, at turn = 1 (mirror it for -1, blend for values between).
+ * The character draws it; the face keeps its features inside. `far` is the side the nose points to.
+ */
+export const HEAD_TURN = { farEyeX: 176, farCheekX: 184, chinX: 26 } as const;
+
 /** Neck pivot: the head rolls around this point. */
 export const NECK_PIVOT = { x: 0, y: 176 } as const;
