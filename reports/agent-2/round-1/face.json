@@ -1,0 +1,622 @@
+{
+  "_about": "Face and expression study of 'Nigerian Mom vs American Mom (Growing Up)'. Agent 2, round 1. Units are in the key names. Every value has a quality tag: 'measured' = read from frames at 60 fps or computed from the video/audio; 'estimated' = judged by eye from frames, with a rough range.",
+  "sourceFps": 60,
+  "sourceResolution": {
+    "widthPx": 1920,
+    "heightPx": 1080
+  },
+  "timestampBase": "seconds in the full 11:46 video",
+  "motionOnOnes": {
+    "quality": "measured",
+    "note": "Frame-to-frame difference is non-zero on every frame of every move in 8 sampled 3 s windows (1440 frames). No duplicated frames, so motion is smooth at 60 fps, not drawn on twos. Fully static holds do exist (difference 0)."
+  },
+  "cutRhythm": {
+    "quality": "measured",
+    "cutsInSample": 13,
+    "sampleSeconds": 24,
+    "averageShotLengthSeconds": 1.85,
+    "shortestShotSeconds": 0.78
+  },
+  "faceParts": {
+    "minimumSet": [
+      {
+        "id": "headBase",
+        "count": 1,
+        "note": "one 3/4-view head shape with shading; same outline for every expression"
+      },
+      {
+        "id": "hairBack",
+        "count": 1,
+        "note": "hair mass behind the head"
+      },
+      {
+        "id": "hairPuffOrAccessory",
+        "count": 2,
+        "note": "Ada's two puffs, mother's headband; own layer so it can lag behind the head (secondary motion)"
+      },
+      {
+        "id": "brow",
+        "count": 2,
+        "note": "thick dark path, controls: height, tilt angle, inner-end height, curve"
+      },
+      {
+        "id": "eyeWhite",
+        "count": 2,
+        "note": "ellipse; whites are visible all round the iris in surprise"
+      },
+      {
+        "id": "irisPupil",
+        "count": 2,
+        "note": "circles clipped by the eye shape; slide and scale; one highlight dot"
+      },
+      {
+        "id": "upperLid",
+        "count": 2,
+        "note": "lid path with lash line; covers the eye from the top, 0 = open, 1 = shut"
+      },
+      {
+        "id": "lowerLid",
+        "count": 2,
+        "note": "thin lower lid; rises in anger and in a smile squint"
+      },
+      {
+        "id": "nose",
+        "count": 1,
+        "note": "small shape that slides with the face"
+      },
+      {
+        "id": "mouth",
+        "count": 1,
+        "note": "ONE path morphing between shapes, with inner mouth, upper teeth and tongue as clipped layers"
+      },
+      {
+        "id": "creaseLines",
+        "count": 3,
+        "note": "glabella (between brows), forehead, nasolabial; opacity-driven, strong in anger and in the older woman"
+      },
+      {
+        "id": "cheekBlush",
+        "count": 2,
+        "note": "soft ellipses; shift with head turn"
+      },
+      {
+        "id": "neckBody",
+        "count": 1,
+        "note": "body below the head; head rolls on the neck"
+      }
+    ],
+    "layerCountForFace": 13,
+    "quality": "estimated"
+  },
+  "mouthShapes": {
+    "quality": "estimated",
+    "note": "Observed shapes, grouped into the smallest set that covers speech and emotion. The mouth is a morph between these, not a swap of sprites (lip corners travel smoothly across frames).",
+    "visemes": [
+      {
+        "id": "M",
+        "use": "closed lips: m b p, pauses, rest",
+        "openness": 0.0,
+        "widthFrac": 0.45,
+        "teeth": "none",
+        "seenAtSeconds": [
+          26.4,
+          512.98
+        ]
+      },
+      {
+        "id": "slit",
+        "use": "small gap with top teeth: t d s n l, quiet speech",
+        "openness": 0.12,
+        "widthFrac": 0.5,
+        "teeth": "upper",
+        "seenAtSeconds": [
+          26.42,
+          512.47
+        ]
+      },
+      {
+        "id": "AH",
+        "use": "open: a, stressed vowels",
+        "openness": 0.7,
+        "widthFrac": 0.55,
+        "teeth": "upper, dark inside, tongue",
+        "seenAtSeconds": [
+          26.45,
+          512.4
+        ]
+      },
+      {
+        "id": "EE",
+        "use": "wide with teeth: e i, smile-speech",
+        "openness": 0.35,
+        "widthFrac": 0.75,
+        "teeth": "upper and lower",
+        "seenAtSeconds": [
+          26.53,
+          26.67
+        ]
+      },
+      {
+        "id": "OO",
+        "use": "small round: o u w, pursed",
+        "openness": 0.3,
+        "widthFrac": 0.3,
+        "teeth": "none",
+        "seenAtSeconds": [
+          26.07,
+          367.0
+        ]
+      }
+    ],
+    "emotionShapes": [
+      {
+        "id": "smileClosed",
+        "use": "pleased, listening happily",
+        "cornerLift": 0.25,
+        "seenAtSeconds": [
+          134.0
+        ]
+      },
+      {
+        "id": "pressDown",
+        "use": "anger, disapproval: lips pressed, corners down",
+        "cornerLift": -0.2,
+        "seenAtSeconds": [
+          302.13,
+          367.3
+        ]
+      },
+      {
+        "id": "shout",
+        "use": "anger burst: wide open, teeth, tongue",
+        "openness": 0.9,
+        "seenAtSeconds": [
+          302.0
+        ]
+      }
+    ],
+    "minimumMorphTargets": 8,
+    "holdMinFrames": 1,
+    "holdTypicalFrames": [
+      2,
+      4
+    ],
+    "crossMorphFrames": [
+      2,
+      3
+    ]
+  },
+  "lipSync": {
+    "quality": "measured",
+    "syllableCycleFrames": 12,
+    "syllableCycleHz": 5,
+    "syllableCycleAt": "8:32.40-8:33.20 (mother)",
+    "audioFrameSamples48k": 800,
+    "adaPauseAt": {
+      "seconds": 26.38,
+      "audioRmsBelow": 0.02,
+      "frames": 4,
+      "mouthState": "closed (M) at 26.40"
+    },
+    "adaOnsetAt": {
+      "seconds": 26.45,
+      "audioRmsBefore": 0.006,
+      "audioRmsAfter": 0.132,
+      "visualLipsPartSeconds": 26.42,
+      "visualTeethSeconds": 26.45,
+      "mouthLeadFrames": 2
+    },
+    "crossCorrelation": [
+      {
+        "shot": "0:26 Ada, mouth teeth pixels vs audio loudness",
+        "bestLagFrames": -2,
+        "r": 0.4,
+        "meaning": "mouth moves up to 2 frames before the sound"
+      },
+      {
+        "shot": "8:32 mother, dark mouth-interior pixels vs audio loudness",
+        "bestLagFrames": 1,
+        "r": 0.55,
+        "meaning": "mouth is 1 frame after the sound"
+      }
+    ],
+    "syncToleranceFrames": 2,
+    "syncToleranceMs": 33
+  },
+  "expressions": {
+    "quality": "estimated",
+    "note": "Parameter ranges for the rig. browTiltDeg: positive = inner end higher (worry), negative = inner end lower (anger). upperLidCoverFrac: 0 open, 1 shut. Values are rough: read by eye, not tracked.",
+    "neutral": {
+      "browRaiseFrac": 0.0,
+      "browTiltDeg": 0,
+      "upperLidCoverFrac": 0.25,
+      "lowerLidRaiseFrac": 0.0,
+      "irisScale": 1.0,
+      "mouth": "M",
+      "headRollDeg": 0,
+      "creaseOpacity": 0.1
+    },
+    "surprise": {
+      "browRaiseFrac": 0.6,
+      "browTiltDeg": 3,
+      "upperLidCoverFrac": 0.0,
+      "lowerLidRaiseFrac": 0.0,
+      "irisScale": 0.85,
+      "mouth": "OO or AH",
+      "headRollDeg": -4,
+      "creaseOpacity": 0.2,
+      "seenAtSeconds": [
+        27.6,
+        28.3
+      ]
+    },
+    "pleasedSmile": {
+      "browRaiseFrac": 0.25,
+      "browTiltDeg": 4,
+      "upperLidCoverFrac": 0.15,
+      "lowerLidRaiseFrac": 0.2,
+      "irisScale": 1.05,
+      "mouth": "smileClosed",
+      "headRollDeg": 5,
+      "creaseOpacity": 0.15,
+      "seenAtSeconds": [
+        134.0,
+        135.5
+      ]
+    },
+    "delightSquint": {
+      "browRaiseFrac": 0.3,
+      "browTiltDeg": 4,
+      "upperLidCoverFrac": 0.6,
+      "lowerLidRaiseFrac": 0.5,
+      "irisScale": 1.0,
+      "mouth": "smileClosed",
+      "headRollDeg": 6,
+      "creaseOpacity": 0.2,
+      "seenAtSeconds": [
+        135.5
+      ]
+    },
+    "worry": {
+      "browRaiseFrac": 0.3,
+      "browTiltDeg": 12,
+      "upperLidCoverFrac": 0.3,
+      "lowerLidRaiseFrac": 0.1,
+      "irisScale": 1.0,
+      "mouth": "M, corners down",
+      "headRollDeg": 3,
+      "creaseOpacity": 0.2,
+      "seenAtSeconds": [
+        194.0,
+        194.2
+      ]
+    },
+    "anger": {
+      "browRaiseFrac": -0.3,
+      "browTiltDeg": -22,
+      "upperLidCoverFrac": 0.4,
+      "lowerLidRaiseFrac": 0.3,
+      "irisScale": 0.9,
+      "mouth": "pressDown",
+      "headRollDeg": 0,
+      "creaseOpacity": 1.0,
+      "seenAtSeconds": [
+        302.13,
+        367.0,
+        513.0
+      ]
+    },
+    "angerShout": {
+      "browRaiseFrac": -0.2,
+      "browTiltDeg": -18,
+      "upperLidCoverFrac": 0.35,
+      "lowerLidRaiseFrac": 0.2,
+      "irisScale": 0.9,
+      "mouth": "shout",
+      "headRollDeg": -3,
+      "creaseOpacity": 1.0,
+      "seenAtSeconds": [
+        302.0
+      ]
+    },
+    "sideEye": {
+      "browRaiseFrac": 0.0,
+      "browTiltDeg": -8,
+      "upperLidCoverFrac": 0.45,
+      "lowerLidRaiseFrac": 0.15,
+      "irisScale": 0.95,
+      "gazeXFrac": 0.8,
+      "mouth": "M",
+      "headRollDeg": 0,
+      "creaseOpacity": 0.5,
+      "seenAtSeconds": [
+        302.2,
+        367.0
+      ]
+    }
+  },
+  "transitions": {
+    "shoutToPressed": {
+      "startSeconds": 302.0,
+      "durationFrames": 8,
+      "durationMs": 133,
+      "quality": "measured",
+      "order": [
+        "mouth closes (open -> parted -> pressed)",
+        "brows and lids settle into the angry V in the same 8 to 12 frames",
+        "gaze goes sideways and stays"
+      ],
+      "easing": "ease-out, fast first 4 frames"
+    },
+    "wideEyesToRelaxed": {
+      "startSeconds": 28.3,
+      "durationFrames": 6,
+      "durationMs": 100,
+      "quality": "measured",
+      "order": [
+        "upper lids come down to 0.25 cover",
+        "brows relax"
+      ]
+    },
+    "eyesWiden": {
+      "startSeconds": 27.6,
+      "durationFrames": 18,
+      "durationMs": 300,
+      "quality": "measured",
+      "note": "27.60 relaxed -> 27.90 whites visible all round the iris; held to 28.3"
+    },
+    "mouthShapeChange": {
+      "durationFrames": [
+        2,
+        3
+      ],
+      "quality": "measured",
+      "note": "lips part 26.42, teeth visible 26.45"
+    },
+    "pupilsDrift": {
+      "startSeconds": 367.0,
+      "durationFrames": 35,
+      "durationMs": 583,
+      "quality": "measured",
+      "note": "pupils slide from looking left to looking right while brows keep their angry V; a slow ease, not a snap"
+    },
+    "headSway": {
+      "startSeconds": 134.0,
+      "durationFrames": 38,
+      "durationMs": 633,
+      "peakFrame": 26,
+      "quality": "measured",
+      "note": "frame-difference energy is a smooth bell with peak at frame 26 of 38 (whole image, so includes camera); a second sway 134.8-136 s"
+    },
+    "defaultEasing": "ease-in-out cubic for sways and gaze; ease-out for mouth closes and eye-wide pops (easing names are estimated)"
+  },
+  "blink": {
+    "quality": "measured",
+    "example": {
+      "startSeconds": 28.52,
+      "totalFrames": 11,
+      "totalMs": 183,
+      "closingFrames": 3,
+      "closedFrames": 4,
+      "openingFrames": 4
+    },
+    "squintBlinkExample": {
+      "startSeconds": 511.6,
+      "totalFrames": 10,
+      "closedFrames": 7,
+      "note": "emphatic blink with a squint, happens while the head rolls"
+    },
+    "blinksInAdaShot26s": {
+      "windowSeconds": 2.9,
+      "count": 1
+    },
+    "blinksInGrandmaShot655s": {
+      "windowSeconds": 3.0,
+      "count": 0,
+      "note": "wide-eyed speech, no blink at 20 fps sampling (a 4-frame closure would show)"
+    },
+    "blinksInAngerStare302s": {
+      "windowSeconds": 0.9,
+      "count": 0
+    },
+    "proposedIntervalSeconds": [
+      2.0,
+      4.0
+    ],
+    "proposedClosingFrames": 3,
+    "proposedClosedFrames": 4,
+    "proposedOpeningFrames": 4,
+    "triggers": [
+      "end of a surprise pop (28.5 s)",
+      "mid head roll (511.6 s)",
+      "never during an anger stare or a wide-eyed rant"
+    ]
+  },
+  "gaze": {
+    "quality": "estimated",
+    "listenerLooksAtSpeaker": true,
+    "speakerLooksAtCameraOrOffscreen": "speakers mostly look at the camera or past it; side looks mark thinking, annoyance and listening",
+    "irisTravelFracOfEyeWidth": 0.35,
+    "driftFramesTypical": [
+      20,
+      40
+    ],
+    "pupilScaleChangeFrac": 0.1
+  },
+  "headMotion": {
+    "quality": "estimated",
+    "rollRangeDegTalking": [
+      -6,
+      6
+    ],
+    "rollRangeDegEmphasis": [
+      15,
+      25
+    ],
+    "rollEmphasisSeenAtSeconds": 511.4,
+    "yawFaking": "face features (eyes, nose, mouth) slide across a fixed head outline by up to about 10 percent of head width; hair puffs lag the head by about 2 to 4 frames; skin shading darkens on the turned side. No redrawn head was seen inside a shot; angle changes happen on cuts.",
+    "yawFeatureSlideFracOfHeadWidth": 0.1,
+    "hairLagFrames": [
+      2,
+      4
+    ],
+    "cameraPushInSecondsTypical": [
+      1.0,
+      2.0
+    ]
+  },
+  "listening": {
+    "quality": "measured",
+    "twoShotAtSeconds": 146.0,
+    "listenerFrameDifferenceGrayLevels": [
+      0.21,
+      0.4
+    ],
+    "speakerFrameDifferenceGrayLevels": [
+      0.5,
+      1.2
+    ],
+    "listenerBehaviour": [
+      "mouth closed",
+      "eyes on speaker",
+      "arms in pose (hand on hip)",
+      "no blink seen in the 0.45 s two-shot"
+    ],
+    "staticHoldAtSeconds": {
+      "start": 657.6,
+      "durationSeconds": 0.35,
+      "frameDifference": 0
+    },
+    "quietWindowSeconds": [
+      146.02,
+      146.17
+    ],
+    "laterMovementPeakGrayLevels": 0.98,
+    "laterMovementAtSeconds": [
+      146.17,
+      146.35
+    ],
+    "laterMovementNote": "a body/arm gesture, not a face change; faces stay unchanged",
+    "speakerNote": "whole-frame difference during close-up speech at 2:26-2:28 (mouth and head moving)"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "timestampSeconds": 26.45,
+      "what": "Mouth opens with teeth exactly as speech begins; audio loudness jumps 0.006 to 0.132 in one frame, lips parted 3 frames earlier (26.42)",
+      "valueFrames": 2,
+      "quality": "measured"
+    },
+    {
+      "id": 2,
+      "timestampSeconds": 26.4,
+      "what": "Mouth is closed in a 4-frame audio pause (loudness below 0.02)",
+      "valueFrames": 4,
+      "quality": "measured"
+    },
+    {
+      "id": 3,
+      "timestampSeconds": 28.52,
+      "what": "Blink: 3 frames closing, 4 closed, 4 opening",
+      "valueFrames": 11,
+      "quality": "measured"
+    },
+    {
+      "id": 4,
+      "timestampSeconds": 28.3,
+      "what": "Wide eyes relax to neutral lids",
+      "valueFrames": 6,
+      "quality": "measured"
+    },
+    {
+      "id": 5,
+      "timestampSeconds": 134.0,
+      "what": "Closed smile and a smooth head sway; motion energy is a bell curve with peak at frame 26 of 38",
+      "valueFrames": 38,
+      "quality": "measured"
+    },
+    {
+      "id": 6,
+      "timestampSeconds": 146.0,
+      "what": "Listening two-shot 146.02-146.17: whole-frame difference only 0.21 to 0.40 gray levels (nearly frozen faces); a gesture peaks at 0.98 later; speaker close-up 0.5 to 1.2",
+      "valueGrayLevels": [
+        0.22,
+        0.4
+      ],
+      "quality": "measured"
+    },
+    {
+      "id": 7,
+      "timestampSeconds": 194.28,
+      "what": "Cut to a 0.78 s billboard insert between two face shots",
+      "valueSeconds": 0.78,
+      "quality": "measured"
+    },
+    {
+      "id": 8,
+      "timestampSeconds": 302.0,
+      "what": "Anger: shout with teeth and tongue closes to pressed lips in 8 frames",
+      "valueFrames": 8,
+      "quality": "measured"
+    },
+    {
+      "id": 9,
+      "timestampSeconds": 302.13,
+      "what": "Anger pose is held at least 0.8 s with sideways gaze and no blink",
+      "valueSeconds": 0.8,
+      "quality": "measured"
+    },
+    {
+      "id": 10,
+      "timestampSeconds": 367.0,
+      "what": "Extreme close-up: pupils drift left to right over 35 frames with brows fixed in a V and strong crease lines",
+      "valueFrames": 35,
+      "quality": "measured"
+    },
+    {
+      "id": 11,
+      "timestampSeconds": 512.4,
+      "what": "Mother's speech: open/closed mouth cycle every 12 frames; lips close at 512.98 pause",
+      "valueFrames": 12,
+      "quality": "measured"
+    },
+    {
+      "id": 12,
+      "timestampSeconds": 511.6,
+      "what": "Ada's head rolls while hair puff lags; squint blink 10 frames",
+      "valueFrames": 10,
+      "quality": "measured"
+    },
+    {
+      "id": 13,
+      "timestampSeconds": 655.0,
+      "what": "Grandmother speaks 3 s wide-eyed with no blink; picture fully static from about 657.6",
+      "valueSeconds": 3.0,
+      "quality": "measured"
+    },
+    {
+      "id": 14,
+      "timestampSeconds": 26.0,
+      "what": "Frame-to-frame difference is non-zero every frame: motion is on ones at 60 fps",
+      "valueFps": 60,
+      "quality": "measured"
+    },
+    {
+      "id": 15,
+      "timestampSeconds": 194.0,
+      "what": "13 cuts in 24 s of sampled shots: average shot 1.85 s",
+      "valueSeconds": 1.85,
+      "quality": "measured"
+    },
+    {
+      "id": 16,
+      "timestampSeconds": 512.4,
+      "what": "Cross-correlation of mouth interior vs audio: best at 1 frame, r 0.55; Ada teeth: best at -2 frames, r 0.40",
+      "valueFrames": [
+        1,
+        -2
+      ],
+      "quality": "measured"
+    }
+  ]
+}
