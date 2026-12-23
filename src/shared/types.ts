@@ -173,7 +173,7 @@ export type CameraView = { x: number; y: number; zoom: number };
 /** Hard cut between shots; inside a shot the camera moves from `from` to `to`. */
 export type Shot = { durationInFrames: number; from: CameraView; to?: CameraView };
 
-export type SetName = "livingRoom" | "kitchen" | "street" | "diningRoom" | "houseNight" | "bedroom" | "hallway" | "suburb";
+export type SetName = "livingRoom" | "kitchen" | "street" | "diningRoom" | "houseNight" | "bedroom" | "hallway" | "suburb" | "diner" | "car";
 
 /** `children` are SVG elements in stage px, drawn between the set and its foreground. */
 export type StageProps = {

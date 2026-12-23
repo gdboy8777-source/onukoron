@@ -11,7 +11,7 @@ export class FilmError extends Error {
   }
 }
 
-export const KNOWN_SETS = ["livingRoom", "kitchen", "street", "diningRoom", "houseNight", "bedroom", "hallway", "suburb"] as const;
+export const KNOWN_SETS = ["livingRoom", "kitchen", "street", "diningRoom", "houseNight", "bedroom", "hallway", "suburb", "diner", "car"] as const;
 export const KNOWN_PROPS = ["cake", "plate", "key", "robot", "robotSweater", "slipper", "phone", "leaves", "armchair", "slipperUp"] as const;
 export const KNOWN_ACTIONS = ["stand", "talk", "point", "hold", "walk", "sit", "knock", "reach", "lie", "phone", "crossArms", "coverFace", "laugh", "shrug"] as const;
 export const KNOWN_VIEWS = ["front", "quarter", "side", "back"] as const;

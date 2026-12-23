@@ -11,6 +11,8 @@ Everything a script may name. The checker (`src/film/validate.ts`) lists the sam
 | `diningRoom` | table for three | chair seat about 150 | |
 | `street` | shops, lamp, bench; `dusk` = violet, warm evening | bench seat about 130 | |
 | `suburb` | street of houses | | |
+| `diner` | booths, counter, window to the street (stand-in until round 7 is merged) | | |
+| `car` | inside of a car, two seats (stand-in until round 7 is merged) | | |
 | `houseNight` | small blue house, porch, lamp, door at x 1640-1900 | porch deck y 905-1015 | `doorOpen` 0..1, `police` 0..1 |
 | `bedroom` | bed, lamp, phone on the bedside table | mattress top 150 (`seat: 150`), table top 205 | `lampOn` 0..1, `phone` 1 on table / 0 taken |
 | `hallway` | stairs, mirror, coat rack, window, front door x 1480-1780 | door top 444 | `doorOpen` 0..1, `lampOn` 0..1 |

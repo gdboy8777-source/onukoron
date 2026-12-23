@@ -1,7 +1,7 @@
 # Director's guide: from a narration to a film script
 
 This is how a new agent turns a narration (a `.wav`, its `.txt`, `.words.json`, `.cues.json` in `public/audio/`) into one data file,
-like `src/film/scripts/robot.ts` (a comedy) or `thursday.ts` (a drama). Round 6 turns this page into the director skill.
+like `src/film/scripts/robot.ts` (a comedy) or `thursday.ts` (a drama).
 
 ## 1. Steps
 

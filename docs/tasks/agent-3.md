@@ -1,43 +1,36 @@
-# Agent 3: places that match the picture
+# Agent 3: materials, a diner, a car
 
-Status: WAITING
-Round: 6
+Status: READY
+Round: 7
 
 ## Goal
-Match `docs/style/target-look.jpg` (porch in the evening), `target-rosa.jpg` (bedroom at night) and the street of houses in
-`target-side-view.jpg`. Film, skill and speed are Agent 4's work now: you have the whole round for the places.
-
-First look at `npm run still -- match-porch 0 work/f1.png`: the target and our porch, same size. Frame 20 lays one over the
-other, frame 40 is ours. People belong to others; judge only the place. The targets are our own pictures:
-measure and trace them.
+Your places are the best part of the project. Now people get soft volume and fine texture (look at the demo `study-face`), so the places must
+have the same richness, and stories need more places. Shots come closer: a set is mostly seen at zoom 1.5 to 2.5, from the waist of
+a person upwards. Rules: `docs/SPEC.md`, "Look". The round 6 rule "no gradients" is cancelled. No blur filters.
 
 ## Build, in this order. Save after each
-1. **`houseNight` like the target.** Perspective: the porch is seen at an angle, with a floor that runs to the back, steps, a
-   railing in front of the street, a corner post, a roof edge; a window with curtains; the door open into a room with
-   depth (stairs, coat rack, picture). A street with lit houses, trees and a lamp far away, softer and bluer. Light: a
-   warm pool from the lamp and the door on floor and wall, everything else blue. Objects have a light side and a dark
-   side with a hard edge. Keep `doorOpen`, the walking line and all heights, so both films still play.
-2. **`suburb`** (new, day and evening): the street of houses in `target-side-view.jpg`, lawn, pavement, depth. Replace the stand-in
-   `src/scene/sets/suburb.tsx`; it is already connected.
-3. **`bedroom` at night like `target-rosa.jpg`**: real bed with a blanket with folds, pillows, dresser, curtains, a lamp
-   that lights one half of the room.
-4. **`hallway` at night** is too dark to read in `film-robot`: the robot on the floor must be seen at once. Light from the open
-   door or a small lamp, floor lighter than the furniture.
-5. If time is left, the same hard-edged light and depth for `diningRoom`, then `livingRoom` and `kitchen`.
+1. **`diner`** (stand-in in `src/scene/sets/diner.tsx`, already connected): an American diner, day, dusk and night. A booth by a big window with two
+   benches and a table, so that two people sit opposite each other in front of the window; counter, stools, pie case, menu board, hanging lamps, coffee
+   cups, street and parked cars outside. Table and seats are in the same scale and height as in `diningRoom`, so sitting people fit.
+2. **`car`** (stand-in too): the inside seen from the front through the windscreen, two seats, driver on the right side of the picture as in
+   North America, steering wheel, mirror, belts. The world outside moves: `state.speed` 0 to 1; at night lights slide over seats and
+   people. The dashboard is in `foreground`, so it covers people from the chest down. `state.rain` 0 to 1 with wipers if time is left.
+3. **Materials** in `livingRoom` and `kitchen`, the oldest sets: wood with grain, sofa with seams and soft dents, curtains with folds, tiles with a
+   gloss, contact shadows where things stand. Look at them at zoom 2.2: is the back wall behind a head still interesting and calm?
+4. **More life in the background**: curtain in the wind, clock, steam, leaves, a passing car. Slow and small, never next to a talking face.
+5. If time is left: the same for `bedroom` and `hallway`; at night the people must stand out from the wall.
 
-**Keep it cheap to render:** no blur filters and no blend modes that you can replace by a drawn shape or a gradient. Soft things far away are
-drawn paler and bluer, not blurred. Agent 4 makes the engine faster at the same time; `Stage.tsx`, the camera
-and the captions are theirs. If you need a change there, ask in your report.
+Put a helper for each material in `src/scene/draw.tsx`, so that every later set can use it.
 
 ## Acceptance
-- [ ] `npm run check` and `npm test` pass; both films still play, nobody stands in a wall or floats
-- [ ] `match-porch` frames 0, 20 and 40, before and after, in `reports/agent-3/round-6/`; suburb and bedroom beside their targets
-- [ ] Each place with people at three zooms (1, 1.4 and 2.2): no empty edges, no thin or blurry parts
-- [ ] Render time of 60 frames of each place you changed, before and after, on the same machine: not slower than before
-- [ ] `REPORT.md`: what still differs from the targets, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5): begin with target / before / after of the porch
-- [ ] `scripts/submit.sh` succeeds. **Submit after item 1**, then go on and submit again
+- [ ] Demos `places-diner-day`, `places-diner-night`, `places-car-day`, `places-car-night`, each with two people sitting and talking
+- [ ] Each place at zoom 1, 1.6 and 2.4 in `reports/agent-3/round-7/`: no empty edge, nobody floats or stands in a table
+- [ ] Living room and kitchen before and after, beside a frame of `study-face`
+- [ ] Render time of 60 frames of each changed place, before and after: at most 10% slower
+- [ ] `npm run check` and `npm test` pass. A test that asserts the old look may be changed: say which and why
+- [ ] `REPORT.md`: what is still weaker than `study-face`, the worst first
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 5 or 6
+- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 and 2**, then go on and submit again
 
-## Manager review of round 5
-Accepted. The bedroom, the hallway and the evening street made a whole story possible, and people stand in them at the right size.
-Beside the target the porch is flat, like a stage wall seen from the front, and there is nothing far away to look at.
+## Manager review of round 6
+Accepted, the best work of the round: porch, suburb and bedroom have depth and light. The dark hallway is readable now.

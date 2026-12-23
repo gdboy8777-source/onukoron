@@ -152,7 +152,9 @@ curves, not as a target to measure, not in reports. If a session has an image or
 
 - **Look with the eyes of a viewer.** After each change render it, open the picture at full size, and
   ask: does anything look odd, crooked, stiff or creepy? The user judges only by eye. A passed test
-  does not make an ugly picture good. Compare with the reference video and the round before.
+  does not make an ugly picture good. Compare with `study-face`, the reference video and the round before.
+- **How to use the reference (user's choice for the look):** look at its frames in `work/` and ask *how* it is drawn: where is it dark, how fine
+  are the lines, how far does a head turn. Then draw our own people with our own numbers. Do not trace it and do not copy its designs.
 - Work in passes: get one thing really good before you start the next, and save. Three finished
   things are better than eight half-finished ones; say honestly what you did not reach.
 - Do not claim something works unless you ran it. Say what you ran and what you saw.

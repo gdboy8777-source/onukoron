@@ -27,10 +27,17 @@ input data, so another language can be added later without changing components.
 
 - **Half-realistic.** Believable proportions and faces, drawn cleanly: adults about 5.5 heads tall,
   children about 4.3 (`proportions.ts`). Heads have a jaw, cheekbones and a chin; no balls, tubes or capsules.
-- **One light.** It comes from the upper left unless the set says otherwise. Every form has a light side
-  and a shadow side with a **hard edge** (two flat tones, no airbrush gradients): face planes, neck under the jaw, folds, furniture, walls.
+- **The model is `src/check/study.tsx`** (demo `study-face`): our own code, made in round 7 after looking at how the reference is
+  drawn. Everything should look like it belongs in that picture. The rule of round 6, "two flat tones, no gradients", is **cancelled**.
+- **Soft volume.** One light, from the upper left unless the set says otherwise. On top of the flat colour lies a gradient that gets darker where
+  the form turns away, plus a few soft shadows where forms meet (under hair, nose, lip, jaw, collar). Gradients, not blur filters.
+- **Fine texture** that says what a thing is made of: strands of hair, hairs in the brows, a little skin grain, weave and stitching, wood
+  grain. Thin, low contrast, following the form; left out when the thing is small on the screen.
+- **Small turns.** In a conversation the face is turned 0.6 of a step at most, with both eyes whole (`viewTurn`). The true side view
+  is for people who walk past, and for a quick look away.
+- **Big readable eyes**, at least a fifth of the head's height with the lids; the pupils show where a person looks.
 - **Four real views**: front, quarter, side, back. `Turn` is in steps of 45 degrees (`types.ts`): 0 front,
-  1 quarter, 2 side, 4 back. Two people who talk stand in quarter view, turned to each other.
+  1 quarter, 2 side, 4 back. Two people who talk stand in quarter view, turned to each other, and their eyes meet.
 - **Clothes** (`Outfit`): what people wear on a normal day in the USA or Canada: tees, hoodies, open
   flannel shirts, denim jackets, cardigans, jeans, joggers, leggings, sneakers, boots. No logos.
 - Places look like North America too: suburban houses, apartments, diners, parking lots, offices.
@@ -67,6 +74,7 @@ The rules are in [ANIMATION.md](ANIMATION.md). Measured and agreed values:
 | What | Value | Source |
 |---|---|---|
 | Shot length | average 2.1 s, median 1.7 s | measured |
+| Framing | most shots show people from the waist or chest up; the whole body only to say where we are, or when the legs act | seen in the survey of the reference |
 | Same-scene cuts (punch-in) | 65% of cuts; zoom 1.2-2.5 | cuts measured, zoom partly estimated |
 | Long push-in | 1.00 to 1.24 over 144 frames, ease in-out | measured |
 | Night | navy multiply; brightness 17-41% lower | measured |
