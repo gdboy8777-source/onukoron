@@ -5,7 +5,7 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Code for steps 1-7 is written (src/character/actions.ts is new). walk.test.ts passes (knee 167.5). Next: motion.test.ts, look at stills/sheets of all demos (shoulders, hands, character-actions), fix by eye, then report + showreel.
+Steps 1-10 done and saved; clips/ and showreel.json written. Next: `npm run reel -- reports/agent-1/round-3` (several minutes), look at frames, write REPORT.md (copy reports/REPORT_TEMPLATE.md), save, run scripts/submit.sh 1.
 
 ## Steps
 - [x] 1. Walk: planted-leg knee >= 165 deg at heel strike and mid-stance; swing 110-130; hips raised; tune arms and bob
@@ -17,7 +17,7 @@ Code for steps 1-7 is written (src/character/actions.ts is new). walk.test.ts pa
 - [x] 7. Remove face wrinkles (face draws them), keep neck lines, add contact shadow under each foot
 - [x] 8. Tests: walk.test.ts (knee) and motion.test.ts (pairs of actions) both pass
 - [x] 9. Demo `character-actions` added; keep other 4 demos
-- [ ] 10. Stills at zoom 2 (arm down/forward/raised); contact sheet per demo in round folder
+- [x] 10. Stills at zoom 2 (arm down/forward/raised); contact sheet per demo in round folder
 - [ ] 11. REPORT.md, clips/, showreel.json, showreel.mp4 (before from ../round-2/clips/)
 - [ ] 12. scripts/save.sh then scripts/submit.sh
 

@@ -99,10 +99,10 @@ type Variant = { tx: number; ty: number; hand: HandName; wrist: number; both?: b
 // Calm explaining gestures. The hand stays within 60% of the arm length sideways from the shoulder,
 // so it stays near the speaker's own body and never reaches a neighbour's face. No fists, no pointing.
 const VARIANTS: Variant[] = [
-  { tx: 0.4, ty: 0.52, hand: "open", wrist: -10 },
-  { tx: 0.52, ty: 0.42, hand: "loose", wrist: -20 },
-  { tx: 0.3, ty: 0.58, hand: "soft", wrist: -6, both: true },
-  { tx: 0.44, ty: 0.48, hand: "open", wrist: -12, both: true },
+  { tx: 0.3, ty: 0.52, hand: "open", wrist: -10 },
+  { tx: 0.36, ty: 0.44, hand: "loose", wrist: -18 },
+  { tx: 0.22, ty: 0.58, hand: "soft", wrist: -6, both: true },
+  { tx: 0.28, ty: 0.52, hand: "open", wrist: -10, both: true },
   { tx: -0.2, ty: 0.3, hand: "soft", wrist: 4 },
 ];
 /** Largest sideways reach of a talk gesture, as a fraction of the arm length. */
