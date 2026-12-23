@@ -1,0 +1,12 @@
+# Raw notes (agent 2) - measured at 60 fps unless said otherwise
+- Video frames are unique every frame in motion (frame-difference never 0 during moves) -> motion on ones, 60 fps. Fully static holds (diff 0) at 10:55 f150+ (657.5-658 s).
+- 0:26 (26.05 cut-in) Ada close; mouth closed at 26.40, lips part 26.42, teeth+dark mouth-interior at 26.45 (3 frames), wide "ee" 26.53-26.67, narrower 26.68+.
+- Blink 28.52-28.68 s: lids start 28.52, half 28.53, closed 28.55-28.60 (4 frames), reopening 28.62-28.67, open 28.68. Total ~11 frames (183 ms).
+- 28.30 eyes wide (whites all around iris) -> relaxed by 28.40 (6 frames).
+- 2:14 Ada: soft closed smile + wide eyes 134.00-134.8, cut 134.78; kitchen 134.8-136.7: slow head sway/tilt ~ every 0.5 s, happy-squint eyes at 135.50, sparkles.
+- 2:26 two-shot 146.0-146.45 listening: mom hand on hip, Ada mouth closed, eyes look toward mom; cut 146.45; Ada close-up eyes dart up-left then speak.
+- 3:14 bus: Ada 194.0-194.25 sad/worried, eyes glance left (194.10), cut to billboard insert 194.28-195.05; two-shot with both characters: speaker's mouth open, listener static eyes forward.
+- 5:02 mom anger: 302.00 shout (teeth), 302.10 mouth closes, V brow + lower lids by 302.20, eyes glance sideways, hold to 302.9; cut 303.0 to wide, mom gesturing with arm.
+- 6:07 mom extreme close-up anger: V brow, heavy lids, mouth small "o"/pressed; 367.0-367.6; cut at 367.60.
+- 8:31 Ada head tilts hard (head rolls ~20 deg) w/ eyes looking up, one-eye squint at 511.7; mom close-up 512.4+ brows V, eyes squint 513.9.
+- 10:55 grandma: wide eyes, large mouth shapes, eyes shifting; static from 657.5.
