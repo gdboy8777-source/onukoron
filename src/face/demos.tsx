@@ -179,17 +179,22 @@ const Turn = () => {
 };
 
 // ---- face-views: six people, every direction ------------------------------------------------------
-const VIEW_SETS = [[0, 1, 2, 3, 4], [-0.5, 0.5, -1, -2, 1.5]];
+const VIEW_SETS = [[0, 1, 2], [3, 4, -1], [-2, -0.5, 0.5], [1.5, 2.5, -3]];
 const Views = () => {
   const frame = useCurrentFrame();
-  const turns = VIEW_SETS[frame < 60 ? 0 : 1];
+  const turns = VIEW_SETS[Math.min(3, Math.floor(frame / 30))];
   return (
     <Backdrop>
-      {PEOPLE.map((design, col) => turns.map((turn, row) => (
-        <Person key={`${design.id}${row}`} design={design} x={160 + col * 320} y={118 + row * 212} scale={0.33} frame={frame} turn={turn} seed={`views-${design.id}`} expressions={hold("neutral")} />
-      )))}
+      <defs>{[0, 1, 2].map((r) => <clipPath key={r} id={`views-row${r}`}><rect x={0} y={r * 355 + 8} width={WIDTH} height={345} /></clipPath>)}</defs>
+      {turns.map((turn, row) => (
+        <g key={row} clipPath={`url(#views-row${row})`}>
+          {PEOPLE.map((design, col) => (
+            <Person key={design.id} design={design} x={160 + col * 320} y={row * 355 + 168} scale={0.66} frame={frame} turn={turn} seed={`views-${design.id}`} expressions={hold("neutral")} />
+          ))}
+          <text x={14} y={row * 355 + 40} fontFamily={FONT} fontSize={30} fontWeight={800} fill={INK}>{`turn ${turn}`}</text>
+        </g>
+      ))}
       {PEOPLE.map((design, col) => <Label key={design.id} x={160 + col * 320} y={1068} text={design.id} size={24} />)}
-      {turns.map((turn, row) => <text key={row} x={10} y={130 + row * 212} fontFamily={FONT} fontSize={22} fill={INK}>{turn}</text>)}
     </Backdrop>
   );
 };
@@ -227,7 +232,7 @@ const Feelings = () => {
           <g key={expression}>
             <Person design={who[i]} x={cx} y={210} scale={0.52} frame={frame} turn={0} expressions={keys} seed={`f${i}`} />
             <Person design={who[(i + 3) % 7]} x={cx} y={640} scale={0.52} frame={frame} turn={i % 2 ? -1 : 1} expressions={keys} seed={`g${i}`} />
-            <Label x={cx} y={1040} text={expression} size={30} weight={800} />
+            <Label x={cx} y={830} text={expression} size={32} weight={800} />
           </g>
         );
       })}

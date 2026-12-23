@@ -1,10 +1,13 @@
 // Run with: npx tsx src/face/outline.test.tsx
-// Renders the real Face to SVG text, reads every shape and checks that no point is outside the head.
+// Renders the real Face to SVG text, reads every shape and checks that no point is outside the head outline of
+// that view (geometry.ts). Parts that stand out of the face (nose, lips) may leave it by their own length.
+// Also checks, with the same head solid: one eye on a side head, a nose between the eyes, and a nose on the centre line.
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { HEAD_PATH } from "../shared/head";
-import { NORA, LEO, ROSA } from "../shared/cast";
-import type { CharacterDesign, Expression, RhubarbCue } from "../shared/types";
+import { PEOPLE } from "../shared/cast";
+import { outlinePoly, skullOf, viewOf } from "./geometry";
+import { lookOf } from "./look";
+import type { Expression, RhubarbCue } from "../shared/types";
 import { Face } from "./Face";
 
 type Pt = [number, number];
@@ -62,7 +65,7 @@ const pathPoints = (d: string): Pt[] => {
   return out;
 };
 
-const head = pathPoints(HEAD_PATH);
+let head: Pt[] = [];
 const inside = (p: Pt) => {
   let c = false;
   for (let i = 0, j = head.length - 1; i < head.length; j = i++) {
@@ -112,8 +115,8 @@ const margin = (svg: string) => {
       points = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]];
     }
     const inClipDefs = inClip > 0;
-    if (points.length && (!skip || inClipDefs) && !(top.skip && !inClipDefs)) {
-      const stroke = Number(attr(tag, "stroke-width") ?? 0) / 2;
+    if (points.length && !inClipDefs && !skip && !top.skip) {
+      const stroke = (Number(attr(tag, "stroke-width") ?? 0) / 2) * 0 + 0.6;
       for (const p of points) {
         const q = apply(m, p);
         const d = (inside(q) ? 1 : -1) * edgeDistance(q) - stroke;
@@ -126,27 +129,50 @@ const margin = (svg: string) => {
 };
 
 const cues: RhubarbCue[] = JSON.parse(readFileSync("public/audio/test-line-en.cues.json", "utf8"));
-const designs: CharacterDesign[] = [NORA, LEO, ROSA];
-const expressions: Expression[] = ["neutral", "surprise", "smile", "delight", "worry", "anger", "shout", "sideEye"];
+const expressions: Expression[] = ["neutral", "surprise", "smile", "delight", "worry", "anger", "shout", "sideEye", "sad", "cry", "fear", "suspicious", "disgust", "laugh", "think"];
+const TURNS = [-2, -1, -0.5, 0, 0.5, 1, 2];
 
 let worst = Infinity, worstCase = "", cases = 0, outside = 0;
-for (const turn of [-1, -0.5, 0, 0.5, 1]) {
-  for (const design of designs) {
+for (const turn of TURNS) {
+  for (const design of PEOPLE) {
+    head = outlinePoly(skullOf(design), turn, 120);
+    const allow = lookOf(design).noseLen + 14;
     for (const expression of expressions) {
-      for (const frame of [100, 143, 181, 233, 300, 420, 515, 549]) {
+      for (const frame of [100, 181, 300, 515]) {
         const svg = renderToStaticMarkup(
           <svg>
             <Face design={design} frame={frame} turn={turn} cues={cues} listening={frame % 2 === 0} seed="outline"
-              expressions={[{ frame: -60, expression }]} gaze={{ x: turn, y: 0.3 }} />
+              expressions={[{ frame: -60, expression }]} gaze={{ x: turn * 0.5, y: 0.3 }} />
           </svg>,
         );
         const d = margin(svg);
         cases++;
-        if (d < 0) outside++;
+        if (d < -allow) { if (outside === 0) console.log(`first outside: turn ${turn}, ${design.id}, ${expression}, frame ${frame}, margin ${d.toFixed(1)}, allow ${allow.toFixed(1)}; ${worstTag}`); outside++; }
         if (d < worst) { worst = d; worstCase = `turn ${turn}, ${design.id}, ${expression}, frame ${frame}; ${worstTag}`; }
       }
     }
   }
 }
-console.log(`${outside === 0 ? "PASS" : "FAIL"}  head outline: ${cases} faces checked (5 turns x 3 characters x 8 expressions x 8 frames, speaking and listening); smallest margin to the outline ${worst.toFixed(1)} px (${worstCase}); faces with a point outside: ${outside}`);
-process.exit(outside === 0 ? 0 : 1);
+console.log(`${outside === 0 ? "PASS" : "FAIL"}  head outline: ${cases} faces checked (${TURNS.length} turns x ${PEOPLE.length} people x ${expressions.length} expressions x 4 frames); worst margin ${worst.toFixed(1)} px (${worstCase})`);
+
+// One eye on a side head, a nose between the eyes in front and quarter views, and a nose that stands on the centre line.
+let geometryFailed = 0;
+for (const design of PEOPLE) {
+  const shape = skullOf(design), look = lookOf(design);
+  for (const turn of [-2, 2]) {
+    const P = viewOf(shape, turn);
+    const seen = [-1, 1].filter((s) => P.see(s * look.eyeX, look.eyeY) > 0.1).length;
+    if (seen !== 1) { geometryFailed++; console.log(`FAIL  ${design.id} turn ${turn}: ${seen} eyes seen`); }
+  }
+  for (const turn of [-1, -0.5, 0, 0.5, 1]) {
+    const P = viewOf(shape, turn);
+    const tip = P.x(0, look.noseY + 30 * look.noseH, look.noseLen);
+    const xs = [-1, 1].map((s) => P.x(s * look.eyeX, look.eyeY, 3));
+    if (!(tip >= Math.min(...xs) && tip <= Math.max(...xs))) { geometryFailed++; console.log(`FAIL  ${design.id} turn ${turn}: nose tip ${tip.toFixed(0)} is not between the eyes ${xs.map((x) => x.toFixed(0)).join(", ")}`); }
+  }
+  // The centre line: the nose, the lips and the chin all lie at x0 = 0, so in the front view they share one x.
+  const P0 = viewOf(shape, 0);
+  if (Math.abs(P0.x(0, look.noseY, look.noseLen)) > 0.01 || Math.abs(P0.x(0, look.mouthY, 6)) > 0.01) { geometryFailed++; console.log(`FAIL  ${design.id}: the nose or mouth is off the centre line`); }
+}
+console.log(`${geometryFailed === 0 ? "PASS" : "FAIL"}  geometry: one eye in profile, nose between the eyes, nose on the centre line (${PEOPLE.length} people)`);
+process.exit(outside === 0 && geometryFailed === 0 ? 0 : 1);

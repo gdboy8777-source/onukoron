@@ -132,6 +132,12 @@ export const Eye = ({ uid, design, look, e, blink, cover, gaze, flip, crow, bags
         <rect x={-rx - 3} y={n2(top - 1)} width={2 * rx + 6} height={n2(20 + 6 * look.lid)} fill={`url(#${uid}-lid)`} />
       </g>
 
+      {e.wet > 0.05 && (
+        <g opacity={n2(e.wet)}>
+          <path d={lowerLine} fill="none" stroke="#d6ecf7" strokeWidth={5} strokeLinecap="round" opacity={0.7} transform="translate(0 2)" />
+          <path d={lowerLine} fill="none" stroke="#ffffff" strokeWidth={1.8} strokeLinecap="round" opacity={0.8} transform="translate(0 0.5)" />
+        </g>
+      )}
       <path d={lowerLine} fill="none" stroke={lineColor} strokeWidth={2} strokeLinecap="round" opacity={n2(0.3 + 0.35 * e.eLower + 0.3 * blink)} />
       <path d={upper} fill="none" stroke={lineColor} strokeWidth={n2(lidStroke)} strokeLinecap="round" />
       {flick && <path d={flick} fill="none" stroke={lineColor} strokeWidth={n2(2.4 + 1.8 * look.lashes)} strokeLinecap="round" />}

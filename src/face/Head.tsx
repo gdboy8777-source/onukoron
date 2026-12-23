@@ -78,7 +78,13 @@ const Beard = ({ design, shape, turn, mouthY }: { design: CharacterDesign; shape
   }
   const d = `M ${[...poly, ...leftUp].map(([x, y]) => `${n2(x)} ${n2(y)}`).join(" L ")} Z`;
   const opacity = full > 0.5 ? 0.96 : clamp(amount * 1.0, 0, 0.9);
-  return <path d={d} fill={design.hair} opacity={n2(opacity)} stroke={full > 0.5 ? mix(design.hair, "#000000", 0.4) : "none"} strokeWidth={2} strokeLinejoin="round" />;
+  const id = `beard${design.id}`;
+  return (
+    <g>
+      <defs><filter id={id} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={full > 0.5 ? 0.8 : 3} /></filter></defs>
+      <path d={d} fill={design.hair} opacity={n2(full > 0.5 ? opacity : opacity * 0.8)} filter={`url(#${id})`} stroke={full > 0.5 ? mix(design.hair, "#000000", 0.4) : "none"} strokeWidth={2} strokeLinejoin="round" />
+    </g>
+  );
 };
 
 // ---- glasses ----------------------------------------------------------------------------------
@@ -157,7 +163,7 @@ export const Head = ({ layer, hairAngle, outline, ...face }: HeadSlot & Omit<Fac
       <g clipPath={`url(#${uid}-clip)`}>
         <ellipse cx={0} cy={186} rx={Math.max(60, (edge.r - edge.l) * 0.55)} ry={46} fill={`url(#${uid}-chin)`} />
       </g>
-      <Beard design={design} shape={shape} turn={turn} mouthY={look.mouthY} />
+      <g clipPath={`url(#${uid}-clip)`}><Beard design={design} shape={shape} turn={turn} mouthY={look.mouthY} /></g>
       <g clipPath={undefined}>
         <Face seed={design.id} {...face} />
       </g>

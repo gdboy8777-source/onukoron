@@ -111,7 +111,7 @@ export const skullOf = (design: CharacterDesign): Shape => {
     let a = a0 * sk.width * (1 + (sk.jaw - 1) * lower);
     let zf = zf0, zb = zb0;
     zf *= 1 + (sk.chin - 1) * 0.7 * chinZone;
-    if (child) { a *= 1.1 - 0.22 * lower; zf *= 1 - 0.05 * lower; zb *= 1.02; }
+    if (child) { a *= 1.1 - 0.1 * lower; zf *= 1 - 0.05 * lower; zb *= 1.02; }
     if (masc) { a *= 1 + 0.07 * lower; zf += 6 * smooth(1 - Math.abs(y + 60) / 30) + 4 * chinZone; }
     if (elder) { a *= 1 - 0.03 * lower; zf *= 1 + 0.01 * chinZone; }
     return [y, a, zf, zb];

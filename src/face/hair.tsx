@@ -272,8 +272,8 @@ export const HairFront = ({ design, ow, turn }: Props) => {
     out.push(<path key="cap" d={cap} fill={design.hair} />);
     out.push(<g key="rim" fill={design.hair} {...s} strokeWidth={ow * 2}>{spheres.map((c, i) => <circle key={i} cx={n2(c.x)} cy={n2(c.y)} r={n2(c.r)} />)}</g>);
     out.push(<g key="fill" fill={design.hair}>{spheres.map((c, i) => <circle key={i} cx={n2(c.x)} cy={n2(c.y)} r={n2(c.r - 0.5)} />)}</g>);
-    out.push(<g key="curl" fill="none" stroke={design.hairShade} strokeWidth={5} strokeLinecap="round" opacity={0.85}>
-      {spheres.filter((c) => c.r > 32).map((c, i) => <path key={i} d={`M ${n2(c.x - c.r * 0.15)} ${n2(c.y - c.r * 0.3)} a ${n2(c.r * 0.36)} ${n2(c.r * 0.36)} 0 1 1 ${n2(-c.r * 0.34)} ${n2(c.r * 0.3)} a ${n2(c.r * 0.18)} ${n2(c.r * 0.18)} 0 1 1 ${n2(c.r * 0.2)} ${n2(-c.r * 0.16)}`} />)}
+    out.push(<g key="curl" fill="none" stroke={design.hairShade} strokeWidth={4} strokeLinecap="round" opacity={0.7}>
+      {spheres.filter((c) => c.r > 32).map((c, i) => <path key={i} d={`M ${n2(c.x - c.r * 0.35)} ${n2(c.y + c.r * 0.1)} q ${n2(c.r * 0.3)} ${n2(-c.r * 0.5)} ${n2(c.r * 0.7)} ${n2(-c.r * 0.1)}`} />)}
     </g>);
     out.push(<g key="shine" fill="none" stroke={lighter(design.hair, 0.42)} strokeWidth={6} strokeLinecap="round" opacity={0.55}>
       {spheres.filter((c) => c.r > 32 && c.y < -60 && c.x < 40).slice(0, 5).map((c, i) => <path key={i} d={`M ${n2(c.x - c.r * 0.55)} ${n2(c.y - c.r * 0.1)} Q ${n2(c.x - c.r * 0.4)} ${n2(c.y - c.r * 0.6)} ${n2(c.x + c.r * 0.1)} ${n2(c.y - c.r * 0.7)}`} />)}
@@ -299,7 +299,8 @@ export const HairFront = ({ design, ow, turn }: Props) => {
     strokeLocks("fine", st.locks.map((d) => d + 4), 2.6, darker(design.hair), 0.4, 34);
     const shine = Array.from({ length: 15 }, (_, j) => {
       const u = j / 14;
-      return { phi: (-78 + u * 100) * DEG, y: -146 - 14 * Math.sin(u * Math.PI) + (st.top - 10) * -0.1 };
+      const deg = -78 + u * 100;
+      return { phi: deg * DEG, y: -150 + 34 * Math.pow(Math.abs(deg + 20) / 70, 2) };
     });
     onSurface(vol, turn, shine, 2.5, 0.35).forEach((piece, i) => {
       out.push(<path key={`sh${i}`} d={smoothPath(piece)} fill="none" stroke={lighter(design.hair, 0.38)} strokeWidth={10} strokeLinecap="round" opacity={0.3} />);

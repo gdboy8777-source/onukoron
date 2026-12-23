@@ -219,18 +219,21 @@ export const Face = (props: FaceProps) => {
   const browColor = mix(mix(design.hair, design.line, 0.55), design.skinShade, 1.6 * (1 - look.browStrength));
   const cheek = clamp(e.blush, 0, 1);
   const smileLift = clamp((-e.m_cl - 1) / 14, 0, 1);
+  const tremble = e.wet * Math.sin(props.frame * 1.9) * 1.4 + e.wet * Math.sin(props.frame * 0.7) * 0.8;
+  const laughY = e.shake * (Math.abs(Math.sin(props.frame * 0.62)) * 7 - 2);
   const m: MouthParams = {
     ...s.mouth,
     w: s.mouth.w * look.mouthW,
     cl: s.mouth.cl + look.cornerShift,
     tu: s.mouth.tu * look.lipK,
-    tl: s.mouth.tl * look.lipK,
+    tl: s.mouth.tl * look.lipK + tremble,
+    lo: Math.min(s.mouth.lo + laughY * 0.9 + tremble * 0.6, 180 - look.mouthY - jaw - s.mouth.tl * look.lipK),
   };
-  const mouthY = look.mouthY + jaw;
+  const mouthY = look.mouthY + jaw + laughY * 0.5;
   const mouthCx = P.x(0, mouthY, 6);
   const wl = Math.max(1, mouthCx - P.x(-m.w, mouthY, 6));
   const wr = Math.max(1, P.x(m.w, mouthY, 6) - mouthCx);
-  const profile = smooth((Math.abs(turn) - 1.45) / 0.45) * (Math.abs(turn) < 3 ? 1 : 0);
+  const profile = smooth((Math.abs(turn) - 1.3) / 0.4) * (Math.abs(turn) < 3 ? 1 : 0);
   const mouthSee = P.see(0, mouthY) * (1 - profile) + 0;
   const profSee = profile * smooth((130 - (at * 180) / Math.PI) / 25);
 
@@ -282,7 +285,7 @@ export const Face = (props: FaceProps) => {
   const clipOutline = `${id}-skull`;
 
   return (
-    <g transform={`translate(0 ${n2(s.life.nodY)}) rotate(${n2(s.life.roll)})`}>
+    <g transform={`translate(${n2(e.shake * Math.sin(props.frame * 0.62) * 2.2)} ${n2(s.life.nodY + e.shake * Math.abs(Math.sin(props.frame * 0.62)) * 3.5)}) rotate(${n2(s.life.roll + e.shake * Math.sin(props.frame * 0.31) * 1.2)})`}>
       <defs>
         <radialGradient id={`${id}-cheek`}>
           <stop offset="0" stopColor={design.blush} stopOpacity="0.85" />
@@ -328,13 +331,29 @@ export const Face = (props: FaceProps) => {
         {far === 0 ? [-1, 1].map((side) => eyeFor(side as -1 | 1)) : eyeFor(-far as -1 | 1)}
         {far === 0 ? [-1, 1].map((side) => browFor(side as -1 | 1)) : [browFor(far as -1 | 1), browFor(-far as -1 | 1)]}
         {([-1, 1] as const).map(foldLine)}
+        {e.wet > 0.2 && far !== 0 || e.wet > 0.2 ? (() => {
+          const side = (far === 0 ? 1 : -far) as -1 | 1;
+          const age = (props.frame % 80) / 80;
+          const y0 = look.eyeY + look.eyeRy * 0.9 + 6, y1 = y0 + 14 + age * 70;
+          const x0 = side * (look.eyeX - 6 + age * 5);
+          const x = P.x(x0, y1, 4), see = P.see(x0, y1);
+          return see > 0.05 ? (
+            <g opacity={n2(e.wet * see * (1 - 0.7 * age * age * age))}>
+              <path d={`M ${n2(P.x(side * (look.eyeX - 6), y0, 4))} ${n2(y0)} L ${n2(x)} ${n2(y1)}`} stroke="#cfe6f2" strokeWidth={3.2} strokeLinecap="round" opacity={0.6} />
+              <path d={`M ${n2(x)} ${n2(y1 - 8)} C ${n2(x + 5)} ${n2(y1 - 1)} ${n2(x + 5)} ${n2(y1 + 7)} ${n2(x)} ${n2(y1 + 7)} C ${n2(x - 5)} ${n2(y1 + 7)} ${n2(x - 5)} ${n2(y1 - 1)} ${n2(x)} ${n2(y1 - 8)} Z`} fill="#d9eef8" stroke="#8fb7cc" strokeWidth={1.6} />
+              <ellipse cx={n2(x - 1.5)} cy={n2(y1 + 1)} rx={1.4} ry={2.4} fill="#fff" opacity={0.9} />
+            </g>
+          ) : null;
+        })() : null}
       </g>
 
       {noseVis > 0.02 && <Nose design={design} look={look} P={P} flare={e.noseFlare} vis={noseVis} />}
 
       {mouthSee > 0.02 && (
         <g opacity={n2(mouthSee)}>
-          <ellipse cx={n2(mouthCx)} cy={n2(Math.min(mouthY + Math.max(m.lo, m.up) + m.tl + 10, 172))} rx={n2(m.w * 0.42)} ry={5.5} fill={design.line} opacity={n2(0.07 + 0.012 * jaw)} />
+          <g clipPath={`url(#${clipOutline})`}>
+            <ellipse cx={n2(mouthCx)} cy={n2(Math.min(mouthY + Math.max(m.lo, m.up) + m.tl + 10, 172))} rx={n2(m.w * 0.42)} ry={5.5} fill={design.line} opacity={n2(0.07 + 0.012 * jaw)} />
+          </g>
           <g transform={`translate(${n2(mouthCx)} ${n2(mouthY)})`}>
             <Mouth uid={id} design={design} m={m} wl={wl} wr={wr} e={e} foldTop={{ l: 0, r: 0, y: 0 }} foldK={{ l: 0, r: 0 }} />
           </g>
