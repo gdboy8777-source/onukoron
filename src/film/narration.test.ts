@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { thursdayScript } from "./scripts/thursday";
 import { compileFilm, wordFrame } from "./narration";
-import { allSounds, filmLength, resolveShots, sceneStarts } from "./plan";
+import { allSounds, filmLength, sceneStarts } from "./plan";
+import { resolveShots } from "./framing";
 import { FilmError, validateFilm } from "./validate";
 import type { NarratedScript, WordRef, WordTime } from "./types";
 

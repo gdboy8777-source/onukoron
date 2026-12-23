@@ -22,12 +22,22 @@ export type FilmShot = {
   from?: CameraView;
   to?: CameraView;
   focus?: {
-    who: string; zoom: number; zoomTo?: number; at?: "face" | "body" | "hands" | "feet"; dx?: number; dy?: number; follow?: boolean;
+    who: string;
+    /** Stage zoom, the old way. Leave it out and give `size` instead: the camera then works out the zoom from the person's height. */
+    zoom?: number; zoomTo?: number; at?: "face" | "body" | "hands" | "feet"; dx?: number; dy?: number; follow?: boolean;
+    /** How close, by name: `tight` (face), `close` (head and chest), `medium` (waist up), `full` (whole body). Eyes go on the upper third. */
+    size?: "tight" | "close" | "medium" | "full";
+    /** With `size`: a slow push-in (1.1) or pull-out (0.9) over the shot. */
+    grow?: number;
+    /** Who `who` is talking or looking to: the space to look into is on that side. Default: the way `who` faces. */
+    toward?: string;
     /** Also frame this person: the camera moves `mix` (0..1, default 0.5) of the way from `who` to `with`. A two-shot. */
     with?: string; mix?: number;
     /** Space to look into: the camera moves this fraction (0..0.5) of half a screen towards the way `who` faces, so `who` stands off centre. */
     look?: number;
   };
+  /** A close picture of a thing, not a person: a prop of the scene (`thing` = its name) or a point `{ x, y }` in stage px. */
+  insert?: { thing: string | { x: number; y: number }; zoom?: number; grow?: number; dx?: number; dy?: number; follow?: boolean };
   /** Small hand-held camera shake, in stage px (try 2 to 6). */
   shake?: number;
   /** People drawn out of focus (soft) in this shot: the near shoulder of an over-the-shoulder shot. */

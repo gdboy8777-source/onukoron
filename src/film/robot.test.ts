@@ -3,7 +3,8 @@
 import { robotScript } from "./scripts/robot";
 import { compileFilm } from "./narration";
 import { validateFilm } from "./validate";
-import { resolveShots, sceneStarts } from "./plan";
+import { sceneStarts } from "./plan";
+import { resolveShots } from "./framing";
 import { cutFaces } from "./shots";
 import { FPS } from "../shared";
 import type { WordRef } from "./types";
