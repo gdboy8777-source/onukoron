@@ -7,6 +7,9 @@ need_agent "${1:-}"; agent="$1"
 
 git config user.name "agent-$agent"
 git config user.email "agent-$agent@users.noreply.github.com"
+# Pushes with videos can hang without a larger buffer.
+git config http.postBuffer 52428800
+git config http.version HTTP/1.1
 git fetch -q --prune origin
 
 task="$(git show "origin/main:docs/tasks/agent-$agent.md")"

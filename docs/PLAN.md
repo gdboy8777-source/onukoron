@@ -30,7 +30,7 @@ curves, not as a target to measure, not in reports. If a session has an image or
 | 4. Look | People that look right from every side, everyday clothes; films timed by the words of a narration | Done: `film-thursday` |
 | 5. Acting | Done: `film-robot`. Classic animation everywhere: a library of acting (sit, phone, laugh, cry, argue), better hair, hands and light, more places and people | The feeling of a scene is clear without sound |
 | 6. Better drawing | Heads, hair, bodies and places; first version of `SKILL.md` | Done in part: places and `SKILL.md` good; people still stiff and flat |
-| 7. | Waits for the user's decision on the look | |
+| 7. Living people | Faces, hair, hands and clothes as good as `study-face`, for everybody; people framed closer; two new places | A medium shot of any two people looks like it belongs beside `study-face` |
 
 Rounds repeat until the user is satisfied. Every round also ends with something the user can
 **watch**: a showreel from each agent (`AGENTS.md`, section 5) and one from the manager.

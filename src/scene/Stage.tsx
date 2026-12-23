@@ -12,9 +12,11 @@ import { diningRoom } from "./sets/diningRoom";
 import { houseNight } from "./sets/houseNight";
 import { bedroom } from "./sets/bedroom";
 import { hallway } from "./sets/hallway";
+import { diner } from "./sets/diner";
+import { car } from "./sets/car";
 import type { SetBuilder } from "./sets/types";
 
-const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street, diningRoom, houseNight, bedroom, hallway, suburb };
+const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street, diningRoom, houseNight, bedroom, hallway, suburb, diner, car };
 
 /** Layers that can be switched off to measure what they cost (`src/film/profile.ts`). Never set in a real render. */
 export type Profile = { noSet?: boolean; noGrade?: boolean; noRim?: boolean; noLights?: boolean; noVeil?: boolean; noVignette?: boolean };

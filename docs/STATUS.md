@@ -1,15 +1,15 @@
 # Status
 
-Only the manager edits this file. **Round 6 is finished. Round 7 waits for the user's decision; no agent should start.**
+Only the manager edits this file. **Round 7 is open. All five agents can work at once.**
 The goal of the project is in [PLAN.md](PLAN.md).
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [A body that matches the picture](tasks/agent-1.md) | WAITING |
-| 2 | [A face that matches the picture](tasks/agent-2.md) | WAITING |
-| 3 | [Places that match the picture](tasks/agent-3.md) | WAITING |
-| 4 | [`SKILL.md`, speed, better shots](tasks/agent-4.md) | WAITING |
-| 5 | [Hair and hands that match the picture](tasks/agent-5.md) | WAITING |
+| 1 | [Upper body and clothes with volume](tasks/agent-1.md) | READY |
+| 2 | [Living faces](tasks/agent-2.md) | READY |
+| 3 | [Materials, a diner, a car](tasks/agent-3.md) | READY |
+| 4 | [Closer shots, speed, `SKILL.md`](tasks/agent-4.md) | READY |
+| 5 | [Hair and hands with volume](tasks/agent-5.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -57,4 +57,7 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
 - 2026-12-23: **manager's mistake, undone.** Without asking, the manager made people and a porch with an image generator, traced them
   into curves and planned round 7 around that. The user rejects AI-generated pictures completely. The method, its code, pictures, videos and
   tasks are removed. The older target pictures of `docs/style/` were AI-generated too, and are removed as well. No film ever used one.
-  Still open: the curves of Nora's, Sam's and Rosa's hair and the head outline from round 6 were measured on those targets.
+- 2026-12-23: the user chose the **reference video** as the yardstick for the look, everything in our own code. The manager looked at it again: small
+  turns, big eyes, soft volume, fine texture, close framing. Our rules "two flat tones" and the wide quarter turn came from the AI pictures; both
+  are cancelled. The study `src/check/study.tsx` proves the new way in code only. Shared helpers: `src/shared/solid.ts`. `HEAD.md` is written
+  new from the study, and head and hair are redrawn from it. Stand-ins for `diner` and `car` added. Round 7 opened.
