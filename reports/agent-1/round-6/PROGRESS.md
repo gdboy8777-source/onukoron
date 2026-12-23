@@ -1,6 +1,6 @@
 # Progress: agent 1, round 6
 
-State: IN PROGRESS
+State: SUBMITTED
 
 ## Next step
 Legs (too far apart at the knee, see REPORT.md table), boots from the front, `pocket` rest, seated phone pose (`held`, `heldFar`).
