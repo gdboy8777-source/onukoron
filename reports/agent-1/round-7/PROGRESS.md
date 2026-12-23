@@ -1,6 +1,6 @@
 # Progress: agent 1, round 7
 
-State: IN PROGRESS
+State: SUBMITTED
 
 ## Next step
 Item 3: legs and feet in `src/character/Character.tsx` (`legSt`, `shoeEl`, `LegFolds`, jeans details). Then item 4 (upper-body acting in `pose.ts`/`actions.ts`).
