@@ -46,7 +46,8 @@ if [[ ! -f "$dir/PROGRESS.md" ]]; then
 fi
 
 state="$(field State < "$dir/PROGRESS.md")"
-if [[ "$state" == "SUBMITTED" && "$status" == "READY" ]]; then
+# Submitted early, with open steps: a new session goes on and updates the same pull request.
+if [[ "$state" == SUBMITTED* && "$status" == "READY" ]] && ! grep -q '^- \[[ ~]\]' "$dir/PROGRESS.md"; then
   echo "STOP: this task is already submitted and waits for the manager. Tell the user to ask the manager to review it."
   exit 3
 fi

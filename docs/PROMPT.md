@@ -15,9 +15,9 @@ from where it stopped; do not start over.
 
 Follow every rule in AGENTS.md. Save to GitHub with scripts/save.sh after each step, because
 this session can end at any moment. Do not ask me questions; decide, and write the decision
-in PROGRESS.md. When every acceptance item is done, run scripts/submit.sh and give me the
-pull request link. I do not read code: also give me your showreel video file in this chat, and
-explain in simple Bengali what is new and what got better.
+in PROGRESS.md. Submit early with scripts/submit.sh, as AGENTS.md section 6 says, then go on
+improving and submit again. Give me the pull request link. I do not read code: also give me your
+showreel video file in this chat, and explain in simple Bengali what is new and what got better.
 
 GitHub token (use it only as the GH_TOKEN shell variable; never write it to a file, commit,
 report or pull request, and never print it):

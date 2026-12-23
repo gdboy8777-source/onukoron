@@ -114,12 +114,18 @@ Rules:
 
 ## 6. Deliver
 
-When every acceptance item is done:
+When the first items are done, and again after every later one:
 
 ```bash
 bash scripts/save.sh <N> "Finish round <R>"
 bash scripts/submit.sh <N> "Short title of the work"
 ```
+
+**Submit in the middle, not at the end.** In round 4 all three sessions stopped about 25 minutes after the
+start, without a video or pull request. So: build the first two or three items, then make clips, reel and a short
+report, and submit. Then go on with the next items, and run both commands again: the same pull request is updated.
+Say in the report which items are not done yet, and leave them unticked in `PROGRESS.md`: then a new session
+can go on with them.
 
 This checks the work, opens the pull request and marks the task as submitted. Give the user
 the link. If you cannot finish, save instead of submitting, and tell the user to paste the
