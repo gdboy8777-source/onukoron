@@ -1,10 +1,15 @@
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Head, speechStress } from "../face";
 import cueData from "../../public/audio/test-line-en.cues.json";
-import { GROUND_Y, HEIGHT, LEO, NORA, PEOPLE, ROSA, WIDTH, tween } from "../shared";
+import { GROUND_Y, HEIGHT, JESS, LEO, NORA, PEOPLE, ROSA, SAM, TYLER, WIDTH, tween } from "../shared";
 import type { Action, ActionKey, RhubarbCue, BodyView, CharacterDesign, Demo, HeadSlot, Outfit } from "../shared";
 import { Character } from "./Character";
 import { actionsX } from "./actions";
+import type { ActionKeyX } from "./actions";
+import { Hand } from "./hands";
+import { HANDS } from "./pose";
+import type { HandName, RestName } from "./pose";
+import { Phone } from "./props";
 
 const head = (slot: HeadSlot) => <Head {...slot} />;
 
@@ -262,6 +267,164 @@ const Acting = () => {
   );
 };
 
+
+// ---------- 10. hands: every pose, seen from the back, the thumb side, the palm and in between ----------
+const HAND_ROLLS = [0, 45, 90, 135, 180];
+const HandsGallery = () => {
+  const frame = useCurrentFrame();
+  const names = Object.keys(HANDS) as HandName[];
+  const page = Math.min(1, Math.floor(frame / 60));
+  const list = names.slice(page * 6, page * 6 + 6);
+  return (
+    <Room>
+      <rect x={0} y={0} width={WIDTH} height={HEIGHT} fill="#e9dfcd" />
+      {list.map((name, row) => (
+        <g key={name}>
+          <text x={40} y={110 + row * 170} fontFamily="Rubik" fontWeight={500} fontSize={34} fill="#5a4a3a">{name}</text>
+          {HAND_ROLLS.map((roll, col) => (
+            <g key={roll} transform={`translate(${330 + col * 290} ${190 + row * 170}) rotate(180) scale(1.45)`}>
+              <Hand design={NORA} hand={HANDS[name]} thumbSide={1} ow={2} size={1} skin={NORA.skin} skinShade={NORA.skinShade} line={NORA.line} roll={roll} />
+            </g>
+          ))}
+        </g>
+      ))}
+      {HAND_ROLLS.map((roll, col) => (
+        <text key={roll} x={300 + col * 290} y={50} fontFamily="Rubik" fontWeight={500} fontSize={28} fill="#7a6a5a">{["back", "45", "thumb side", "135", "palm"][col]}</text>
+      ))}
+    </Room>
+  );
+};
+
+// ---------- 11. sit and lie: a chair, a sofa, the edge of a bed, a bed ----------
+const Chair = ({ x, seat }: { x: number; seat: number }) => (
+  <g stroke="#5a3a26" strokeWidth={4} strokeLinejoin="round">
+    <rect x={x - 118} y={GROUND_Y - seat - 150} width={22} height={150 + seat} fill="#a5744c" />
+    <rect x={x - 118} y={GROUND_Y - seat} width={230} height={26} rx={6} fill="#b98558" />
+    <rect x={x + 92} y={GROUND_Y - seat + 26} width={20} height={seat - 26} fill="#8d6240" />
+    <rect x={x - 118} y={GROUND_Y - seat + 26} width={20} height={seat - 26} fill="#8d6240" />
+  </g>
+);
+const Sofa = ({ x, seat }: { x: number; seat: number }) => (
+  <g stroke="#6b2f3a" strokeWidth={4} strokeLinejoin="round">
+    <rect x={x - 190} y={GROUND_Y - seat - 110} width={380} height={110 + seat} rx={22} fill="#a84a5a" />
+    <rect x={x - 150} y={GROUND_Y - seat} width={340} height={seat} rx={10} fill="#c0606e" />
+    <rect x={x - 205} y={GROUND_Y - seat - 40} width={46} height={seat + 40} rx={16} fill="#b0505f" />
+  </g>
+);
+const Bed = ({ x, top }: { x: number; top: number }) => (
+  <g stroke="#4a3a2e" strokeWidth={4} strokeLinejoin="round">
+    <rect x={x - 380} y={GROUND_Y - top - 150} width={30} height={150 + top} rx={8} fill="#8a6a4c" />
+    <rect x={x - 380} y={GROUND_Y - top} width={780} height={top} rx={8} fill="#6f5a48" />
+    <rect x={x - 380} y={GROUND_Y - top - 36} width={760} height={36} rx={14} fill="#d9d3c6" />
+    <rect x={x - 350} y={GROUND_Y - top - 62} width={120} height={36} rx={16} fill="#f2eee6" />
+    <path d={`M ${x - 100} ${GROUND_Y - top - 36} h 480 v 36 h -480 z`} fill="#6f8fb0" opacity={0.0} />
+  </g>
+);
+const SIT_NORA: ActionKey[] = [
+  { frame: 0, action: "stand", view: "side" },
+  { frame: 40, action: "sit", view: "side", seat: 230 },
+  { frame: 170, action: "talk", view: "side" },
+  { frame: 360, action: "phone", view: "side" },
+  { frame: 520, action: "stand", view: "side" },
+];
+const SIT_LEO: ActionKeyX[] = [
+  { frame: 0, action: "stand", view: "quarter" },
+  { frame: 70, action: "sit", view: "quarter", seat: 150, rest: "tired" },
+  { frame: 250, action: "talk", view: "quarter" },
+];
+const SIT_ROSA: ActionKey[] = [
+  { frame: 0, action: "lie", view: "side", seat: 120 },
+  { frame: 250, action: "sit", view: "side", seat: 120 },
+  { frame: 400, action: "talk", view: "side" },
+];
+const SitDemo = () => {
+  const frame = useCurrentFrame();
+  return (
+    <Room>
+      <Chair x={470} seat={230} />
+      <Sofa x={900} seat={150} />
+      <Bed x={1500} top={120} />
+      <Character design={NORA} frame={frame} x={440} y={GROUND_Y} actions={SIT_NORA} head={head} held={<Phone />} heldRotates />
+      <Character design={LEO} frame={frame} x={900} y={GROUND_Y} scale={1} actions={SIT_LEO} head={head} />
+      <Character design={ROSA} frame={frame} x={1520} y={GROUND_Y} actions={SIT_ROSA} head={head} />
+    </Room>
+  );
+};
+
+// ---------- 12. feelings: six people, six resting poses; the second half shows them as plain silhouettes ----------
+const FEELINGS: { design: CharacterDesign; rest: RestName; view: BodyView }[] = [
+  { design: SAM, rest: "proud", view: "quarter" },
+  { design: NORA, rest: "shy", view: "quarter" },
+  { design: JESS, rest: "sad", view: "quarter" },
+  { design: TYLER, rest: "tense", view: "front" },
+  { design: LEO, rest: "relaxed", view: "quarter" },
+  { design: ROSA, rest: "tired", view: "quarter" },
+];
+const Feelings = () => {
+  const frame = useCurrentFrame();
+  const sil = frame >= 90;
+  return (
+    <Room>
+      <g style={sil ? { filter: "brightness(0)" } : undefined}>
+        {FEELINGS.map((c, n) => (
+          <Character
+            key={c.design.id} design={c.design} frame={frame} x={190 + n * 310} y={GROUND_Y} scale={0.9}
+            view={c.view} rest={c.rest} facing={n % 2 ? "left" : "right"} head={head}
+          />
+        ))}
+      </g>
+      {!sil && FEELINGS.map((c, n) => (
+        <text key={c.rest} x={190 + n * 310} y={GROUND_Y + 60} textAnchor="middle" fontFamily="Rubik" fontWeight={500} fontSize={30} fill="#5a4a3a">{c.rest}</text>
+      ))}
+    </Room>
+  );
+};
+
+// ---------- 13. acts: phone, crossArms, coverFace, laugh, shrug ----------
+const ACT_LIST: { design: CharacterDesign; action: Action; view: BodyView; held?: boolean }[] = [
+  { design: NORA, action: "phone", view: "side", held: true },
+  { design: SAM, action: "crossArms", view: "quarter" },
+  { design: JESS, action: "coverFace", view: "quarter" },
+  { design: TYLER, action: "laugh", view: "quarter" },
+  { design: ROSA, action: "shrug", view: "front" },
+];
+const Acts = () => {
+  const frame = useCurrentFrame();
+  return (
+    <Room>
+      {ACT_LIST.map((c, n) => (
+        <Character
+          key={c.design.id} design={c.design} frame={frame} x={230 + n * 365} y={GROUND_Y} scale={0.92} head={head}
+          actions={[{ frame: 0, action: "stand", view: c.view }, { frame: 20, action: c.action, view: c.view }]}
+          facing={n % 2 ? "left" : "right"} held={c.held ? <Phone /> : undefined} heldRotates
+        />
+      ))}
+    </Room>
+  );
+};
+
+// ---------- 14. clothes of round 5: police uniform, pajamas, slippers ----------
+const Clothes = () => {
+  const frame = useCurrentFrame();
+  const police: CharacterDesign = {
+    ...TYLER, hat: { kind: "policeCap", color: "#1f2a3a", shade: "#141c28" },
+    outfit: { top: { kind: "uniform", color: "#25344a", shade: "#18222f" }, bottom: { kind: "chinos", color: "#1d2735", shade: "#121923" }, shoes: { kind: "boots", color: "#1c1c1f", shade: "#101012" } },
+  };
+  const pj: CharacterDesign = {
+    ...ROSA,
+    outfit: { top: { kind: "pajamas", color: "#9fb7d6", shade: "#7690b3", pattern: "stripes" }, bottom: { kind: "pajamas", color: "#9fb7d6", shade: "#7690b3" }, shoes: { kind: "slippers", color: "#c9b79b", shade: "#a8957a" } },
+  };
+  const pj2: CharacterDesign = { ...NORA, outfit: { top: { kind: "pajamas", color: "#d9a8b8", shade: "#b07c8f", pattern: "dots" }, bottom: { kind: "pajamas", color: "#c78fa4", shade: "#a06c82" }, shoes: { kind: "slippers", color: "#8d8aa6", shade: "#6c6a85" } } };
+  const list: [CharacterDesign, BodyView][] = [[police, "front"], [police, "quarter"], [police, "side"], [police, "back"], [pj, "front"], [pj, "quarter"], [pj2, "side"], [pj2, "back"]];
+  return (
+    <Room>
+      {list.map(([design, view], n) => (
+        <Character key={n} design={design} frame={frame} x={150 + n * 232} y={GROUND_Y} scale={0.9} view={view} head={head} />
+      ))}
+    </Room>
+  );
+};
+
 export const demos: Demo[] = [
   { id: "character-cast", component: Cast, durationInFrames: 120 },
   { id: "character-idle", component: Idle, durationInFrames: 360 },
@@ -272,4 +435,9 @@ export const demos: Demo[] = [
   { id: "character-views", component: Views, durationInFrames: 180 },
   { id: "character-outfits", component: Outfits, durationInFrames: 240 },
   { id: "character-acting", component: Acting, durationInFrames: 1000 },
+  { id: "character-hands", component: HandsGallery, durationInFrames: 120 },
+  { id: "character-sit", component: SitDemo, durationInFrames: 700 },
+  { id: "character-feelings", component: Feelings, durationInFrames: 180 },
+  { id: "character-acts", component: Acts, durationInFrames: 420 },
+  { id: "character-clothes", component: Clothes, durationInFrames: 90 },
 ];

@@ -1,25 +1,38 @@
 import type { ReactNode } from "react";
 import type { CharacterDesign } from "../shared";
-import { RAD, mix, v } from "./math";
-import type { V } from "./math";
+import { RAD, clamp, mix } from "./math";
 import type { HandP } from "./pose";
 import { capsule } from "./shapes";
 
-/** Finger lengths, index to little finger: all different, the middle finger is the longest. */
-const FINGER = [47, 54, 49, 38];
-/** Finger widths at the knuckle. */
-const FINGER_R = [7.0, 7.3, 6.9, 6.0];
-/** Where the fingers start on the knuckle line (thumb side is +x). */
-const KNUCKLE_X = [14.5, 4.9, -4.8, -14];
-const KNUCKLE_Y = [47, 50, 48, 44];
+/**
+ * A hand built like a tiny 3D model and projected to 2D, so that it can be seen from the back, the
+ * thumb side, the palm or anything between (`roll`). Fingers bend in depth: seen from the back a curled
+ * finger gets shorter, seen from the side it shows its real curve. No claws.
+ *
+ * Hand space (before projection): origin = wrist, +y along the forearm towards the fingers, +x towards
+ * the thumb, +z towards the palm (away from the viewer when the back of the hand is seen).
+ * Size: about 108 units from wrist to the tip of the middle finger; the rig scales it by `size`.
+ */
+
+const PL = 54; // palm length
+/** Where the four fingers start on the knuckle line, index to little finger (+x is the thumb side). */
+const KX = [15.5, 5.4, -5, -15];
+const KY = [PL, PL + 2, PL, PL - 3];
+/** Three bones of each finger. The middle finger is the longest, the little finger the shortest. */
+const LEN: [number, number, number][] = [[21, 13, 11], [23, 14, 11], [21, 13, 10.5], [16.5, 10.5, 9.5]];
+const FR = [5.5, 5.7, 5.4, 4.8];
+/** Palm cross-sections: y, half width on the little finger side, on the thumb side, half thickness. */
+const SECS: [number, number, number, number][] = [
+  [0, 14.5, 15.5, 8], [8, 15, 19, 9.5], [18, 16.5, 23, 10], [30, 18.5, 22, 9], [42, 20.5, 22.5, 8], [PL - 2, 22, 22.5, 7], [PL + 3, 21, 21.5, 6],
+];
 
 /** Where a held item sits, in hand space: the middle of the palm. */
-export const GRIP = { x: 0, y: 26 };
+export const GRIP = { x: 0, y: 30 };
 
 type Props = {
   design: CharacterDesign;
   hand: HandP;
-  /** +1 puts the thumb on the +x side of the hand, -1 on the other. */
+  /** +1 puts the thumb on the +x side of the picture, -1 on the other (the other hand). */
   thumbSide: 1 | -1;
   /** Outline width in rig units. */
   ow: number;
@@ -32,90 +45,187 @@ type Props = {
   held?: ReactNode;
   /** Transform of the held item inside the hand, e.g. to keep it upright. */
   heldTransform?: string;
+  /** Roll as the viewer sees it, in degrees: 0 back of the hand, 90 thumb side, 180 palm. Default `hand.roll`. */
+  roll?: number;
 };
 
-const PALM =
-  "M -16 -2 C -20 10 -24 22 -23.5 35 C -23.5 47 -17 53 -7 53 L 10 53 C 20 53 25 47 24.5 38 C 24 25 20 10 17 -2 Z";
+type P3 = { x: number; y: number; z: number };
+const f2 = (n: number) => n.toFixed(2);
 
-/** Polyline of a finger: knuckle, middle joint, tip. Curls towards +x (the thumb side). */
-function finger(i: number, hand: HandP) {
-  const c = hand.c[i];
-  const len = FINGER[i];
-  const spread = hand.spread * (1.5 - i) * 9 * RAD;
-  // A relaxed hand: the fingers hang and curve gently towards the thumb side (+x).
-  const a1 = spread + (2 + c * 50) * RAD;
-  const a2 = a1 + (4 + c * 62) * RAD;
-  const a3 = a2 + (c * 24) * RAD;
-  const p0 = v(KNUCKLE_X[i], KNUCKLE_Y[i] - 8 * c);
-  const p1 = v(p0.x + Math.sin(a1) * len * 0.5, p0.y + Math.cos(a1) * len * 0.5);
-  const p2 = v(p1.x + Math.sin(a2) * len * 0.3, p1.y + Math.cos(a2) * len * 0.3);
-  const p3 = v(p2.x + Math.sin(a3) * len * 0.2, p2.y + Math.cos(a3) * len * 0.2);
-  const r = FINGER_R[i];
-  return { p0, p1, p2, p3, r };
+/** Smooth closed or open curve through points (Catmull-Rom as cubic Beziers). */
+function smoothPath(pts: { x: number; y: number }[], closed = false): string {
+  const n = pts.length;
+  const at = (i: number) => (closed ? pts[(i + n) % n] : pts[clamp(i, 0, n - 1)]);
+  let d = `M ${f2(pts[0].x)} ${f2(pts[0].y)}`;
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+    d += ` C ${f2(p1.x + (p2.x - p0.x) / 6)} ${f2(p1.y + (p2.y - p0.y) / 6)} ${f2(p2.x - (p3.x - p1.x) / 6)} ${f2(p2.y - (p3.y - p1.y) / 6)} ${f2(p2.x)} ${f2(p2.y)}`;
+  }
+  return closed ? d + " Z" : d;
 }
 
-const fingerPath = (f: ReturnType<typeof finger>) =>
-  capsule(f.p0, f.r, f.p1, f.r * 0.92) + " " + capsule(f.p1, f.r * 0.92, f.p2, f.r * 0.82) + " " + capsule(f.p2, f.r * 0.82, f.p3, f.r * 0.7);
+const unit = (p: P3): P3 => {
+  const l = Math.hypot(p.x, p.y, p.z) || 1;
+  return { x: p.x / l, y: p.y / l, z: p.z / l };
+};
+
+type Chain = { pts: P3[]; radii: number[] };
+
+function fingerChain(i: number, hand: HandP): Chain {
+  const c = clamp(hand.c[i], 0, 1);
+  const sp = hand.spread * (1.5 - i) * 17 * RAD;
+  // the three joints bend by different amounts: the big knuckle least, the middle joint most
+  const f1 = c * 82 * RAD;
+  const f2_ = f1 + c * 100 * RAD;
+  const f3 = f2_ + c * 62 * RAD;
+  const pts: P3[] = [{ x: KX[i], y: KY[i], z: 0 }];
+  [f1, f2_, f3].forEach((f, k) => {
+    const dir = unit({ x: Math.sin(sp) * Math.cos(f), y: Math.cos(sp) * Math.cos(f), z: Math.sin(f) });
+    const p = pts[k];
+    pts.push({ x: p.x + dir.x * LEN[i][k], y: p.y + dir.y * LEN[i][k], z: p.z + dir.z * LEN[i][k] });
+  });
+  const r = FR[i];
+  return { pts, radii: [r, r * 0.9, r * 0.8, r * 0.64] };
+}
+
+function thumbChain(hand: HandP): Chain {
+  const open = clamp(hand.thumb, 0, 1) * 74 * RAD;
+  const tc = clamp(hand.tcurl, 0, 1);
+  const pts: P3[] = [{ x: 15, y: 13, z: 5 }];
+  const lens = [22, 16.5, 13.5];
+  const cross = [8, 44, 86];
+  const flex = [14, 32, 48];
+  for (let k = 0; k < 3; k++) {
+    const oa = open - tc * cross[k] * RAD;
+    const fz = tc * flex[k] * RAD;
+    const dir = unit({ x: Math.sin(oa) * Math.cos(fz), y: Math.cos(oa) * Math.cos(fz), z: Math.sin(fz) });
+    const p = pts[k];
+    pts.push({ x: p.x + dir.x * lens[k], y: p.y + dir.y * lens[k], z: p.z + dir.z * lens[k] });
+  }
+  return { pts, radii: [8, 6.8, 5.9, 4.9] };
+}
 
 /**
- * One hand, drawn in hand space: the origin is the wrist, +y runs along the forearm towards the
- * fingers. A tapered palm with a thumb mound, four tapered fingers of different lengths, each with
- * three parts that bend, and a thumb with two bones. Outlines are merged per part, so there is no
- * line inside a finger. Order: palm, held item, fingers, thumb: fingers wrap in front of what is held.
+ * One hand, drawn in hand space with the origin at the wrist. Order: (far parts of the fingers), palm,
+ * thumb when it lies behind, held item, fingers, thumb. Outlines are merged per part, so there is no line
+ * inside a finger segment.
  */
-export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, line, held, heldTransform }: Props) => {
-  const o = ow / size;
-  const crease = mix(skinShade, line, 0.35);
-  const fingers = [3, 2, 1, 0].map((i) => ({ i, f: finger(i, hand) }));
+export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, line, held, heldTransform, roll }: Props) => {
+  const S = 1.08;
+  const o = ow / (size * S);
+  const crease = mix(skinShade, line, 0.4);
+  const light = mix(skin, "#ffffff", 0.32);
+  const r = (roll ?? hand.roll) * RAD;
+  const cr = Math.cos(r);
+  const sr = Math.sin(r);
+  const back = cr > 0.2; // the back of the hand faces the viewer: bent fingers hide behind the palm
+  const palmView = cr < -0.3;
+  const P = (p: P3) => ({ x: p.x * cr + p.z * sr, y: p.y, d: -p.x * sr + p.z * cr });
 
-  // Thumb: two bones; it opens away from the palm and folds across it.
-  const out = -2 + 58 * hand.thumb;
-  const t0 = v(19, 14);
-  const a1 = out * RAD;
-  const t1 = v(t0.x + Math.sin(a1) * 22, t0.y + Math.cos(a1) * 22);
-  const a2 = a1 - hand.tcurl * 58 * RAD;
-  const t2 = v(t1.x + Math.sin(a2) * 19, t1.y + Math.cos(a2) * 19);
-  const thumb = capsule(t0, 9.6, t1, 8) + " " + capsule(t1, 8, t2, 6.6);
+  // ---- palm: a slab, drawn as its silhouette ----
+  const L: { x: number; y: number }[] = [];
+  const R: { x: number; y: number }[] = [];
+  for (const [y, wl, wr, tz] of SECS) {
+    const cz = 2.2;
+    const cx = cz * sr;
+    L.push({ x: cx - Math.hypot(wl * cr, tz * sr), y });
+    R.push({ x: cx + Math.hypot(wr * cr, tz * sr), y });
+  }
+  const palmD = smoothPath([...L, ...R.slice().reverse()], true);
+
+  // ---- fingers ----
+  const fingers = [0, 1, 2, 3].map((i) => {
+    const ch = fingerChain(i, hand);
+    const pj = ch.pts.map(P);
+    return { i, ch, pj, depth: pj[0].d };
+  }).sort((a, b) => b.depth - a.depth); // far finger first
+  const segPath = (f: (typeof fingers)[number], k: number) =>
+    capsule(f.pj[k], f.ch.radii[k], f.pj[k + 1], f.ch.radii[k + 1]);
+  const hidden = (f: (typeof fingers)[number], k: number) => back && k > 0 && f.pj[k + 1].y < PL - 4 && f.pj[k].y < PL + 4 && hand.c[f.i] > 0.35;
+  const fingerD = (f: (typeof fingers)[number], pick: (k: number) => boolean) =>
+    [0, 1, 2].filter(pick).map((k) => segPath(f, k)).join(" ");
+
+  const th = thumbChain(hand);
+  const tj = th.pts.map(P);
+  const thumbD = [0, 1, 2].map((k) => capsule(tj[k], th.radii[k], tj[k + 1], th.radii[k + 1])).join(" ");
+  // The thumb lies behind the hand when we see the back of it; in every other view it is in front.
+  const thumbBehind = cr > 0.55;
+
+  const sh = (d: string, fill: string) => (
+    <>
+      <path d={d} fill={line} stroke={line} strokeWidth={2 * o} strokeLinejoin="round" />
+      <path d={d} fill={fill} />
+    </>
+  );
   const wr = design.wrinkles;
-  const lines = (p: V, k: number) => `M ${p.x - 5.5 * k} ${p.y} q 5.5 ${-3 * k} 11 0`;
+  const GRIPX = 12 * sr; // the item sits towards the palm side of the hand
 
+  const heldEl = held ? <g transform={`translate(${f2(GRIPX * ts)} ${GRIP.y}) ${heldTransform ?? ""}`}>{held}</g> : null;
   return (
-    <g transform={`scale(${size})`}>
+    <g transform={`scale(${size * S})`}>
       <g transform={`scale(${ts} 1)`}>
-        {/* palm and thumb mound: one outline */}
-        <g fill={line} stroke={line} strokeWidth={2 * o} strokeLinejoin="round">
-          <path d={PALM} />
-          <ellipse cx={14} cy={22} rx={14} ry={19} transform="rotate(-10 14 22)" />
-        </g>
-        <path d={PALM} fill={skin} />
-        <ellipse cx={14} cy={22} rx={14} ry={19} transform="rotate(-10 14 22)" fill={skin} />
-        <ellipse cx={-8} cy={40} rx={12} ry={10} fill={skinShade} opacity={0.22} />
-        <path d="M 4 10 C 8 22 6 32 -2 40" fill="none" stroke={crease} strokeWidth={1.8} strokeLinecap="round" opacity={0.5} />
-        {wr > 0.3 && (
-          <g fill="none" stroke={crease} strokeWidth={1.8} strokeLinecap="round" opacity={0.35 + 0.5 * wr}>
-            {fingers.map(({ i, f }) => <path key={i} d={lines(v(f.p0.x, f.p0.y - 6), 1)} />)}
-            <path d="M -12 24 l 5 -10 M -6 30 l 6 -12 M 2 22 l 4 -8" opacity={0.7} />
+        {/* bent parts of the fingers that go behind the palm (seen from the back) */}
+        {fingers.map((f) => {
+          const d = fingerD(f, (k) => hidden(f, k));
+          return d ? <g key={`h${f.i}`}>{sh(d, mix(skin, skinShade, 0.35))}</g> : null;
+        })}
+        {thumbBehind && sh(thumbD, mix(skin, skinShade, 0.15))}
+        {/* palm */}
+        {sh(palmD, skin)}
+        <path d={palmD} fill={skinShade} opacity={0.16} transform="translate(0 0)" clipPath="none" />
+        {/* shade on the little-finger edge, light on the thumb side */}
+        <path d={smoothPath([...L.slice(0, 5), { x: L[4].x + 8, y: 46 }, { x: L[0].x + 7, y: 6 }], true)} fill={skinShade} opacity={0.3} />
+        {palmView && (
+          <g fill="none" stroke={crease} strokeWidth={1.7} strokeLinecap="round" opacity={0.5}>
+            <path d="M 14 8 C 10 22 6 30 -6 38" />
+            <path d="M -16 28 C -8 32 2 34 10 28" />
+            <path d="M -14 40 C -6 42 4 42 12 38" opacity={0.7} />
           </g>
         )}
-      </g>
-
-      {held && <g transform={`translate(${GRIP.x} ${GRIP.y}) ${heldTransform ?? ""}`}>{held}</g>}
-
-      <g transform={`scale(${ts} 1)`}>
-        {/* fingers, little finger first so the index finger lies on top */}
-        {fingers.map(({ i, f }) => (
-          <g key={i}>
-            <g fill={line} stroke={line} strokeWidth={2 * o} strokeLinejoin="round"><path d={fingerPath(f)} /></g>
-            <path d={fingerPath(f)} fill={skin} />
-            {hand.c[i] > 0.2 && (
-              <path d={`M ${f.p1.x - f.r * 0.6} ${f.p1.y} q ${f.r * 0.6} ${f.r * 0.45} ${f.r * 1.2} 0`} fill="none" stroke={crease} strokeWidth={1.5} strokeLinecap="round" opacity={0.55} />
-            )}
-            <ellipse cx={f.p3.x} cy={f.p3.y} rx={f.r * 0.38} ry={f.r * 0.3} fill={mix(skin, "#ffffff", 0.35)} opacity={0.35} />
+        {back && (
+          <g fill={light} opacity={0.4}>
+            {[0, 1, 2, 3].map((i) => <ellipse key={i} cx={KX[i] * cr} cy={KY[i] - 3} rx={4.2} ry={2.8} />)}
           </g>
-        ))}
-        {/* thumb in front */}
-        <g fill={line} stroke={line} strokeWidth={2 * o} strokeLinejoin="round"><path d={thumb} /></g>
-        <path d={thumb} fill={skin} />
+        )}
+        {back && wr > 0.3 && (
+          <g fill="none" stroke={crease} strokeWidth={1.4} opacity={0.35 * wr + 0.15}>
+            <path d="M 8 12 L 12 46 M 0 14 L 3 48 M -8 14 L -7 46" />
+          </g>
+        )}
+
+      </g>
+      {heldEl}
+      <g transform={`scale(${ts} 1)`}>
+        {/* fingers, far one first */}
+        {fingers.map((f) => {
+          const d = fingerD(f, (k) => !hidden(f, k));
+          const tip = f.pj[3];
+          const pre = f.pj[2];
+          const ang = Math.atan2(tip.y - pre.y, tip.x - pre.x);
+          return (
+            <g key={f.i}>
+              {sh(d, skin)}
+              {/* joint creases where a finger is bent, nail when the back of the hand is seen */}
+              {hand.c[f.i] > 0.18 && !back && (
+                <path d={`M ${f2(f.pj[1].x - f.ch.radii[1] * 0.6)} ${f2(f.pj[1].y)} q ${f2(f.ch.radii[1] * 0.6)} ${f2(f.ch.radii[1] * 0.4)} ${f2(f.ch.radii[1] * 1.2)} 0`} fill="none" stroke={crease} strokeWidth={1.4} strokeLinecap="round" opacity={0.5} />
+              )}
+              {cr > 0.3 && hand.c[f.i] < 0.7 && (
+                <ellipse
+                  cx={tip.x - Math.cos(ang) * 3.6} cy={tip.y - Math.sin(ang) * 3.6} rx={3.6} ry={f.ch.radii[3] * 0.62}
+                  transform={`rotate(${f2((ang * 180) / Math.PI)} ${f2(tip.x - Math.cos(ang) * 3.6)} ${f2(tip.y - Math.sin(ang) * 3.6)})`}
+                  fill={mix(skin, "#fff4ea", 0.55)} opacity={0.55}
+                />
+              )}
+              <ellipse cx={tip.x} cy={tip.y} rx={f.ch.radii[3] * 0.34} ry={f.ch.radii[3] * 0.28} fill={light} opacity={0.3} />
+            </g>
+          );
+        })}
+        {!thumbBehind && (
+          <g>
+            {sh(thumbD, skin)}
+            <ellipse cx={tj[3].x} cy={tj[3].y} rx={2.2} ry={1.8} fill={light} opacity={0.3} />
+          </g>
+        )}
       </g>
     </g>
   );

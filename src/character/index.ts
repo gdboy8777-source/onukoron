@@ -7,3 +7,6 @@ export { demos } from "./demos";
 export type { ActionKeyX } from "./actions";
 export { MOODS } from "./moods";
 export type { WalkMood } from "./moods";
+export { Phone } from "./props";
+export { REST_NAMES } from "./pose";
+export type { RestName } from "./pose";
