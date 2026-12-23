@@ -27,7 +27,7 @@ input data, so another language can be added later without changing components.
 - **Half-realistic.** Believable proportions and faces, drawn cleanly: adults about 5.5 heads tall,
   children about 4.3 (`proportions.ts`). Heads have a jaw, cheekbones and a chin; no balls, tubes or capsules.
 - **One light.** It comes from the upper left unless the set says otherwise. Every form has a light side
-  and a soft shadow side: face planes, neck under the jaw, folds, furniture, walls.
+  and a shadow side with a **hard edge** (two flat tones, no airbrush gradients): face planes, neck under the jaw, folds, furniture, walls.
 - **Four real views**: front, quarter, side, back. `Turn` is in steps of 45 degrees (`types.ts`): 0 front,
   1 quarter, 2 side, 4 back. Two people who talk stand in quarter view, turned to each other.
 - **Clothes** (`Outfit`): what people wear on a normal day in the USA or Canada: tees, hoodies, open
@@ -35,7 +35,9 @@ input data, so another language can be added later without changing components.
 - Places look like North America too: suburban houses, apartments, diners, parking lots, offices.
 - **`docs/style/` is the look the user chose**: `target-look.jpg` (whole scene), `target-side-view.jpg`
   (body and head in profile) and `target-face.jpg` (quarter view, light, feeling). Aim for that level.
-  They are painted pictures for study: never use them, or traced parts of them, in a render.
+  `target-nora-front.jpg`, `target-nora-back.jpg`, `target-sam.jpg` and `target-rosa.jpg` show bodies, hands and age.
+  They are our own pictures: measure them and trace their proportions and curves. The image files themselves
+  never appear in a film. The `match-*` demos (`src/check/match.tsx`) put target and render side by side.
   Names, clothes and colours come from `cast.ts`.
 - Outline: 2 px on characters, 3-4 px on props, always a darker tone of the fill, never black.
 - Font: Rubik 800 for titles, 500 for labels (`FONT`).

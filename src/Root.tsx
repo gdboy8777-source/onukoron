@@ -8,13 +8,14 @@ import { demos as face } from "./face/demos";
 import { demos as scene } from "./scene/demos";
 import { demos as film } from "./film/demos";
 import { demos as combined } from "./check/demos";
+import { demos as match } from "./check/match";
 
 const reel: Reel = { who: "", title: "", subtitle: "", items: [], weak: [], next: [] };
 const sheet: SheetProps = { cells: [], columns: 4 };
 
 export const Root = () => (
   <>
-    {[...character, ...face, ...scene, ...film, ...combined].map((demo) => (
+    {[...character, ...face, ...scene, ...film, ...combined, ...match].map((demo) => (
       <Composition key={demo.id} {...demo} fps={FPS} width={WIDTH} height={HEIGHT} />
     ))}
     <Composition

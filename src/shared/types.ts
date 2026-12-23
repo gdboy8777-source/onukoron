@@ -110,7 +110,7 @@ export type Action = "stand" | "talk" | "point" | "hold" | "walk" | "knock" | "r
 export type WalkMood = "normal" | "tired" | "angry" | "careful";
 
 /** Resting posture while standing or sitting: weight, line of the back and arms follow the feeling. */
-export type RestName = "proud" | "shy" | "sad" | "tense" | "relaxed" | "tired";
+export type RestName = "proud" | "shy" | "sad" | "tense" | "relaxed" | "tired" | "pocket";
 
 export type BodyView = "front" | "quarter" | "side" | "back";
 
@@ -152,6 +152,8 @@ export type CharacterProps = {
   headRoll?: number;
   /** Item drawn in the near hand; origin = grip point. */
   held?: ReactNode;
+  /** Item drawn in the far hand; origin = grip point. */
+  heldFar?: ReactNode;
   /** The held item turns with the hand (a phone at the ear) instead of staying upright (a mug). */
   heldRotates?: boolean;
   /** Soft contact shadow on the floor under each foot. Default true. */
@@ -171,7 +173,7 @@ export type CameraView = { x: number; y: number; zoom: number };
 /** Hard cut between shots; inside a shot the camera moves from `from` to `to`. */
 export type Shot = { durationInFrames: number; from: CameraView; to?: CameraView };
 
-export type SetName = "livingRoom" | "kitchen" | "street" | "diningRoom" | "houseNight" | "bedroom" | "hallway";
+export type SetName = "livingRoom" | "kitchen" | "street" | "diningRoom" | "houseNight" | "bedroom" | "hallway" | "suburb";
 
 /** `children` are SVG elements in stage px, drawn between the set and its foreground. */
 export type StageProps = {

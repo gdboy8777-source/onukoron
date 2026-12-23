@@ -568,6 +568,8 @@ export const REST: Record<RestName, RestSpec> = {
   sad: { w: 0.15, stance: 0.85, lean: 5.5, hy: 9, hx: 15, roll: 3.5, slump: 3, sh: 0 },
   tense: { w: 0.05, stance: 1.1, lean: 1.2, hy: -2, hx: 3, roll: 0, slump: 0, sh: 0.45 },
   tired: { w: 0.95, stance: 0.9, lean: 4, hy: 7, hx: 10, roll: 4.5, slump: 6, sh: 0 },
+  // Stand-in, same as `relaxed`: one hand in the pocket is a round 6 task.
+  pocket: { w: 0.8, stance: 1, lean: 0, hy: 0, hx: 0, roll: 1.5, slump: 0, sh: 0 },
 };
 export const REST_NAMES = Object.keys(REST) as RestName[];
 
@@ -618,7 +620,7 @@ function restArms(f: number, ctx: Ctx, b: Params, k: number, seated: boolean): [
     }
     default: {
       // both hands hang, the one of the free leg a little bent; never a hand on the hip (that is `proud`)
-      arms[free] = { ...b.arm[free], tx: 0.15, ty: 0.9, ax: 6, out: 0.55 };
+      arms[free] = { ...b.arm[free], tx: 0.13, ty: 0.955, ax: 4, out: 0.4 };
       arms[k as 0 | 1] = { ...b.arm[k], tx: 0.12, ty: 0.96 };
     }
   }

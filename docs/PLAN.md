@@ -24,10 +24,11 @@ never copy a real post. Keep violence and sex off screen; show it by reactions, 
 |---|---|---|
 | 1-3 | Study, core parts, first film from a script | Done |
 | 4. Look | People that look right from every side, everyday clothes; films timed by the words of a narration | Done: `film-thursday` |
-| 5. Acting | Classic animation everywhere: a library of acting (sit, phone, laugh, cry, argue), better hair, hands and light, more places and people | The feeling of a scene is clear without sound |
-| 6. Director | `SKILL.md`, checks, examples, faster rendering | A fresh agent makes a 2-3 minute video from a new narration alone |
+| 5. Acting | Done: `film-robot`. Classic animation everywhere: a library of acting (sit, phone, laugh, cry, argue), better hair, hands and light, more places and people | The feeling of a scene is clear without sound |
+| 6. Match the picture | Heads, hair, bodies and places as in `docs/style/`; first version of `SKILL.md`; faster rendering | In the `match-*` demos target and render look like the same style |
+| 7. Director | `SKILL.md` tested by a fresh agent, repaired where it got stuck | A fresh agent makes a 2-3 minute video from a new narration alone |
 
-Rounds 5 and 6 repeat until the user is satisfied. Every round also ends with something the user can
+Rounds 6 and 7 repeat until the user is satisfied. Every round also ends with something the user can
 **watch**: a showreel from each agent (`AGENTS.md`, section 5) and one from the manager.
 
 ## Areas
