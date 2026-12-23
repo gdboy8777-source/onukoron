@@ -48,7 +48,7 @@ const CakeSlice = () => {
     `M ${a[0]} ${a[1] + y0} L ${b[0]} ${b[1] + y0} L ${b[0]} ${b[1] + y1} L ${a[0]} ${a[1] + y1} Z`;
   return (
     <g transform="translate(0 -6)">
-      <Plate rx={118} />
+      <Plate rx={118} crumbs />
       <g transform="translate(0 -4)">
         <path d={face(P1, P3, SPONGE)} {...ink(SPONGE, 3)} />
         <path d={layer(P1, P3, 17, 29)} fill={CREAM} />
@@ -64,8 +64,30 @@ const CakeSlice = () => {
   );
 };
 
+/** A house key on a ring, hanging from the hand. Origin = the grip (top of the ring). Brass, with a little plastic tag. */
+const Key = () => {
+  const BRASS = "#d9a93c";
+  return (
+    <g>
+      <ellipse cx={0} cy={14} rx={13} ry={15} fill="none" stroke="#a9adb5" strokeWidth={5} />
+      <g transform="translate(0 28)">
+        <circle cx={0} cy={14} r={15} {...ink(BRASS, 3)} />
+        <circle cx={0} cy={14} r={6} fill="#3a2a30" opacity={0.85} />
+        <rect x={-5} y={28} width={10} height={64} rx={3} {...ink(BRASS, 3)} />
+        <path d="M 5 58 h 15 v 8 h -15 Z M 5 74 h 11 v 8 h -11 Z" {...ink(BRASS, 3)} />
+        <path d="M -2 34 v 54" stroke="#f6dc94" strokeWidth={2.5} opacity={0.8} />
+      </g>
+      <g transform="translate(-18 18) rotate(-22)">
+        <rect x={-10} y={0} width={20} height={34} rx={6} {...ink("#4f7fc2", 3)} />
+        <circle cx={0} cy={7} r={3} fill="#1d2d4f" />
+      </g>
+    </g>
+  );
+};
+
 /** What the film can draw. Origin: base of the object when placed on a set, the middle of the palm when held. */
 export const PROPS: Record<PropName, () => ReactNode> = {
   cake: () => <CakeSlice />,
   plate: () => <Plate rx={86} crumbs />,
+  key: () => <Key />,
 };

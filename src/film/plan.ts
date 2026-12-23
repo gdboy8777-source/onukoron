@@ -1,7 +1,10 @@
 // Pure maths for the film: no React, no Remotion hooks. Runs in Remotion and in plain Node.
-import { BODY_HEIGHT, CAST, GROUND_Y, FPS } from "../shared";
-import type { Action, ActionKey, CameraView, ExpressionKey, RhubarbCue, Shot } from "../shared";
-import type { FilmCharacter, FilmLine, FilmScene, FilmScript, FilmShot, PropName } from "./types";
+import { BODY_HEIGHT, GROUND_Y, FPS } from "../shared";
+import { designOf, knownNames, useDesigns } from "./cast";
+import type { Action, ActionKey, BodyView, CameraView, ExpressionKey, RhubarbCue, Shot } from "../shared";
+import { actionsX, buildTimeline } from "../character";
+type Timeline = ReturnType<typeof buildTimeline>;
+import type { FilmCharacter, FilmLine, FilmScene, FilmScript, FilmShot, FilmSound, PropName } from "./types";
 import { lineFrames } from "./validate";
 
 export const DEFAULT_DISSOLVE = 18;
@@ -52,11 +55,7 @@ export const walkDistance = (t: number, speed: number) => {
   return (speed / 60) * (ramp + Math.max(0, t - B));
 };
 
-export const designOf = (who: string) => {
-  const d = CAST.find((c) => c.id === who);
-  if (!d) throw new Error(`Unknown character "${who}".`);
-  return d;
-};
+export { designOf, knownNames, useDesigns };
 
 export const lineEnd = (line: FilmLine) => line.start + (lineFrames(line) ?? 0);
 
@@ -69,38 +68,50 @@ export const facingOf = (scene: FilmScene, c: FilmCharacter): "left" | "right" =
   return nearest.x >= c.x ? "right" : "left";
 };
 
-/** The actions of a person: the script's own list, or "stand, and talk during own lines". */
+/** The side of the body we see: talkers and listeners in quarter view, walkers in side view. */
+const defaultView = (a: ActionKey["action"]): BodyView => (a === "walk" ? "side" : "quarter");
+
+/** The actions of a person: the script's own list, or "stand, and talk during own lines". Every key has a `view`. */
 export const actionsOf = (scene: FilmScene, c: FilmCharacter): ActionKey[] => {
+  let keys: ActionKey[];
   if (c.actions?.length) {
     const list = [...c.actions].sort((a, b) => a.frame - b.frame);
-    return list[0].frame > 0 ? [{ frame: 0, action: "stand" }, ...list] : list;
+    keys = list[0].frame > 0 ? [{ frame: 0, action: "stand" }, ...list] : list;
+  } else {
+    keys = [{ frame: 0, action: "stand" }];
+    const mine = (scene.lines ?? []).filter((l) => l.who === c.who).sort((a, b) => a.start - b.start);
+    for (const l of mine) {
+      const last = keys[keys.length - 1];
+      if (last.action === "talk" && l.start - last.frame < 0) continue;
+      keys.push({ frame: l.start, action: "talk" }, { frame: lineEnd(l), action: "stand" });
+    }
   }
-  const keys: ActionKey[] = [{ frame: 0, action: "stand" }];
-  const mine = (scene.lines ?? []).filter((l) => l.who === c.who).sort((a, b) => a.start - b.start);
-  for (const l of mine) {
-    const last = keys[keys.length - 1];
-    if (last.action === "talk" && l.start - last.frame < 0) continue;
-    keys.push({ frame: l.start, action: "talk" }, { frame: lineEnd(l), action: "stand" });
-  }
-  return keys;
+  // A key that does not say its view gets the person's view, or the view of the action; a stop keeps the
+  // view the person had, so a person does not flip sides when a walk ends.
+  return keys.map((k) => ({ ...k, view: k.view ?? c.view ?? defaultView(k.action) }));
+};
+
+const timelines = new WeakMap<FilmCharacter, { scene: FilmScene; tl: Timeline }>();
+/** The character's own timeline for the whole list of actions (cached): the one source of truth for where it stands. */
+export const timelineOf = (scene: FilmScene, c: FilmCharacter): Timeline => {
+  const hit = timelines.get(c);
+  if (hit && hit.scene === scene) return hit.tl;
+  const tl = buildTimeline(designOf(c.who), actionsOf(scene, c), { x: c.x, facing: facingOf(scene, c), scale: c.scale ?? 1, speed: 360 });
+  timelines.set(c, { scene, tl });
+  return tl;
 };
 
 export type Placed = { x: number; facing: "left" | "right" };
 
-/** Where a person stands at `frame`: the start, plus every walk finished or under way. */
+/** Where a person stands at `frame`: read from the character's own timeline, so the film and the feet always agree. */
 export const placeAt = (scene: FilmScene, c: FilmCharacter, frame: number): Placed => {
-  const keys = actionsOf(scene, c);
-  let x = c.x;
-  let facing = facingOf(scene, c);
-  keys.forEach((k, i) => {
-    if (k.frame > frame) return;
-    if (k.facing) facing = k.facing;
-    if (k.action !== "walk") return;
-    const end = Math.min(frame, keys[i + 1]?.frame ?? Infinity);
-    x += (facing === "left" ? -1 : 1) * walkDistance(end - k.frame, k.speed ?? 360);
-  });
-  return { x, facing };
+  const now = timelineOf(scene, c).at(frame);
+  return { x: now.x, facing: now.dir < 0 ? "left" : "right" };
 };
+
+/** Same value as `placeAt(...).x`, computed straight from the character package (used by the tests). */
+export const standX = (scene: FilmScene, c: FilmCharacter, frame: number) =>
+  actionsX(designOf(c.who), actionsOf(scene, c), frame, { x: c.x, facing: facingOf(scene, c), scale: c.scale ?? 1 });
 
 export type BodyState = {
   /** For `actions`: the list to hand to the character (see `rebase`). */
@@ -115,40 +126,23 @@ export type BodyState = {
 };
 
 /**
- * What the character component needs at `frame`. It gets the whole performance as `actions` and
- * also the old single-entry props (`action`, `actionStartFrame`, `speed`, `fromAction`), so it
- * works with a character that only knows one action at a time and with one that knows `actions`.
- * Both read `x` as "where the current list begins": after a finished walk we begin a new list
- * at the place where the person stopped, so the two kinds of character always agree.
+ * What the character component needs at `frame`. It gets the WHOLE list of actions and the START
+ * position, never a cut piece of the list: it knows by itself where each walk stops, so the feet
+ * never jump at a stop. It also gets the old single-entry props (`action`, `actionStartFrame` ...).
  */
 export const bodyAt = (scene: FilmScene, c: FilmCharacter, frame: number): BodyState => {
   const keys = actionsOf(scene, c);
   let k = 0;
   keys.forEach((key, i) => { if (key.frame <= frame) k = i; });
-  // The last walk that is already over: everything up to its end is folded into x.
-  let lastWalk = -1;
-  for (let i = 0; i < k; i++) if (keys[i].action === "walk") lastWalk = i;
-  let x = c.x;
-  let facing = facingOf(scene, c);
-  let first = 0;
-  keys.forEach((key, i) => {
-    if (key.facing && i <= k) facing = key.facing;
-    if (i <= lastWalk && key.action === "walk") {
-      const dir = key.facing ?? facing;
-      x += (dir === "left" ? -1 : 1) * walkDistance(keys[i + 1].frame - key.frame, key.speed ?? 360);
-      first = i + 1;
-    }
-  });
   const now = keys[k];
-  const actions = keys.slice(first);
   return {
-    actions,
+    actions: keys,
     action: now.action,
     actionStartFrame: now.frame,
     fromAction: k > 0 ? keys[k - 1].action : undefined,
     speed: now.speed ?? 360,
-    x,
-    facing,
+    x: c.x,
+    facing: facingOf(scene, c),
   };
 };
 
@@ -274,4 +268,66 @@ export const resolveShots = (scene: FilmScene): Shot[] => {
     const to = moves ? focusView(scene, f, f.follow ? last : first, f.zoomTo ?? f.zoom) : undefined;
     return { durationInFrames: s.durationInFrames, from, to };
   });
+};
+
+
+// ---------- moving props and set state ----------
+export type PropNow = { x: number; y: number; rotate: number; scale: number };
+
+/** Where a prop is at `frame`: it moves from waypoint to waypoint (`keys`), eased. Before the first key it sits still. */
+export const propAt = (p: NonNullable<FilmScene["props"]>[number], frame: number): PropNow => {
+  let cur: PropNow = { x: p.x, y: p.y, rotate: p.rotate ?? 0, scale: p.scale ?? 1 };
+  let at = p.from ?? 0;
+  for (const k of [...(p.keys ?? [])].sort((a, b) => a.frame - b.frame)) {
+    const next: PropNow = { x: k.x ?? cur.x, y: k.y ?? cur.y, rotate: k.rotate ?? cur.rotate, scale: k.scale ?? cur.scale };
+    if (frame >= k.frame) { cur = next; at = k.frame; continue; }
+    const t = ease((frame - at) / Math.max(1, k.frame - at));
+    return { x: mixN(cur.x, next.x, t), y: mixN(cur.y, next.y, t), rotate: mixN(cur.rotate, next.rotate, t), scale: mixN(cur.scale, next.scale, t) };
+  }
+  return cur;
+};
+
+/** The numbers of a scene's `state` at `frame`. */
+export const stateAt = (scene: FilmScene, frame: number): Record<string, number> => {
+  const out: Record<string, number> = {};
+  for (const [name, v] of Object.entries(scene.state ?? {})) {
+    out[name] = typeof v === "number" ? v : keyed(v.map((k) => ({ frame: k.frame, v: [k.value] })), frame)[0];
+  }
+  return out;
+};
+
+// ---------- sound ----------
+/** Main light direction per set, and the default for the scene (see `scene/light.tsx`). */
+export const STEP_SOUND = "sfx/step.wav";
+
+/**
+ * Footsteps of one person: the frames (in the scene) at which a foot lands, read from the walk
+ * cycle of the character itself. A foot lands twice per cycle.
+ */
+export const stepFrames = (scene: FilmScene, c: FilmCharacter): number[] => {
+  const tl = timelineOf(scene, c);
+  const out: number[] = [];
+  let last: number | undefined;
+  for (let f = 0; f < scene.durationInFrames; f++) {
+    const now = tl.at(f);
+    if (!now.walking || now.phase === undefined) { last = undefined; continue; }
+    const half = Math.floor(now.phase * 2);
+    if (last !== undefined && half !== last) out.push(f);
+    last = half;
+  }
+  return out;
+};
+
+/** All sounds of the film in film frames: the script's own, and the steps of every walk. */
+export const allSounds = (script: FilmScript): FilmSound[] => {
+  const out = [...(script.sounds ?? [])];
+  if (script.autoSteps === false) return out;
+  const starts = sceneStarts(script);
+  script.scenes.forEach((scene, i) => {
+    scene.characters.forEach((c) => {
+      if (!actionsOf(scene, c).some((k) => k.action === "walk")) return;
+      for (const f of stepFrames(scene, c)) out.push({ sound: STEP_SOUND, start: starts[i] + f, volume: 0.22 });
+    });
+  });
+  return out.sort((a, b) => a.start - b.start);
 };

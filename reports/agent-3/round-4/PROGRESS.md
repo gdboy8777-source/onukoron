@@ -3,21 +3,24 @@
 State: IN PROGRESS
 
 ## Next step
-Step 1 (walk and stop in `src/film/plan.ts`).
+Check `npm test`/`npm run check` still pass, then write `src/film/scripts/thursday.ts` (narrated script) and register `film-thursday` in `src/film/demos.tsx`.
 
 ## Steps
-- [ ] 1. Walk and stop: pass whole actions list + start x, use `actionsX`; stress; PEOPLE
-- [ ] 2. Narration in script format (word-based times, quotes, narration field)
+- [x] 1. (code written, test not yet) Walk and stop: pass whole actions list + start x, use `actionsX`; stress; PEOPLE
+- [x] 2. (code `src/film/narration.ts` written, tests not yet) Narration in script format (word-based times, quotes, narration field)
 - [ ] 3. Views (quarter / side), `turn` -4..4
-- [ ] 4. Sets `houseNight` and `diningRoom`
-- [ ] 5. Light on people (shadow, rim light, night grade)
+- [~] 4. (sets written, not yet rendered/tuned) Sets `houseNight` and `diningRoom`
+- [~] 5. (rim light + shadow code written; night grade softened) Light on people (shadow, rim light, night grade)
 - [ ] 6. Film `film-thursday` + sounds (`src/film/sounds.mjs`, `public/sfx/`)
 - [ ] 7. Moving props (keys for x, y, rotate, scale)
 - [ ] 8. Speed (render time of 120 frames of film-cake before/after)
 - [ ] Report, sheets, clips, showreel.mp4, submit
 
 ## Where things are
-(nothing yet)
+- src/film/narration.ts: compile narrated script to frames
+- src/film/sounds.mjs + public/sfx: sounds done
+- src/scene/sets/houseNight.tsx, diningRoom.tsx: written, untuned
+- Baseline render film-cake 120 frames @0.67: 84 s (before any change)
 
 ## Problems and errors
 (none yet)
