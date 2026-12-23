@@ -23,10 +23,10 @@ export const cakeScript: FilmScript = {
       mood: "night",
       durationInFrames: 400,
       caption: { text: "Last night", start: 14, durationInFrames: 110 },
-      props: [{ prop: "cake", x: 760, y: 606 }],
+      props: [{ prop: "cake", x: 430, y: 600, scale: 0.9 }],
       characters: [
         {
-          who: "leo", x: 1130, facing: "left",
+          who: "leo", x: 720, facing: "left",
           actions: [{ frame: 230, action: "walk", speed: 300, facing: "right" }],
           expressions: [
             { frame: 0, expression: "neutral" }, { frame: 60, expression: "delight", intensity: 0.7 },
@@ -37,10 +37,10 @@ export const cakeScript: FilmScript = {
         },
       ],
       shots: [
-        { durationInFrames: 120, from: { x: 960, y: 540, zoom: 1 }, to: { x: 940, y: 530, zoom: 1.1 } },
-        { durationInFrames: 70, from: { x: 800, y: 590, zoom: 2.3 }, to: { x: 790, y: 590, zoom: 2.4 } },
+        { durationInFrames: 120, from: { x: 800, y: 540, zoom: 1 }, to: { x: 780, y: 530, zoom: 1.1 } },
+        { durationInFrames: 70, from: { x: 470, y: 560, zoom: 2.4 }, to: { x: 470, y: 560, zoom: 2.5 } },
         { durationInFrames: 70, focus: { who: "leo", zoom: 2.1, zoomTo: 2.2 } },
-        { durationInFrames: 140, from: { x: 1000, y: 560, zoom: 1.15 } },
+        { durationInFrames: 140, from: { x: 900, y: 560, zoom: 1.15 } },
       ],
     },
     // 2. Living room: Nora asks who ate it. Cut to the listener at least twice.
@@ -106,7 +106,7 @@ export const cakeScript: FilmScript = {
         { durationInFrames: 100, from: { x: 960, y: 540, zoom: 1 }, to: { x: 960, y: 520, zoom: 1.08 } },
         { durationInFrames: 130, focus: { who: "rosa", zoom: 1.7, zoomTo: 1.85 } },
         { durationInFrames: 130, focus: { who: "rosa", zoom: 2.4, zoomTo: 2.6 } },
-        { durationInFrames: 70, focus: { who: "rosa", zoom: 2.2, at: "hands", dx: 120 } },
+        { durationInFrames: 70, focus: { who: "rosa", zoom: 2.8, at: "hands", dx: 150, dy: -20 } },
         { durationInFrames: 50, from: { x: 960, y: 520, zoom: 1.15 } },
       ],
     },

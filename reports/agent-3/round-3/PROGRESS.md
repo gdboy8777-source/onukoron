@@ -10,7 +10,7 @@ Step 5: look at contact sheet of film-cake (npm run sheet -- film-cake work/f.jp
 ## Steps
 - [x] 0. Install deps (npm ci), render "before" stills of combined-sets (60/250/420)
 - [x] 1. Light/set fixes in src/scene (lamps behind people, soft beams, bunting, night blue, kitchen checkerboard)
-- [x] 2. (types.ts, validate.ts, plan.ts done; film.test.ts still TODO) src/film/types.ts (FilmScript + validation errors) + film.test.ts
+- [x] 2. (types.ts, validate.ts, plan.ts done; film.test.ts done, 13 tests pass) src/film/types.ts (FilmScript + validation errors) + film.test.ts
 - [x] 3. src/film/Film.tsx (plays script, audio, cues, listeners look at speaker)
 - [x] 4. (first version, needs visual check) film-cake script (src/film/cake.script.json or .ts) + demo in src/film/demos.tsx, register in Root
 - [ ] 5. Contact sheets (40+ frames), before/after stills, film-cake.mp4 with sound (<5MB)
