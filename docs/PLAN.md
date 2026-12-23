@@ -25,24 +25,25 @@ never copy a real post. Keep violence and sex off screen; show it by reactions, 
 | 1-3 | Study, core parts, first film from a script | Done |
 | 4. Look | People that look right from every side, everyday clothes; films timed by the words of a narration | Done: `film-thursday` |
 | 5. Acting | Done: `film-robot`. Classic animation everywhere: a library of acting (sit, phone, laugh, cry, argue), better hair, hands and light, more places and people | The feeling of a scene is clear without sound |
-| 6. Match the picture | Heads, hair, bodies and places as in `docs/style/`; first version of `SKILL.md`; faster rendering | In the `match-*` demos target and render look like the same style |
-| 7. Director | `SKILL.md` tested by a fresh agent, repaired where it got stuck | A fresh agent makes a 2-3 minute video from a new narration alone |
+| 6. Match the picture | Done, with a change of method: numbers alone did not reach the look, a traced drawing with bones did (`puppet-porch`) | |
+| 7. Drawn puppets | The whole cast, five places, acting and faces in the new way ([PUPPET.md](PUPPET.md)); first film with them | `film-porch` looks like the chosen picture from the first to the last frame |
+| 8. Director | `SKILL.md` tested by a fresh agent on a new narration with drawn people | A fresh agent makes a 2-3 minute video from a new narration alone |
 
-Rounds 6 and 7 repeat until the user is satisfied. Every round also ends with something the user can
+Rounds 7 and 8 repeat until the user is satisfied. Every round also ends with something the user can
 **watch**: a showreel from each agent (`AGENTS.md`, section 5) and one from the manager.
 
 ## Areas
 
 | Agent | Area | Folders |
 |---|---|---|
-| 1 | Body: silhouette, clothes, standing, walking, acting | `src/character/` |
-| 2 | Face: skull, ears, eyes, nose, mouth, feelings, lip sync | `src/face/` |
-| 3 | Places: rooms, houses, streets, light in them | `src/scene/sets/` and its light |
+| 1 | Bones, walking, acting | `src/puppet/rig/` |
+| 2 | Faces: eyes, brows, mouth, feelings, lip sync | `src/puppet/face/` |
+| 3 | Places in layers, and their light | `src/puppet/places/`, `public/places/` |
 | 4 | Director: `SKILL.md`, film engine, story scripts, speed, sound | `src/film/`, `Stage` and camera |
-| 5 | Hair, hats, hands and things in the hand | `src/hair/`, `src/hands/` |
+| 5 | People: tracing drawings, clothes, hands | `src/puppet/people/`, `scripts/trace.py` |
 
-There are five agents since round 6 (three before). Exact files are in `OWNERS`. Where two areas touch, a file
-fixes the numbers: [style/HEAD.md](style/HEAD.md) for head and hair, `src/shared/types.ts` for everything else.
+There are five agents since round 6 (three before). Exact files are in `OWNERS`. Where areas touch, [PUPPET.md](PUPPET.md) and
+`src/puppet/types.ts` fix the names. The manager makes the drawings in `docs/style/parts/`.
 
 ## Manager audit, for each pull request
 

@@ -20,7 +20,7 @@ The script finds your task and branch and tells you which case you are in:
   saved files match it, and continue from "Next step". Do not start over or redo ticked steps.
 - **STOP**: do no work. Pass the message on to the user.
 
-Then read `docs/tasks/agent-<N>.md`, `docs/PLAN.md`, `docs/SPEC.md`, `docs/ANIMATION.md` and
+Then read `docs/tasks/agent-<N>.md`, `docs/PUPPET.md`, `docs/PLAN.md`, `docs/SPEC.md`, `docs/ANIMATION.md` and
 `docs/STATUS.md`. For the reference video,
 see `reference/README.md`.
 

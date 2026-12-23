@@ -12,13 +12,18 @@ import { demos as film } from "./film/demos";
 import { demos as combined } from "./check/demos";
 import { demos as match } from "./check/match";
 import { demos as heads } from "./check/heads";
+import { demos as puppet } from "./check/puppet";
+import { demos as rig } from "./puppet/rig/demos";
+import { demos as puppetFace } from "./puppet/face/demos";
+import { demos as people } from "./puppet/people/demos";
+import { demos as places } from "./puppet/places/demos";
 
 const reel: Reel = { who: "", title: "", subtitle: "", items: [], weak: [], next: [] };
 const sheet: SheetProps = { cells: [], columns: 4 };
 
 export const Root = () => (
   <>
-    {[...character, ...face, ...hair, ...hands, ...scene, ...film, ...combined, ...match, ...heads].map((demo) => (
+    {[...character, ...face, ...hair, ...hands, ...scene, ...film, ...combined, ...match, ...heads, ...puppet, ...rig, ...puppetFace, ...people, ...places].map((demo) => (
       <Composition key={demo.id} {...demo} fps={FPS} width={WIDTH} height={HEIGHT} />
     ))}
     <Composition
