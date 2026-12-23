@@ -94,7 +94,7 @@ const Walk = () => {
   const walkers = [
     { design: ROSA, x: 150, y: GROUND_Y - 70, facing: "right" as const, speed: 150, scale: 0.72 },
     { design: LEO, x: 1800, y: GROUND_Y, facing: "left" as const, speed: 250, scale: 1 },
-    { design: NORA, x: 100, y: GROUND_Y, facing: "right" as const, speed: 330, scale: 1 },
+    { design: NORA, x: 220, y: GROUND_Y, facing: "right" as const, speed: 330, scale: 1 },
   ];
   const at = (w: (typeof walkers)[number]) => w.x + (w.facing === "left" ? -1 : 1) * walkDistance(frame - 10, w.speed);
   return (
