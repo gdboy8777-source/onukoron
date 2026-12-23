@@ -1,0 +1,26 @@
+{
+ "day": {
+  "luma": 0.574,
+  "saturation": 0.417,
+  "luma_vs_day_pct": 0.0,
+  "saturation_vs_day_pct": 0.0
+ },
+ "dusk": {
+  "luma": 0.529,
+  "saturation": 0.463,
+  "luma_vs_day_pct": -7.9,
+  "saturation_vs_day_pct": 10.9
+ },
+ "night": {
+  "luma": 0.377,
+  "saturation": 0.32,
+  "luma_vs_day_pct": -34.4,
+  "saturation_vs_day_pct": -23.3
+ },
+ "memory": {
+  "luma": 0.674,
+  "saturation": 0.159,
+  "luma_vs_day_pct": 17.4,
+  "saturation_vs_day_pct": -61.9
+ }
+}
