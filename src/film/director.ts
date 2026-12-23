@@ -48,7 +48,8 @@ const headsCutVertically = (scene: FilmScene, sceneIndex: number): string[] => {
         if (!visible(c, f) || shot.soft?.includes(c.who) || seated(scene, c, f)) continue;
         const x = placeAt(scene, c, f).x, h = heightOf(c), floor = c.y ?? GROUND_Y;
         if (x < left || x > right) continue; // not in the picture
-        const headTop = floor - h * 1.0, headBottom = floor - h * 0.8;
+        // More than about a fifth of the head (0.8 h .. 1.0 h above the floor) is outside the picture.
+        const headTop = floor - h * 0.96, headBottom = floor - h * 0.8;
         const edge = top > headTop && top < headBottom ? "top" : bottom > headTop && bottom < headBottom ? "bottom" : "";
         if (edge) out.push(`${name(scene, sceneIndex)}, shot ${k}: the head of "${c.who}" is cut by the ${edge} edge (${clock(f)} in the scene). Move the camera ${edge === "top" ? "up" : "down"} (dy) or lower the zoom.`);
       }

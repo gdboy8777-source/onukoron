@@ -91,6 +91,15 @@ export const myScript: NarratedScript = {
   Contractions count as one word with the apostrophe: `W("Ma'am,")`. Word times inside one scene must go forward (a later shot, a later word).
 - A scene's `start` is a film word; everything *inside* the scene (`shots.at`, `actions.frame`, `keys.frame`) may also be a word (the compiler
   makes it scene-relative) or `0` for the start of the scene.
+- The first scene needs no `start` (it is 0). `end` is where the film stops; the sound is cut there, so give it a moment after the last
+  spoken word you need (`E("whispered,", 50)`). `sounds` belong to the top level of the script, not to a scene.
+- Field syntax, all with words as times (a full list with types is `src/film/types.ts`, `NarratedScene`):
+  `state: { doorOpen: [{ frame: 0, value: 0 }, { frame: W("opened", -4), value: 1 }] }` (or a plain number),
+  `held: [{ prop: "slipperUp", from: W("grabbed"), to: W("up", 0, 2) }]`, `gaze: { x: -0.7, y: 0 }` or a list of `{ frame, x, y }`,
+  `turn: -1.2` (-4..4, 0 front, +-2 profile) or a list, `props: [{ prop, x, y, scale, front?, keys: [{ frame, x }] }]`.
+- **Props are drawn behind people** unless you give `front: true`. A robot at somebody's feet needs `front: true` and `y` 985-990,
+  or it hides behind the legs. A robot on the floor: `y` 978 (living room, hallway), scale `0.8 / 0.62` next to people of scale 0.8.
+- An unused import or variable stops `npm run check` (strict TypeScript): remove it.
 - A person that must not appear in the last picture: `hideFrom`. A person who arrives: `showFrom`.
 - Pose at frame 0 is taken at once; for a person who is sitting or lying give the action at frame `0`.
 - Typical sizes: a close-up is `zoom` 2.0-2.5; a two-shot 1.35-1.6; a wide 1.0-1.15. `look: 0.25` leaves room to look into.

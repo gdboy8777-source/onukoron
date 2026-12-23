@@ -52,19 +52,22 @@ const SceneView = ({ scene, frame }: { scene: FilmScene; frame: number }) => {
       )))}
     </>
   ) : undefined;
+  const drawProp = (p: NonNullable<FilmScene["props"]>[number], i: number) => {
+    if (frame < (p.from ?? 0) || frame >= (p.to ?? Infinity)) return null;
+    const now = propAt(p, frame);
+    return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop](frame)}</g>;
+  };
   return (
     <Stage set={scene.set} mood={mood} frame={frame} shots={shots} state={stateAt(scene, frame)} lightDir={scene.lightDir} front={front}>
-      {(scene.props ?? []).map((p, i) => {
-        if (frame < (p.from ?? 0) || frame >= (p.to ?? Infinity)) return null;
-        const now = propAt(p, frame);
-        return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop](frame)}</g>;
-      })}
+      {(scene.props ?? []).map((p, i) => (p.front ? null : drawProp(p, i)))}
       {people.filter(({ c }) => presence(c, frame) > 0).map(({ c, y }) => (
         <FloorShadow key={`sh${c.who}`} id={`${uid}sh${c.who}`} x={placeAt(scene, c, frame).x} y={y} height={BODY_HEIGHT[designOf(c.who).age] * (c.scale ?? 1)} dir={light.dir} night={mood !== "day"} />
       ))}
       {people.map(({ c }) => (soft.has(c.who)
         ? <g key={c.who} style={{ filter: "blur(6px)" }}><Person scene={scene} c={c} frame={frame} /></g>
         : <Person key={c.who} scene={scene} c={c} frame={frame} />))}
+      {/* Props with `front: true` stand in front of the people (a robot at somebody's feet). */}
+      {(scene.props ?? []).map((p, i) => (p.front ? drawProp(p, i) : null))}
     </Stage>
   );
 };

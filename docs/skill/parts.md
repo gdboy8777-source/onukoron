@@ -24,8 +24,10 @@ Cast: `nora` (adult woman, denim jacket), `leo` (child), `rosa` (elder woman, gr
 A new person is data: copy a cast person, change colours and `outfit` (see `ROSA_PJ`, `COP1` in `robot.ts`, `BOY` in `thursday.ts`),
 and list it in `designs: [...]`. Never reuse a cast `id` with other clothes.
 
-Outfit kinds (`outfit.top / bottom / shoes`): see `src/shared/types.ts` (`Outfit`), e.g. `tee`, `hoodie`, `longSleeve`, `pajamas`,
-`uniform`, `jeans`, `chinos`, `shorts`, `sneakers`, `boots`, `slippers`. Hats: `hat: { kind: "policeCap", color, shade }`.
+Outfit kinds (`outfit: { top, layer?, bottom, shoes }`, each `{ kind, color, shade, pattern? }`, `src/shared/types.ts`):
+top `tee longSleeve hoodie sweater blouse uniform pajamas`; layer `flannel denimJacket cardigan`;
+bottom `jeans chinos leggings joggers shorts pajamas`; shoes `sneakers boots flats slippers`. `pattern`: `plain stripes dots plaid`.
+Hats: `hat: { kind: "policeCap" | "baseballCap" | "beanie", color, shade }`. Hair: `hairStyle` (see cast: `short`, `bob`, `messy` ...), `hair`, `hairShade`.
 
 ## Actions (`actions: [{ frame, action, view?, seat? }]`)
 

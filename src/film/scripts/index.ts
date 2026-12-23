@@ -3,8 +3,10 @@
 import type { NarratedScript } from "../types";
 import { robotScript } from "./robot";
 import { thursdayScript } from "./thursday";
+import { vacuumFirstHalfScript } from "./vacuum-first-half";
 
 export const SCRIPTS: Record<string, NarratedScript> = {
   robot: robotScript,
   thursday: thursdayScript,
+  "vacuum-first-half": vacuumFirstHalfScript,
 };
