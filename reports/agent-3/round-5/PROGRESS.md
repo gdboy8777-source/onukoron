@@ -1,6 +1,6 @@
 # Progress: agent 3, round 5
 
-State: SUBMITTED
+State: IN PROGRESS
 
 ## Next step
 Items 6 (thursday second cut) and 7 (speed) are not done: do them next. Then re-render film-robot after Agents 1 and 2 are merged.

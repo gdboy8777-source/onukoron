@@ -56,5 +56,5 @@ After merging Agents 1 and 2, re-render `film-robot` and check the chair and bed
 
 ## Results of the checks (measured)
 - `npm test`: all 11 test files ok (including the new `src/film/robot.test.ts`). `npm run check`: all 35 demos render, including `film-thursday`, `film-cake`, `film-places`, `film-robot` and the three `combined-*`.
-- Render time of 120 frames of `film-thursday` (scale 0.5, with bundling): before 1m17.5s, after 0m55.179s. No speed-up was intended or achieved; the change is noise.
+- Render time of 120 frames of `film-thursday` (scale 0.5, with bundling): before 1m17.5s, after 0m55.2s. This is NOT a real gain: the "before" run also unpacked the browser libraries for the first time. I made no speed change, so treat both numbers as the same speed.
 - Files for the eye: `film-robot-sheet.jpg` (64 frames), `places-sheet.jpg`, `porch-full.jpg`, `bedroom-full.jpg`, `hallway-full.jpg`, `street-dusk-full.jpg` (compare with `docs/style/target-look.jpg`: the porch now has the warm door light and rim, a chair, a railing, a potted plant and bushes; it is still flatter than the painted target).
