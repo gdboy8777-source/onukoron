@@ -1,4 +1,6 @@
 import { useId } from "react";
+import { useCurrentFrame } from "remotion";
+import { Strands } from "./strands";
 import type { CharacterDesign } from "../shared/types";
 import { mix, n2 } from "../face/color";
 import { clamp, outlinePath, skullOf } from "../face/geometry";
@@ -68,7 +70,8 @@ const swayOf = (px: number, swing: number) => (y: number): number => px * swing 
 type Common = { design: CharacterDesign; ow: number; turn: number; sway: number; style: DrawnStyle };
 
 /** The flat shapes on the hair: one dark, one light, hard edges, plus a few big cuts that split it into clumps. */
-const Decor = ({ v, design, ow, style }: { v: ViewSpec; design: CharacterDesign; ow: number; style: DrawnStyle }) => {
+const Decor = ({ v, design, ow, style, sway }: { v: ViewSpec; design: CharacterDesign; ow: number; style: DrawnStyle; sway: number }) => {
+  const frame = useCurrentFrame();
   const k = design.hair;
   const lum = (parseInt(k.slice(1, 3), 16) + parseInt(k.slice(3, 5), 16) + parseInt(k.slice(5, 7), 16)) / 3;
   const light = lum > 150;
@@ -76,6 +79,7 @@ const Decor = ({ v, design, ow, style }: { v: ViewSpec; design: CharacterDesign;
   return (
     <g>
       <path d={curve(v.shade, null, true)} fill={mix(k, "#000000", 0.3)} />
+      {style.strands ? <Strands v={v} s={style.strands} design={design} ow={ow} frame={frame} sway={sway} seed={design.id} /> : null}
       <path d={curve(band(v.shine, style.shineW ?? 17), null, true)} fill={lighter(design.hairShade, 0.12)} />
       {v.shine2 ? <path d={curve(band(v.shine2, 9), null, true)} fill={lighter(design.hairShade, 0.12)} /> : null}
       {v.cuts.map((c, i) => <path key={i} d={curve(sliver(c, ow * (style.cutW ?? 1.9)), null, true)} fill={cutTone} opacity={light ? 0.6 : 0.85} />)}
@@ -97,7 +101,7 @@ export const DrawnBack = ({ design, ow, turn, sway, style }: Common) => {
     <g>
       <defs><clipPath id={`${uid}-r`}><path d={outline} /></clipPath></defs>
       <path d={outline} fill={design.hair} />
-      <g clipPath={`url(#${uid}-r)`}><Decor v={v} design={design} ow={ow} style={style} /></g>
+      <g clipPath={`url(#${uid}-r)`}><Decor v={v} design={design} ow={ow} style={style} sway={sway} /></g>
       <path d={outline} fill="none" stroke={darker(design.hair)} strokeWidth={ow} strokeLinejoin="round" />
       {style.extraBack?.({ design, ow, turn, sway })}
     </g>
@@ -139,7 +143,7 @@ export const DrawnFront = ({ design, ow, turn, sway, style }: Common) => {
         <path d={lineP} transform="translate(0 9)" fill="none" stroke={shadowTone} strokeWidth={16} strokeLinejoin="round" opacity={0.3 * (1 - behind)} />
       </g>
       <path d={fillP} fill={design.hair} />
-      <g clipPath={`url(#${uid}-f)`}><Decor v={v} design={design} ow={ow} style={style} /></g>
+      <g clipPath={`url(#${uid}-f)`}><Decor v={v} design={design} ow={ow} style={style} sway={sway} /></g>
       <path d={arc} fill="none" stroke={line} strokeWidth={ow} strokeLinejoin="round" strokeLinecap="round" />
       <g clipPath={`url(#${uid}-s)`}>
         <path d={lineP} fill="none" stroke={line} strokeWidth={ow} strokeLinejoin="round" strokeLinecap="round" />
