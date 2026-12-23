@@ -5,7 +5,7 @@ import type { CharacterDesign } from "../shared";
  * BODY_HEIGHT. Only these numbers differ between ages; the drawing and animation code is shared.
  */
 export type Proportions = {
-  /** Head scale: head space (HEAD) times this. Children get larger heads. */
+  /** Head scale: head space (HEAD) times this. Children get larger heads. Adults are about 5.5 heads tall, children about 4.3. */
   hs: number;
   thigh: number;
   shin: number;
@@ -34,21 +34,21 @@ export type Proportions = {
 export const RIG_HEIGHT = 860;
 
 const ADULT: Proportions = {
-  hs: 0.6, thigh: 205, shin: 165, ankle: 30, hipHalf: 50, footHalf: 60, footScale: 1,
-  torsoLen: 195, shoulderHalf: 124, waistHalf: 104, hemHalf: 112, upper: 150, fore: 135,
-  limb: 1, hand: 1, neckW: 74, lean0: 0, strideLimit: 1.05,
+  hs: 0.42, thigh: 222, shin: 186, ankle: 30, hipHalf: 46, footHalf: 60, footScale: 1,
+  torsoLen: 238, shoulderHalf: 106, waistHalf: 84, hemHalf: 94, upper: 160, fore: 138,
+  limb: 1, hand: 0.92, neckW: 54, lean0: 0, strideLimit: 1.05,
 };
 
 export const PROPORTIONS: Record<CharacterDesign["age"], Proportions> = {
   adult: ADULT,
   child: {
-    hs: 0.68, thigh: 160, shin: 130, ankle: 30, hipHalf: 42, footHalf: 50, footScale: 0.88,
-    torsoLen: 240, shoulderHalf: 106, waistHalf: 94, hemHalf: 100, upper: 125, fore: 112,
-    limb: 0.88, hand: 0.8, neckW: 66, lean0: 0, strideLimit: 1.0,
+    hs: 0.54, thigh: 176, shin: 144, ankle: 30, hipHalf: 38, footHalf: 48, footScale: 0.88,
+    torsoLen: 246, shoulderHalf: 92, waistHalf: 80, hemHalf: 86, upper: 128, fore: 114,
+    limb: 0.88, hand: 0.78, neckW: 54, lean0: 0, strideLimit: 1.0,
   },
   elder: {
-    ...ADULT, shoulderHalf: 116, waistHalf: 102, hemHalf: 112, upper: 146, fore: 130, limb: 0.97,
-    lean0: 5, neckW: 68,
+    ...ADULT, shoulderHalf: 104, waistHalf: 92, hemHalf: 102, upper: 150, fore: 130, limb: 0.97,
+    lean0: 5, neckW: 52,
   },
 };
 

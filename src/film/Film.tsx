@@ -1,10 +1,9 @@
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Character } from "../character";
 import type { RigProps } from "../character";
-import { Face } from "../face";
+import { Head } from "../face";
 import { Caption, Stage, Transition } from "../scene";
 import { GROUND_Y } from "../shared";
-import type { CharacterDesign } from "../shared";
 import { PROPS } from "./props";
 import { bodyAt, cuesOf, designOf, expressionsOf, gazeAt, heldAt, listeningAt, resolveShots, sceneStarts, filmLength, transitionFrames, turnAt } from "./plan";
 import type { FilmCharacter, FilmScene, FilmScript } from "./types";
@@ -44,8 +43,8 @@ const Person = ({ scene, c, frame }: { scene: FilmScene; c: FilmCharacter; frame
     actions: body.actions,
     action: body.action, actionStartFrame: body.actionStartFrame, fromAction: body.fromAction, speed: body.speed,
     held: heldName ? PROPS[heldName]() : undefined,
-    face: (head: { frame: number; turn: number; design: CharacterDesign }) => (
-      <Face {...head} seed={design.id} cues={cues.length ? cues : undefined} expressions={expressions} listening={listening} gaze={gaze} />
+    head: (slot) => (
+      <Head {...slot} cues={cues.length ? cues : undefined} expressions={expressions} listening={listening} gaze={gaze} />
     ),
   };
   return <Character {...props} />;

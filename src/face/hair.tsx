@@ -1,5 +1,5 @@
 import type { CharacterDesign } from "../shared";
-import { mix } from "./math";
+import { mix } from "./color";
 
 type Props = { design: CharacterDesign; ow: number; turn: number };
 

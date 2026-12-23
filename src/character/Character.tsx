@@ -1,9 +1,8 @@
 import { useId } from "react";
 import type { ReactNode } from "react";
-import { BODY_HEIGHT, HEAD_PATH, NECK_PIVOT } from "../shared";
+import { BODY_HEIGHT, NECK_PIVOT } from "../shared";
 import type { Action, CharacterProps } from "../shared";
 import { Hand } from "./hands";
-import { HairBack, HairFront } from "./hair";
 import { buildTimeline } from "./actions";
 import { add, clamp, lerp, mix, rot, safeId, smooth, v } from "./math";
 import { solve } from "./pose";
@@ -24,11 +23,11 @@ const dark = (c: string, k = 0.16) => mix(c, "#000000", k);
 
 /**
  * One rig for every character. Returns SVG elements (a <g>) in stage px.
- * Draw order: back hair, neck, legs, far arm, body, head, face, front hair, near arm, held item.
+ * Draw order: back hair, neck, legs, far arm, body, head (all of it comes from `head`), near arm, held item.
  * `held` is drawn in stage px (not rig units), with its origin at the grip point and kept upright.
  */
 export const Character = (props: RigProps) => {
-  const { design, frame, x, y, scale = 1, facing = "right", action = "stand", actionStartFrame = 0, speed = 360, headRoll = 0, held, face, fromAction, fromActionStartFrame = 0, actions, shadow = true } = props;
+  const { design, frame, x, y, scale = 1, facing = "right", action = "stand", actionStartFrame = 0, speed = 360, headRoll = 0, held, head, fromAction, fromActionStartFrame = 0, actions, shadow = true } = props;
   const uid = safeId(useId());
   const d = derive(design.age);
   const { p } = d;
@@ -54,8 +53,7 @@ export const Character = (props: RigProps) => {
   const bottomLine = dark(design.bottom, 0.45);
   const hs = p.hs;
   const baseTurn = props.turn ?? dir * 0.75 * S.side;
-  const viewerTurn = clamp(now.headTurn ? lerp(baseTurn, now.headTurn.value, now.headTurn.weight) : baseTurn, -1, 1);
-  const turnLocal = viewerTurn * dir;
+  const viewerTurn = clamp(now.headTurn ? lerp(baseTurn, now.headTurn.value, now.headTurn.weight) : baseTurn, -4, 4);
   const headAngle = S.headAngle + headRoll * dir;
   const hairAngle = lag.headAngle + headRoll * dir;
 
@@ -160,15 +158,16 @@ export const Character = (props: RigProps) => {
   const owH = ow / hs;
   const wr = design.wrinkles;
   const wrinkleColor = mix(design.skinShade, design.line, 0.45);
-  const earX = 194;
+  /** The head is not mirrored with the body: it gets its own direction in `turn`. */
+  const headLayer = (layer: "back" | "front") => (
+    <g transform={`${headTransform(headAngle, S)} scale(${dir} 1)`}>
+      {head?.({ layer, design, frame, turn: viewerTurn, hairAngle: (hairAngle - headAngle) * dir, outline: owH })}
+    </g>
+  );
 
   return (
     <g transform={`translate(${now.x} ${y}) scale(${dir * ssc} ${ssc})`}>
       <defs>
-        <radialGradient id={id("skin")} cx="0.5" cy="0.42" r="0.62">
-          <stop offset="0.55" stopColor={skin} />
-          <stop offset="1" stopColor={mix(skin, design.skinShade, 0.75)} />
-        </radialGradient>
         <linearGradient id={id("neck")} gradientUnits="userSpaceOnUse" x1={neckTop.x} y1={neckTop.y} x2={neckBottom.x} y2={neckBottom.y}>
           <stop offset="0.1" stopColor={design.skinShade} />
           <stop offset="0.75" stopColor={mix(skin, design.skinShade, 0.35)} />
@@ -206,10 +205,8 @@ export const Character = (props: RigProps) => {
         );
       })}
 
-      {/* back hair */}
-      <g transform={headTransform(hairAngle, S)}>
-        <HairBack design={design} ow={owH} turn={turnLocal} />
-      </g>
+      {/* long hair, behind the neck and body */}
+      {headLayer("back")}
 
       {/* neck */}
       <g>
@@ -262,19 +259,7 @@ export const Character = (props: RigProps) => {
       </g>
 
       {/* head, face, front hair */}
-      <g transform={headTransform(headAngle, S)}>
-        {([-1, 1] as const).map((sg) => (
-          <g key={sg}>
-            <ellipse cx={sg * earX + turnLocal * -4} cy={6} rx={30} ry={40} fill={mix(skin, design.skinShade, 0.25)} stroke={line} strokeWidth={owH} />
-            <ellipse cx={sg * earX + turnLocal * -4} cy={8} rx={13} ry={21} fill={design.skinShade} opacity={0.55} />
-          </g>
-        ))}
-        <path d={HEAD_PATH} fill={url("skin")} stroke={line} strokeWidth={owH} strokeLinejoin="round" />
-        <g transform={`scale(${dir} 1)`}>{face?.({ frame, turn: viewerTurn, design })}</g>
-      </g>
-      <g transform={headTransform(hairAngle, S)}>
-        <HairFront design={design} ow={owH} turn={turnLocal} />
-      </g>
+      {headLayer("front")}
 
       {/* near arm and held item; a soft shade on the body next to the sleeve keeps the arm readable */}
       <g clipPath={url("clipTorso")}>

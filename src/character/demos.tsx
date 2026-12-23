@@ -1,10 +1,11 @@
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { GROUND_Y, HEIGHT, LEO, NORA, PlaceholderFace, ROSA, WIDTH, tween } from "../shared";
-import type { Action, ActionKey, CharacterDesign, Demo } from "../shared";
+import { Head } from "../face";
+import { GROUND_Y, HEIGHT, LEO, NORA, ROSA, WIDTH, tween } from "../shared";
+import type { Action, ActionKey, Demo, HeadSlot } from "../shared";
 import { Character } from "./Character";
 import { actionsX } from "./actions";
 
-const face = ({ design }: { design: CharacterDesign }) => <PlaceholderFace design={design} />;
+const head = (slot: HeadSlot) => <Head {...slot} />;
 
 /** Plain room: wall, floor, and tick marks on the floor so sliding feet are easy to spot. */
 const Room = ({ children, ticks = false }: { children: React.ReactNode; ticks?: boolean }) => (
@@ -40,7 +41,7 @@ const Cast = () => {
   return (
     <Room>
       {spots.map(({ design, x }) => (
-        <Character key={design.id} design={design} frame={frame} x={x} y={GROUND_Y} face={face} />
+        <Character key={design.id} design={design} frame={frame} x={x} y={GROUND_Y} head={head} />
       ))}
     </Room>
   );
@@ -51,9 +52,9 @@ const Idle = () => {
   const frame = useCurrentFrame();
   return (
     <Room>
-      <Character design={NORA} frame={frame} x={520} y={GROUND_Y} face={face} />
-      <Character design={LEO} frame={frame} x={960} y={GROUND_Y} face={face} facing="left" />
-      <Character design={ROSA} frame={frame} x={1400} y={GROUND_Y} face={face} />
+      <Character design={NORA} frame={frame} x={520} y={GROUND_Y} head={head} />
+      <Character design={LEO} frame={frame} x={960} y={GROUND_Y} head={head} facing="left" />
+      <Character design={ROSA} frame={frame} x={1400} y={GROUND_Y} head={head} />
     </Room>
   );
 };
@@ -67,13 +68,13 @@ const Gestures = () => {
     : { action: "talk", from: "point", start: 300, fromStart: 90 };
   return (
     <Room>
-      <Character design={NORA} frame={frame} x={420} y={GROUND_Y} action="talk" actionStartFrame={0} face={face} />
+      <Character design={NORA} frame={frame} x={420} y={GROUND_Y} action="talk" actionStartFrame={0} head={head} />
       <Character
-        design={LEO} frame={frame} x={900} y={GROUND_Y} action="hold" actionStartFrame={20} face={face}
+        design={LEO} frame={frame} x={900} y={GROUND_Y} action="hold" actionStartFrame={20} head={head}
         facing="right" held={<Mug />}
       />
       <Character
-        design={ROSA} frame={frame} x={1520} y={GROUND_Y} facing="left" face={face}
+        design={ROSA} frame={frame} x={1520} y={GROUND_Y} facing="left" head={head}
         action={rosa.action} actionStartFrame={rosa.start} fromAction={rosa.from} fromActionStartFrame={rosa.fromStart}
       />
     </Room>
@@ -94,7 +95,7 @@ const Walk = () => {
       {walkers.map((w) => (
         <Character
           key={w.design.id} design={w.design} frame={frame} x={w.x} y={w.y} facing={w.facing}
-          scale={w.scale} action="walk" actionStartFrame={10} speed={w.speed} face={face}
+          scale={w.scale} action="walk" actionStartFrame={10} speed={w.speed} head={head}
         />
       ))}
     </Room>
@@ -117,8 +118,8 @@ const Actions = () => {
   const look = tween(noraX, [-100, 600], [-0.1, -0.6]);
   return (
     <Room ticks>
-      <Character design={LEO} frame={frame} x={1330} y={GROUND_Y} facing="left" turn={look} face={face} />
-      <Character design={NORA} frame={frame} x={-160} y={GROUND_Y} actions={NORA_ACTIONS} face={face} />
+      <Character design={LEO} frame={frame} x={1330} y={GROUND_Y} facing="left" turn={look} head={head} />
+      <Character design={NORA} frame={frame} x={-160} y={GROUND_Y} actions={NORA_ACTIONS} head={head} />
     </Room>
   );
 };
@@ -142,7 +143,7 @@ const Zoom = () => {
         {stage.map((c) => (
           <Character
             key={c.design.id} design={c.design} frame={frame} x={c.x} y={GROUND_Y} action={c.action}
-            actionStartFrame={0} held={c.action === "hold" ? <Mug /> : undefined} face={face}
+            actionStartFrame={0} held={c.action === "hold" ? <Mug /> : undefined} head={head}
           />
         ))}
       </svg>

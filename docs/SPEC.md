@@ -13,18 +13,30 @@ input data, so another language can be added later without changing components.
 - Components are pure functions of their props. Pass `frame` in; do not call
   `useCurrentFrame()` inside `Character`, `Face` or `Stage`, only in a demo.
 - No `Math.random()`, `Date` or CSS animation: they break renders. Use `seeded()` and `tween()`.
-- All face wrinkles are drawn by the face; contact shadows under the feet by the character.
+- All face wrinkles are drawn by the head; contact shadows under the feet by the character.
 - Light sources and flares are drawn behind people. Only a weak glow and the mood lie over them.
 - `Character` and `Face` return SVG elements. The head uses head space (`head.ts`):
-  the character draws head shape, neck, hair and head roll; the face draws features only.
-- Import from `../shared` only, never from another agent's folder. Only `src/film/` puts the parts
-  together, through their `index.ts`. Use the placeholders in your own demos, and look at your part
-  on the real thing with the `combined-*` demos (`src/check/`).
+  `Head` in `src/face/` draws everything above the neck and is never mirrored; the character draws
+  the neck, places and rolls the head, and calls `head(slot)` for the back and the front layer.
+- Components import from `../shared` only. Only `src/film/` puts the parts together. **Demos and tests**
+  may import the real parts of others through their `index.ts`; use them, not the placeholders.
 - SVG ids (gradients, clips) must be unique per instance: use React `useId()`.
 
 ## Look
 
-- Large heads, simple cut-out bodies, soft shading, skin and fabric detail.
+- **Half-realistic.** Believable proportions and faces, drawn cleanly: adults about 5.5 heads tall,
+  children about 4.3 (`proportions.ts`). Heads have a jaw, cheekbones and a chin; no balls, tubes or capsules.
+- **One light.** It comes from the upper left unless the set says otherwise. Every form has a light side
+  and a soft shadow side: face planes, neck under the jaw, folds, furniture, walls.
+- **Four real views**: front, quarter, side, back. `Turn` is in steps of 45 degrees (`types.ts`): 0 front,
+  1 quarter, 2 side, 4 back. Two people who talk stand in quarter view, turned to each other.
+- **Clothes** (`Outfit`): what people wear on a normal day in the USA or Canada: tees, hoodies, open
+  flannel shirts, denim jackets, cardigans, jeans, joggers, leggings, sneakers, boots. No logos.
+- Places look like North America too: suburban houses, apartments, diners, parking lots, offices.
+- **`docs/style/` is the look the user chose**: `target-look.jpg` (whole scene), `target-side-view.jpg`
+  (body and head in profile) and `target-face.jpg` (quarter view, light, feeling). Aim for that level.
+  They are painted pictures for study: never use them, or traced parts of them, in a render.
+  Names, clothes and colours come from `cast.ts`.
 - Outline: 2 px on characters, 3-4 px on props, always a darker tone of the fill, never black.
 - Font: Rubik 800 for titles, 500 for labels (`FONT`).
 - Use the original designs in `src/shared/cast.ts`. Nothing may resemble the reference cast,
@@ -32,13 +44,15 @@ input data, so another language can be added later without changing components.
 
 ## Motion
 
+The rules are in [ANIMATION.md](ANIMATION.md). Measured and agreed values:
+
 | What | Value | Source |
 |---|---|---|
-| Walk stride (two steps) | 22.5 frames; bob twice per stride | measured, checked by manager |
+| Normal walk | about 1.7-2.1 steps a second, step about 0.38 of body height; bob twice per stride (the reference hurries: 22.5 frames for two steps) | our choice, more natural |
 | Knee of the leg on the ground | at least 165 degrees at heel strike and mid-stance | our choice, after round 2 |
 | Settle after a move | ease out, no large overshoot | measured |
 | Hair follows the head | 2-4 frames later | estimated |
-| Head turn | a rotation of up to 41 degrees at turn 1; the outline turns too (`HEAD_TURN`) | our choice, after round 3 |
+| Head turn | front to quarter 14-20 frames, with a small dip and often a blink; eyes first, body last | our choice |
 | Stop after a walk | feet apart, never crossed; the character decides where it stops (`actionsX`) | our choice, after round 3 |
 | Any body part | at most 40 px in one frame, except in a fast walk | our choice, checked by tests |
 | Voice | hand beats and nods of 2-4 degrees on strong syllables (`stress`) | our choice |
@@ -59,6 +73,17 @@ input data, so another language can be added later without changing components.
 | Dissolve | 12-24 frames | measured on two, others estimated |
 | Wipe between places | slanted edge, 11 frames | measured |
 | Caption | own top layer; in 8, out 12 frames; may cross a cut | measured |
+
+## Narration
+
+- `public/audio/<name>.wav` (16-bit PCM), `<name>.txt` (exactly the spoken words), then
+  `npm run align` for `<name>.words.json` and `npm run cues` for mouth shapes.
+- The narration is the clock. Scenes, cuts, actions and expressions are tied to **words**, not to
+  frame numbers, so a new recording moves everything with it.
+- A picture arrives with its word or up to 6 frames earlier, never later than 3 frames after it.
+- The narrator is not on screen by default: nobody moves the lips to narration, except the person who is
+  quoted ("..., she said"), who then speaks with the cues of those words.
+- Something new to see every 2-4 seconds: a cut, a reaction, a camera move or an action.
 
 ## Sound
 

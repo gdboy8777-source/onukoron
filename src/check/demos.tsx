@@ -1,18 +1,16 @@
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { Character } from "../character";
-import { Face } from "../face";
+import { Head } from "../face";
 import { Stage } from "../scene";
 import { CAST, GROUND_Y, LEO, NORA, ROSA, tween } from "../shared";
-import type { Action, CharacterDesign, Demo, Expression, ExpressionKey, FaceProps, Mood, RhubarbCue, Shot, StageProps } from "../shared";
+import type { Action, Demo, Expression, ExpressionKey, FaceProps, HeadSlot, Mood, RhubarbCue, Shot, StageProps } from "../shared";
 import cues from "../../public/audio/test-line-en.cues.json";
 
 /**
  * The three parts together. The manager keeps these demos the same in every round, so that
  * rounds can be compared. Agents: render them to see your part on the real thing; do not edit.
  */
-const face = (extra: Partial<FaceProps>) => (head: { frame: number; turn: number; design: CharacterDesign }) => (
-  <Face {...head} seed={head.design.id} {...extra} />
-);
+const head = (extra: Partial<FaceProps>) => (slot: HeadSlot) => <Head {...extra} {...slot} />;
 
 /** Nora speaks until this frame of the test line, then Leo answers. */
 const SWITCH = 432;
@@ -47,12 +45,12 @@ const First = () => {
           design={NORA} frame={frame} x={760} y={GROUND_Y} facing="right"
           turn={tween(frame, [8, 26], [0, 0.6])} action={frame < SWITCH ? "talk" : "stand"} fromAction="talk"
           actionStartFrame={frame < SWITCH ? 0 : SWITCH}
-          face={face({ cues: noraCues, expressions: noraMood, listening: frame >= SWITCH, gaze: { x: 0.5, y: 0.35 } })}
+          head={head({ cues: noraCues, expressions: noraMood, listening: frame >= SWITCH, gaze: { x: 0.5, y: 0.35 } })}
         />
         <Character
           design={LEO} frame={frame} x={1220} y={GROUND_Y} facing="left" turn={tween(frame, [14, 30], [0, -0.6])}
           action={frame < SWITCH ? "stand" : "talk"} actionStartFrame={frame < SWITCH ? 0 : SWITCH}
-          face={face({ cues: leoCues, expressions: leoMood, listening: frame < SWITCH, gaze: { x: -0.5, y: -0.35 } })}
+          head={head({ cues: leoCues, expressions: leoMood, listening: frame < SWITCH, gaze: { x: -0.5, y: -0.35 } })}
         />
       </Stage>
       <Audio src={staticFile("audio/test-line-en.wav")} />
@@ -80,7 +78,7 @@ const Sets = () => {
         <Character
           key={design.id} design={design} frame={f} x={[600, 960, 1340][n]} y={GROUND_Y} facing={n === 2 ? "left" : "right"}
           action={actions[n]} actionStartFrame={20}
-          face={face({ expressions: [{ frame: 0, expression: "neutral" }, { frame: 25, expression: looks[n] }] })}
+          head={head({ expressions: [{ frame: 0, expression: "neutral" }, { frame: 25, expression: looks[n] }] })}
         />
       ))}
     </Stage>
@@ -95,8 +93,8 @@ const Walk = () => {
       { durationInFrames: 180, from: { x: 960, y: 540, zoom: 1 } },
       { durationInFrames: 90, from: { x: 1240, y: 760, zoom: 2 }, to: { x: 1560, y: 760, zoom: 2 } },
     ]}>
-      <Character design={ROSA} frame={frame} x={1500} y={GROUND_Y} facing="left" face={face({ listening: true })} />
-      <Character design={NORA} frame={frame} x={200} y={GROUND_Y} action="walk" speed={330} face={face({ expressions: [{ frame: 0, expression: "smile" }] })} />
+      <Character design={ROSA} frame={frame} x={1500} y={GROUND_Y} facing="left" head={head({ listening: true })} />
+      <Character design={NORA} frame={frame} x={200} y={GROUND_Y} action="walk" speed={330} head={head({ expressions: [{ frame: 0, expression: "smile" }] })} />
     </Stage>
   );
 };

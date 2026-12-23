@@ -1,12 +1,13 @@
 # Status
 
-Only the manager edits this file. **Round 4: improve, and widen what the engine can do.**
+Only the manager edits this file. **Round 4: people that look right from every side, and films that
+follow a narration.** The goal of the project is in [PLAN.md](PLAN.md).
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [Body: head turn, sitting, voice, two new people](tasks/agent-1.md) | READY |
-| 2 | [Face: 3/4 view, new feelings, beard and glasses](tasks/agent-2.md) | READY |
-| 3 | [Second film from a script, sound, bedroom](tasks/agent-3.md) | READY |
+| 1 | [Body: real views, clothes, natural movement](tasks/agent-1.md) | READY |
+| 2 | [Head: nose, real views, half-realistic faces](tasks/agent-2.md) | READY |
+| 3 | [Film timed by a narration, new places](tasks/agent-3.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -31,5 +32,10 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
   new bodies and faces, and rendered the reel. All tests pass on the merged code. The renders
   showed crossed legs after a stop, a head that does not turn with the face, and feet that jump
   in the film when a walk ends; these lead the round 4 tasks.
-- 2026-12-23: two new people (`SAM`, `MIA`), `sit`, `stress`, four expressions and `bedroom` added to
-  the shared types, with stand-ins until the agents build them. `npm test` runs all tests.
+- 2026-12-23: the user described the product: narrated, fictional life stories in English. They found the
+  side view creepy and the noses crooked, and want everyday North American clothes, half-realistic faces
+  and places, and classic animation. Nobody had started round 4, so its tasks were rewritten.
+- 2026-12-23: the user chose the look (`docs/style/`) and the voice of the narrator (`public/audio/thursday.wav`).
+- 2026-12-23: groundwork by the manager: the whole head moved to `src/face/Head.tsx` (Agent 2);
+  smaller heads and longer bodies; `Turn`, `Outfit`, `figure`, `skull`; new people `SAM`, `JESS`, `TYLER`;
+  `npm run align` (words of a narration) and `npm test`.
