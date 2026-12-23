@@ -1,3 +1,4 @@
+import { Phone as HandPhone } from "../character";
 import type { ReactNode } from "react";
 import type { PropName } from "./types";
 import { light } from "../scene/draw";
@@ -150,16 +151,8 @@ const Slipper = ({ up = false }: { up?: boolean }) => {
   return up ? <g transform="translate(0 6) rotate(-90) translate(70 -4)">{shape}</g> : shape;
 };
 
-/** A phone held in the hand: screen light on the face. Origin = the middle of the palm; the phone stands up. */
-const Phone = () => (
-  <g>
-    <ellipse cx={0} cy={-34} rx={60} ry={44} fill="#9fd4ff" opacity={0.18} style={{ mixBlendMode: "screen" }} />
-    <rect x={-15} y={-58} width={30} height={60} rx={6} {...ink("#2c3140", 3)} />
-    <rect x={-11} y={-53} width={22} height={48} rx={3} fill="#bfe6ff" />
-    <rect x={-8} y={-48} width={16} height={3} rx={1.5} fill="#ffffff" opacity={0.85} />
-    <rect x={-8} y={-42} width={11} height={3} rx={1.5} fill="#6aa8d8" opacity={0.8} />
-  </g>
-);
+/** A phone for the hand: it turns with the hand. Origin = the grip. */
+const Phone = () => <g transform="scale(0.72)"><HandPhone /></g>;
 
 /** A cosy armchair with a tartan blanket. Origin = the middle of the floor under it. Seat height = 120 px above the floor, 270 px wide. */
 const Armchair = () => {

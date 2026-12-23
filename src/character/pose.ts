@@ -1,6 +1,6 @@
 // Pose: from an action and a frame number to joint positions. Pure functions, no React.
 import { seeded } from "../shared";
-import type { Action, BodyView, CharacterDesign } from "../shared";
+import type { Action, BodyView, CharacterDesign, RestName } from "../shared";
 import { footState, gaitFor, pelvisHeight } from "./gait";
 import type { FootState } from "./gait";
 import { RAD, add, blend, clamp, ik2, lerp, rot, sineInOut, smooth, sub, v } from "./math";
@@ -42,6 +42,8 @@ export type ArmP = {
   ax?: number;
   /** How far the elbow points away from the body: 1 = out to the side (front view) or back (side view). */
   out?: number;
+  /** 0..1: the arm points towards or away from the viewer, so it is drawn this much shorter. */
+  fs?: number;
 };
 /** Foot goal: ankle x (body frame), lift above standing height, rotation in degrees. */
 export type FootP = { x: number; lift: number; angle: number };
@@ -94,7 +96,7 @@ export type Ctx = {
 };
 
 /** Six resting poses of a standing or sitting person: chosen by person and feeling. */
-export type RestName = "proud" | "shy" | "sad" | "tense" | "relaxed" | "tired";
+export type { RestName } from "../shared";
 
 export function makeCtx(
   design: CharacterDesign, speedRig: number, swap = false, view: BodyView = "quarter",
@@ -534,7 +536,8 @@ export function solve(P: Params, d: Derived): Solved {
     const a = P.arm[i];
     const target = add(sh, v(sa * a.tx * d.armReach - lat * cC * (a.ax ?? 0), a.ty * d.armReach));
     const outX = (a.out ?? 0) * (lat * cC * 0.7 - sinY * 0.6);
-    const arm = ik2(sh, target, p.upper, p.fore, v(a.bias * 0.5 * (0.25 + 0.75 * sinY) + outX, 1));
+    const near = 1 - (a.fs ?? 0);
+    const arm = ik2(sh, target, p.upper * near, p.fore * near, v(a.bias * 0.5 * (0.25 + 0.75 * sinY) + outX, 1));
     const dir = sub(arm.end, arm.mid);
     shoulders.push(sh); elbows.push(arm.mid); wrists.push(arm.end);
     handAngle.push(Math.atan2(-dir.x, dir.y) / RAD + a.wrist * Math.max(0.3, sinY));
@@ -565,6 +568,8 @@ export const REST: Record<RestName, RestSpec> = {
   sad: { w: 0.15, stance: 0.85, lean: 5.5, hy: 9, hx: 15, roll: 3.5, slump: 3, sh: 0 },
   tense: { w: 0.05, stance: 1.1, lean: 1.2, hy: -2, hx: 3, roll: 0, slump: 0, sh: 0.45 },
   tired: { w: 0.95, stance: 0.9, lean: 4, hy: 7, hx: 10, roll: 4.5, slump: 6, sh: 0 },
+  // Stand-in, same as `relaxed`: one hand in the pocket is a round 6 task.
+  pocket: { w: 0.8, stance: 1, lean: 0, hy: 0, hx: 0, roll: 1.5, slump: 0, sh: 0 },
 };
 export const REST_NAMES = Object.keys(REST) as RestName[];
 
@@ -614,8 +619,8 @@ function restArms(f: number, ctx: Ctx, b: Params, k: number, seated: boolean): [
       break;
     }
     default: {
-      // one hand hangs, the other has a thumb in a pocket
-      arms[free] = { tx: 0.1, ty: 0.8, bias: 0.4, wrist: 14, ax: 12, out: 0.55, hand: hand("soft", 20) };
+      // both hands hang, the one of the free leg a little bent; never a hand on the hip (that is `proud`)
+      arms[free] = { ...b.arm[free], tx: 0.13, ty: 0.955, ax: 4, out: 0.4 };
       arms[k as 0 | 1] = { ...b.arm[k], tx: 0.12, ty: 0.96 };
     }
   }
@@ -684,24 +689,25 @@ const antic = (t: number, delay: number) => Math.exp(-(((t - (delay - 6)) / 5) *
 const over = (t: number, delay: number, rise: number) => Math.exp(-(((t - (delay + rise + 5)) / 8) ** 2));
 
 /** Arm goal blended from the rest arm. */
-const toward = (rest: ArmP, goal: ArmP, e: number): ArmP => blend({ ax: 0, out: 0, ...rest }, { ax: 0, out: 0, ...goal }, clamp(e, 0, 1));
+const toward = (rest: ArmP, goal: ArmP, e: number): ArmP => blend({ ax: 0, out: 0, fs: 0, ...rest }, { ax: 0, out: 0, fs: 0, ...goal }, clamp(e, 0, 1));
 
-/** Phone: pick it up (the hand rises to the ear), listen with the head tilted, then whisper with the other hand at the mouth. */
+/** Phone: pick it up (the hand rises to the ear), listen with the head tilted, then lean over it to whisper. */
 export function phoneParams(f: number, t: number, ctx: Ctx): Params {
   const b = standParams(f, ctx);
   const pick = env(t, 10, 30);
+  const s = VIEW_PARAMS[ctx.view].side;
   const whisper = env(t, 120, 26);
   const a = antic(t, 10) * (1 - pick);
-  const ear: ArmP = { tx: 0.04, ty: -0.4, bias: 0.4, wrist: 4, ax: -18, out: -0.5, hand: HANDS.phone };
-  const mouth: ArmP = { tx: 0.24, ty: -0.28, bias: 0.4, wrist: -8, ax: 44, out: 0.7, hand: hand("cup", 150) };
-  return {
+  // The wrist is at the jaw and the phone reaches up to the ear; the elbow hangs in front of the chest, below the shoulder.
+  const ear: ArmP = { tx: 0.36 - 0.22 * s, ty: -0.24, bias: 1.6, wrist: 26, ax: -14, out: 0, fs: 0.26 - 0.16 * s, hand: HANDS.phone };
+    return {
     ...b,
     lean: b.lean - 1.2 * a + 1.5 * pick + 4 * whisper,
     roll: b.roll + 5.5 * pick * (1 - 0.3 * whisper) - 2 * a,
     hy: b.hy + 2 * pick + 5 * whisper, hx: b.hx + 3 * whisper,
     sh: b.sh + 0.15 * pick,
-    arm: [toward(b.arm[0], ear, pick + 0.04 * over(t, 10, 30)), toward(b.arm[1], mouth, whisper)],
-    armsFront: whisper,
+    arm: [toward(b.arm[0], ear, pick + 0.04 * over(t, 10, 30)), b.arm[1]],
+    armsFront: 0,
   };
 }
 
@@ -724,7 +730,7 @@ export function crossArmsParams(f: number, t: number, ctx: Ctx): Params {
 /** Both hands on the face; the head sinks, the shoulders shake a little (crying) or stay still (shame). */
 export function coverFaceParams(f: number, t: number, ctx: Ctx): Params {
   const b = standParams(f, ctx);
-  const e = env(t, 6, 40);
+  const e = env(t, 6, 46);
   const a = antic(t, 6) * (1 - e);
   const shake = e * Math.sin((t / 60) * TAU * 3.2) * clamp((t - 40) / 30, 0, 1);
   const g = (i: 0 | 1): ArmP => ({ tx: 0.22, ty: -0.36, bias: 0.4, wrist: i ? 8 : -8, ax: 50 + 4 * i, out: 0.8, hand: hand("cover", 165) });
@@ -733,7 +739,7 @@ export function coverFaceParams(f: number, t: number, ctx: Ctx): Params {
     lean: b.lean + 6 * e - 3 * a, hy: b.hy + 10 * e + 1.2 * shake, hx: b.hx + 7 * e, roll: b.roll + 3 * e,
     hipH: b.hipH - 3 * e, sh: b.sh + 0.3 * e + 0.06 * shake,
     breath: b.breath + 1.2 * shake,
-    arm: [toward(b.arm[0], g(0), e + 0.04 * over(t, 6, 40)), toward(b.arm[1], g(1), e)],
+    arm: [toward(b.arm[0], g(0), e + 0.04 * over(t, 6, 46)), toward(b.arm[1], g(1), e)],
     armsFront: e,
   };
 }

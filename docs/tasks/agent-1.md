@@ -1,56 +1,53 @@
-# Agent 1: acting
+# Agent 1: a body that matches the picture
 
 Status: READY
-Round: 5
+Round: 6
 
 ## Goal
-The bodies are real people now, from every side. But they stand like shop dummies: straight, arms down,
-shoulders like balloons. This round they **act**. The feeling of a scene must be clear from the silhouette alone.
-Look first at `reports/agent-3/round-4/clips/film-thursday.mp4` and `npm run sheet -- film-thursday work/a.jpg`,
-then at `docs/style/target-look.jpg`. Your parts are used by Agent 3's film `film-robot`
-(`public/audio/robot.txt`: read it).
+The bodies act now. But next to the picture the user chose they look like cut paper: boxy shoulders, straight
+tubes, soft airbrush shading. This round has **one aim: match the picture.** No new actions.
 
-The manager merged your round 4 and moved `mood` to `ActionKey`. New names in `src/shared/types.ts`:
-`sit`, `lie`, `phone`, `crossArms`, `coverFace`, `laugh`, `shrug`, and clothes `uniform`, `pajamas`, `slippers`.
-Unknown actions now fall back to standing; the clothes have stand-ins in `Character.tsx`.
+First look at `match-front`, `match-back`, `match-sam` and `match-porch`:
+`npm run still -- match-front 0 work/f1.png` puts the target and our drawing side by side in the same pose and size,
+frame 20 lays one over the other, frame 40 is ours alone. Targets: all of `docs/style/`, also `target-rosa.jpg` and
+`target-side-view.jpg`. They are our own pictures: measure and trace them, as an animator does with a model sheet.
+
+## How to work
+1. Write a table of landmarks measured in the target, as a share of the body height: chin, neck width, shoulder line,
+   shoulder width, armpit, waist, hem, crotch, knee, calf, ankle, wrist, finger tips, foot length. Beside it: ours.
+2. Change the numbers of the rig and the outlines until the overlay (frame 20) fits. Then look again.
+3. Do Nora completely (front, quarter, side, back), then carry it over to the others with their own build.
 
 ## Build, in this order. Save after each
+1. **Silhouette.** The shoulder slopes from the neck and is **round**; sleeves have no corner on top. Waist, hip, thigh,
+   knee, calf and ankle have curves; the jeans fit. Our torso is too long and wide and the legs too short. The neck
+   is slim. Feet and boots have a real shape (heel, ankle, toe). Men: broader chest, narrow hip.
+2. **Two-tone shade instead of gradients.** One flat colour and one darker flat colour with a **hard edge**: under the
+   jacket, inside of the sleeve, back of the far leg, folds at elbow, waist and knee. Take away the soft gradients.
+   Outline: thin, dark, thicker outside than inside, tapered at the ends of folds.
+3. **Hands** like the target: relaxed hand with the fingers together and slightly bent, the wrist narrower than the
+   hand. In the front view a hand never disappears behind the hip.
+4. **Clothes detail**: jacket with collar, seams, pocket flaps, folded cuff and hem; no yellow band under the jacket and no
+   striped cuffs; plaid that follows the sleeve; pajama collar and buttons.
+5. **Standing.** `match-back`: legs too close, knees bent inward. `match-sam`: he falls backwards. Knees nearly straight,
+   weight on one leg, feet flat. The pose `relaxed` with a hand in the pocket (Sam) is the new `rest`: `pocket` (a stand-in exists).
+6. **Seated on the phone** like `target-rosa.jpg`: phone in one hand, a prop in the other (`held`, and `heldFar`, which is in the types but not drawn yet).
+7. Then the leftovers of round 5: pinch, hug, walking towards us.
 
-1. **New hands.** The weakest part: big claws. Draw a hand from palm, thumb and four tapering fingers, about
-   75% of the face height, in at least eight poses (relaxed, open, point, grip, fist, pinch, flat on something,
-   holding a phone), from palm, back and side. A relaxed hand hangs with the back or thumb side to the front.
-   While walking the palm never faces up. `held` things sit **in** the grip.
-2. **Shoulders, neck, collar.** Sleeves start as balloons above the shoulder: let the shoulder slope from the neck and
-   the sleeve hang from it. The neck is a short column under the jaw with a shadow, wider at the base; collars go
-   round it with no gap and no loose ring. Add real folds where cloth is pulled (armpit, elbow, waist, knee), and a
-   hem that swings a little later.
-3. **Posture.** Standing is never straight: weight on one leg, hips and shoulders tilt against each other, a line of
-   action, unequal arms (one bent, a thumb in a pocket, a hand on the other arm). Give six resting poses, chosen by
-   person and feeling: `proud`, `shy`, `sad`, `tense`, `relaxed`, `tired` (optional field; ask to move it to shared).
-4. **`sit` and `lie`.** On a chair, a sofa, the edge of a bed; sit down, talk and gesture while sitting, stand up;
-   lie in bed and **sit up suddenly**. In quarter and side view. `seat` gives the height.
-5. **Acting**, each with anticipation, a strong pose, a hold and a settle: `phone` (pick up, listen, whisper with
-   a hand at the mouth), `crossArms`, `coverFace`, `laugh` (shaking shoulders, bent forward, holding the belly),
-   `shrug`. Then, if there is time: walking towards us and away, a hug by two people.
-6. **Clothes**: `uniform` (police officer: dark shirt, badge without text, belt), `pajamas`, `slippers`.
-
-If you run out of time, 1-4 done well beat all six done badly.
-
-## Demos, in `src/character/demos.tsx`
-Keep the ids. Add `character-hands`, `character-sit`, `character-feelings` (six people, each a different feeling, faces
-hidden: can you still tell it?).
+Everything must still **move** as now: all tests stay green, no jumps, no sliding feet.
+The manager changed in round 5: the phone pose (elbow down, wrist at the jaw), calm arms in `relaxed`
+(nobody has a hand on the hip unless `proud`), `rest` and `heldRotates` in `shared/types.ts`, `neckAt` for the camera.
 
 ## Acceptance
-- [ ] `npm run check` and `npm test` pass; you looked at `film-thursday` and `combined-*`
-- [ ] Full-size stills: every hand pose; neck and shoulders of all six people in four views; what still looks odd is
-      written down, the worst is fixed
-- [ ] `character-feelings` as black silhouettes in one picture; write which feeling a stranger would name
-- [ ] Tests from round 4 still pass, now also for the new actions: at most 40 px per frame, feet on the floor,
-      hips on the seat
-- [ ] Sheets in `reports/agent-1/round-5/`; `REPORT.md` with how to use each action, and an honest list
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from `../round-4/clips/`
-- [ ] `scripts/submit.sh` succeeds. **Submit early**: render clips with scale 0.5, then the reel, then extras
+- [ ] `npm run check` and `npm test` pass; you looked at `film-robot`, `film-thursday` and `combined-*`
+- [ ] `match-front`, `match-back`, `match-sam`: frames 0 and 20, before and after, in `reports/agent-1/round-6/`
+- [ ] The landmark table: target, before, after. Every after-value within 3% of the body height
+- [ ] No gradient is left on clothes; the clothes of all six people seen in four views
+- [ ] `REPORT.md`: what still differs from the target, the worst first
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5): begin with target / before / after of `match-front`
+- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 and 2**, then go on and submit again
 
-## Manager review of round 4
-Accepted, a very big step: four true views, real clothes, a calm walk, exact measurements and an honest report.
-The session ended before the clips and the pull request; the manager made them.
+## Manager review of round 5
+Accepted. Hands, sitting, lying, laughing and the postures are a big step; the tests are excellent. After the
+merge the phone was far from the ear with the elbow over the face, and everybody had a hand on the hip in every
+scene; the manager fixed both. Look at your work inside a film, not only in your demo.

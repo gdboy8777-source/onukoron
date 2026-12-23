@@ -17,27 +17,28 @@ const ROSA_PJ: CharacterDesign = {
   ...ROSA, id: "rosaPj",
   top: "#9d86c4", topShade: "#7c66a6", topPattern: "plain", bottom: "#9d86c4", shoes: "#d9a3c0",
   outfit: {
-    top: { kind: "longSleeve", color: "#9d86c4", shade: "#7c66a6", pattern: "dots" },
-    bottom: { kind: "chinos", color: "#8d76b6", shade: "#6c5896" },
-    shoes: { kind: "flats", color: "#d9a3c0", shade: "#b27c9a" },
+    top: { kind: "pajamas", color: "#9d86c4", shade: "#7c66a6", pattern: "dots" },
+    bottom: { kind: "pajamas", color: "#8d76b6", shade: "#6c5896" },
+    shoes: { kind: "slippers", color: "#d9a3c0", shade: "#b27c9a" },
   },
 };
+const CAP = { kind: "policeCap", color: "#1f2a43", shade: "#141c2e" } as const;
 /** The tall officer: Sam's body, a navy uniform. */
 const COP1: CharacterDesign = {
-  ...SAM, id: "cop1", hair: "#2a2220", hairShade: "#463a35", beard: 0.12, hairStyle: "short",
+  ...SAM, id: "cop1", hat: CAP, hair: "#2a2220", hairShade: "#463a35", beard: 0.12, hairStyle: "short",
   top: "#27344f", topShade: "#1b253b", bottom: "#1d2840", shoes: "#1b1a1f",
   outfit: {
-    top: { kind: "longSleeve", color: "#2c3b5a", shade: "#1f2a43" },
+    top: { kind: "uniform", color: "#2c3b5a", shade: "#1f2a43" },
     bottom: { kind: "chinos", color: "#1d2840", shade: "#141c2e" },
     shoes: { kind: "boots", color: "#1b1a1f", shade: "#0f0e12" },
   },
 };
 /** The short officer: Jess's body, the same uniform. */
 const COP2: CharacterDesign = {
-  ...JESS, id: "cop2", hair: "#4a3022", hairShade: "#6a4a36", hairStyle: "bob",
+  ...JESS, id: "cop2", hat: CAP, hair: "#4a3022", hairShade: "#6a4a36", hairStyle: "bob",
   top: "#27344f", topShade: "#1b253b", bottom: "#1d2840", shoes: "#1b1a1f",
   outfit: {
-    top: { kind: "longSleeve", color: "#2c3b5a", shade: "#1f2a43" },
+    top: { kind: "uniform", color: "#2c3b5a", shade: "#1f2a43" },
     bottom: { kind: "chinos", color: "#1d2840", shade: "#141c2e" },
     shoes: { kind: "boots", color: "#1b1a1f", shade: "#0f0e12" },
   },
@@ -107,7 +108,7 @@ export const robotScript: NarratedScript = {
         { at: W("sat"), ...pushIn(wide({ x: 1250, y: 640, zoom: 1.35 }), 1.05) },
       ],
       characters: [
-        { who: "rosaPj", x: 1100, scale: S, facing: "right",
+        { who: "rosaPj", x: 1130, scale: S, facing: "left",
           actions: [{ frame: 0, action: "lie", seat: 150, view: "quarter" }, { frame: W("sat"), action: "sit", seat: 150, view: "quarter" }],
           expressions: [{ frame: 0, expression: "neutral", intensity: 0.3 }, { frame: W("heard", 12), expression: "worry", intensity: 0.8 }], gaze: [{ frame: 0, x: 0, y: 0.6 }, { frame: W("heard", 14), x: -0.8, y: 0 }] },
       ],
@@ -117,28 +118,28 @@ export const robotScript: NarratedScript = {
       id: "arm", set: "bedroom", mood: "night", start: W("grabbed", -4),
       state: { lampOn: 1, phone: [{ frame: 0, value: 1 }, { frame: W("up", 0, 2), value: 0 }] },
       shots: [
-        { at: 0, ...closeUp("rosaPj", { zoom: 2.2, at: "hands", look: 0.15 }) },
-        { at: W("slipper,", -4), ...closeUp("rosaPj", { zoom: 2.5, at: "hands", dy: -120, look: 0.1 }) },
+        { at: 0, ...closeUp("rosaPj", { zoom: 1.7, look: 0.2, dy: 60 }) },
+        { at: W("slipper,", -4), ...closeUp("rosaPj", { zoom: 2.2, dy: 20, look: 0.25 }) },
         { at: W("picked", -4), from: { x: 1730, y: 700, zoom: 2.4 } },
-        { at: W("phone,", -4), ...closeUp("rosaPj", { zoom: 2.6, at: "hands", dy: -60, look: 0.15 }) },
+        { at: W("phone,", -4), ...closeUp("rosaPj", { zoom: 2.0, dy: 30, look: 0.25 }) },
         { at: W("and"), ...pushIn(closeUp("rosaPj", { zoom: 2.5, look: 0.28 }), 1.08) },
         { at: W("he"), ...wide({ x: 1100, y: 640, zoom: 1.5 }) },
       ],
       characters: [
-        { who: "rosaPj", x: 1520, scale: S, facing: "left",
-          actions: [{ frame: 0, action: "sit", seat: 150, view: "quarter" }, { frame: W("grabbed"), action: "reach", view: "quarter" }, { frame: W("slipper,"), action: "hold", view: "quarter" }, { frame: W("picked"), action: "sit", seat: 150, view: "quarter" }, { frame: W("up", 0, 2), action: "phone", view: "quarter" }],
+        { who: "rosaPj", x: 1300, scale: S, facing: "right", rest: "tense",
+          actions: [{ frame: 0, action: "sit", seat: 150, view: "quarter" }, { frame: W("grabbed"), action: "hold", view: "quarter" }, { frame: W("picked"), action: "sit", seat: 150, view: "quarter" }, { frame: W("up", 0, 2), action: "phone", view: "quarter" }],
           expressions: [{ frame: 0, expression: "worry", intensity: 0.7 }, { frame: W("and"), expression: "fear", intensity: 0.5 }],
-          held: [{ prop: "slipperUp", from: W("slipper,"), to: W("picked") }, { prop: "phone", from: W("up", 0, 2) }], gaze: { x: -0.4, y: 0.1 } },
+          held: [{ prop: "slipperUp", from: W("grabbed", 12), to: W("picked", 6) }, { prop: "phone", from: W("up", 0, 2) }], gaze: [{ frame: 0, x: 0.3, y: 0.5 }, { frame: W("slipper,"), x: 0.4, y: 0 }, { frame: W("whispered,"), x: -0.8, y: 0.1 }] },
       ],
       props: [
-        { prop: "slipper", x: 1380, y: 975, scale: 1.1, from: 0, to: W("grabbed", 10) },
+        { prop: "slipper", x: 1460, y: 975, scale: 1.1, from: 0, to: W("grabbed", 10) },
         { prop: "robot", x: 1300, y: FLOOR_ROBOT, scale: R, from: W("he"), keys: [{ frame: W("he") }, { frame: W("humming."), x: 500 }] },
       ],
       quotes: [{ who: "rosaPj", from: W("there", 0, 2), to: W("humming.") }],
     },
     // 7. Ten minutes later: two officers at the front door.
     {
-      id: "officers", set: "houseNight", mood: "night", start: W("Ten"), state: { doorOpen: [{ frame: 0, value: 0 }, { frame: W("front"), value: 1 }], police: 1 },
+      id: "officers", set: "houseNight", mood: "night", start: W("Ten"), state: { doorOpen: [{ frame: 0, value: 0 }, { frame: W("front", -8), value: 1 }], police: 1 },
       shots: [
         { at: 0, ...wide({ x: 1250, y: 560, zoom: 1.1 }) },
         { at: W("two", 0, 2), ...twoShot("cop1", "cop2", { zoom: 1.7, at: "body", mix: 0.5 }) },
@@ -147,7 +148,7 @@ export const robotScript: NarratedScript = {
       characters: [
         { who: "cop1", x: 1180, scale: 0.66, facing: "right", expressions: [{ frame: 0, expression: "neutral" }] },
         { who: "cop2", x: 960, scale: 0.55, facing: "right", expressions: [{ frame: 0, expression: "neutral" }] },
-        { who: "rosaPj", x: 1770, scale: 0.62, facing: "left", showFrom: W("front"), expressions: [{ frame: 0, expression: "anger", intensity: 0.4 }] },
+        { who: "rosaPj", x: 1770, scale: 0.62, facing: "left", showFrom: W("front", -2), expressions: [{ frame: 0, expression: "anger", intensity: 0.4 }] },
       ],
     },
     // 8. Grandma points with the slipper; the robot is coming.
@@ -172,11 +173,11 @@ export const robotScript: NarratedScript = {
       shots: [
         { at: 0, ...pushIn(floorLevel(1000, { zoom: 2.0 }), 1.06) },
         { at: W("bumped"), ...shaky(floorLevel(1180, { zoom: 2.2 }), 4) },
-        { at: W("boot."), ...closeUp("cop1", { zoom: 2.2, look: 0.28 }) },
-        { at: W("Ma'am,"), ...pushIn(closeUp("cop1", { zoom: 2.3, look: 0.28 }), 1.12) },
+        { at: W("boot."), ...closeUp("cop1", { zoom: 2.0, look: 0.28, dy: -50 }) },
+        { at: W("Ma'am,"), ...pushIn(closeUp("cop1", { zoom: 2.1, look: 0.28, dy: -55 }), 1.12) },
       ],
       characters: [
-        { who: "cop1", x: 1400, scale: 0.9, facing: "left", expressions: [{ frame: 0, expression: "neutral" }], gaze: [{ frame: 0, x: -0.5, y: 0.8 }] },
+        { who: "cop1", x: 1400, scale: 0.9, facing: "left", rest: "proud", expressions: [{ frame: 0, expression: "neutral" }], gaze: [{ frame: 0, x: -0.5, y: 0.8 }] },
       ],
       props: [{ prop: "robot", x: 700, y: FLOOR_ROBOT, scale: R, keys: [{ frame: W("bumped", -12), x: 1262 }, { frame: W("bumped"), x: 1268 }, { frame: W("bumped", 8), x: 1240, rotate: -5 }, { frame: W("boot.", 6), x: 1262, rotate: 0 }] }],
       quotes: [{ who: "cop1", from: W("Ma'am,"), to: W("Ma'am,") }, { who: "cop1", from: W("I", 0, 1), to: W("unarmed.") }],
@@ -187,12 +188,12 @@ export const robotScript: NarratedScript = {
       shots: [
         { at: 0, ...pushIn(wide({ x: 1080, y: 500, zoom: 1.08 }), 1.05) },
         { at: W("until"), ...closeUp("rosaPj", { zoom: 2.1, look: 0 }) },
-        { at: W("cried."), ...twoShot("nora", "tyler", { zoom: 1.8 }) },
+        { at: W("cried."), ...twoShot("nora", "tyler", { zoom: 1.6, at: "face" }) },
       ],
       characters: [
-        { who: "nora", x: 820, scale: S, facing: "right", actions: [{ frame: W("laughed"), action: "laugh" }], expressions: [{ frame: 0, expression: "smile" }, { frame: W("laughed"), expression: "laugh" }] },
-        { who: "tyler", x: 1100, scale: S, facing: "right", actions: [{ frame: W("laughed"), action: "laugh" }], expressions: [{ frame: 0, expression: "smile" }, { frame: W("laughed"), expression: "laugh" }] },
-        { who: "rosaPj", x: 1380, scale: S, facing: "left", actions: [{ frame: W("laughed"), action: "laugh" }], expressions: [{ frame: 0, expression: "neutral" }, { frame: W("laughed", 6), expression: "laugh" }] },
+        { who: "nora", x: 640, scale: S, facing: "right", actions: [{ frame: W("laughed"), action: "laugh" }], expressions: [{ frame: 0, expression: "smile" }, { frame: W("laughed"), expression: "laugh" }] },
+        { who: "tyler", x: 1010, scale: S, facing: "right", actions: [{ frame: W("laughed"), action: "laugh" }], expressions: [{ frame: 0, expression: "smile" }, { frame: W("laughed"), expression: "laugh" }] },
+        { who: "rosaPj", x: 1440, scale: S, facing: "left", actions: [{ frame: W("laughed"), action: "laugh" }], expressions: [{ frame: 0, expression: "neutral" }, { frame: W("laughed", 6), expression: "laugh" }] },
       ],
     },
     // 11. The next morning: the robot in its sweater.

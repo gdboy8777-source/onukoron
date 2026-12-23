@@ -1,4 +1,4 @@
-import type { ActionKey, BodyView, CameraView, CharacterDesign, ExpressionKey, Mood, RhubarbCue, StageProps } from "../shared";
+import type { ActionKey, BodyView, CameraView, CharacterDesign, ExpressionKey, Mood, RestName, RhubarbCue, StageProps } from "../shared";
 
 /**
  * A film is data. Everything here is plain JSON (numbers, strings, lists), so a script can be
@@ -57,6 +57,8 @@ export type FilmCharacter = {
   held?: { prop: PropName; from?: number; to?: number }[];
   /** Small listening reactions while others speak. Default true. */
   listen?: boolean;
+  /** Resting posture for every action that does not say its own: `sad`, `tense`, `shy`, `proud`, `tired`, `relaxed` (default). */
+  rest?: RestName;
   /** Side of the body we see, for every action that does not say its own. Default: "side" walking, else "quarter". */
   view?: BodyView;
   /** The person is on screen from `showFrom` and until `hideFrom` (it fades over 3 frames). Default: always. */

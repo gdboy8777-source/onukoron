@@ -2,7 +2,7 @@
 import { BODY_HEIGHT, GROUND_Y, FPS } from "../shared";
 import { designOf, knownNames, useDesigns } from "./cast";
 import type { Action, ActionKey, BodyView, CameraView, ExpressionKey, RhubarbCue, Shot } from "../shared";
-import { actionsX, buildTimeline } from "../character";
+import { actionsX, buildTimeline, neckAt } from "../character";
 type Timeline = ReturnType<typeof buildTimeline>;
 import type { FilmCharacter, FilmLine, FilmScene, FilmScript, FilmShot, FilmSound, PropName } from "./types";
 import { lineFrames } from "./validate";
@@ -88,8 +88,15 @@ export const actionsOf = (scene: FilmScene, c: FilmCharacter): ActionKey[] => {
   }
   // A key that does not say its view gets the person's view, or the view of the action; a stop keeps the
   // view the person had, so a person does not flip sides when a walk ends.
-  return keys.map((k) => ({ ...k, view: k.view ?? c.view ?? defaultView(k.action) }));
+  // A pose given for frame 0 is already taken when the scene begins: nobody sits down or lies down in the first second.
+  return keys.map((k) => ({
+    ...k, view: k.view ?? c.view ?? defaultView(k.action), rest: k.rest ?? c.rest,
+    frame: k.frame === 0 && k.action !== "walk" && k.action !== "knock" ? -SETTLED : k.frame,
+  }));
 };
+
+/** Frames before the scene in which the first pose is taken. */
+const SETTLED = 200;
 
 const timelines = new WeakMap<FilmCharacter, { scene: FilmScene; tl: Timeline }>();
 /** The character's own timeline for the whole list of actions (cached): the one source of truth for where it stands. */
@@ -259,6 +266,12 @@ const focusView = (scene: FilmScene, shot: NonNullable<FilmShot["focus"]>, frame
   const mine = placeAt(scene, c, frame);
   let x = mine.x;
   let y = (c.y ?? GROUND_Y) - h * AT[shot.at ?? "face"];
+  // A person who sits or lies is lower, and in bed also far from the feet: look at the real head.
+  const neck = neckAt(designOf(c.who), timelineOf(scene, c), frame, c.scale ?? 1);
+  if (neck.low && shot.at !== "feet") {
+    x += neck.x;
+    y = neck.lying ? (c.y ?? GROUND_Y) + neck.y - 40 : y + neck.down;
+  }
   const other = shot.with ? scene.characters.find((o) => o.who === shot.with) : undefined;
   if (shot.with && !other) throw new Error(`Shot frames "${shot.with}" together with "${shot.who}", but "${shot.with}" is not in the scene.`);
   if (other) {

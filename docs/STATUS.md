@@ -1,13 +1,13 @@
 # Status
 
-Only the manager edits this file. **Round 5: acting, appeal, and a second, funny story.**
+Only the manager edits this file. **Round 6: match the picture.**
 The goal of the project is in [PLAN.md](PLAN.md).
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [Hands, posture, sitting, acting](tasks/agent-1.md) | READY |
-| 2 | [Hair, warmth, strong feelings](tasks/agent-2.md) | READY |
-| 3 | [`film-robot`, richer places, better staging](tasks/agent-3.md) | READY |
+| 1 | [A body that matches the picture](tasks/agent-1.md) | READY |
+| 2 | [A head that matches the picture](tasks/agent-2.md) | READY |
+| 3 | [Places that match the picture, `SKILL.md`, speed](tasks/agent-3.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -43,3 +43,8 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
   requests. The manager merged the branches, fixed the ears, the key and door, the fading people and the
   floor shadows, and made the videos. Film: `reports/agent-3/round-4/clips/film-thursday.mp4`.
 - 2026-12-23: round 5 opened with a new narration, `public/audio/robot.wav`.
+- 2026-12-23: round 5 reviewed and merged (pull requests 16, 17, 18): all three finished, with reels. With the parts
+  together the manager repaired the phone pose, hands on every hip, the camera for people who sit or lie, police clothes,
+  grey faces at night, and staged `film-thursday` again.
+- 2026-12-23: `match-*` demos and four more target pictures added. Side by side the heads, hair, shoulders and shading are
+  still far from the chosen look, so round 6 does only that, plus the first `SKILL.md`.
