@@ -195,12 +195,20 @@ export const street: SetBuilder = ({ frame, mood, uid }) => {
       );
     });
   };
+  // Bunting hangs high and BEHIND the people (a wall-level layer), so it never covers a head.
+  const buntingLayer = (
+    <g>
+      <defs><filter id={`${uid}bb`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={1.2} /></filter></defs>
+      <g filter={`url(#${uid}bb)`}>
+        <path d="M -300 -150 Q 960 -40 2260 -150" fill="none" stroke="#6a5560" strokeWidth={4} />
+        {bunting(-100, 0)}
+      </g>
+    </g>
+  );
   const fg = (
     <g>
       <defs><filter id={blurId} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={2.4} /></filter></defs>
       <g filter={`url(#${blurId})`}>
-        <path d="M -300 -40 Q 960 90 2260 -40" fill="none" stroke="#6a5560" strokeWidth={4} />
-        {bunting(10, 0)}
         {[[2000, 1080, 150], [2130, 1040, 130], [1900, 1130, 120], [2080, 1150, 140]].map(([x, y, r], i) => <circle key={i} cx={+x + Math.sin(frame / 80 + i) * 3} cy={y} r={r} fill={i % 2 ? "#5f9a52" : "#74ad5e"} stroke={dark("#5f9a52", 0.42)} strokeWidth={4} />)}
         {[[1960, 1010], [2080, 970], [2040, 1100]].map(([x, y], i) => <circle key={`f${i}`} cx={x} cy={y} r={14} fill="#f6d66b" stroke="#c8553d" strokeWidth={4} />)}
       </g>
@@ -208,14 +216,21 @@ export const street: SetBuilder = ({ frame, mood, uid }) => {
   );
 
   // ---------- light ----------
+  // Sources, flares and beams are behind the people; only a faint warm veil lies over them.
   const lights = (
     <g>
-      <Beam uid={uid} k="sun" points={[[-240, 0], [300, 0], [1100, 1140], [200, 1140]]} from={[0, 0]} to={[700, 1140]} color={lv.windowColor} opacity={lv.window * 0.26} />
+      <Beam uid={uid} k="sun" soften={34} points={[[-240, 0], [300, 0], [1100, 1140], [200, 1140]]} from={[0, 0]} to={[700, 1140]} color={lv.windowColor} opacity={lv.window * 0.26} />
       {SHOPS.map((s, i) => <Glow key={i} uid={uid} k={`shop${i}`} x={s.x0 + 70 + (s.x1 - s.x0) * 0.25} y={680} rx={300} ry={190} color={lv.lampColor} opacity={lv.lamp * 0.45} />)}
       <Glow uid={uid} k="lp" x={1250} y={110} rx={420} ry={420} color={lv.lampColor} opacity={lv.lamp * 0.95} />
       <Glow uid={uid} k="lpc" x={1250} y={100} rx={90} ry={90} color="#fff4d0" opacity={lv.lamp} />
       <Glow uid={uid} k="lpf" x={1250} y={800} rx={380} ry={80} color={lv.lampColor} opacity={lv.lamp * 0.8} />
       <Glow uid={uid} k="moon" x={1100} y={400} rx={900} ry={600} color={lv.windowColor} opacity={mood === "night" ? lv.window * 0.18 : 0} />
+    </g>
+  );
+  const veil = (
+    <g>
+      <Glow uid={uid} k="vlp" x={1250} y={380} rx={1000} ry={800} color={lv.lampColor} opacity={lv.lamp * 0.1} />
+      <Glow uid={uid} k="vday" x={500} y={300} rx={1000} ry={800} color={lv.windowColor} opacity={mood === "night" ? 0 : lv.window * 0.08} />
     </g>
   );
 
@@ -224,9 +239,10 @@ export const street: SetBuilder = ({ frame, mood, uid }) => {
       { p: PARALLAX.far, node: <Sky uid={uid} mood={mood} frame={frame} horizon={520} /> },
       { p: PARALLAX.mid, node: skyline },
     ],
-    wall: [{ p: PARALLAX.wall, node: wall }],
+    wall: [{ p: PARALLAX.wall, node: wall }, { p: PARALLAX.stage, node: buntingLayer }],
     stage: <g>{ground}{planter(100, 340, "#e0735a", 0)}{planter(640, 300, "#f4e6c9", 1)}{planter(1480, 380, "#c86aa8", 2)}{tree}{bike}{board}{lampPost(1250)}{bench}{bin}</g>,
     foreground: [{ p: PARALLAX.foreground, node: fg }],
     lights,
+    veil,
   };
 };

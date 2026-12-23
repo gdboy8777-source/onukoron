@@ -14,8 +14,13 @@ export type SetLayers = {
   stage: ReactNode;
   /** In front of the characters, close to the lens. */
   foreground: Layer[];
-  /** Lamp glow and window light, drawn after the mood grade so lights stay bright. */
+  /**
+   * Bulbs, flares, big glows and window beams. Drawn after the mood grade (so lights stay bright)
+   * but BEHIND the characters: a light source must never lie on a person.
+   */
   lights: ReactNode;
+  /** Only a soft, weak glow. Drawn over the characters, so keep it faint: faces must stay readable. */
+  veil?: ReactNode;
 };
 
 export type SetArgs = { frame: number; mood: Mood; uid: string };

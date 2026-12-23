@@ -331,14 +331,21 @@ export const livingRoom: SetBuilder = ({ frame, mood, uid }) => {
 
   // ---------- light ----------
   const breathe = 1 + Math.sin(frame / 40) * 0.015;
+  // Sources and beams are behind the people; only a faint warm veil lies over them.
   const lights = (
     <g>
-      <Beam uid={uid} k="sun" points={[[1330, 96], [1330, 560], [620, 1180], [180, 1180]]} from={[1330, 300]} to={[400, 1150]} color={lv.windowColor} opacity={lv.window * 0.34} />
+      <Beam uid={uid} k="sun" soften={34} points={[[1330, 96], [1330, 560], [620, 1180], [180, 1180]]} from={[1330, 300]} to={[400, 1150]} color={lv.windowColor} opacity={lv.window * 0.34} />
       <Glow uid={uid} k="win" x={1540} y={320} rx={520} ry={420} color={lv.windowColor} opacity={lv.window * 0.5} />
       <Glow uid={uid} k="lamp" x={1320} y={470} rx={460 * breathe} ry={400 * breathe} color={lv.lampColor} opacity={lv.lamp * 0.95} />
       <Glow uid={uid} k="lampc" x={1320} y={450} rx={110} ry={110} color="#fff4d0" opacity={lv.lamp} />
       <Glow uid={uid} k="floor" x={1830} y={400} rx={420 * breathe} ry={440 * breathe} color={lv.lampColor} opacity={lv.lamp * 0.85} />
       <Glow uid={uid} k="floorc" x={1830} y={390} rx={100} ry={100} color="#fff4d0" opacity={lv.lamp} />
+    </g>
+  );
+  const veil = (
+    <g>
+      <Glow uid={uid} k="vwin" x={1500} y={520} rx={900} ry={700} color={lv.windowColor} opacity={lv.window * 0.12} />
+      <Glow uid={uid} k="vlamp" x={1500} y={560} rx={900} ry={700} color={lv.lampColor} opacity={lv.lamp * 0.1} />
     </g>
   );
 
@@ -348,5 +355,6 @@ export const livingRoom: SetBuilder = ({ frame, mood, uid }) => {
     stage: <g>{floor}{door}{bookcase}{sofa}{sideboard}{floorLamp}{rug}</g>,
     foreground: [{ p: PARALLAX.foreground, node: fg }],
     lights,
+    veil,
   };
 };
