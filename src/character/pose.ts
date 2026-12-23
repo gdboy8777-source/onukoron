@@ -480,7 +480,7 @@ export type Solved = {
 /** Which side of the body each limb is on at the front view: index 0 (near) on the left of the picture. */
 const LAT = [-1, 1] as const;
 /** The arm joint sits this far below the top of the shirt, so the sleeve grows out of it smoothly. */
-const SHOULDER_DROP = 40;
+const SHOULDER_DROP = 46;
 
 /** Joint positions in rig units: origin between the feet on the ground, y down, +x forward. */
 export function solve(P: Params, d: Derived): Solved {

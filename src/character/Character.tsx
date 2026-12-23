@@ -118,9 +118,9 @@ export const Character = (props: RigProps) => {
   /** Cross-sections of the trunk from the neck down to the thigh, in torso space (origin at the pelvis). */
   const SECS: Sec[] = [
     { y: -T - 8, a: nk * 1.4, f: 30 * k, b: 34 * k, c: 5 },
-    { y: -T + 12, a: sh * 0.5, f: 38 * k, b: 36 * k, c: 3 },
-    { y: -T + 30, a: sh * 0.8, f: 42 * k, b: 40 * k, c: 1 },
-    { y: -T + 50, a: sh * 0.97, f: 46 * k, b: 42 * k, c: 0 },
+    { y: -T + 6, a: sh * 0.56, f: 37 * k, b: 35 * k, c: 3 },
+    { y: -T + 24, a: sh * 0.82, f: 42 * k, b: 40 * k, c: 1 },
+    { y: -T + 48, a: sh * 0.97, f: 46 * k, b: 42 * k, c: 0 },
     { y: -T + 80, a: sh * 0.97, f: (fem ? 58 : 54) * k, b: 46 * k, c: 2 },
     { y: -T * 0.58, a: lerp(sh, wa, 0.5), f: (fem ? 62 : 58) * k, b: 48 * k, c: 2 },
     { y: -T * 0.34, a: wa, f: 46 * k, b: 44 * k, c: 0 },
@@ -187,7 +187,7 @@ export const Character = (props: RigProps) => {
   const armSt = (): Stn[] => {
     const r = p.limb * (fem ? 0.95 : 1.04);
     const st: [number, number, number][] = [
-      [-0.26, 10, 10], [-0.14, 24, 24], [0, 30, 30], [0.45, 28, 27], [0.95, 22, 21], [1, 22, 25], [1.2, 24, 23], [1.6, 20, 20], [2, 15, 15],
+      [-0.3, 5, 5], [-0.2, 14, 14], [-0.09, 22, 22], [0, 27, 27], [0.45, 27, 26], [0.95, 22, 21], [1, 22, 25], [1.2, 24, 23], [1.6, 20, 20], [2, 15, 15],
     ];
     return st.map(([t, a, b]) => ({ t, a: a * r, b: b * r }));
   };
@@ -219,8 +219,8 @@ export const Character = (props: RigProps) => {
   })();
   const neckSec: Sec = { y: -T - 4, a: nk * 0.98, f: 24, b: 27, c: 9 };
   const [nl, nr] = extent(neckSec, S.yawChest);
-  const neckBL = toRig(v(nl - 6, -T + 12));
-  const neckBR = toRig(v(nr + 6, -T + 12));
+  const neckBL = toRig(v(nl - 14, -T + 16));
+  const neckBR = toRig(v(nr + 14, -T + 16));
   const neckTL = headPoint(Math.min(edges.x0, edges.x1), 150);
   const neckTR = headPoint(Math.max(edges.x0, edges.x1), 150);
   // the neck of the left/right order on screen: sort the top points by their x in rig space
@@ -235,18 +235,19 @@ export const Character = (props: RigProps) => {
     const fx = lerp(0.6, 1, sinY);
     const c = shade ? dark(shoes.color, 0.2) : shoes.color;
     const outl = dark(shoes.color, 0.5);
-    const sole = shoes.kind === "sneakers" ? "#efe9dc" : dark(shoes.color, 0.45);
+    const sole = shoes.kind === "sneakers" ? "#efe9dc" : shoes.kind === "slippers" ? light(shoes.color, 0.15) : dark(shoes.color, 0.45);
     const sw = ow / (fs * fx);
     const body =
       shoes.kind === "boots"
         ? "M -26 -74 L 30 -74 C 32 -50 32 -36 34 -24 C 48 -16 70 -8 88 4 C 98 12 94 30 76 30 L -22 30 C -30 30 -32 20 -30 8 C -30 -20 -28 -50 -26 -74 Z"
-        : shoes.kind === "flats"
+        : shoes.kind === "flats" || shoes.kind === "slippers"
           ? "M -24 -10 C -28 8 -28 22 -23 30 L 62 30 C 88 30 94 16 86 8 C 76 0 56 0 42 -8 C 30 -14 22 -12 8 -14 Z"
           : "M -24 -16 C -29 4 -29 24 -23 30 L 64 30 C 92 30 98 14 88 5 C 78 -3 56 -2 42 -12 C 32 -20 22 -24 14 -36 Z";
     const pt0 = S.ankles[i];
     return (
       <g key={`shoe${i}`} transform={`translate(${pt0.x} ${pt0.y}) rotate(${S.footAngle[i]}) scale(${fs * fx} ${fs})`}>
-        {shoes.kind === "flats" && <path d="M -20 -40 L 22 -40 L 24 -8 L -22 -8 Z" fill={shade ? farSkin : skin} />}
+        {(shoes.kind === "flats" || shoes.kind === "slippers") && <path d="M -20 -40 L 22 -40 L 24 -8 L -22 -8 Z" fill={shade ? farSkin : skin} />}
+        {shoes.kind === "slippers" && <path d="M -12 -2 C 8 -14 40 -10 70 4" fill="none" stroke={light(shoes.color, 0.35)} strokeWidth={5} strokeLinecap="round" opacity={0.7} />}
         <path d={body} fill={c} stroke={outl} strokeWidth={sw * 2} paintOrder="stroke" strokeLinejoin="round" />
         {/* sole */}
         <path d="M -23 21 L 74 21 L 76 30 L -22 30 Z" fill={sole} opacity={shoes.kind === "flats" ? 0.7 : 1} />
@@ -579,6 +580,28 @@ export const Character = (props: RigProps) => {
         {garment(topO, top.color, top.shade, topLine, topPat, "top")}
         {top.kind === "sweater" && hemBand(topCfg.hem, topCfg.g, mix(top.color, top.shade, 0.35), topLine, 14)}
         {top.kind === "hoodie" && hemBand(topCfg.hem, topCfg.g, mix(top.color, top.shade, 0.4), topLine, 16)}
+        {/* police uniform: a plain badge (no text), a pocket, shoulder straps and a belt with a buckle */}
+        {top.kind === "uniform" && S.yawChest < 110 && (() => {
+          const b = front(-T * 0.64, -0.5, topCfg.g);
+          const pk = front(-T * 0.64, 0.5, topCfg.g);
+          if (b.vis < 0.12) return null;
+          const k2 = clamp(b.vis, 0, 1);
+          return (
+            <g>
+              <path d={poly([v(pk.p.x - 14 * k2, pk.p.y - 14), v(pk.p.x + 14 * k2, pk.p.y - 14), v(pk.p.x + 14 * k2, pk.p.y + 14), v(pk.p.x, pk.p.y + 20), v(pk.p.x - 14 * k2, pk.p.y + 14)])} fill="none" stroke={topLine} strokeWidth={ow * 1.1} opacity={0.8} strokeLinejoin="round" />
+              <g transform={`translate(${b.p.x} ${b.p.y}) scale(${k2} 1)`}>
+                <path d="M 0 -15 L 12 -9 L 10 8 L 0 16 L -10 8 L -12 -9 Z" fill="#d9b44a" stroke="#8a6a1e" strokeWidth={2.4} strokeLinejoin="round" />
+                <path d="M 0 -9 L 6 -5 L 5 4 L 0 9 L -5 4 L -6 -5 Z" fill="#f0d27a" opacity={0.8} />
+              </g>
+            </g>
+          );
+        })()}
+        {top.kind === "uniform" && (
+          <g>
+            {hemBand(16, topCfg.g + 1, "#1b1d22", "#0e0f12", 13)}
+            {S.yawChest < 110 && <rect x={-9 + 0} y={3} width={18} height={11} rx={2} fill="#b9b2a0" stroke="#6b6558" strokeWidth={2} />}
+          </g>
+        )}
         {/* folds at the waist and under the chest */}
         {(() => {
           const l1 = frontLine([-T * 0.4, -T * 0.3, -T * 0.2], -0.45, topCfg.g);

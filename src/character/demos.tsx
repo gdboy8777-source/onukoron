@@ -403,6 +403,28 @@ const Acts = () => {
   );
 };
 
+// ---------- 14. clothes of round 5: police uniform, pajamas, slippers ----------
+const Clothes = () => {
+  const frame = useCurrentFrame();
+  const police: CharacterDesign = {
+    ...TYLER, hat: { kind: "policeCap", color: "#1f2a3a", shade: "#141c28" },
+    outfit: { top: { kind: "uniform", color: "#25344a", shade: "#18222f" }, bottom: { kind: "chinos", color: "#1d2735", shade: "#121923" }, shoes: { kind: "boots", color: "#1c1c1f", shade: "#101012" } },
+  };
+  const pj: CharacterDesign = {
+    ...ROSA,
+    outfit: { top: { kind: "pajamas", color: "#9fb7d6", shade: "#7690b3", pattern: "stripes" }, bottom: { kind: "pajamas", color: "#9fb7d6", shade: "#7690b3" }, shoes: { kind: "slippers", color: "#c9b79b", shade: "#a8957a" } },
+  };
+  const pj2: CharacterDesign = { ...NORA, outfit: { top: { kind: "pajamas", color: "#d9a8b8", shade: "#b07c8f", pattern: "dots" }, bottom: { kind: "pajamas", color: "#c78fa4", shade: "#a06c82" }, shoes: { kind: "slippers", color: "#8d8aa6", shade: "#6c6a85" } } };
+  const list: [CharacterDesign, BodyView][] = [[police, "front"], [police, "quarter"], [police, "side"], [police, "back"], [pj, "front"], [pj, "quarter"], [pj2, "side"], [pj2, "back"]];
+  return (
+    <Room>
+      {list.map(([design, view], n) => (
+        <Character key={n} design={design} frame={frame} x={150 + n * 232} y={GROUND_Y} scale={0.9} view={view} head={head} />
+      ))}
+    </Room>
+  );
+};
+
 export const demos: Demo[] = [
   { id: "character-cast", component: Cast, durationInFrames: 120 },
   { id: "character-idle", component: Idle, durationInFrames: 360 },
@@ -417,4 +439,5 @@ export const demos: Demo[] = [
   { id: "character-sit", component: SitDemo, durationInFrames: 700 },
   { id: "character-feelings", component: Feelings, durationInFrames: 180 },
   { id: "character-acts", component: Acts, durationInFrames: 420 },
+  { id: "character-clothes", component: Clothes, durationInFrames: 90 },
 ];
