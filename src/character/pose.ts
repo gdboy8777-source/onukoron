@@ -36,7 +36,13 @@ export const HANDS: Record<HandName, HandP> = {
 };
 
 /** Arm goal: hand position as a fraction of the arm length from the shoulder (x out, y down). */
-export type ArmP = { tx: number; ty: number; bias: number; wrist: number; hand: HandP };
+export type ArmP = {
+  tx: number; ty: number; bias: number; wrist: number; hand: HandP;
+  /** Extra reach across the body, towards the middle line, in rig units (hands clasped, arms crossed). */
+  ax?: number;
+  /** How far the elbow points away from the body: 1 = out to the side (front view) or back (side view). */
+  out?: number;
+};
 /** Foot goal: ankle x (body frame), lift above standing height, rotation in degrees. */
 export type FootP = { x: number; lift: number; angle: number };
 
@@ -58,7 +64,19 @@ export type Params = {
   hy: number;
   arm: [ArmP, ArmP];
   foot: [FootP, FootP];
+  /** Whole body turned about the pelvis, degrees (lying: -90). */
+  rot: number;
+  /** 0..1: legs seated (thighs forward), with the forward distance hip to ankle in `sitD`. */
+  sit: number;
+  sitD: [number, number];
+  /** Pelvis tilt in degrees: positive lifts the hip on the right of the viewer's picture (at the front view). */
+  tilt: number;
+  /** 0..1: the far arm is drawn in front of the body and head (arms crossed, hands on the face). */
+  armsFront: number;
+  /** 0..1: shoulders raised. */
+  sh: number;
 };
+const OFF = { rot: 0, sit: 0, sitD: [0, 0] as [number, number], tilt: 0, armsFront: 0, sh: 0 };
 
 export type Ctx = {
   d: Derived; id: string; speedRig: number; ph: [number, number, number, number];
@@ -69,14 +87,22 @@ export type Ctx = {
   mood: MoodSet;
   /** How strongly the person speaks at a frame, 0..1. */
   stress?: (frame: number) => number;
+  /** Seated: height of the seat above the floor in rig units. Lying: height of the mattress. */
+  seat?: number;
+  lie?: boolean;
+  rest: RestName;
 };
+
+/** Six resting poses of a standing or sitting person: chosen by person and feeling. */
+export type RestName = "proud" | "shy" | "sad" | "tense" | "relaxed" | "tired";
 
 export function makeCtx(
   design: CharacterDesign, speedRig: number, swap = false, view: BodyView = "quarter",
   mood: WalkMood = "normal", stress?: (frame: number) => number,
+  extra: { seat?: number; lie?: boolean; rest?: RestName } = {},
 ): Ctx {
   const ph = [1, 2, 3, 4].map((n) => seeded(`${design.id}-phase-${n}`) * Math.PI * 2) as Ctx["ph"];
-  return { d: derive(design.age), id: design.id, speedRig, ph, swap, view, mood: MOODS[mood], stress };
+  return { d: derive(design.age), id: design.id, speedRig, ph, swap, view, mood: MOODS[mood], stress, seat: extra.seat, lie: extra.lie, rest: extra.rest ?? "relaxed" };
 }
 
 const TAU = Math.PI * 2;
@@ -113,6 +139,10 @@ export function standParams(f: number, ctx: Ctx): Params {
 
 /** Standing at any angle to the viewer (`side` and `back` as in `Params`). */
 export function standAt(f: number, ctx: Ctx, vw: { side: number; back: number }): Params {
+  return posture(f, ctx, vw, standCore(f, ctx, vw));
+}
+
+function standCore(f: number, ctx: Ctx, vw: { side: number; back: number }): Params {
   const { d } = ctx;
   const yaw = yawOf(vw.side, vw.back) * RAD;
   const c = Math.cos(yaw);
@@ -140,6 +170,7 @@ export function standAt(f: number, ctx: Ctx, vw: { side: number; back: number })
       { x: -fh * 0.78 * c + stag, lift: 0, angle: 0 },
       { x: fh * 0.78 * c - stag, lift: 0, angle: 0 },
     ],
+    ...OFF,
   };
 }
 
@@ -395,6 +426,7 @@ export function walkParams(f: number, P: number, ctx: Ctx): Params {
       { x: near.x, lift: near.lift, angle: near.angle },
       { x: far.x, lift: far.lift, angle: far.angle },
     ],
+    ...OFF,
   };
 }
 
@@ -408,6 +440,11 @@ export function paramsFor(action: Action, f: number, t: number, ctx: Ctx): Param
     case "reach": return reachParams(f, t, ctx);
     case "point": return pointParams(f, ctx);
     case "hold": return holdParams(f, ctx);
+    case "phone": return phoneParams(f, t, ctx);
+    case "crossArms": return crossArmsParams(f, t, ctx);
+    case "coverFace": return coverFaceParams(f, t, ctx);
+    case "laugh": return laughParams(f, t, ctx);
+    case "shrug": return shrugParams(f, t, ctx);
     default: return standParams(f, ctx);
   }
 }
@@ -436,6 +473,8 @@ export type Solved = {
   pivot: V;
   headAngle: number;
   breath: number;
+  armsFront: number;
+  rot: number;
 };
 
 /** Which side of the body each limb is on at the front view: index 0 (near) on the left of the picture. */
@@ -447,7 +486,9 @@ const SHOULDER_DROP = 40;
 export function solve(P: Params, d: Derived): Solved {
   const { p } = d;
   const pelvis = v(P.px, -P.hipH);
-  const lean = P.lean;
+  // `lean` of the result is the whole angle of the torso: its own lean plus the turn of the whole body.
+  const lean = P.lean + P.rot;
+  const turnAll = (q: V): V => (P.rot === 0 ? q : add(pelvis, rot(sub(q, pelvis), P.rot)));
   const yaw = yawOf(P.side, P.back);
   const yawPelvis = yaw - 0.35 * P.twist;
   const yawChest = yaw + 0.65 * P.twist;
@@ -470,14 +511,30 @@ export function solve(P: Params, d: Derived): Solved {
     const lat = LAT[i];
     // Direction in which a reach "forward" goes on the screen; across the body it also moves inwards.
     const sa = clamp(sC - lat * cC * 0.35, -1, 1);
-    const hip = v(pelvis.x + lat * p.hipHalf * cP, pelvis.y);
-    const leg = ik2(hip, v(P.foot[i].x, -(p.ankle + P.foot[i].lift)), p.thigh, p.shin, v(lerp(lat * 0.3, 1, P.side), 0));
-    hips.push(hip); knees.push(leg.mid); ankles.push(leg.end);
+    const hip = v(pelvis.x + lat * p.hipHalf * cP, pelvis.y - lat * p.hipHalf * cP * Math.sin(P.tilt * RAD));
+    const ankleY = -(p.ankle + P.foot[i].lift);
+    const leg = ik2(hip, v(P.foot[i].x, ankleY), p.thigh, p.shin, v(lerp(lat * 0.3, 1, P.side), 0));
+    let knee = leg.mid;
+    let ankle = leg.end;
+    if (P.sit > 0) {
+      // Seated: the thigh points forward (towards or away from the viewer in a front view, so it is foreshortened),
+      // the knee up, the shin down. Solved in the plane of the leg, then drawn with the turn of the pelvis.
+      const sP = Math.sin(yawPelvis * RAD);
+      const D = P.sitD[i];
+      const l2 = ik2(v(0, hip.y), v(D, ankleY), p.thigh, p.shin, v(0.25, -1));
+      const kneeS = v(hip.x + l2.mid.x * sP + lat * cP * 7, l2.mid.y);
+      const ankS = v(P.foot[i].x, l2.end.y);
+      knee = v(lerp(knee.x, kneeS.x, P.sit), lerp(knee.y, kneeS.y, P.sit));
+      ankle = v(lerp(ankle.x, ankS.x, P.sit), lerp(ankle.y, ankS.y, P.sit));
+    }
+    hips.push(turnAll(hip)); knees.push(turnAll(knee)); ankles.push(turnAll(ankle));
 
-    const sh = torsoPt(lat * (p.shoulderHalf * 0.86 - 4) * cC + 6 * sinY, -(p.torsoLen - SHOULDER_DROP));
+    const sh0 = torsoPt(lat * (p.shoulderHalf * 0.86 - 4) * cC + 6 * sinY, -(p.torsoLen - SHOULDER_DROP));
+    const sh = v(sh0.x, sh0.y - 20 * P.sh);
     const a = P.arm[i];
-    const target = add(sh, v(sa * a.tx * d.armReach, a.ty * d.armReach));
-    const arm = ik2(sh, target, p.upper, p.fore, v(a.bias * 0.5 * (0.25 + 0.75 * sinY), 1));
+    const target = add(sh, v(sa * a.tx * d.armReach - lat * cC * (a.ax ?? 0), a.ty * d.armReach));
+    const outX = (a.out ?? 0) * (lat * cC * 0.7 - sinY * 0.6);
+    const arm = ik2(sh, target, p.upper, p.fore, v(a.bias * 0.5 * (0.25 + 0.75 * sinY) + outX, 1));
     const dir = sub(arm.end, arm.mid);
     shoulders.push(sh); elbows.push(arm.mid); wrists.push(arm.end);
     handAngle.push(Math.atan2(-dir.x, dir.y) / RAD + a.wrist * Math.max(0.3, sinY));
@@ -487,10 +544,232 @@ export function solve(P: Params, d: Derived): Solved {
   return {
     side: P.side, yaw, yawPelvis, yawChest, pelvis, lean, torsoSx, torsoSy,
     hips: hips as [V, V], knees: knees as [V, V], ankles: ankles as [V, V],
-    footAngle: [P.foot[0].angle, P.foot[1].angle],
+    footAngle: [P.foot[0].angle + P.rot, P.foot[1].angle + P.rot],
     shoulders: shoulders as [V, V], elbows: elbows as [V, V], wrists: wrists as [V, V],
     handAngle: handAngle as [number, number],
     hands: [P.arm[0].hand, P.arm[1].hand],
-    pivot, headAngle: P.roll + 0.45 * lean, breath: P.breath,
+    pivot, headAngle: P.roll + 0.45 * lean, breath: P.breath, armsFront: P.armsFront, rot: P.rot,
+  };
+}
+
+
+// ---------- resting posture ----------
+// Standing is never straight: the weight is on one leg, hips and shoulders tilt against each other, the
+// arms are unequal. Six poses, chosen by person and feeling (`rest` of an action key).
+
+type RestSpec = { w: number; stance: number; lean: number; hy: number; hx: number; roll: number; slump: number; sh: number };
+export const REST: Record<RestName, RestSpec> = {
+  relaxed: { w: 0.8, stance: 1, lean: 0, hy: 0, hx: 0, roll: 1.5, slump: 0, sh: 0 },
+  proud: { w: 0.25, stance: 1.4, lean: -2.5, hy: -6, hx: -3, roll: -1, slump: 0, sh: 0 },
+  shy: { w: 0.6, stance: 0.5, lean: 3.5, hy: 5, hx: 9, roll: 5.5, slump: 2, sh: 0.25 },
+  sad: { w: 0.15, stance: 0.85, lean: 5.5, hy: 9, hx: 15, roll: 3.5, slump: 3, sh: 0 },
+  tense: { w: 0.05, stance: 1.1, lean: 1.2, hy: -2, hx: 3, roll: 0, slump: 0, sh: 0.45 },
+  tired: { w: 0.95, stance: 0.9, lean: 4, hy: 7, hx: 10, roll: 4.5, slump: 6, sh: 0 },
+};
+export const REST_NAMES = Object.keys(REST) as RestName[];
+
+const hand = (h: HandName, roll?: number): HandP => (roll === undefined ? HANDS[h] : { ...HANDS[h], roll });
+
+function restArms(f: number, ctx: Ctx, b: Params, k: number, seated: boolean): [ArmP, ArmP] {
+  const free = (1 - k) as 0 | 1; // the arm on the side of the free leg is the busy one
+  const arms: [ArmP, ArmP] = [b.arm[0], b.arm[1]];
+  const br = Math.sin((f / 210) * TAU + ctx.ph[2]);
+  if (seated) {
+    const lap = (i: 0 | 1, extra: Partial<ArmP> = {}): ArmP => ({ tx: 0.38 + (i ? 0.02 : 0), ty: 0.56 + 0.006 * br, bias: 0.5, wrist: 4, ax: 20, out: 0.15, hand: hand("relaxed", 60), ...extra });
+    switch (ctx.rest) {
+      case "proud": arms[0] = lap(0, { tx: 0.34, out: 0.9, ax: -10 }); arms[1] = lap(1, { tx: 0.34, out: 0.9, ax: -10 }); break;
+      case "shy": arms[0] = lap(0, { tx: 0.3, ax: 60, hand: hand("soft", 100) }); arms[1] = lap(1, { tx: 0.3, ax: 58, hand: hand("soft", 100) }); break;
+      case "sad": arms[0] = lap(0, { tx: 0.28, ty: 0.62, ax: 42 }); arms[1] = lap(1, { tx: 0.3, ty: 0.64, ax: 40 }); break;
+      case "tense": arms[0] = lap(0, { hand: hand("fist", 80), ty: 0.5 }); arms[1] = lap(1, { hand: hand("fist", 80), ty: 0.52 }); break;
+      case "tired": arms[0] = lap(0, { tx: 0.3, ty: 0.64 }); arms[1] = lap(1, { tx: 0.42, ty: 0.7, hand: hand("loose", 60) }); break;
+      default: arms[free] = lap(free); arms[k as 0 | 1] = lap(k as 0 | 1, { tx: 0.44, ty: 0.6 });
+    }
+    return arms;
+  }
+  switch (ctx.rest) {
+    case "proud": {
+      const hip = (i: 0 | 1): ArmP => ({ tx: 0.0, ty: 0.6, bias: 0.4, wrist: 8, ax: -14, out: 1, hand: hand("soft", 20) });
+      arms[free] = hip(free);
+      arms[k as 0 | 1] = { ...hip(k as 0 | 1), tx: 0.08, ty: 0.7, ax: -6, out: 0.7, hand: hand("fist", 85) };
+      break;
+    }
+    case "shy": {
+      const cl = (dx: number): ArmP => ({ tx: 0.26, ty: 0.76 + dx, bias: 0.3, wrist: 6, ax: 58, out: 0.1, hand: hand("soft", 110) });
+      arms[0] = cl(0); arms[1] = cl(0.02);
+      break;
+    }
+    case "sad": {
+      // one arm hugs the body, the other hangs heavy
+      arms[free] = { tx: 0.22, ty: 0.52, bias: 0.5, wrist: 10, ax: 92, out: -0.2, hand: hand("soft", 100) };
+      arms[k as 0 | 1] = { ...b.arm[k], tx: 0.04, ty: 0.975, hand: hand("loose", 80) };
+      break;
+    }
+    case "tense": {
+      for (const i of [0, 1] as const) arms[i] = { tx: 0.06, ty: 0.93, bias: 0.3, wrist: -4, out: 0.5, hand: hand("fist", 84) };
+      break;
+    }
+    case "tired": {
+      arms[free] = { ...b.arm[free], tx: 0.12, ty: 0.975, hand: hand("loose", 78) };
+      arms[k as 0 | 1] = { tx: 0.08, ty: 0.98, bias: 0.4, wrist: 0, hand: hand("loose", 84) };
+      break;
+    }
+    default: {
+      // one hand hangs, the other has a thumb in a pocket
+      arms[free] = { tx: 0.1, ty: 0.8, bias: 0.4, wrist: 14, ax: 12, out: 0.55, hand: hand("soft", 20) };
+      arms[k as 0 | 1] = { ...b.arm[k], tx: 0.12, ty: 0.96 };
+    }
+  }
+  return arms;
+}
+
+function posture(f: number, ctx: Ctx, vw: { side: number; back: number }, b: Params): Params {
+  const { d } = ctx;
+  const p = d.p;
+  const sp = REST[ctx.rest];
+  const yaw = yawOf(vw.side, vw.back) * RAD;
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  const k = seeded(`${ctx.id}-load`) < 0.5 ? 0 : 1; // the leg that carries the weight
+  const lat = LAT[k];
+  const br = b.breath;
+  if (ctx.lie) {
+    const seat = ctx.seat ?? 120;
+    const hipH = seat + 54;
+    return {
+      ...b, rot: -90, hipH, px: 0, lean: 0, roll: -30 + 2 * br, hx: 0, hy: 2 * br, twist: 0, tilt: 0,
+      foot: [0, 1].map((i) => ({ x: LAT[i] * p.hipHalf * c, lift: hipH - d.hipStand + 16 + 4 * i, angle: (i ? 8 : -8) })) as Params["foot"],
+      arm: [
+        { tx: 0.9, ty: 0.08, bias: 0.3, wrist: 0, hand: hand("relaxed", 60) },
+        { tx: 0.62, ty: -0.02, bias: 0.3, wrist: 0, ax: 30, hand: hand("soft", 90) },
+      ],
+    };
+  }
+  if (ctx.seat !== undefined) {
+    const D: [number, number] = [198 + 4 * Math.sin(f / 300 + ctx.ph[0]), 214];
+    const hipH = ctx.seat + 40 - sp.slump * 0.4;
+    const px = -0.5 * (D[0] + D[1]) * s;
+    return {
+      ...b, px, hipH, sit: 1, sitD: D, tilt: 0,
+      lean: b.lean + sp.lean * 0.8 + 1.5, hx: b.hx + sp.hx * 0.7, hy: b.hy + sp.hy * 0.6, roll: b.roll + sp.roll * (-lat), sh: sp.sh,
+      foot: [0, 1].map((i) => ({ x: px + LAT[i] * p.hipHalf * c * 1.14 + D[i] * s, lift: 0, angle: (i ? 5 : -5) * c })) as Params["foot"],
+      arm: restArms(f, ctx, b, k, true),
+    };
+  }
+  const w = sp.w;
+  const px = b.px + lat * 15 * w * c;
+  const spread = (sp.stance - 1) * 30;
+  const foot = [0, 1].map((i) => {
+    const isFree = i !== k;
+    const stagger = b.foot[i].x - LAT[i] * p.footHalf * 0.78 * c; // the near foot stands a little behind the far one
+    const x = px + LAT[i] * c * (p.hipHalf * 0.98 + spread + (isFree ? 38 * w : 0)) + stagger
+      + (isFree ? (i === 1 ? 1 : -1) * 24 * w * s : 0);
+    return { x, lift: 0, angle: isFree ? LAT[i] * 7 * w * c : 0 };
+  }) as Params["foot"];
+  return {
+    ...b, px, foot,
+    hipH: b.hipH - 5 * w - sp.slump,
+    tilt: lat * 4.4 * w * c,
+    lean: b.lean + sp.lean + lat * 3 * w * c,
+    hy: b.hy + sp.hy, hx: b.hx + sp.hx, roll: b.roll - lat * sp.roll, sh: sp.sh,
+    arm: restArms(f, ctx, b, k, false),
+    armsFront: ctx.rest === "shy" || (ctx.rest === "sad") ? 1 : 0,
+  };
+}
+
+// ---------- acting ----------
+// Each action: anticipation (a small move the other way), a strong pose, a hold, a settle.
+
+const env = (t: number, delay: number, rise: number) => sineInOut((t - delay) / rise);
+const antic = (t: number, delay: number) => Math.exp(-(((t - (delay - 6)) / 5) ** 2));
+const over = (t: number, delay: number, rise: number) => Math.exp(-(((t - (delay + rise + 5)) / 8) ** 2));
+
+/** Arm goal blended from the rest arm. */
+const toward = (rest: ArmP, goal: ArmP, e: number): ArmP => blend({ ax: 0, out: 0, ...rest }, { ax: 0, out: 0, ...goal }, clamp(e, 0, 1));
+
+/** Phone: pick it up (the hand rises to the ear), listen with the head tilted, then whisper with the other hand at the mouth. */
+export function phoneParams(f: number, t: number, ctx: Ctx): Params {
+  const b = standParams(f, ctx);
+  const pick = env(t, 10, 30);
+  const whisper = env(t, 120, 26);
+  const a = antic(t, 10) * (1 - pick);
+  const ear: ArmP = { tx: 0.04, ty: -0.4, bias: 0.4, wrist: 4, ax: -18, out: -0.5, hand: HANDS.phone };
+  const mouth: ArmP = { tx: 0.24, ty: -0.28, bias: 0.4, wrist: -8, ax: 44, out: 0.7, hand: hand("cup", 150) };
+  return {
+    ...b,
+    lean: b.lean - 1.2 * a + 1.5 * pick + 4 * whisper,
+    roll: b.roll + 5.5 * pick * (1 - 0.3 * whisper) - 2 * a,
+    hy: b.hy + 2 * pick + 5 * whisper, hx: b.hx + 3 * whisper,
+    sh: b.sh + 0.15 * pick,
+    arm: [toward(b.arm[0], ear, pick + 0.04 * over(t, 10, 30)), toward(b.arm[1], mouth, whisper)],
+    armsFront: whisper,
+  };
+}
+
+/** Arms crossed over the chest: a closed, stubborn pose. The hands tuck under the upper arms. */
+export function crossArmsParams(f: number, t: number, ctx: Ctx): Params {
+  const b = standParams(f, ctx);
+  const e = env(t, 8, 26);
+  const a = antic(t, 8) * (1 - e);
+  const g0: ArmP = { tx: 0.2, ty: 0.4, bias: 0.4, wrist: 6, ax: 116, out: -0.4, hand: hand("soft", 100) };
+  const g1: ArmP = { tx: 0.26, ty: 0.36, bias: 0.4, wrist: 6, ax: 122, out: -0.4, hand: hand("soft", 100) };
+  return {
+    ...b,
+    lean: b.lean - 1.5 * a - 1.8 * e + 0.5 * over(t, 8, 26), hy: b.hy - 2 * e, roll: b.roll + 2.5 * e, px: b.px + 3 * e,
+    sh: b.sh + 0.1 * e,
+    arm: [toward(b.arm[0], g0, e + 0.03 * over(t, 8, 26)), toward(b.arm[1], g1, e)],
+    armsFront: e,
+  };
+}
+
+/** Both hands on the face; the head sinks, the shoulders shake a little (crying) or stay still (shame). */
+export function coverFaceParams(f: number, t: number, ctx: Ctx): Params {
+  const b = standParams(f, ctx);
+  const e = env(t, 6, 22);
+  const a = antic(t, 6) * (1 - e);
+  const shake = e * Math.sin((t / 60) * TAU * 3.2) * clamp((t - 40) / 30, 0, 1);
+  const g = (i: 0 | 1): ArmP => ({ tx: 0.22, ty: -0.36, bias: 0.4, wrist: i ? 8 : -8, ax: 50 + 4 * i, out: 0.8, hand: hand("cover", 165) });
+  return {
+    ...b,
+    lean: b.lean + 6 * e - 3 * a, hy: b.hy + 10 * e + 1.2 * shake, hx: b.hx + 7 * e, roll: b.roll + 3 * e,
+    hipH: b.hipH - 3 * e, sh: b.sh + 0.3 * e + 0.06 * shake,
+    breath: b.breath + 1.2 * shake,
+    arm: [toward(b.arm[0], g(0), e + 0.04 * over(t, 6, 22)), toward(b.arm[1], g(1), e)],
+    armsFront: e,
+  };
+}
+
+/** Laugh: a breath in (head back), then shoulders shake, the body bends forward, one hand holds the belly. */
+export function laughParams(f: number, t: number, ctx: Ctx): Params {
+  const b = standParams(f, ctx);
+  const e = env(t, 10, 18);
+  const a = antic(t, 10) * (1 - e);
+  const calm = 1 - 0.35 * sineInOut((t - 150) / 60);
+  const osc = Math.sin((t / 60) * TAU * 6.4) * e * calm;
+  const osc2 = Math.sin((t / 60) * TAU * 6.4 - 0.9) * e * calm;
+  const belly: ArmP = { tx: 0.16, ty: 0.64, bias: 0.4, wrist: 8, ax: 46, out: 0.15, hand: hand("soft", 110) };
+  const other: ArmP = { tx: 0.18, ty: 0.66, bias: 0.4, wrist: -6, ax: 52, out: 0.3, hand: hand("soft", 110) };
+  return {
+    ...b,
+    lean: b.lean - 4 * a + 17 * e * calm + 1.6 * osc, hy: b.hy + 5 * e + 2.8 * osc2, hx: b.hx + 8 * e,
+    roll: b.roll - 4 * e + 1.2 * osc, hipH: b.hipH - 4 * e - 1.6 * Math.abs(osc2),
+    breath: b.breath + 1.6 * osc, sh: b.sh + 0.2 * e + 0.12 * osc,
+    arm: [toward(b.arm[0], belly, e), toward(b.arm[1], { ...other, ty: other.ty + 0.02 * osc2 }, e * 0.9)],
+    armsFront: 0,
+  };
+}
+
+/** Shrug: a quick drop of the head, shoulders up, elbows out, palms up; hold; let go. */
+export function shrugParams(f: number, t: number, ctx: Ctx): Params {
+  const b = standParams(f, ctx);
+  const up = env(t, 8, 12) * (1 - env(t, 66, 24));
+  const a = antic(t, 8) * (1 - env(t, 8, 12));
+  const drop = over(t, 66, 24);
+  const g = (i: 0 | 1): ArmP => ({ tx: 0.2, ty: 0.5, bias: 0.4, wrist: i ? -22 : -26, ax: -46, out: 1, hand: hand("open", 165 - 6 * i) });
+  return {
+    ...b,
+    lean: b.lean - 1.2 * up + 1 * a, hy: b.hy + 8 * up + 3 * a - 2 * drop, roll: b.roll + 6 * up, hx: b.hx - 1.5 * up,
+    sh: b.sh + up * 1 - 0.25 * drop, hipH: b.hipH - 1.5 * up,
+    arm: [toward(b.arm[0], g(0), up), toward(b.arm[1], g(1), up * 0.96)],
+    armsFront: 0,
   };
 }

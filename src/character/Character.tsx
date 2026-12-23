@@ -11,7 +11,7 @@ import { add, clamp, lerp, mix, rot, safeId, smooth, v } from "./math";
 import type { V } from "./math";
 import type { WalkMood } from "./moods";
 import { solve } from "./pose";
-import type { Solved } from "./pose";
+import type { RestName, Solved } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
 
 /**
@@ -24,6 +24,10 @@ export type RigProps = Omit<CharacterProps, "actions"> & {
   fromActionStartFrame?: number;
   view?: BodyView;
   mood?: WalkMood;
+  /** Resting pose while standing or sitting: proud, shy, sad, tense, relaxed (default), tired. */
+  rest?: RestName;
+  /** The held item turns with the hand (a phone at the ear) instead of staying upright (a mug). */
+  heldRotates?: boolean;
   actions?: (ActionKey | ActionKeyX)[];
 };
 
@@ -77,7 +81,7 @@ export const Character = (props: RigProps) => {
   const { p } = d;
   const ssc = (BODY_HEIGHT[design.age] / RIG_HEIGHT) * scale;
   const timeline = buildTimeline(design, (actions as ActionKeyX[] | undefined) ?? [{ frame: actionStartFrame, action, speed }], {
-    x, facing, scale, speed, view: props.view, mood: props.mood, stress: props.stress,
+    x, facing, scale, speed, view: props.view, mood: props.mood, stress: props.stress, rest: props.rest,
     before: !actions && fromAction && fromAction !== "walk" ? { action: fromAction, start: fromActionStartFrame } : undefined,
   });
   const now = timeline.at(frame);
@@ -267,7 +271,7 @@ export const Character = (props: RigProps) => {
     // The hand is rolled by the forearm; the turn of the body changes what we see of it (near hand: back, far hand: palm).
     const seenRoll = S.hands[i].roll - (i === 0 ? 1 : -1) * S.yaw;
     const theta = S.handAngle[i];
-    const heldTransform = `scale(${1 / ssc}) rotate(${-theta}) scale(${dir} 1)`;
+    const heldTransform = props.heldRotates ? `scale(${1 / ssc}) scale(${dir} 1)` : `scale(${1 / ssc}) rotate(${-theta}) scale(${dir} 1)`;
     return (
       <g transform={`translate(${S.wrists[i].x} ${S.wrists[i].y}) rotate(${theta})`}>
         <Hand
@@ -507,8 +511,8 @@ export const Character = (props: RigProps) => {
       {/* long hair, behind the neck and body */}
       {headLayer("back")}
 
-      {/* far arm: behind the body */}
-      {arm(1, false)}
+      {/* far arm: behind the body (in front of it when the arms are crossed or on the face) */}
+      {S.armsFront <= 0.5 && arm(1, false)}
 
       {/* far shoe and leg, pelvis, near shoe and leg: one outline for the whole lower body so hips have no seams */}
       {shoeEl(1, true)}
@@ -702,9 +706,7 @@ export const Character = (props: RigProps) => {
       {headLayer("front")}
 
       {/* near arm and held item; a soft shade on the body next to the sleeve keeps the arm readable */}
-      <g transform={torsoT}>
-        <g clipPath={undefined} />
-      </g>
+      {S.armsFront > 0.5 && arm(1, false)}
       {arm(0, true)}
     </g>
   );

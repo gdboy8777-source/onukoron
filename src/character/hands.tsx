@@ -160,6 +160,7 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
   const wr = design.wrinkles;
   const GRIPX = 12 * sr; // the item sits towards the palm side of the hand
 
+  const heldEl = held ? <g transform={`translate(${f2(GRIPX * ts)} ${GRIP.y}) ${heldTransform ?? ""}`}>{held}</g> : null;
   return (
     <g transform={`scale(${size * S})`}>
       <g transform={`scale(${ts} 1)`}>
@@ -192,8 +193,9 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
           </g>
         )}
 
-        {held && <g transform={`translate(${f2(GRIPX)} ${GRIP.y}) ${heldTransform ?? ""}`}>{held}</g>}
-
+      </g>
+      {heldEl}
+      <g transform={`scale(${ts} 1)`}>
         {/* fingers, far one first */}
         {fingers.map((f) => {
           const d = fingerD(f, (k) => !hidden(f, k));
