@@ -30,13 +30,20 @@ export const livingRoom: SetBuilder = ({ frame, mood, uid }) => {
         fill={WALL}
         d={`M -320 -240 H 2260 V 800 H -320 Z M ${WIN.x} ${WIN.y} H ${WIN.x + WIN.w} V ${WIN.y + WIN.h} H ${WIN.x} Z`}
       />
-      {/* wallpaper stripes and small diamonds */}
+      {/* wallpaper stripes and small diamonds: clipped, so none of them lies over the window */}
+      <defs>
+        <clipPath id={`${uid}wallclip`} clipRule="evenodd">
+          <path clipRule="evenodd" d={`M -320 -240 H 2260 V 800 H -320 Z M ${WIN.x} ${WIN.y} H ${WIN.x + WIN.w} V ${WIN.y + WIN.h} H ${WIN.x} Z`} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${uid}wallclip)`}>
       {times(44, (i) => <rect key={`s${i}`} x={-320 + i * 60} y={-240} width={30} height={800} fill={mix(WALL, "#e2bf9c", 0.5)} opacity={0.55} />)}
       {times(22, (c) => times(5, (r) => {
         const cx = -290 + c * 120 + (r % 2) * 60;
         const cy = -150 + r * 130;
         return <path key={`d${c}-${r}`} d={`M ${cx} ${cy - 16} L ${cx + 11} ${cy} L ${cx} ${cy + 16} L ${cx - 11} ${cy} Z`} fill="#d6a47c" opacity={0.5} />;
       }))}
+      </g>
       {/* shadow under the picture rail */}
       <rect x={-320} y={572} width={2580} height={40} fill="#2a1820" opacity={0.08} />
       {/* olive panelling */}

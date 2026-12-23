@@ -1,7 +1,7 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import type { StageProps } from "../shared";
 import { lightOf } from "./light";
-import { PARALLAX, SCREEN, layerTransform, resolveCamera } from "./geometry";
+import { PARALLAX, SCREEN, clampView, layerTransform, resolveCamera } from "./geometry";
 import { GRADE, MemoryDefs, SET_HUE, Vignette } from "./moods";
 import { sanitize } from "./draw";
 import { livingRoom } from "./sets/livingRoom";
@@ -9,13 +9,26 @@ import { kitchen } from "./sets/kitchen";
 import { street } from "./sets/street";
 import { diningRoom } from "./sets/diningRoom";
 import { houseNight } from "./sets/houseNight";
+import { bedroom } from "./sets/bedroom";
+import { hallway } from "./sets/hallway";
 import type { SetBuilder } from "./sets/types";
 
-const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street, diningRoom, houseNight,
-  bedroom: livingRoom, hallway: livingRoom /* stand-ins by the manager until round 5 builds them */ };
+const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street, diningRoom, houseNight, bedroom, hallway };
 
 /** `state`: numbers a set understands (`doorOpen`, `window`). `lightDir`: which way shadows fall (+1 right, -1 left); it also decides the side of the rim light. */
-export type StageExtras = { state?: Record<string, number>; lightDir?: 1 | -1 };
+export type StageExtras = {
+  state?: Record<string, number>; lightDir?: 1 | -1;
+  /** Soft things close to the lens, in front of the people (see FilmScene.foreground). Stage px; they move with the foreground layer. */
+  front?: ReactNode;
+};
+/** A shot of the stage may also shake a little: `shake` in stage px. */
+export type StagedShot = NonNullable<StageProps["shots"]>[number] & { shake?: number };
+
+/** Hand-held shake: two slow waves per axis, so it never looks like a loop. */
+export const shakeAt = (amount: number, frame: number) => ({
+  x: amount * (Math.sin(frame * 1.7) + 0.6 * Math.sin(frame * 3.1 + 1.3)),
+  y: amount * (Math.sin(frame * 2.3 + 2.1) + 0.5 * Math.sin(frame * 4.3)),
+});
 
 const channel = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255;
 
@@ -29,11 +42,14 @@ const channel = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i 
  * Layers move at different speeds when the camera moves (see PARALLAX); the camera is clamped so
  * the empty area outside the set is never visible. Throws if a shot is shorter than 12 frames.
  */
-export const Stage = ({ set, frame, mood = "day", shots, children, state, lightDir }: StageProps & StageExtras) => {
+export const Stage = ({ set, frame, mood = "day", shots, children, state, lightDir, front }: StageProps & StageExtras) => {
   const id = sanitize(useId());
-  const { view } = resolveCamera(shots, frame);
+  const cam = resolveCamera(shots, frame);
+  const amount = (shots as StagedShot[] | undefined)?.[cam.shotIndex]?.shake ?? 0;
+  const jitter = amount ? shakeAt(amount, frame) : { x: 0, y: 0 };
+  const view = amount ? clampView({ ...cam.view, x: cam.view.x + jitter.x, y: cam.view.y + jitter.y }) : cam.view;
   const layers = SETS[set]({ frame, mood, uid: id, state });
-  const light = lightOf(set, mood, lightDir);
+  const light = lightOf(set, mood, lightDir, state);
   const at = (p: number) => layerTransform(view, p);
   const grade = GRADE[mood];
   const hue = SET_HUE[mood];
@@ -54,6 +70,7 @@ export const Stage = ({ set, frame, mood = "day", shots, children, state, lightD
       <g filter={k || light.rim ? `url(#${id}grade)` : undefined}>
         <g transform={at(PARALLAX.stage)}>{children}</g>
         {layers.foreground.map((l, i) => <g key={`fg${i}`} transform={at(l.p)}>{l.node}</g>)}
+        {front && <g transform={at(PARALLAX.foreground)}>{front}</g>}
       </g>
       {layers.veil && <g transform={at(PARALLAX.stage)}>{layers.veil}</g>}
     </g>

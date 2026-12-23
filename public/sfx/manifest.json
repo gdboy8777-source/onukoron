@@ -34,5 +34,33 @@
   "sfx/dread.wav": {
     "frames": 330,
     "kb": 237
+  },
+  "sfx/siren.wav": {
+    "frames": 180,
+    "kb": 129
+  },
+  "sfx/vacuum.wav": {
+    "frames": 180,
+    "kb": 129
+  },
+  "sfx/bump.wav": {
+    "frames": 54,
+    "kb": 39
+  },
+  "sfx/rustle.wav": {
+    "frames": 42,
+    "kb": 30
+  },
+  "sfx/phone.wav": {
+    "frames": 84,
+    "kb": 60
+  },
+  "sfx/doorbell.wav": {
+    "frames": 96,
+    "kb": 69
+  },
+  "sfx/creak.wav": {
+    "frames": 54,
+    "kb": 39
   }
 }

@@ -108,6 +108,7 @@ export const compileFilm = (script: NarratedScript): FilmScript => {
       caption: s.caption ? local(s.caption, "caption") : undefined,
       characters: local(s.characters, "characters") as FilmCharacter[],
       props: s.props ? local(s.props, "props") : undefined,
+      foreground: s.foreground ? local(s.foreground, "foreground") : undefined,
       lines: lines.length ? lines : undefined,
       state: s.state ? local(s.state, "state") : undefined,
     } as FilmScene;

@@ -219,6 +219,17 @@ export const street: SetBuilder = ({ frame, mood, uid }) => {
   // Sources, flares and beams are behind the people; only a faint warm veil lies over them.
   const lights = (
     <g>
+      {/* Evening: the whole street goes violet at the top and stays warm near the ground. Lit windows and lamps come after this, so they glow. */}
+      {mood === "dusk" && (
+        <g>
+          <defs>
+            <linearGradient id={`${uid}eve`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#4a3f8c" /><stop offset="0.55" stopColor="#8f6a9e" /><stop offset="1" stopColor="#d99a8a" />
+            </linearGradient>
+          </defs>
+          <rect x={-900} y={-500} width={3800} height={1900} fill={`url(#${uid}eve)`} opacity={0.62} style={{ mixBlendMode: "multiply" }} />
+        </g>
+      )}
       <Beam uid={uid} k="sun" soften={34} points={[[-240, 0], [300, 0], [1100, 1140], [200, 1140]]} from={[0, 0]} to={[700, 1140]} color={lv.windowColor} opacity={lv.window * 0.26} />
       {SHOPS.map((s, i) => <Glow key={i} uid={uid} k={`shop${i}`} x={s.x0 + 70 + (s.x1 - s.x0) * 0.25} y={680} rx={300} ry={190} color={lv.lampColor} opacity={lv.lamp * 0.45} />)}
       <Glow uid={uid} k="lp" x={1250} y={110} rx={420} ry={420} color={lv.lampColor} opacity={lv.lamp * 0.95} />

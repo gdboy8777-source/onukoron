@@ -104,6 +104,71 @@ sounds.dread = (() => {
   return normalise(b, 0.6);
 })();
 
+// Police car far away: a soft two-tone wail that rises and falls. 3 s, quiet.
+sounds.siren = (() => {
+  const b = buf(3);
+  let phase = 0;
+  for (let i = 0; i < b.length; i++) {
+    const t = i / SR;
+    const f = 620 + 260 * (0.5 + 0.5 * Math.sin(2 * Math.PI * 0.55 * t - 1.2));
+    phase += (2 * Math.PI * f) / SR;
+    b[i] = (Math.sin(phase) + 0.35 * Math.sin(2 * phase) + 0.15 * Math.sin(3 * phase)) * Math.min(1, t / 0.4) * Math.min(1, (3 - t) / 0.5);
+  }
+  lowpass(b, 2400);
+  return normalise(b, 0.55);
+})();
+
+// A small robot vacuum: a steady motor hum with a soft brush noise. 3 s, can loop.
+sounds.vacuum = (() => {
+  const b = buf(3);
+  const air = lowpass(Float32Array.from({ length: b.length }, () => noise()), 1400);
+  for (let i = 0; i < b.length; i++) {
+    const t = i / SR;
+    b[i] = 0.5 * Math.sin(2 * Math.PI * 182 * t) + 0.25 * Math.sin(2 * Math.PI * 364 * t + 0.4) + 0.12 * Math.sin(2 * Math.PI * 546 * t) + 0.9 * air[i] * (0.7 + 0.3 * Math.sin(2 * Math.PI * 9 * t));
+  }
+  return normalise(b, 0.5);
+})();
+
+// The robot bumps into a boot: a short, soft plastic tap and a little rolling whirr.
+sounds.bump = (() => {
+  const b = buf(0.9);
+  thud(b, 0, 210, 0.6, 0.12);
+  add(b, 0.0, 0.05, (t) => 0.5 * Math.sin(2 * Math.PI * 1300 * t) * env(t, 0.0005, 0.01));
+  add(b, 0.12, 0.5, (t) => 0.25 * Math.sin(2 * Math.PI * (300 - 160 * t) * t) * env(t, 0.02, 0.2));
+  return fade(normalise(b, 0.7));
+})();
+
+// A soft cloth rustle: picking something up from a blanket.
+sounds.rustle = (() => {
+  const b = buf(0.7);
+  const n = highpass(lowpass(Float32Array.from({ length: b.length }, () => noise()), 5000), 900);
+  for (let i = 0; i < b.length; i++) { const t = i / SR; b[i] = n[i] * (0.5 + 0.5 * Math.sin(2 * Math.PI * 11 * t)) * Math.sin((Math.PI * t) / 0.7); }
+  return normalise(b, 0.5);
+})();
+
+// A phone: three quick key tones, then a dial tone burst.
+sounds.phone = (() => {
+  const b = buf(1.4);
+  [0, 0.14, 0.28].forEach((at, i) => add(b, at, 0.09, (t) => 0.5 * (Math.sin(2 * Math.PI * (697 + i * 70) * t) + Math.sin(2 * Math.PI * (1209 + i * 130) * t)) * Math.sin((Math.PI * t) / 0.09)));
+  add(b, 0.55, 0.8, (t) => 0.3 * (Math.sin(2 * Math.PI * 350 * t) + Math.sin(2 * Math.PI * 440 * t)) * Math.min(1, t / 0.05) * Math.min(1, (0.8 - t) / 0.2) * (t % 0.4 < 0.28 ? 1 : 0));
+  return fade(normalise(b, 0.5));
+})();
+
+// A doorbell: two soft bell notes.
+sounds.doorbell = (() => {
+  const b = buf(1.6);
+  [[0, 660], [0.45, 523]].forEach(([at, f]) => add(b, at, 1.1, (t) => (Math.sin(2 * Math.PI * f * t) + 0.3 * Math.sin(2 * Math.PI * f * 2.76 * t)) * env(t, 0.004, 0.35)));
+  return fade(normalise(b, 0.6));
+})();
+
+// Bed and blanket: a low creak of springs.
+sounds.creak = (() => {
+  const b = buf(0.9);
+  add(b, 0, 0.9, (t) => 0.5 * Math.sin(2 * Math.PI * (140 + 50 * Math.sin(t * 9)) * t) * Math.sin((Math.PI * t) / 0.9) * (0.6 + 0.4 * noise()));
+  lowpass(b, 900);
+  return fade(normalise(b, 0.45));
+})();
+
 const wav = (b) => {
   const out = Buffer.alloc(44 + b.length * 2);
   out.write("RIFF", 0); out.writeUInt32LE(36 + b.length * 2, 4); out.write("WAVEfmt ", 8);
