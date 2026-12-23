@@ -3,9 +3,11 @@ import { NECK_PIVOT } from "../shared";
 import type { CharacterDesign, FaceProps, HeadSlot } from "../shared";
 import { Face } from "./Face";
 import { HairBack, HairFront } from "./hair";
+import { Hat } from "./hat";
 import { mix, n2 } from "./color";
 import { clamp, edgesAt, outlinePath, skullOf, smooth, surface, viewOf, type Shape } from "./geometry";
 import { lookOf } from "./look";
+import { expressionAt } from "./expressions";
 
 type Pt = [number, number];
 
@@ -127,7 +129,12 @@ const Glasses = ({ design, shape, turn }: { design: CharacterDesign; shape: Shap
  * `head={(slot) => <Head {...slot} cues={...} expressions={...} />}`. Drawn as the viewer sees it.
  * `turn`: 0 front, 1 quarter, 2 side (a true profile), 3 back quarter, 4 back; negative to the left.
  */
-export const Head = ({ layer, hairAngle, outline, ...face }: HeadSlot & Omit<FaceProps, "turn" | "design" | "frame">) => {
+export type HeadLight = { side: "left" | "right"; color: string; strength: number };
+
+export const Head = ({ layer, hairAngle, outline, light, ...face }: HeadSlot & Omit<FaceProps, "turn" | "design" | "frame"> & {
+  /** Light from a lamp or a window on one side: a warm edge and a warm cheek on that side, so skin does not turn grey in a dark shot. `strength` 0..1. */
+  light?: HeadLight;
+}) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const { design } = face;
   const turn = clamp(face.turn, -4, 4);
@@ -137,7 +144,10 @@ export const Head = ({ layer, hairAngle, outline, ...face }: HeadSlot & Omit<Fac
   const hair = `rotate(${n2(hairAngle * swing)} ${NECK_PIVOT.x} ${NECK_PIVOT.y})`;
   // The tips of the hair swing later than the roots: the head's own movement plus a little life.
   const sway = hairAngle * 2.4 + Math.sin(face.frame / 38 + design.id.length * 1.7) * 1.5;
-  if (layer === "back") return <g transform={hair}><HairBack design={design} ow={outline} turn={turn} sway={sway} /></g>;
+  // Laughing: the head goes back and rocks with the laugh.
+  const laugh = expressionAt(face.expressions, face.frame).shake;
+  const lean = laugh > 0.02 ? `rotate(${n2(-laugh * (3.2 + 1.4 * Math.sin(face.frame * 0.31)))} ${NECK_PIVOT.x} ${NECK_PIVOT.y})` : undefined;
+  if (layer === "back") return <g transform={lean}><g transform={hair}><HairBack design={design} ow={outline} turn={turn} sway={sway} /></g><Hat design={design} ow={outline} turn={turn} layer="back" /></g>;
 
   const skin = design.skin;
   const shade = mix(design.skin, design.skinShade, 0.9);
@@ -147,7 +157,7 @@ export const Head = ({ layer, hairAngle, outline, ...face }: HeadSlot & Omit<Fac
   const jawShadow = `M ${n2(edge.l * 0.9)} 160 C ${n2(edge.l * 0.5)} 196 ${n2(edge.r * 0.5)} 204 ${n2(edge.r * 0.9)} 160 L ${n2(edge.r)} 176 C ${n2(edge.r * 0.5)} 226 ${n2(edge.l * 0.5)} 226 ${n2(edge.l)} 176 Z`;
   const ears = (over: boolean) => ([-1, 1] as const).map((side) => <Ear key={`${side}${over}`} design={design} shape={shape} turn={turn} side={side} ow={outline} over={over} />);
   return (
-    <g>
+    <g transform={lean}>
       <defs>
         <linearGradient id={`${uid}-skin`} x1="0" y1="0" x2="1" y2="0.15">
           <stop offset="0" stopColor={mix(skin, "#ffffff", 0.07)} />
@@ -165,6 +175,31 @@ export const Head = ({ layer, hairAngle, outline, ...face }: HeadSlot & Omit<Fac
       <g clipPath={`url(#${uid}-clip)`}>
         <ellipse cx={0} cy={186} rx={Math.max(60, (edge.r - edge.l) * 0.55)} ry={46} fill={`url(#${uid}-chin)`} />
       </g>
+      {light && light.strength > 0.01 ? (() => {
+        const sd = light.side === "left" ? -1 : 1;
+        const e = sd < 0 ? edge.l : edge.r;
+        const k = clamp(light.strength, 0, 1);
+        const P = viewOf(shape, turn);
+        const cx = P.x(sd * 92, 44, 4), vis = P.see(sd * 92, 44);
+        const warm = mix(light.color, "#ffffff", 0.12);
+        return (
+          <g clipPath={`url(#${uid}-clip)`}>
+            <defs>
+              <linearGradient id={`${uid}-rim`} gradientUnits="userSpaceOnUse" x1={e} y1={0} x2={e - sd * 70} y2={0}>
+                <stop offset="0" stopColor={warm} stopOpacity={n2(0.62 * k)} />
+                <stop offset="0.45" stopColor={warm} stopOpacity={n2(0.22 * k)} />
+                <stop offset="1" stopColor={warm} stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id={`${uid}-cheek`}>
+                <stop offset="0" stopColor={light.color} stopOpacity={n2(0.4 * k * vis)} />
+                <stop offset="1" stopColor={light.color} stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <rect x={Math.min(e, e - sd * 70)} y={-190} width={70} height={380} fill={`url(#${uid}-rim)`} />
+            <ellipse cx={n2(cx)} cy={52} rx={64} ry={50} fill={`url(#${uid}-cheek)`} />
+          </g>
+        );
+      })() : null}
       <g clipPath={`url(#${uid}-clip)`}><Beard design={design} shape={shape} turn={turn} mouthY={look.mouthY} /></g>
       <g clipPath={undefined}>
         <Face seed={design.id} {...face} />
@@ -173,6 +208,7 @@ export const Head = ({ layer, hairAngle, outline, ...face }: HeadSlot & Omit<Fac
       <g transform={hair}><HairFront design={design} ow={outline} turn={turn} sway={sway} /></g>
       {earsOverHair ? ears(true) : null}
       <Glasses design={design} shape={shape} turn={turn} />
+      <Hat design={design} ow={outline} turn={turn} layer="front" sway={sway} />
       <path d={jawShadow} fill="none" />
     </g>
   );

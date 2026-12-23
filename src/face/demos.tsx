@@ -7,6 +7,7 @@ import {
 import cueData from "../../public/audio/test-line-en.cues.json";
 import { Head } from "./Head";
 import { mix } from "./color";
+import { makePerson, type PersonSpec } from "./people";
 
 void TYLER; void SAM; void JESS;
 const CUES = cueData as RhubarbCue[];
@@ -291,6 +292,54 @@ const PeopleDemo = () => {
   );
 };
 
+// ---- face-crowd: 12 people from makePerson -----------------------------------------------------------
+const CROWD_SPECS: PersonSpec[] = [
+  { seed: 1, age: "adult", figure: "feminine" }, { seed: 2, age: "elder", figure: "masculine", role: "neighbor" }, { seed: 3, age: "adult", figure: "masculine", role: "police" },
+  { seed: 4, age: "adult", figure: "feminine", role: "teacher" }, { seed: 5, age: "child", figure: "feminine" }, { seed: 6, age: "adult", figure: "masculine", override: { hat: { kind: "baseballCap", color: "#3a6ea5", shade: "#27507e" } } },
+  { seed: 7, age: "elder", figure: "feminine", role: "neighbor" }, { seed: 8, age: "adult", figure: "feminine", role: "police" }, { seed: 9, age: "child", figure: "masculine", override: { hat: { kind: "beanie", color: "#c4523a", shade: "#8f3a28" } } },
+  { seed: 10, age: "adult", figure: "masculine", role: "teacher" }, { seed: 11, age: "adult", figure: "feminine", role: "cook" }, { seed: 12, age: "adult", figure: "masculine", skin: 0.9 },
+];
+const CROWD = CROWD_SPECS.map(makePerson);
+const CROWD_TURN = [0, 1, -1, 0.5, 0, 1, -0.5, 1, 0, -1, 0.5, 0];
+const CrowdDemo = () => {
+  const frame = useCurrentFrame();
+  return (
+    <Backdrop>
+      <defs>{[0, 1].map((r) => <clipPath key={r} id={`crowd-row${r}`}><rect x={0} y={r * 540} width={WIDTH} height={540} /></clipPath>)}</defs>
+      {CROWD.map((design, i) => {
+        const row = Math.floor(i / 6), col = i % 6;
+        const kids = design.age === "child" ? 0.88 : 1;
+        return (
+          <g key={design.id} clipPath={`url(#crowd-row${row})`}>
+            <Person design={design} x={160 + col * 320} y={row * 540 + 300 + (design.age === "child" ? 28 : 0)} scale={0.72 * kids} frame={frame} turn={CROWD_TURN[i]} seed={`crowd-${i}`} listening expressions={hold(i % 3 === 0 ? "smile" : "neutral", 0.5)} />
+          </g>
+        );
+      })}
+    </Backdrop>
+  );
+};
+
+// ---- face-feelings-15: all 15 expressions at intensity 1, heads 150 px high (scale 0.4), held after the take ----------
+const ALL15: Expression[] = ["neutral", "surprise", "smile", "delight", "worry", "anger", "shout", "sideEye", "sad", "cry", "fear", "suspicious", "disgust", "laugh", "think"];
+const Feelings15 = () => {
+  const frame = useCurrentFrame();
+  const who = PEOPLE;
+  return (
+    <Backdrop>
+      {ALL15.map((expression, i) => {
+        const cx = 190 + (i % 5) * 385, top = Math.floor(i / 5) * 360;
+        const keys: ExpressionKey[] = [{ frame: 0, expression: "neutral" }, { frame: 20, expression, intensity: 1 }];
+        return (
+          <g key={expression}>
+            <Person design={who[i % 6]} x={cx} y={top + 165} scale={0.4} frame={frame} turn={i % 3 === 1 ? 0.6 : 0} expressions={keys} seed={`f15-${i}`} />
+            <Label x={cx} y={top + 350} text={expression} size={28} weight={800} />
+          </g>
+        );
+      })}
+    </Backdrop>
+  );
+};
+
 export const demos: Demo[] = [
   { id: "face-expressions", component: () => <Expressions labels />, durationInFrames: 150 },
   { id: "face-expressions-plain", component: () => <Expressions labels={false} />, durationInFrames: 150 },
@@ -302,5 +351,7 @@ export const demos: Demo[] = [
   { id: "face-feelings", component: Feelings, durationInFrames: 120 },
   { id: "face-hair", component: HairDemo, durationInFrames: 360 },
   { id: "face-people", component: PeopleDemo, durationInFrames: 150 },
+  { id: "face-feelings-15", component: Feelings15, durationInFrames: 120 },
+  { id: "face-crowd", component: CrowdDemo, durationInFrames: 120 },
 ];
 void hold;

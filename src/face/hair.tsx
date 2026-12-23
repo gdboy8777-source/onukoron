@@ -42,13 +42,13 @@ const STYLES: Record<CharacterDesign["hairStyle"], Style> = {
   bob: {
     top: 22, side: 26, backK: 1.1, yEnd: 100,
     line: [[0, -108], [28, -102], [52, -76], [68, -34], [78, 20], [84, 120], [92, 172], [120, 176], [180, 176]],
-    tail: [[135, 160, 70, 126], [160, 160, 64, 124], [174, 150, 58, 116], [182, 118, 48, 92], [187, 60, 28, 48], [190, 0, 0, 0]],
+    tail: [[135, 160, 70, 126], [160, 160, 64, 124], [174, 150, 58, 116], [182, 124, 50, 96], [188, 84, 36, 64], [190, 0, 0, 0]],
     part: -26, sweep: 1, drop: 22, tipAmp: 15, step: 17, swing: 1,
   },
   long: {
     top: 22, side: 24, backK: 1.15, yEnd: 100,
     line: [[0, -110], [28, -104], [50, -78], [66, -36], [76, 30], [82, 140], [90, 236], [110, 252], [180, 300]],
-    tail: [[135, 152, 70, 130], [190, 146, 62, 126], [240, 140, 52, 120], [290, 130, 44, 110], [330, 112, 36, 92], [346, 70, 20, 50], [352, 0, 0, 0]],
+    tail: [[135, 152, 70, 130], [190, 146, 62, 126], [240, 140, 52, 120], [290, 130, 44, 110], [330, 112, 36, 92], [344, 100, 30, 70], [350, 90, 28, 64], [352, 0, 0, 0]],
     part: -12, sweep: 1, drop: 26, tipAmp: 24, step: 15, swing: 1.2,
   },
 };
@@ -356,7 +356,7 @@ export const HairBack = ({ design, ow, turn, sway: swayPx = 0 }: Props) => {
   const seed = seedOf(design);
   if (st.tail) {
     const ymax = st.tail[st.tail.length - 1][0];
-    const pts = [...right, ...[...left].reverse()].map(([x, y]): Pt => [x + sway(y), y + 13 * Math.sin(x * 0.115 + seed) * smooth((y - (ymax - 80)) / 50) - 4 * smooth((y - (ymax - 30)) / 30)]);
+    const pts = [...right, ...[...left].reverse()].map(([x, y]): Pt => [x + sway(y), y + 13 * Math.sin(x * 0.115 + seed) * smooth((y - (ymax - 80)) / 50)]);
     out.push(<path key="mass" d={polyPath(pts)} fill={fill} {...s} />);
     // Locks that fall behind the neck.
     const strands = [-0.85, -0.68, -0.5, -0.32, -0.12, 0.06, 0.26, 0.45, 0.64, 0.82].map((u, i) => {
