@@ -24,7 +24,7 @@ const HairDemo = () => {
         {PEOPLE.map((design, col) => {
           const slot = { design, frame, turn, hairAngle: 0, outline: 3, seed: `hair-${design.id}` };
           return (
-            <g key={design.id} transform={`translate(${160 + col * 320} 420) scale(0.78)`}>
+            <g key={design.id} transform={`translate(${160 + col * 320} 400) scale(0.56)`}>
               <Head layer="back" {...slot} />
               <rect x={-60} y={120} width={120} height={150} fill={design.skinShade} />
               <path d="M -250 400 C -250 330 -140 262 0 262 C 140 262 250 330 250 400 Z" fill={design.top} />
