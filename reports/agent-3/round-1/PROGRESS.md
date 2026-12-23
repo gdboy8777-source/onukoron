@@ -5,16 +5,16 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 3-4: write `reports/agent-3/round-1/build_scenes.py` (scene list by hand from the survey, snapped to cuts), run it to make scenes.json. Then measure the key shots (needs `pip install --break-system-packages pillow numpy opencv-python-headless imageio-ffmpeg`; ffmpeg path is in work/env.sh after step 1).
+Run `GH_TOKEN=... bash scripts/save.sh 3 "Finish round 1"` then `bash scripts/submit.sh 3 "Colour, light, camera and transitions study"` and give the user the PR link.
 
 ## Steps
 - [x] 1. Video downloaded (scripts/get-reference.sh worked) + ffmpeg v9 via imageio-ffmpeg (pip needs --break-system-packages)
 - [x] 2. Whole-video survey: 24 contact sheets (1 frame/s, sheet N = seconds (N-1)*30 .. N*30, cell index = second)
 - [x] 3a. Cut detection run: exactly 326 cuts at scene>0.25 (scaled to 480 px). List lives in work/cuts.log (lost with session; re-run: ffmpeg -i work/reference.mp4 -vf "scale=480:-1,select='gt(scene,0.25)',showinfo" -an -f null -  takes ~4.5 min)
-- [ ] 3b. cuts.json + avg shot length per chapter (in report)
-- [ ] 4. Study named shots at native fps: 1:02, 1:50, 4:38, 4:02, 4:26, 9:19, 5:14, 9:55, 10:43
-- [ ] 5. Extra shots (>= 8 total spread over video)
-- [ ] 6. scenes.json, look.json, REPORT.md
+- [x] 3b. cuts.json + avg shot length per chapter (in report)
+- [x] 4. Study named shots at native fps: 1:02, 1:50, 4:38, 4:02, 4:26, 9:19, 5:14, 9:55, 10:43
+- [x] 5. Extra shots (>= 8 total spread over video)
+- [x] 6. scenes.json, look.json, REPORT.md
 - [ ] 7. save, then submit
 
 ## Where things are
