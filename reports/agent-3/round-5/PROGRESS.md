@@ -3,7 +3,7 @@
 State: IN PROGRESS
 
 ## Next step
-Write src/film/scripts/robot.ts (narrated), register 'film-robot' in src/film/demos.tsx, render sheet, fix, then sync test, clips, reel, REPORT, submit.
+Render clip film-robot (background, work/robot.log), showreel.json, reel, REPORT.md, GUIDE.md, submit. Then item 6 (thursday second cut) and 7 (speed).
 
 ## Steps
 - [x] 0. Set up: npm ci, renderer works
@@ -11,7 +11,7 @@ Write src/film/scripts/robot.ts (narrated), register 'film-robot' in src/film/de
 - [x] 2. Places (bedroom, hallway new; houseNight fixed; street dusk; livingRoom stripes clipped): bedroom, hallway, houseNight fixes, street evening, livingRoom stripes
 - [ ] 3. Light (rim light on people in doors, warm pools at night)
 - [x] 4. Props (robot, robotSweater, slipper, slipperUp, phone, leaves, armchair; sounds siren/vacuum/bump/rustle/phone/doorbell/creak) that act: robot vacuum, slipper, phone, sweater; keys x/y/rotate/scale
-- [ ] 5. film-robot (src/film/scripts/robot.ts) + sounds + sync test
+- [x] 5. film-robot written (src/film/scripts/robot.ts), sync test src/film/robot.test.ts passes; contact sheet viewed
 - [ ] 5b. First clips + showreel + REPORT, then scripts/submit.sh  (do this BEFORE 6, 7)
 - [ ] 6. film-thursday second cut
 - [ ] 7. Speed: measure, fix houseNight console line

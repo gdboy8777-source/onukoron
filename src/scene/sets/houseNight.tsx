@@ -28,7 +28,7 @@ const KICK_TOP = 790;
 const DOOR = { x0: 1640, x1: 1900, y0: 295 };
 const WIN = { x0: 1210, x1: 1480, y0: 250, y1: 640 };
 
-export const houseNight: SetBuilder = ({ mood, uid, state }) => {
+export const houseNight: SetBuilder = ({ frame, mood, uid, state }) => {
   const dayish = mood === "day";
   const open = Math.max(0, Math.min(1, state?.doorOpen ?? 0));
   const g = (k: string) => `${uid}${k}`;
@@ -293,6 +293,17 @@ export const houseNight: SetBuilder = ({ mood, uid, state }) => {
       </g>
       <Glow uid={uid} k="lamp" x={469} y={430} rx={300} ry={260} color="#ffd48a" opacity={0.55} />
       <Glow uid={uid} k="lampFloor" x={469} y={FLOOR_Y + 40} rx={360} ry={70} color="#ffd48a" opacity={0.3} />
+      {/* a police car out of sight on the left: red and blue light that flash on the house */}
+      {(state?.police ?? 0) > 0.01 && (() => {
+        const k = Math.min(1, state?.police ?? 0);
+        const phase = Math.floor(frame / 14) % 2 === 0;
+        return (
+          <g>
+            <Glow uid={uid} k="polR" x={420} y={640} rx={1000} ry={560} color="#ff2a3a" opacity={k * (phase ? 0.7 : 0.06)} />
+            <Glow uid={uid} k="polB" x={420} y={640} rx={1000} ry={560} color="#2f62ff" opacity={k * (phase ? 0.06 : 0.7)} />
+          </g>
+        );
+      })()}
       <Glow uid={uid} k="deckLamp" x={1555} y={FLOOR_Y + 70} rx={360} ry={60} color="#ffcf80" opacity={0.4} />
       <Glow uid={uid} k="deckWin" x={1345} y={FLOOR_Y + 90} rx={330} ry={56} color="#ffbf6a" opacity={0.42} />
       <Glow uid={uid} k="doorFloor" x={1770} y={FLOOR_Y + 70} rx={300} ry={60} color="#ffc070" opacity={open > 0.05 ? 0.5 : 0} />
