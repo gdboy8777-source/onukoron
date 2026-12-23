@@ -20,7 +20,7 @@ const SFX = sfxManifest as Record<string, { frames: number }>;
 
 /** A soft shadow on the floor, stretched away from the main light of the set. */
 const FloorShadow = ({ id, x, y, height, dir, night }: { id: string; x: number; y: number; height: number; dir: 1 | -1; night: boolean }) => {
-  const rx = height * 0.3;
+  const rx = height * 0.26;
   return (
     <g>
       <defs>
@@ -30,7 +30,7 @@ const FloorShadow = ({ id, x, y, height, dir, night }: { id: string; x: number; 
           <stop offset="1" stopColor="#120a1c" stopOpacity={0} />
         </radialGradient>
       </defs>
-      <ellipse cx={x + dir * rx * 0.6} cy={y + 4} rx={rx} ry={height * 0.034} fill={`url(#${id})`} />
+      <ellipse cx={x + dir * rx * 0.3} cy={y + 4} rx={rx} ry={height * 0.034} fill={`url(#${id})`} />
     </g>
   );
 };
@@ -59,8 +59,8 @@ const SceneView = ({ scene, frame }: { scene: FilmScene; frame: number }) => {
   );
 };
 
-/** 1 while the person is on screen; fades over 8 frames at both ends (`showFrom`, `hideFrom`). */
-const FADE = 8;
+/** 1 while the person is on screen; fades over 3 frames at both ends (`showFrom`, `hideFrom`). */
+const FADE = 3;
 export const presence = (c: FilmCharacter, frame: number) => {
   const inK = c.showFrom === undefined ? 1 : Math.min(1, Math.max(0, (frame - c.showFrom) / FADE));
   const outK = c.hideFrom === undefined ? 1 : Math.min(1, Math.max(0, (c.hideFrom - frame) / FADE));

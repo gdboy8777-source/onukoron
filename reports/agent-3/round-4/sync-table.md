@@ -29,3 +29,4 @@
 | 27 | scene "door" cut to shot 5 | You (#1) | 1527 | 1521 | -6 |
 | 28 | scene "door" cut to shot 6 | said. (#1) | 1624 | 1626 | +2 |
 | 29 | scene "door" cut to shot 7 | He (#5) | 1667 | 1661 | -6 |
+| 30 | scene "door" cut to shot 8 | dead. (#1) | 1759 | 1762 | +3 |

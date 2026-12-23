@@ -49,7 +49,7 @@ export type FilmCharacter = {
   listen?: boolean;
   /** Side of the body we see, for every action that does not say its own. Default: "side" walking, else "quarter". */
   view?: BodyView;
-  /** The person is on screen from `showFrom` and until `hideFrom` (it fades over 8 frames). Default: always. */
+  /** The person is on screen from `showFrom` and until `hideFrom` (it fades over 3 frames). Default: always. */
   showFrom?: number;
   hideFrom?: number;
 };

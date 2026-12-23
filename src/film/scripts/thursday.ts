@@ -33,7 +33,7 @@ const S = 0.62;
 export const thursdayScript: NarratedScript = {
   title: "Thursday",
   narration: { audio: "audio/thursday.wav", words: words as WordTime[], cues: cueData as RhubarbCue[] },
-  end: E("dead.", 40),
+  end: E("dead.", 100),
   designs: [BOY],
   scenes: [
     // 1. Home. Sam puts on his jacket, a quick smile; Nora watches, not sure.
@@ -63,7 +63,7 @@ export const thursdayScript: NarratedScript = {
       id: "street", set: "street", mood: "dusk", start: W("Last"), transition: { kind: "dissolve", durationInFrames: 14 },
       characters: [
         {
-          who: "sam", x: 260, scale: 0.78, actions: [{ frame: 0, action: "walk", speed: 300, facing: "right" }],
+          who: "sam", x: -40, scale: 0.78, actions: [{ frame: -60, action: "walk", speed: 300, facing: "right" }],
           expressions: [{ frame: 0, expression: "neutral" }, { frame: W("drive"), expression: "smile", intensity: 0.5 }],
         },
         {
@@ -86,10 +86,14 @@ export const thursdayScript: NarratedScript = {
       characters: [
         {
           who: "sam", x: 720, scale: S,
-          actions: [{ frame: W("parked", 8), action: "walk", speed: 300, facing: "right" }, { frame: W("in.", 2), action: "stand" }],
-          held: [{ prop: "key", from: W("took", 4), to: W("in.", 8) }],
+          actions: [
+            { frame: W("parked", 8), action: "walk", speed: 460, facing: "right" },
+            { frame: W("house,", 6), action: "reach", view: "side" },
+            { frame: W("and", 0), action: "walk", speed: 300, facing: "right" },
+          ],
+          held: [{ prop: "key", from: W("took", 4), to: W("and") }],
           expressions: [{ frame: 0, expression: "neutral" }],
-          hideFrom: W("in.", 8),
+          hideFrom: W("in.", 4),
         },
       ],
       shots: [
@@ -174,7 +178,7 @@ export const thursdayScript: NarratedScript = {
           expressions: [{ frame: 0, expression: "smile", intensity: 0.7 }, { frame: W("He", -10, 5), expression: "neutral", intensity: 0.7 }],
         },
         {
-          who: "sam", x: 1860, y: 940, scale: 0.58, facing: "left", showFrom: W("said.", 10),
+          who: "sam", x: 1860, y: 940, scale: 0.58, facing: "left", showFrom: W("said.", -1),
           expressions: [{ frame: 0, expression: "neutral" }],
           gaze: [{ frame: 0, x: -0.8, y: 0.1 }],
         },
@@ -191,7 +195,9 @@ export const thursdayScript: NarratedScript = {
         { at: W("me.", 3, 2), focus: { who: "nora", zoom: 2.2 } },
         { at: W("You", -6), focus: { who: "jess", zoom: 2.6 } },
         { at: W("said.", 2), focus: { who: "nora", zoom: 2.3, zoomTo: 2.4 } },
-        { at: W("He", -6, 5), from: { x: 1650, y: 520, zoom: 1.7 }, to: { x: 1610, y: 520, zoom: 2.3 } },
+        { at: W("He", -6, 5), from: { x: 1650, y: 520, zoom: 1.7 }, to: { x: 1660, y: 520, zoom: 2.0 } },
+        // The silence after the line belongs to Nora.
+        { at: E("dead.", 3), focus: { who: "nora", zoom: 3.1, zoomTo: 3.6 } },
       ],
     },
   ],

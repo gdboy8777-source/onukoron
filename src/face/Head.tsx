@@ -26,9 +26,9 @@ const Ear = ({ design, shape, turn, side, ow, over }: { design: CharacterDesign;
   const skin = mix(design.skin, design.skinShade, 0.2);
   return (
     <g transform={`translate(${n2(cx)} ${look.earY}) scale(${n2(k * size)} ${size})`}>
-      <path d="M 17 -8 C 19 -34 4 -44 -10 -40 C -26 -36 -26 -8 -21 10 C -17 30 -8 42 4 40 C 15 37 16 22 17 -8 Z" fill={skin} stroke={design.line} strokeWidth={ow / Math.max(0.5, Math.abs(k * size))} strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ strokeWidth: ow }} />
+      <path d="M 17 -8 C 19 -34 4 -44 -10 -40 C -26 -36 -26 -8 -21 10 C -17 30 -8 42 4 40 C 15 37 16 22 17 -8 Z" fill={skin} stroke={design.line} strokeWidth={ow / Math.sqrt(Math.max(0.25, Math.abs(k * size)))} strokeLinejoin="round" />
       <path d="M 8 -8 C 8 -26 -6 -28 -11 -16 C -14 -2 -8 16 0 24 C 7 26 9 8 8 -8 Z" fill={design.skinShade} opacity={0.55} />
-      <path d="M -17 -22 C -22 -6 -17 20 -4 33" fill="none" stroke={design.line} strokeWidth={2} strokeLinecap="round" opacity={0.4} vectorEffect="non-scaling-stroke" />
+      <path d="M -17 -22 C -22 -6 -17 20 -4 33" fill="none" stroke={design.line} strokeWidth={2} strokeLinecap="round" opacity={0.4} />
       <ellipse cx={-1} cy={30} rx={9} ry={7} fill={mix(design.skin, design.blush, 0.3)} opacity={0.5} />
     </g>
   );
