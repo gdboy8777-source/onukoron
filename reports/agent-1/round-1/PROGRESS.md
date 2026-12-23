@@ -5,7 +5,7 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 7: write REPORT.md (copy structure of reports/REPORT_TEMPLATE.md; numbers are in motion.json). Then step 8: save and run scripts/submit.sh 1 "Character structure and movement study".
+Step 8: run scripts/submit.sh 1 "Character structure and movement study" and give the PR link to the user.
 
 ## Steps
 - [x] 1. Read AGENTS.md, task, STATUS, reference README
@@ -14,7 +14,7 @@ Step 7: write REPORT.md (copy structure of reports/REPORT_TEMPLATE.md; numbers a
 - [x] 4. Study shots at 60 fps: 0:02, 2:50 (walk), 0:14 (hand-over), 4:26 (fan), 6:43 (mop), 8:19 (phone), 8:43 (two characters), 10:55 (older variant)
 - [x] 5. Study extra shots across the video (need >= 8 shots total, spread out)
 - [x] 6. Write motion.json (saved)
-- [ ] 7. Write REPORT.md (>=10 findings, Remotion method each, top 5 ranked, 3 weaknesses)
+- [x] 7. Write REPORT.md (saved)
 - [ ] 8. Save, then run scripts/submit.sh
 
 ## Where things are
