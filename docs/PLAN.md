@@ -8,6 +8,9 @@
 | 4. Improve | Repeat: manager audits, writes tasks, agents fix | User is satisfied with the result |
 | 5. Skill | `SKILL.md`, templates, examples | A fresh agent makes a new video from `SKILL.md` alone |
 
+Every round also ends with something the user can **watch**: a showreel from each agent
+(`AGENTS.md`, section 5) and one from the manager.
+
 ## Areas
 
 | Agent | Area |
@@ -22,4 +25,6 @@
 2. The task's acceptance list is met.
 3. Claims are checked against the reference, or by running and rendering the code.
 4. Merge, or write a "Manager review" section in the agent's task file.
-5. Update `docs/STATUS.md` and write the next tasks.
+5. Watch every showreel and check that it matches the real renders.
+6. Make the manager's own round video, comparing with the round before, and show it to the user.
+7. Update `docs/STATUS.md` and write the next tasks.

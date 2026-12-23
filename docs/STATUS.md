@@ -20,3 +20,5 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
   mislabelled; the manager corrected it. Agreed values are in [SPEC.md](SPEC.md).
 - 2026-12-22: English is the only language for now. Others may be added later.
 - 2026-12-22: shared Remotion project added; round 2 opened. All three agents can work at once.
+- 2026-12-22: every round now ends with a showreel for the user (`npm run reel`): optional in
+  round 2, required from round 3.

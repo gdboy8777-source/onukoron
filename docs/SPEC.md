@@ -3,7 +3,8 @@
 The agreed values for our engine. If a round 1 report says something else, this file wins.
 Code contracts are in `src/shared/`: read `types.ts` and `head.ts` first.
 
-**Language:** English only, for speech, lip sync and on-screen text. Keep text and audio as
+**Language:** English only, for speech, lip sync and on-screen text (showreels for the user are
+in Bengali). Keep text and audio as
 input data, so another language can be added later without changing components.
 
 ## Coordinates and time

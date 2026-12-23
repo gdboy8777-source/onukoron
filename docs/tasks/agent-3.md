@@ -37,6 +37,8 @@ set), `scene-transitions` (caption, dissolve, wipe). Use `PlaceholderCharacter`.
 - [ ] A 5-frame shot gives an error (`src/scene/shots.test.ts`, run with `npx tsx`)
 - [ ] One contact sheet per demo saved as `reports/agent-3/round-2/<demo>.jpg`
 - [ ] `REPORT.md` has a short usage example and an honest list of what still looks weak
+- [ ] `clips/` and `showreel.mp4` made for the user (AGENTS.md, section 5). If your session is
+      running out, submit without it and say so; the manager will make it
 - [ ] `scripts/submit.sh` succeeds
 
 ## Manager review

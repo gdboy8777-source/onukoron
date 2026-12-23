@@ -13,3 +13,6 @@ dist/
 !public/audio/*.wav
 !public/audio/*.mp3
 google_drive/
+# Showreels of our own work, and the clips in them.
+!reports/**/showreel.mp4
+!reports/**/clips/*.mp4

@@ -3,9 +3,10 @@
 //   node scripts/remotion.mjs still <id> <frame> <out.png>
 //   node scripts/remotion.mjs sheet <id> <out.jpg> [from] [to] [count]   many frames in one image
 //   node scripts/remotion.mjs video <id> <out.mp4> [scale]
+//   node scripts/remotion.mjs reel <folder>                     showreel.json in the folder -> showreel.mp4
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, extname, join, resolve } from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import { bundle } from "@remotion/bundler";
 import { getCompositions, openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
@@ -34,13 +35,35 @@ async function findBrowser() {
 }
 
 const [command, id, ...rest] = process.argv.slice(2);
-const usage = () => { console.error("Usage: npm run check | still -- <id> <frame> <out> | sheet -- <id> <out.jpg> [from] [to] [count] | video -- <id> <out.mp4> [scale]"); process.exit(2); };
-if (!["check", "still", "sheet", "video"].includes(command) || (command !== "check" && (!id || !rest[0]))) usage();
+const usage = () => { console.error("Usage: npm run check | still -- <id> <frame> <out> | sheet -- <id> <out.jpg> [from] [to] [count] | video -- <id> <out.mp4> [scale] | reel -- <folder>"); process.exit(2); };
+if (!["check", "still", "sheet", "video", "reel"].includes(command) || (command !== "check" && !id) || (["still", "sheet", "video"].includes(command) && !rest[0])) usage();
 if (command === "still" && !rest[1]) usage();
 
+/** Copies the clips of a showreel to one folder and returns its text with the new paths. */
+function prepareReel(folder, publicDir) {
+  const reel = JSON.parse(readFileSync(join(folder, "showreel.json"), "utf8"));
+  for (const key of ["who", "title", "subtitle"]) if (!reel[key]) throw new Error(`showreel.json: "${key}" is missing`);
+  if (!reel.items?.length) throw new Error('showreel.json: "items" is empty');
+  if (!reel.weak?.length || !reel.next?.length) throw new Error('showreel.json: "weak" and "next" each need at least one line');
+  rmSync(publicDir, { recursive: true, force: true });
+  mkdirSync(publicDir, { recursive: true });
+  let n = 0;
+  const copy = (file) => {
+    const from = resolve(folder, file);
+    if (!existsSync(from)) throw new Error(`showreel.json: file not found: ${file}`);
+    const name = `${n++}${extname(from).toLowerCase()}`;
+    copyFileSync(from, join(publicDir, name));
+    return name;
+  };
+  reel.items = reel.items.map((item) => ({ ...item, src: copy(item.src), ...(item.before && { before: copy(item.before) }) }));
+  return reel;
+}
+
+const reelDir = resolve("work/reel");
+const reel = command === "reel" ? prepareReel(id, reelDir) : null;
 const browserExecutable = await findBrowser();
 const base = { browserExecutable, chromeMode: "headless-shell", logLevel: "error" };
-const serveUrl = await bundle({ entryPoint: resolve("src/index.ts") });
+const serveUrl = await bundle({ entryPoint: resolve("src/index.ts"), ...(reel && { publicDir: reelDir }) });
 const puppeteerInstance = await openBrowser("chrome", { browserExecutable, chromeMode: "headless-shell", logLevel: "error" });
 const options = { ...base, serveUrl, puppeteerInstance };
 const pick = (name, inputProps = {}) => selectComposition({ ...options, id: name, inputProps });
@@ -52,7 +75,7 @@ const still = (composition, frame, output, extra = {}) => {
 let failed = false;
 try {
   if (command === "check") {
-    const all = (await getCompositions(serveUrl, options)).filter((c) => c.id !== "contact-sheet");
+    const all = (await getCompositions(serveUrl, options)).filter((c) => !["contact-sheet", "showreel"].includes(c.id));
     for (const composition of all) {
       const frame = Math.floor(composition.durationInFrames / 2);
       await still(composition, frame, `work/check/${composition.id}.jpg`, { scale: 0.5 });
@@ -77,6 +100,10 @@ try {
     const inputProps = { cells, columns: 4 };
     await still(await pick("contact-sheet", inputProps), 0, output, { inputProps });
     console.log(output);
+  } else if (command === "reel") {
+    const output = join(id, "showreel.mp4");
+    await renderMedia({ ...options, composition: await pick("showreel", reel), inputProps: reel, codec: "h264", crf: 26, pixelFormat: "yuv420p", colorSpace: "bt709", outputLocation: output, scale: 2 / 3 });
+    console.log(`${output}: ${(statSync(output).size / 1e6).toFixed(1)} MB`);
   } else {
     const [output, scale = 1] = rest;
     mkdirSync(dirname(resolve(output)), { recursive: true });

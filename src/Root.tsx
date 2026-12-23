@@ -2,10 +2,12 @@ import { Composition } from "remotion";
 import "./shared/fonts";
 import { FPS, HEIGHT, WIDTH } from "./shared";
 import { ContactSheet, type SheetProps } from "./ContactSheet";
+import { reelLength, Showreel, type Reel } from "./showreel/Showreel";
 import { demos as character } from "./character/demos";
 import { demos as face } from "./face/demos";
 import { demos as scene } from "./scene/demos";
 
+const reel: Reel = { who: "", title: "", subtitle: "", items: [], weak: [], next: [] };
 const sheet: SheetProps = { cells: [], columns: 4 };
 
 export const Root = () => (
@@ -21,6 +23,11 @@ export const Root = () => (
         const rows = Math.max(1, Math.ceil(props.cells.length / props.columns));
         return { height: 2 * Math.ceil((rows * (cell * 9 / 16 + 4)) / 2) };
       }}
+    />
+    <Composition
+      id="showreel" component={Showreel} defaultProps={reel}
+      durationInFrames={reelLength(reel)} fps={FPS} width={WIDTH} height={HEIGHT}
+      calculateMetadata={({ props }) => ({ durationInFrames: reelLength(props) })}
     />
   </>
 );

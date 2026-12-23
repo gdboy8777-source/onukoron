@@ -42,6 +42,16 @@ if [[ "$draft" != "--draft" ]]; then
     python3 -m json.tool "$json" >/dev/null 2>&1 || bad "$json is not valid JSON"
   done < <(find "$dir" -name '*.json' -print0 2>/dev/null)
 
+  # The user judges the work by watching it.
+  if (( ${branch##*-} >= 3 )); then
+    for f in showreel.json showreel.mp4; do
+      [[ -f "$dir/$f" ]] || bad "missing $dir/$f; see AGENTS.md, section 5"
+    done
+  fi
+  if clips="$(du -cb "$dir"/clips/*.mp4 2>/dev/null | tail -1 | cut -f1)" && (( ${clips:-0} > 10000000 )); then
+    bad "the clips are larger than 10 MB together"
+  fi
+
   if ! git diff --quiet "$base" HEAD -- src; then
     for folder in "${owned[@]}"; do
       [[ "$folder" == src/* && -d "$folder" ]] || continue

@@ -8,9 +8,11 @@
     "still": "node scripts/remotion.mjs still",
     "sheet": "node scripts/remotion.mjs sheet",
     "video": "node scripts/remotion.mjs video",
+    "reel": "node scripts/remotion.mjs reel",
     "cues": "node scripts/cues.mjs"
   },
   "dependencies": {
+    "@fontsource/hind-siliguri": "5.3.1",
     "@fontsource/rubik": "5.3.1",
     "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
