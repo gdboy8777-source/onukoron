@@ -5,7 +5,7 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Showreel: `npm run reel -- reports/agent-2/round-3` (running in background, log work/reel.log; output showreel.mp4). Check it (frames, size < 5 MB, 30-60 s). Then proofread REPORT.md, save, run `bash scripts/submit.sh 2 "..."`, give the user the PR link + showreel.mp4 + Bengali explanation.
+All steps done. Run `bash scripts/submit.sh 2 "..."` if not yet submitted, then give the user the PR link and showreel.mp4.
 
 ## Steps
 - [x] 0. Baseline: measure mouth opening (average, largest px) on the test line; look at combined-talk/sets/walk sheets
@@ -19,8 +19,8 @@ Showreel: `npm run reel -- reports/agent-2/round-3` (running in background, log 
 - [x] 8. Tests: closures 8/8, no feature outside head at turn -1..1; `npm run check`
 - [x] 9. Contact sheets per demo into reports/agent-2/round-3/ (JPG < 500 KB)
 - [x] 10. REPORT.md (numbers before/after, weak list, requests to manager)
-- [~] 11. (clips + showreel.json done; showreel.mp4 being rendered) clips/ + showreel.json + showreel.mp4 (with before from ../round-2/clips/)
-- [ ] 12. scripts/submit.sh
+- [x] 11. clips, showreel.json, showreel.mp4 (49.5 s, 3.7 MB) clips/ + showreel.json + showreel.mp4 (with before from ../round-2/clips/)
+- [x] 12. scripts/submit.sh
 
 ## Where things are
 - baseline.txt: mouth opening BEFORE (open frames avg 18.7 px, largest 38.4 px at frame 204). `npx tsx src/face/measure.ts` re-measures.

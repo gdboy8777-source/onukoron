@@ -40,7 +40,7 @@ Raw output: `baseline.txt` and `after.txt`.
 | `npx tsx src/face/lipsync.test.ts` | **8 of 8 closures**, same for the 7 other expressions; largest mouth change in one frame 50% of the range (limit 75%); the mouth is closed on 41 of 41 frames inside the 4 long pauses; 7 new checks pass (see `test-results.txt`) |
 | `npx tsx src/face/outline.test.tsx` | 960 faces (5 turns x 3 characters x 8 expressions x 8 frames): **0 outside the head**, smallest margin 7.2 px (was 12.1 px; the shouting mouth with the jaw down, turn -1, Nora, frame 515). I found one failing shape first (the chin shadow, -8.9 px) and one at 0.7 px (a cheek line); both were moved |
 | Looked at | `face-people` stills at rest and in surprise, `face-turn` at +-1 at full size, `combined-talk` frames 0-599 and a close-up at 205, and the before/after wide shot |
-| Rendered video | clips rendered with the real `npm run video`; the showreel with `npm run reel`. I looked at frames of the showreel |
+| Rendered video | clips with `npm run video` (7.2 MB together); `showreel.mp4` with `npm run reel`: 49.5 s, 3.7 MB, 1280x720, 5 items; I looked at five frames of it (title, items, the weak/next page) |
 
 ## Not done / known problems (honest list)
 - The faces are only 3 people because the 3 designs differ; a fourth person would use the same code but I have not tried it.
