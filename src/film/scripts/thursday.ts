@@ -174,11 +174,11 @@ export const thursdayScript: NarratedScript = {
           gaze: [{ frame: 0, x: 0.7, y: 0 }],
         },
         {
-          who: "jess", x: 1770, scale: S, facing: "left", showFrom: W("opened", 12), hideFrom: E("dead.", 3),
+          who: "jess", x: 1710, scale: S, facing: "left", showFrom: W("opened", 12), hideFrom: E("dead.", 3),
           expressions: [{ frame: 0, expression: "smile", intensity: 0.7 }, { frame: W("He", -10, 5), expression: "neutral", intensity: 0.7 }],
         },
         {
-          who: "sam", x: 1860, y: 940, scale: 0.58, facing: "left", rest: "shy", showFrom: W("said.", -1), hideFrom: E("dead.", 3),
+          who: "sam", x: 1850, y: 940, scale: 0.58, facing: "left", rest: "shy", showFrom: W("said.", -1), hideFrom: E("dead.", 3),
           expressions: [{ frame: 0, expression: "neutral" }],
           gaze: [{ frame: 0, x: -0.8, y: 0.1 }],
         },

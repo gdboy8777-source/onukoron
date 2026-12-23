@@ -7,6 +7,7 @@ import { Caption, Stage, Transition, lightOf } from "../scene";
 import { BODY_HEIGHT, GROUND_Y } from "../shared";
 import sfxManifest from "../../public/sfx/manifest.json";
 import { PROPS } from "./props";
+import { profileOf } from "./profile";
 import { allSounds, bodyAt, cuesOf, designOf, expressionsOf, gazeAt, heldAt, listeningAt, placeAt, propAt, resolveShots, sceneStarts, filmLength as lengthOf, shotIndexAt, stateAt, transitionFrames, turnAt, useDesigns } from "./plan";
 import { plainScript } from "./narration";
 import type { FilmCharacter, FilmScene, FilmScript, NarratedScript } from "./types";
@@ -38,6 +39,7 @@ const FloorShadow = ({ id, x, y, height, dir, night }: { id: string; x: number; 
 /** One scene at scene-local `frame`: the set, the props, and every person with the face they need. */
 const SceneView = ({ scene, frame }: { scene: FilmScene; frame: number }) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const prof = profileOf();
   const shots = resolveShots(scene);
   const people = scene.characters.map((c, i) => ({ c, i, y: c.y ?? GROUND_Y }));
   // Further away (smaller y) is drawn first; the script order decides between equals.
@@ -52,19 +54,22 @@ const SceneView = ({ scene, frame }: { scene: FilmScene; frame: number }) => {
       )))}
     </>
   ) : undefined;
+  const drawProp = (p: NonNullable<FilmScene["props"]>[number], i: number) => {
+    if (frame < (p.from ?? 0) || frame >= (p.to ?? Infinity)) return null;
+    const now = propAt(p, frame);
+    return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop](frame)}</g>;
+  };
   return (
-    <Stage set={scene.set} mood={mood} frame={frame} shots={shots} state={stateAt(scene, frame)} lightDir={scene.lightDir} front={front}>
-      {(scene.props ?? []).map((p, i) => {
-        if (frame < (p.from ?? 0) || frame >= (p.to ?? Infinity)) return null;
-        const now = propAt(p, frame);
-        return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop](frame)}</g>;
-      })}
-      {people.filter(({ c }) => presence(c, frame) > 0).map(({ c, y }) => (
+    <Stage set={scene.set} mood={mood} frame={frame} shots={shots} state={stateAt(scene, frame)} lightDir={scene.lightDir} front={front} profile={prof}>
+      {!prof.noProps && (scene.props ?? []).map((p, i) => (p.front ? null : drawProp(p, i)))}
+      {!prof.noShadow && people.filter(({ c }) => presence(c, frame) > 0).map(({ c, y }) => (
         <FloorShadow key={`sh${c.who}`} id={`${uid}sh${c.who}`} x={placeAt(scene, c, frame).x} y={y} height={BODY_HEIGHT[designOf(c.who).age] * (c.scale ?? 1)} dir={light.dir} night={mood !== "day"} />
       ))}
-      {people.map(({ c }) => (soft.has(c.who)
+      {!prof.noPeople && people.map(({ c }) => (soft.has(c.who)
         ? <g key={c.who} style={{ filter: "blur(6px)" }}><Person scene={scene} c={c} frame={frame} /></g>
         : <Person key={c.who} scene={scene} c={c} frame={frame} />))}
+      {/* Props with `front: true` stand in front of the people (a robot at somebody's feet). */}
+      {(scene.props ?? []).map((p, i) => (p.front ? drawProp(p, i) : null))}
     </Stage>
   );
 };
