@@ -3,6 +3,7 @@ import { LEO } from "../../shared";
 import words from "../../../public/audio/thursday.words.json";
 import cueData from "../../../public/audio/thursday.cues.json";
 import type { NarratedScript, WordRef, WordTime } from "../types";
+import { closeUp, medium, twoShot } from "../shots";
 
 /**
  * "Thursday": a story told by a narrator, and the pictures follow the voice word by word.
@@ -54,8 +55,8 @@ export const thursdayScript: NarratedScript = {
       ],
       shots: [
         { from: { x: 960, y: 540, zoom: 1 }, to: { x: 960, y: 530, zoom: 1.08 } },
-        { at: W("works", -6), focus: { who: "sam", zoom: 2.1, zoomTo: 2.25 } },
-        { at: W("every", -6), focus: { who: "nora", zoom: 2.3, zoomTo: 2.5 } },
+        { at: W("works", -6), ...medium("sam", { toward: "nora", look: 0.1, grow: 1.06 }) },
+        { at: W("every", -6), ...closeUp("nora", { toward: "sam", grow: 1.08 }) },
       ],
     },
     // 2. The evening street: Sam walks, Nora far behind, careful.
@@ -73,10 +74,10 @@ export const thursdayScript: NarratedScript = {
         },
       ],
       shots: [
-        { focus: { who: "sam", zoom: 1.35, at: "body", follow: true } },
+        { ...medium("sam", { follow: true }) },
         { at: W("I"), from: { x: 760, y: 520, zoom: 0.95 }, to: { x: 900, y: 520, zoom: 0.95 } },
-        { at: W("did"), focus: { who: "nora", zoom: 2.4, follow: true } },
-        { at: W("to"), focus: { who: "sam", zoom: 1.6, at: "body", follow: true } },
+        { at: W("did"), ...closeUp("nora", { follow: true }) },
+        { at: W("to"), ...medium("sam", { follow: true }) },
       ],
     },
     // 3. The house. Close on the key on the word "key"; the door opens and closes.
@@ -99,8 +100,8 @@ export const thursdayScript: NarratedScript = {
       shots: [
         { from: { x: 640, y: 560, zoom: 1 }, to: { x: 720, y: 560, zoom: 1.04 } },
         { at: W("small", -6), from: { x: 1420, y: 520, zoom: 0.95 }, to: { x: 1470, y: 520, zoom: 1.02 } },
-        { at: W("took", -6), focus: { who: "sam", zoom: 1.9, at: "body", follow: true } },
-        { at: W("key", -6), focus: { who: "sam", zoom: 3.8, at: "hands", follow: true } },
+        { at: W("took", -6), ...medium("sam", { follow: true }) },
+        { at: W("key", -6), ...closeUp("sam", { follow: true }) },
         { at: W("and", -6), from: { x: 1700, y: 560, zoom: 1.25 } },
         { at: W("in.", 3), from: { x: 1770, y: 640, zoom: 2.0 } },
       ],
@@ -113,7 +114,7 @@ export const thursdayScript: NarratedScript = {
       ],
       shots: [
         { from: { x: 1250, y: 520, zoom: 1.05 }, to: { x: 1280, y: 510, zoom: 1.2 } },
-        { at: W("window", -4), focus: { who: "nora", zoom: 1.9, zoomTo: 2.25, at: "body", dy: -40 } },
+        { at: W("window", -4), ...medium("nora", { grow: 1.12 }) },
       ],
     },
     // 5. Through the window: the table, a woman, a little boy, then Sam, laughing.
@@ -140,10 +141,10 @@ export const thursdayScript: NarratedScript = {
       shots: [
         { from: { x: 960, y: 760, zoom: 1.7 }, to: { x: 980, y: 770, zoom: 2.0 } },
         { at: W("three.", -2), from: { x: 960, y: 560, zoom: 1.12 } },
-        { at: W("woman", -6), focus: { who: "jess", zoom: 2.6, zoomTo: 2.8 } },
-        { at: W("little", -6), focus: { who: "boy", zoom: 3.0, zoomTo: 3.2 } },
-        { at: W("And", -6, 2), from: { x: 960, y: 580, zoom: 1.2 } },
-        { at: W("laughing", -6), focus: { who: "sam", zoom: 2.9, zoomTo: 3.1 } },
+        { at: W("woman", -6), ...closeUp("jess", { grow: 1.07 }) },
+        { at: W("little", -6), ...closeUp("boy", { grow: 1.07 }) },
+        { at: W("And", -6, 2), ...twoShot("sam", "boy") },
+        { at: W("laughing", -6), ...medium("sam", { grow: 1.08 }) },
       ],
     },
     // 6. Nora's face, in the cold light, away from the window.
@@ -156,7 +157,7 @@ export const thursdayScript: NarratedScript = {
           gaze: [{ frame: 0, x: -0.4, y: 0.35 }],
         },
       ],
-      shots: [{ focus: { who: "nora", zoom: 2.8, zoomTo: 3.2 } }],
+      shots: [{ ...closeUp("nora", { grow: 1.12 }) }],
     },
     // 7. The knock, the door, Jess, and the last line. Few and small movements.
     {
@@ -178,7 +179,7 @@ export const thursdayScript: NarratedScript = {
           expressions: [{ frame: 0, expression: "smile", intensity: 0.7 }, { frame: W("He", -10, 5), expression: "neutral", intensity: 0.7 }],
         },
         {
-          who: "sam", x: 1850, y: 940, scale: 0.58, facing: "left", rest: "shy", showFrom: W("said.", -1), hideFrom: E("dead.", 3),
+          who: "sam", x: 1850, y: 940, scale: 0.58, facing: "left", rest: "shy", showFrom: W("He", -6, 5), hideFrom: E("dead.", 3),
           expressions: [{ frame: 0, expression: "neutral" }],
           gaze: [{ frame: 0, x: -0.8, y: 0.1 }],
         },
@@ -188,16 +189,15 @@ export const thursdayScript: NarratedScript = {
         { who: "jess", from: W("He", 0, 5), to: W("dead.") },
       ],
       shots: [
-        { from: { x: 1540, y: 560, zoom: 1.1 }, to: { x: 1560, y: 560, zoom: 1.2 } },
-        { at: W("knocked", -4), focus: { who: "nora", zoom: 2.1, at: "body", dy: -20 } },
-        { at: W("opened", -4), from: { x: 1690, y: 560, zoom: 1.35 } },
-        { at: W("she", -4), focus: { who: "jess", zoom: 2.7, zoomTo: 2.85 } },
-        { at: W("me.", 3, 2), focus: { who: "nora", zoom: 2.2 } },
-        { at: W("You", -6), focus: { who: "jess", zoom: 2.6 } },
-        { at: W("said.", 2), focus: { who: "nora", zoom: 2.3, zoomTo: 2.4 } },
-        { at: W("He", -6, 5), from: { x: 1650, y: 520, zoom: 1.7 }, to: { x: 1660, y: 520, zoom: 2.0 } },
+        { at: 0, ...medium("nora", { grow: 1.05 }) },
+        { at: W("opened", -4), ...twoShot("nora", "jess") },
+        { at: W("she", -4), ...closeUp("jess", { toward: "nora", grow: 1.05 }) },
+        { at: W("me.", 3, 2), ...closeUp("nora", { toward: "jess" }) },
+        { at: W("You", -6), ...closeUp("jess", { toward: "nora", grow: 1.05 }) },
+        { at: W("said.", 2), ...closeUp("nora", { toward: "jess", grow: 1.05 }) },
+        { at: W("He", -6, 5), ...twoShot("nora", "sam", { grow: 1.1 }) },
         // The silence after the line belongs to Nora.
-        { at: E("dead.", 3), focus: { who: "nora", zoom: 3.1, zoomTo: 3.6 } },
+        { at: E("dead.", 3), ...closeUp("nora", { tight: true, grow: 1.15 }) },
       ],
     },
   ],
@@ -205,9 +205,9 @@ export const thursdayScript: NarratedScript = {
     { sound: "sfx/room.wav", start: 0, volume: 0.2, loop: true, durationInFrames: 210 },
     { sound: "sfx/night.wav", start: W("parked", -6), volume: 0.2, loop: true, durationInFrames: 1700 },
     { sound: "sfx/car-door.wav", start: W("parked", -2), volume: 0.28 },
-    { sound: "sfx/key.wav", start: W("took", 6), volume: 0.3 },
+    { sound: "sfx/key.wav", start: W("took", 3), volume: 0.3 },
     { sound: "sfx/door-open.wav", start: W("and", -6), volume: 0.3 },
-    { sound: "sfx/door-close.wav", start: W("in.", 14), volume: 0.35 },
+    { sound: "sfx/door-close.wav", start: W("in.", 3), volume: 0.35 },
     { sound: "sfx/room.wav", start: W("table", -6), volume: 0.16, loop: true, durationInFrames: 450 },
     { sound: "sfx/knock.wav", start: W("knocked", -3), volume: 0.4 },
     { sound: "sfx/door-open.wav", start: W("opened", -6), volume: 0.3 },

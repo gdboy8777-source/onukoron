@@ -2,7 +2,11 @@
 // A shot is {durationInFrames, from, to?}; a CameraView is the stage point at the middle of the frame + zoom.
 
 export type View = { x: number; y: number; zoom: number };
-export type ShotLike = { durationInFrames: number; from: View; to?: View };
+export type ShotLike = {
+  durationInFrames: number; from: View; to?: View;
+  /** A camera that follows somebody: views taken every `pathStep` frames (the first one is `from`). The camera moves through them evenly, with no extra ease. */
+  path?: View[]; pathStep?: number;
+};
 
 /** Frame size the camera looks through. */
 export const SCREEN = { w: 1920, h: 1080 } as const;
@@ -15,7 +19,7 @@ export const HOME: View = { x: 960, y: 540, zoom: 1 };
  */
 export const WORLD = { x0: -240, x1: 2160, y0: -120, y1: 1200 } as const;
 export const MIN_ZOOM = Math.max(SCREEN.w / (WORLD.x1 - WORLD.x0), SCREEN.h / (WORLD.y1 - WORLD.y0));
-export const MAX_ZOOM = 4;
+export const MAX_ZOOM = 5.5;
 export const MIN_SHOT_FRAMES = 12;
 
 /** Parallax factor per layer: 1 moves with the floor; lower = far away; higher = close to the lens. */
@@ -66,6 +70,14 @@ export const resolveCamera = (shots: readonly ShotLike[] | undefined, frame: num
     const last = i === shots.length - 1;
     if (frame < start + shot.durationInFrames || last) {
       const local = Math.max(0, frame - start);
+      if (shot.path && shot.path.length > 1) {
+        const step = shot.pathStep ?? 10;
+        const pos = clamp(local / step, 0, shot.path.length - 1);
+        const j = Math.min(shot.path.length - 2, Math.floor(pos));
+        const k = pos - j, a = shot.path[j], b = shot.path[j + 1];
+        const raw = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, zoom: a.zoom * Math.pow(b.zoom / a.zoom, k) };
+        return { view: clampView(raw), shotIndex: i, shotFrame: local };
+      }
       const t = shot.to ? easeInOutCubic(clamp(local / (shot.durationInFrames - 1), 0, 1)) : 0;
       const to = shot.to ?? shot.from;
       const raw = {

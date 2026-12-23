@@ -1,7 +1,8 @@
 // Run with: npx tsx src/film/film.test.ts
 import assert from "node:assert/strict";
 import { cakeScript } from "./scripts/cake";
-import { bodyAt, cuesOf, filmLength, gazeAt, listeningAt, placeAt, resolveShots, sceneStarts, turnAt } from "./plan";
+import { bodyAt, cuesOf, filmLength, gazeAt, listeningAt, placeAt, sceneStarts, turnAt } from "./plan";
+import { resolveShots } from "./framing";
 import { FilmError, validateFilm } from "./validate";
 import type { FilmScene, FilmScript } from "./types";
 

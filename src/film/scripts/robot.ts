@@ -3,7 +3,7 @@ import { ROSA, SAM, JESS } from "../../shared";
 import words from "../../../public/audio/robot.words.json";
 import cueData from "../../../public/audio/robot.cues.json";
 import type { NarratedScript, WordRef, WordTime } from "../types";
-import { closeUp, floorLevel, overShoulder, pushIn, shaky, twoShot, wide } from "../shots";
+import { closeUp, floorLevel, medium, overShoulder, pushIn, shaky, twoShot, wide } from "../shots";
 
 /**
  * "The Vacuum Cleaner": a funny story, told by the granddaughter (Nora). One data file: every time is a word of the
@@ -59,7 +59,7 @@ export const robotScript: NarratedScript = {
       id: "police", set: "houseNight", mood: "night", state: { doorOpen: 1, police: 1 },
       shots: [
         { at: 0, ...pushIn(wide({ x: 1300, y: 560, zoom: 1.05 }), 1.08) },
-        { at: W("vacuum", -4), ...closeUp("rosaPj", { zoom: 2.3, look: 0.25 }) },
+        { at: W("vacuum", -4), ...pushIn(closeUp("rosaPj"), 1.08) },
       ],
       characters: [
         { who: "rosaPj", x: 1770, scale: 0.62, facing: "left", expressions: [{ frame: 0, expression: "neutral" }, { frame: W("vacuum"), expression: "anger", intensity: 0.55 }], gaze: { x: -0.7, y: 0 }, turn: -1.2 },
@@ -76,13 +76,13 @@ export const robotScript: NarratedScript = {
     {
       id: "gift", set: "livingRoom", mood: "day", start: W("It"),
       shots: [
-        { at: 0, ...pushIn(twoShot("tyler", "rosa", { zoom: 1.35 }), 1.05) },
-        { at: W("Tyler."), ...closeUp("tyler", { zoom: 2.2, look: 0.28 }) },
+        { at: 0, ...pushIn(twoShot("tyler", "rosa"), 1.05) },
+        { at: W("Tyler."), ...closeUp("tyler", { toward: "rosa" }) },
         { at: W("little", -6), ...floorLevel(900, { zoom: 2.1, toX: 1040 }) },
-        { at: W("Nobody", -6), ...pushIn(closeUp("rosa", { zoom: 2.0, look: 0.2, dy: 40 }), 1.1) },
+        { at: W("Nobody", -6), ...pushIn(closeUp("rosa", { toward: "tyler" }), 1.1) },
       ],
       characters: [
-        { who: "tyler", x: 720, scale: S, facing: "right",
+        { who: "tyler", x: 720, scale: S, facing: "right", held: [{ prop: "robot", from: 0, to: W("Tyler.", -10) }],
           actions: [{ frame: W("gift"), action: "reach" }, { frame: W("Tyler."), action: "stand" }],
           expressions: [{ frame: 0, expression: "smile" }, { frame: W("Tyler."), expression: "delight", intensity: 0.8 }], gaze: [{ frame: 0, x: 0.4, y: 0.5 }] },
         { who: "rosa", x: 1520, scale: S, facing: "left", actions: [{ frame: 0, action: "sit", seat: 168, view: "quarter" }],
@@ -90,7 +90,7 @@ export const robotScript: NarratedScript = {
       ],
       props: [
         { prop: "armchair", x: 1530, y: 985, scale: 1.4 },
-        { prop: "robot", x: 800, y: 800, scale: R, keys: [{ frame: W("gift"), y: 800 }, { frame: W("Tyler.", -10), y: FLOOR_ROBOT }, { frame: W("cleans", -10), x: 900 }, { frame: W("itself.", 8), x: 1300 }] },
+        { prop: "robot", x: 800, y: 800, scale: R, from: W("Tyler.", -10), keys: [{ frame: W("Tyler.", -10), y: FLOOR_ROBOT }, { frame: W("cleans", -10), x: 900 }, { frame: W("itself.", 8), x: 1300 }] },
       ],
     },
     // 4. Two small lights glide through the dark hall.
@@ -104,8 +104,8 @@ export const robotScript: NarratedScript = {
     {
       id: "wake", set: "bedroom", mood: "night", start: W("heard", -6), state: { lampOn: 0 },
       shots: [
-        { at: 0, ...pushIn(closeUp("rosaPj", { zoom: 2.4, look: 0.25, at: "face" }), 1.1) },
-        { at: W("sat"), ...pushIn(wide({ x: 1250, y: 640, zoom: 1.35 }), 1.05) },
+        { at: 0, ...pushIn(closeUp("rosaPj"), 1.1) },
+        { at: W("sat"), ...pushIn(medium("rosaPj"), 1.05) },
       ],
       characters: [
         { who: "rosaPj", x: 1130, scale: S, facing: "left",
@@ -118,11 +118,11 @@ export const robotScript: NarratedScript = {
       id: "arm", set: "bedroom", mood: "night", start: W("grabbed", -4),
       state: { lampOn: 1, phone: [{ frame: 0, value: 1 }, { frame: W("up", 0, 2), value: 0 }] },
       shots: [
-        { at: 0, ...closeUp("rosaPj", { zoom: 1.7, look: 0.2, dy: 60 }) },
-        { at: W("slipper,", -4), ...closeUp("rosaPj", { zoom: 2.2, dy: 20, look: 0.25 }) },
+        { at: 0, ...medium("rosaPj") },
+        { at: W("slipper,", -4), ...closeUp("rosaPj") },
         { at: W("picked", -4), from: { x: 1730, y: 700, zoom: 2.4 } },
-        { at: W("phone,", -4), ...closeUp("rosaPj", { zoom: 2.0, dy: 30, look: 0.25 }) },
-        { at: W("and"), ...pushIn(closeUp("rosaPj", { zoom: 2.5, look: 0.28 }), 1.08) },
+        { at: W("phone,", -4), ...closeUp("rosaPj") },
+        { at: W("and"), ...pushIn(closeUp("rosaPj", { tight: true }), 1.08) },
         { at: W("he"), ...wide({ x: 1100, y: 640, zoom: 1.5 }) },
       ],
       characters: [
@@ -142,8 +142,8 @@ export const robotScript: NarratedScript = {
       id: "officers", set: "houseNight", mood: "night", start: W("Ten"), state: { doorOpen: [{ frame: 0, value: 0 }, { frame: W("front", -8), value: 1 }], police: 1 },
       shots: [
         { at: 0, ...wide({ x: 1250, y: 560, zoom: 1.1 }) },
-        { at: W("two", 0, 2), ...twoShot("cop1", "cop2", { zoom: 1.7, at: "body", mix: 0.5 }) },
-        { at: W("front"), ...pushIn(wide({ x: 1450, y: 600, zoom: 1.25 }), 1.06) },
+        { at: W("two", 0, 2), ...twoShot("cop1", "cop2") },
+        { at: W("front"), ...pushIn(medium("rosaPj", { toward: "cop1" }), 1.06) },
       ],
       characters: [
         { who: "cop1", x: 1180, scale: 0.66, facing: "right", expressions: [{ frame: 0, expression: "neutral" }] },
@@ -155,10 +155,10 @@ export const robotScript: NarratedScript = {
     {
       id: "hall-point", set: "hallway", mood: "night", start: W("Grandma", -6, 2),
       shots: [
-        { at: 0, ...overShoulder("rosaPj", "cop2", { zoom: 1.7 }) },
-        { at: W("pointed"), ...closeUp("rosaPj", { zoom: 2.0, at: "hands", look: 0.25, dy: -100 }) },
+        { at: 0, ...overShoulder("rosaPj", "cop2") },
+        { at: W("pointed"), ...pushIn(medium("rosaPj"), 1.05) },
         { at: W("kitchen.", 0, 2), ...wide({ x: 900, y: 600, zoom: 1.1 }) },
-        { at: W("One"), ...closeUp("cop1", { zoom: 2.1, look: 0.28 }) },
+        { at: W("One"), ...closeUp("cop1", { toward: "rosaPj" }) },
       ],
       characters: [
         { who: "rosaPj", x: 1000, scale: S, facing: "left", actions: [{ frame: W("pointed"), action: "point" }], held: [{ prop: "slipperUp", from: 0 }], expressions: [{ frame: 0, expression: "anger", intensity: 0.6 }], gaze: { x: -0.6, y: 0 } },
@@ -173,8 +173,8 @@ export const robotScript: NarratedScript = {
       shots: [
         { at: 0, ...pushIn(floorLevel(1000, { zoom: 2.0 }), 1.06) },
         { at: W("bumped"), ...shaky(floorLevel(1180, { zoom: 2.2 }), 4) },
-        { at: W("boot."), ...closeUp("cop1", { zoom: 2.0, look: 0.28, dy: -50 }) },
-        { at: W("Ma'am,"), ...pushIn(closeUp("cop1", { zoom: 2.1, look: 0.28, dy: -55 }), 1.12) },
+        { at: W("boot."), ...closeUp("cop1", { dy: -30 }) },
+        { at: W("Ma'am,"), ...pushIn(closeUp("cop1", { dy: -30 }), 1.12) },
       ],
       characters: [
         { who: "cop1", x: 1400, scale: 0.9, facing: "left", rest: "proud", expressions: [{ frame: 0, expression: "neutral" }], gaze: [{ frame: 0, x: -0.5, y: 0.8 }] },
@@ -186,9 +186,9 @@ export const robotScript: NarratedScript = {
     {
       id: "laugh", set: "hallway", mood: "night", start: W("We"),
       shots: [
-        { at: 0, ...pushIn(wide({ x: 1080, y: 500, zoom: 1.08 }), 1.05) },
-        { at: W("until"), ...closeUp("rosaPj", { zoom: 2.1, look: 0 }) },
-        { at: W("cried."), ...twoShot("nora", "tyler", { zoom: 1.6, at: "face" }) },
+        { at: 0, ...pushIn(twoShot("nora", "rosaPj"), 1.05) },
+        { at: W("until"), ...closeUp("rosaPj", { look: 0 }) },
+        { at: W("cried."), ...twoShot("nora", "tyler") },
       ],
       characters: [
         { who: "nora", x: 640, scale: S, facing: "right", actions: [{ frame: W("laughed"), action: "laugh" }], expressions: [{ frame: 0, expression: "smile" }, { frame: W("laughed"), expression: "laugh" }] },
@@ -210,8 +210,8 @@ export const robotScript: NarratedScript = {
     {
       id: "why", set: "hallway", mood: "day", start: W("I", 0, 3),
       shots: [
-        { at: 0, ...closeUp("nora", { zoom: 2.1, look: 0.3 }) },
-        { at: W("She", 0, 4), ...pushIn(closeUp("rosa", { zoom: 2.3, look: 0.25 }), 1.1) },
+        { at: 0, ...pushIn(twoShot("nora", "rosa"), 1.06) },
+        { at: W("She", 0, 4), ...pushIn(closeUp("rosa", { toward: "nora" }), 1.1) },
       ],
       characters: [
         { who: "nora", x: 820, scale: S, facing: "right", expressions: [{ frame: 0, expression: "neutral" }, { frame: W("why."), expression: "worry", intensity: 0.4 }] },
@@ -223,9 +223,9 @@ export const robotScript: NarratedScript = {
     {
       id: "tender", set: "hallway", mood: "day", start: W("It", 0, 3),
       shots: [
-        { at: 0, ...pushIn(closeUp("rosa", { zoom: 2.3, look: 0.25 }), 1.08) },
-        { at: W("she", 0, 5), ...twoShot("nora", "rosa", { zoom: 1.5, at: "body" }) },
-        { at: W("And", 0, 3), ...pushIn(closeUp("rosa", { zoom: 2.8, look: 0 }), 1.06) },
+        { at: 0, ...pushIn(closeUp("rosa", { toward: "nora" }), 1.08) },
+        { at: W("she", 0, 5), ...twoShot("nora", "rosa") },
+        { at: W("And", 0, 3), ...pushIn(closeUp("rosa", { tight: true, look: 0 }), 1.06) },
         { at: W("hard.", -6), ...pushIn(floorLevel(1010, { zoom: 2.0 }), 1.12) },
       ],
       characters: [
