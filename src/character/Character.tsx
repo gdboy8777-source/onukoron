@@ -26,8 +26,6 @@ export type RigProps = Omit<CharacterProps, "actions"> & {
   mood?: WalkMood;
   /** Resting pose while standing or sitting: proud, shy, sad, tense, relaxed (default), tired. */
   rest?: RestName;
-  /** The held item turns with the hand (a phone at the ear) instead of staying upright (a mug). */
-  heldRotates?: boolean;
   actions?: (ActionKey | ActionKeyX)[];
 };
 

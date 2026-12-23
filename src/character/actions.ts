@@ -16,7 +16,7 @@ import type { Gait } from "./gait";
 import { blend, clamp, lerp, smooth } from "./math";
 import { MOODS } from "./moods";
 import type { WalkMood } from "./moods";
-import { VIEW_PARAMS, makeCtx, paramsFor, standAt, walkParams } from "./pose";
+import { VIEW_PARAMS, makeCtx, paramsFor, solve, standAt, walkParams } from "./pose";
 import type { Ctx, Params, RestName } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
 
@@ -43,11 +43,8 @@ type WalkSeg = Common & {
 };
 type Seg = IdleSeg | TurnSeg | WalkSeg;
 
-/** An action key with a mood for walking (the manager may move `mood` to the shared type). */
-export type ActionKeyX = ActionKey & {
-  /** Resting pose while standing or sitting, chosen by person and feeling. It stays until another key sets it. */
-  rest?: RestName;
-};
+/** Same as `ActionKey` (kept for older code). */
+export type ActionKeyX = ActionKey;
 
 export type PerformanceOptions = {
   /** View of the body while standing when a key has none. Default "quarter". */
@@ -288,6 +285,19 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKeyX[], o: Pe
     return out;
   };
   return { at, segments: segs };
+}
+
+/**
+ * Where the base of the neck is at `frame`, in stage px from the character's own (x, y): for a camera that must find
+ * the face of a person who sits or lies. `down` is how much lower it is than when the person stands.
+ */
+export function neckAt(design: CharacterDesign, timeline: Timeline, frame: number, scale = 1): { x: number; y: number; down: number; low: boolean; lying: boolean } {
+  const now = timeline.at(frame);
+  const d = derive(design.age);
+  const ssc = (BODY_HEIGHT[design.age] / RIG_HEIGHT) * scale;
+  const { pivot } = solve(now.params, d);
+  const standing = -(d.hipStand + d.p.torsoLen + d.neckRise);
+  return { x: now.dir * ssc * pivot.x, y: ssc * pivot.y, down: ssc * (pivot.y - standing), low: now.params.sit > 0.5 || now.params.rot < -20, lying: now.params.rot < -45 };
 }
 
 /**

@@ -109,15 +109,18 @@ export type Action = "stand" | "talk" | "point" | "hold" | "walk" | "knock" | "r
 /** How someone walks: timing and posture change, the cycle stays. */
 export type WalkMood = "normal" | "tired" | "angry" | "careful";
 
+/** Resting posture while standing or sitting: weight, line of the back and arms follow the feeling. */
+export type RestName = "proud" | "shy" | "sad" | "tense" | "relaxed" | "tired";
+
 export type BodyView = "front" | "quarter" | "side" | "back";
 
 /**
  * From `frame` on, do `action`. `speed` is for walking; `facing` turns the character.
  * `view` is the side of the body we see: people who talk to each other stand in "quarter" view.
  * `seat` is for `sit` and `lie`: height of the seat or mattress above the floor in stage px.
- * `mood` is for walking.
+ * `mood` is for walking. `rest` is the resting posture; it stays until another key changes it.
  */
-export type ActionKey = { frame: number; action: Action; speed?: number; facing?: "left" | "right"; view?: BodyView; seat?: number; mood?: WalkMood };
+export type ActionKey = { frame: number; action: Action; speed?: number; facing?: "left" | "right"; view?: BodyView; seat?: number; mood?: WalkMood; rest?: RestName };
 
 /** Returns SVG elements (a <g>), not an <svg>. */
 export type CharacterProps = {
@@ -149,6 +152,8 @@ export type CharacterProps = {
   headRoll?: number;
   /** Item drawn in the near hand; origin = grip point. */
   held?: ReactNode;
+  /** The held item turns with the hand (a phone at the ear) instead of staying upright (a mug). */
+  heldRotates?: boolean;
   /** Soft contact shadow on the floor under each foot. Default true. */
   shadow?: boolean;
   /**

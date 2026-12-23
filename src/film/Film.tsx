@@ -88,6 +88,9 @@ const Person = ({ scene, c, frame }: { scene: FilmScene; c: FilmCharacter; frame
   const cues = cuesOf(scene, c);
   const expressions = expressionsOf(c);
   const listening = listeningAt(scene, c, frame);
+  // The warm light of the set also falls on the face, so skin never turns grey at night.
+  const rim = lightOf(scene.set, scene.mood ?? "day", scene.lightDir, stateAt(scene, frame)).rim;
+  const headLight = rim ? { side: lightOf(scene.set, scene.mood ?? "day", scene.lightDir).dir > 0 ? "left" as const : "right" as const, color: rim.color, strength: rim.opacity } : undefined;
   const props: RigProps = {
     design, frame, x: body.x, y: c.y ?? GROUND_Y, scale: c.scale, facing: body.startFacing, turn,
     // The whole performance and the START x: the character knows where each walk stops.
@@ -95,8 +98,9 @@ const Person = ({ scene, c, frame }: { scene: FilmScene; c: FilmCharacter; frame
     action: body.action, actionStartFrame: body.actionStartFrame, fromAction: body.fromAction, speed: body.speed,
     stress: cues.length ? (f: number) => speechStress(cues, f) : undefined,
     held: heldName ? PROPS[heldName]() : undefined,
+    heldRotates: heldName === "phone",
     head: (slot) => (
-      <Head {...slot} cues={cues.length ? cues : undefined} expressions={expressions} listening={listening} gaze={gaze} />
+      <Head {...slot} cues={cues.length ? cues : undefined} expressions={expressions} listening={listening} gaze={gaze} light={headLight} />
     ),
   };
   return visible < 1 ? <g opacity={visible}><Character {...props} /></g> : <Character {...props} />;

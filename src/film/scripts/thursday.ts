@@ -47,7 +47,7 @@ export const thursdayScript: NarratedScript = {
           gaze: [{ frame: 0, x: -0.5, y: 0.2 }],
         },
         {
-          who: "nora", x: 620, scale: 0.9, facing: "right",
+          who: "nora", x: 620, scale: 0.9, facing: "right", rest: "shy",
           expressions: [{ frame: 0, expression: "neutral" }, { frame: W("says"), expression: "worry", intensity: 0.4 }, { frame: W("every"), expression: "suspicious", intensity: 0.7 }],
           gaze: [{ frame: 0, x: 0.6, y: 0.1 }],
         },
@@ -122,17 +122,17 @@ export const thursdayScript: NarratedScript = {
       state: { window: 1 },
       characters: [
         {
-          who: "jess", x: 560, scale: S, facing: "right", showFrom: W("woman", -8),
+          who: "jess", x: 640, scale: S, facing: "right", actions: [{ frame: 0, action: "sit", seat: 190 }], showFrom: W("woman", -8),
           expressions: [{ frame: 0, expression: "smile", intensity: 0.55 }],
           gaze: [{ frame: 0, x: 0.6, y: 0 }],
         },
         {
-          who: "boy", x: 1330, scale: S, facing: "left", showFrom: W("little", -10),
+          who: "boy", x: 1240, scale: S, facing: "left", actions: [{ frame: 0, action: "sit", seat: 200 }], showFrom: W("little", -10),
           expressions: [{ frame: 0, expression: "delight", intensity: 0.6 }],
           gaze: [{ frame: 0, x: -0.6, y: 0.1 }],
         },
         {
-          who: "sam", x: 950, scale: S, facing: "right", showFrom: W("And", -8, 2),
+          who: "sam", x: 1010, scale: S, facing: "right", actions: [{ frame: 0, action: "sit", seat: 190 }], showFrom: W("And", -8, 2),
           expressions: [{ frame: 0, expression: "smile", intensity: 0.8 }, { frame: W("laughing", -4), expression: "laugh" }, { frame: W("me.", -6), expression: "smile", intensity: 0.6 }],
           gaze: [{ frame: 0, x: -0.7, y: 0.1 }],
         },
@@ -143,7 +143,7 @@ export const thursdayScript: NarratedScript = {
         { at: W("woman", -6), focus: { who: "jess", zoom: 2.6, zoomTo: 2.8 } },
         { at: W("little", -6), focus: { who: "boy", zoom: 3.0, zoomTo: 3.2 } },
         { at: W("And", -6, 2), from: { x: 960, y: 580, zoom: 1.2 } },
-        { at: W("laughing", -6), focus: { who: "sam", zoom: 2.6, zoomTo: 2.8 } },
+        { at: W("laughing", -6), focus: { who: "sam", zoom: 2.9, zoomTo: 3.1 } },
       ],
     },
     // 6. Nora's face, in the cold light, away from the window.
@@ -151,7 +151,7 @@ export const thursdayScript: NarratedScript = {
       id: "cold", set: "houseNight", mood: "night", start: W("me.", -6),
       characters: [
         {
-          who: "nora", x: 1040, scale: S, facing: "right", turn: -0.5,
+          who: "nora", x: 1040, scale: S, facing: "right", rest: "sad", turn: -0.5,
           expressions: [{ frame: 0, expression: "sad", intensity: 0.6 }, { frame: W("So", -20), expression: "anger", intensity: 0.5 }],
           gaze: [{ frame: 0, x: -0.4, y: 0.35 }],
         },
@@ -164,7 +164,7 @@ export const thursdayScript: NarratedScript = {
       state: { doorOpen: [{ frame: 0, value: 0 }, { frame: W("opened", -4), value: 1 }] },
       characters: [
         {
-          who: "nora", x: 1570, scale: S, facing: "right",
+          who: "nora", x: 1570, scale: S, facing: "right", rest: "tense",
           actions: [{ frame: W("knocked", -6), action: "knock" }, { frame: W("knocked", 40), action: "stand" }],
           expressions: [
             { frame: 0, expression: "anger", intensity: 0.4 }, { frame: W("opened"), expression: "worry", intensity: 0.5 },
@@ -174,11 +174,11 @@ export const thursdayScript: NarratedScript = {
           gaze: [{ frame: 0, x: 0.7, y: 0 }],
         },
         {
-          who: "jess", x: 1770, scale: S, facing: "left", showFrom: W("opened", 12),
+          who: "jess", x: 1770, scale: S, facing: "left", showFrom: W("opened", 12), hideFrom: E("dead.", 3),
           expressions: [{ frame: 0, expression: "smile", intensity: 0.7 }, { frame: W("He", -10, 5), expression: "neutral", intensity: 0.7 }],
         },
         {
-          who: "sam", x: 1860, y: 940, scale: 0.58, facing: "left", showFrom: W("said.", -1),
+          who: "sam", x: 1860, y: 940, scale: 0.58, facing: "left", rest: "shy", showFrom: W("said.", -1), hideFrom: E("dead.", 3),
           expressions: [{ frame: 0, expression: "neutral" }],
           gaze: [{ frame: 0, x: -0.8, y: 0.1 }],
         },
