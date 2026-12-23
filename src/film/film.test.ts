@@ -138,7 +138,7 @@ test("a camera focus finds the person, and every shot is 12 frames or more", () 
   }
   const scene = cakeScript.scenes[1];
   const noraShot = resolveShots(scene)[1];
-  assert.ok(Math.abs(noraShot.from.x - 760) < 1, "camera is on Nora");
+  assert.ok(Math.abs(noraShot.from.x - 640) < 1, "camera is on Nora");
 });
 
 test("the film cuts to the listener at least twice in scene 2", () => {

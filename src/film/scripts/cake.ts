@@ -52,7 +52,7 @@ export const cakeScript: FilmScript = {
       transition: { kind: "dissolve", durationInFrames: 20 },
       characters: [
         {
-          who: "nora", x: 760, facing: "right",
+          who: "nora", x: 640, facing: "right",
           expressions: [
             { frame: 0, expression: "neutral" }, { frame: 30, expression: "worry", intensity: 0.7 },
             { frame: 230, expression: "anger", intensity: 0.7 }, { frame: 400, expression: "sideEye", intensity: 0.8 },
@@ -60,7 +60,7 @@ export const cakeScript: FilmScript = {
           ],
         },
         {
-          who: "leo", x: 1220, facing: "left",
+          who: "leo", x: 1300, facing: "left",
           expressions: [
             { frame: 0, expression: "neutral" }, { frame: 250, expression: "worry", intensity: 0.5 },
             { frame: 330, expression: "surprise", intensity: 0.6 }, { frame: 456, expression: "delight", intensity: 0.6 },
