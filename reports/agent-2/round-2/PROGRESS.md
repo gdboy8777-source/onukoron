@@ -5,16 +5,16 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Steps 1,2,3,5 done. Now: step 4 (look at sheets of face-talk, face-listen, face-turn and tune by eye), then 6 (video with sound, compare frames at 3 closures), 7 (sheets to reports folder), 8, 9, 10.
+Steps 1-7 done (clips rendered, sheets saved, closures compared). Now: 9 run `npm run reel -- reports/agent-2/round-2` (showreel.json is written), 8 REPORT.md, then 10 submit.
 
 ## Steps
 - [x] 1. Pure logic: mouth shapes + morph, 8 expressions with blend, lip-sync weights (closures kept), blink/gaze/listen state
 - [x] 2. `Face.tsx` + `index.ts` (drawing: brows, eyes, lids, nose, mouth, cheeks, creases, wrinkles)
 - [x] 3. `demos.tsx`: face-expressions, face-talk, face-listen, face-turn
-- [ ] 4. `npm run check` passes; look at contact sheets and tune by eye
+- [x] 4. `npm run check` passes; look at contact sheets and tune by eye
 - [x] 5. `lipsync.test.ts` (closures, never changes fully in one frame, outline at turn +-1, expression kept while speaking)
-- [ ] 6. Render face-talk with sound; compare frames around 3 closures
-- [ ] 7. Contact sheet per demo -> `reports/agent-2/round-2/<demo>.jpg`
+- [x] 6. Render face-talk with sound; compare frames around 3 closures
+- [x] 7. Contact sheet per demo -> `reports/agent-2/round-2/<demo>.jpg`
 - [ ] 8. REPORT.md (usage example, honest weak list)
 - [ ] 9. clips/, showreel.json, showreel.mp4
 - [ ] 10. `scripts/submit.sh`
