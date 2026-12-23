@@ -36,8 +36,9 @@ const browPath = (inner: [number, number], outer: [number, number], arch: number
 
 const Brow = ({ side, lift, e, look, t, color }: { side: -1 | 1; lift: number; e: ExprParams; look: Look; t: Turn; color: string }) => {
   const inX = clamp(24 + e.bIn, 12, 40);
-  const innerY = look.browY + 4 + lift + e.bTilt * 0.6;
-  const outerY = look.browY - 5 + lift - e.bTilt * 0.4;
+  // Level at rest (not inner-end-down, which reads as grumpy); the tilt of an expression adds to it.
+  const innerY = look.browY + 1 + lift + e.bTilt * 0.72;
+  const outerY = look.browY - 1 + lift - e.bTilt * 0.48;
   const sq = squeeze(t, side * 60, Z.brow);
   const thick = (look.browThick + Math.max(0, e.bTilt) * 0.08) * sq;
   const thickOut = 8.5 * look.browStrength * sq;
@@ -380,7 +381,7 @@ export const Face = (props: FaceProps) => {
     const xc = projectX(t, side * (m.w + 30), 30);
     const y1 = look.mouthY + 4 + jaw * 0.6, y3 = look.mouthY + 60 + jaw, yc = look.mouthY + 50 + jaw;
     const near = side === -farSide ? 1 : 0;
-    const op = 0.07 + 0.06 * design.wrinkles + 0.09 * t.at * near - 0.04 * t.at * (1 - near);
+    const op = 0.03 + 0.012 * jaw + 0.08 * design.wrinkles + 0.07 * t.at * near - 0.03 * t.at * (1 - near);
     return <path key={side} d={`M ${n2(x1)} ${n2(y1)} Q ${n2(xc)} ${n2(yc)} ${n2(x3)} ${n2(y3)}`} fill="none" stroke={design.line} strokeWidth={2.4} strokeLinecap="round" opacity={n2(op)} />;
   };
 
@@ -424,7 +425,7 @@ export const Face = (props: FaceProps) => {
       {nearS !== 0 && t.at > 0.04 && (
         <path
           d={`M ${n2(projectX(t, nearS * 122, 12))} ${n2(look.eyeY + 30)} Q ${n2(projectX(t, nearS * 140, 8))} ${n2(look.mouthY - 25)} ${n2(projectX(t, nearS * 100, 14))} ${n2(look.mouthY + 46 + jaw)}`}
-          fill="none" stroke={design.line} strokeWidth={2.2} strokeLinecap="round" opacity={n2(0.16 * t.at)}
+          fill="none" stroke={design.line} strokeWidth={2.2} strokeLinecap="round" opacity={n2(0.1 * t.at)}
         />
       )}
 
