@@ -5,7 +5,7 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 1: read src/character/hands.tsx + Character.tsx, then draw new hands.
+Step 2: neck, shoulders, collar polish; then clothes (uniform, pajamas, slippers); then clips, reel, report, submit.
 
 ## Steps
 - [ ] 0. Read code, look at film-thursday sheet and docs/style
