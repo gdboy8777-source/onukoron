@@ -17,7 +17,7 @@ Later: pinch pose, hug, walking towards/away, armpit/waist/knee folds, collars.
 - [x] 5. phone, crossArms, coverFace, laugh, shrug; hug and walk towards/away NOT done
 - [x] 6. uniform, pajamas, slippers
 - [x] 7. Demos: character-hands, -sit, -feelings, -acts, -clothes
-- [ ] 8. Clips, reel, stills, submit (in progress)
+- [x] 8. Clips, reel, stills, submit (in progress)
 - [ ] 9. Improve and submit again
 
 ## Where things are
