@@ -63,12 +63,12 @@ const Brow = ({ side, lift, e, look, P, P0, color }: BrowProps) => {
     const y = innerY + (outerY - innerY) * u - arch * 4 * u * (1 - u);
     pts.push([P.x(x0, y, 5), y]);
     const k = clamp(P.nv(x0, y) / Math.max(0.2, P0.nv(x0, y)), 0.3, 1.1);
-    const th = (look.browThick + Math.max(0, e.bTilt) * 0.08) * (1 - 0.62 * u * u * u) * (0.7 + 0.3 * k) * (u < 0.15 ? 0.85 + u * 1 : 1);
-    thick.push(Math.max(3.2, th * (1 - 0.15 * look.browStrength * 0 )));
+    const th = (look.browThick + Math.max(0, e.bTilt) * 0.08) * (1 - 0.9 * Math.pow(u, 2.1)) * (0.7 + 0.3 * k) * (u < 0.15 ? 0.8 + u * 1.3 : 1);
+    thick.push(Math.max(2.2, th));
   }
   const vis = Math.min(P.see(side * (inX + 20), innerY), 1);
   if (vis < 0.02) return null;
-  return <path d={browShape(pts, thick)} fill={color} stroke={color} strokeWidth={2 + look.browStrength} strokeLinejoin="round" opacity={n2(vis)} />;
+  return <path d={browShape(pts, thick)} fill={color} stroke={color} strokeWidth={1.2} strokeLinejoin="round" opacity={n2(vis)} />;
 };
 
 // ---- nose -------------------------------------------------------------------------------------
@@ -120,20 +120,19 @@ const Nose = ({ design, look, P, flare, vis }: NoseProps) => {
   const nearWing = (s: number): Pt[] => [pt(s * bw(0.6), yAt(0.62), dz(0.62) * 0.9), wing(s), wingLow(s)];
   const near = -far;
   const nostrilR = (s: number) => (4.4 + 2 * flare) * clamp(P.nv(s * 9, L.yS) / 0.9, 0.2, 1);
-  const strokeW = 2.4;
+  const strokeW = 2.8;
   const lineC = design.line;
   return (
     <g opacity={n2(vis)}>
       <path d={fill} fill={design.skin} />
-      <path d={plane(1)} fill={design.skinShade} opacity={n2(0.42 * planeSee(1))} />
-      <path d={plane(-1)} fill={design.skinShade} opacity={n2(0.1 * planeSee(-1) + 0.05)} />
+      {planeSee(1) > 0.12 && <path d={plane(1)} fill={design.skinShade} opacity={0.7} />}
       {at > 0.02 && <path d={curve(farLine)} fill="none" stroke={lineC} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" opacity={n2(0.74 * at)} />}
       {at > 0.02 && P.turn !== 0 && <path d={curve(nearWing(near))} fill="none" stroke={lineC} strokeWidth={2.2} strokeLinecap="round" opacity={n2(0.5 * at * smooth(P.nv(near * ww, L.yW) * 2))} />}
-      <path d={curve(under)} fill="none" stroke={lineC} strokeWidth={strokeW} strokeLinecap="round" strokeLinejoin="round" opacity={n2(0.36 + 0.2 * at)} />
+      <path d={curve(under)} fill="none" stroke={lineC} strokeWidth={strokeW} strokeLinecap="round" strokeLinejoin="round" opacity={n2(0.62 + 0.2 * at)} />
       {([-1, 1] as const).map((s) => {
         const nostril = nostrilBase(s);
         const see = P.see(s * 9, L.yS);
-        return see > 0.05 ? <ellipse key={s} cx={n2(nostril[0])} cy={n2(L.yS - 5)} rx={n2(nostrilR(s))} ry={n2(2.8 + 0.7 * flare)} fill={lineC} opacity={n2(0.62 * see)} /> : null;
+        return see > 0.05 ? <ellipse key={s} cx={n2(nostril[0])} cy={n2(L.yS - 5)} rx={n2(nostrilR(s))} ry={n2(2.8 + 0.7 * flare)} fill={lineC} opacity={n2(0.8 * see)} /> : null;
       })}
       <ellipse cx={n2(P.x(-3 * w, L.yTip - 5, len * 0.9))} cy={n2(L.yTip - 5)} rx={5} ry={3.2} fill="#ffffff" opacity={0.28} />
     </g>
@@ -169,8 +168,8 @@ const ProfileMouth = ({ uid, design, m }: { uid: string; design: CharacterDesign
           </g>
         </>
       )}
-      <path d={upper} fill={mix(design.lip, "#000000", 0.14)} stroke={outline} strokeWidth={2} strokeLinejoin="round" />
-      <path d={lower} fill={mix(design.lip, "#ffffff", 0.1)} stroke={outline} strokeWidth={2} strokeLinejoin="round" />
+      <path d={upper} fill={mix(design.lip, "#000000", 0.14)} stroke={outline} strokeWidth={1.6} strokeLinejoin="round" />
+      <path d={lower} fill={mix(design.lip, "#ffffff", 0.1)} stroke={outline} strokeWidth={1.6} strokeLinejoin="round" />
       <path d={seam} fill="none" stroke={mix(design.lip, "#1a0709", 0.7)} strokeWidth={2.6} strokeLinecap="round" opacity={clamp(1 - gap / 6, 0, 1)} />
       <ellipse cx={f(pl * 0.35)} cy={f(lo + tl * 0.5 + 1)} rx={2.4} ry={f(tl * 0.18)} fill="#ffffff" opacity={0.28} />
     </g>
@@ -179,7 +178,8 @@ const ProfileMouth = ({ uid, design, m }: { uid: string; design: CharacterDesign
 
 // ---- forehead ---------------------------------------------------------------------------------
 const Forehead = ({ design, look, e, lift, P }: { design: CharacterDesign; look: Look; e: ExprParams; lift: number; P: View }) => {
-  const lines = clamp(Math.max(e.crForehead, design.wrinkles * 0.42), 0, 1);
+  const young = design.age !== "elder" && design.wrinkles < 0.3;
+  const lines = young ? 0 : clamp(Math.max(e.crForehead, design.wrinkles * 0.42), 0, 1);
   const glab = clamp(Math.max(e.crGlab, design.wrinkles * 0.06), 0, 1);
   const y0 = look.browY - 34;
   return (
@@ -237,7 +237,7 @@ export const Face = (props: FaceProps) => {
   const mouthSee = P.see(0, mouthY) * (1 - profile) + 0;
   const profSee = profile * smooth((130 - (at * 180) / Math.PI) / 25);
 
-  const lidCover = e.eCover + s.life.cover + look.lid * 0.12 * (1 - clamp((e.eOpen - 1.03) * 4, 0, 1));
+  const lidCover = e.eCover + s.life.cover + look.lid * 0.06 * (1 - clamp((e.eOpen - 1.03) * 4, 0, 1));
   const eyeScale = (side: -1 | 1) => clamp(P.nv(side * look.eyeX, look.eyeY) / Math.max(0.4, P0.nv(side * look.eyeX, look.eyeY)), 0.2, 1.08);
   const eyeFor = (side: -1 | 1) => {
     const see = P.see(side * look.eyeX, look.eyeY);
@@ -271,7 +271,7 @@ export const Face = (props: FaceProps) => {
   );
 
   // Folds beside the mouth: stronger on the near side of a turned head.
-  const folds = clamp(Math.max(e.crNasal, design.wrinkles * 0.5), 0, 1);
+  const folds = clamp(Math.max(e.crNasal, design.wrinkles * 0.5), 0, 1) * (design.age !== "elder" && design.wrinkles < 0.3 ? 0.25 : 1);
   const foldLine = (side: -1 | 1) => {
     const see = P.see(side * 48, mouthY - 10);
     const k = clamp(folds * (0.6 + 0.6 * clamp(P.nv(side * 48, mouthY) / 0.9, 0, 1)), 0, 1);
@@ -305,20 +305,9 @@ export const Face = (props: FaceProps) => {
           const see = P.see(x0, y);
           const k = clamp(P.nv(x0, y) / 0.7, 0.2, 1);
           return see > 0.03 ? (
-            <ellipse key={side} cx={n2(P.x(x0, y, 8))} cy={n2(y)} rx={n2(34 * look.cheek * k)} ry={n2(22 * look.cheek)} fill={`url(#${id}-cheek)`} opacity={n2(cheek * see)} />
+            <ellipse key={side} cx={n2(P.x(x0, y, 8))} cy={n2(y)} rx={n2(34 * look.cheek * k)} ry={n2(22 * look.cheek)} fill={design.blush} opacity={n2(0.34 * cheek * see)} />
           ) : null;
         })}
-        {/* soft shadow in the eye sockets, under the brow ridge */}
-        {([-1, 1] as const).map((side) => {
-          const see = P.see(side * look.eyeX, look.eyeY - 6);
-          return see > 0.03 ? (
-            <ellipse key={side} cx={n2(P.x(side * (look.eyeX + 4), look.eyeY - 8, 2))} cy={n2(look.eyeY - 8)} rx={n2(44 * eyeScale(side))} ry={30} fill={`url(#${id}-shade)`} opacity={n2(0.42 * see)} />
-          ) : null;
-        })}
-        {/* shadow under the nose and the far cheek */}
-        {far !== 0 && (
-          <ellipse cx={n2(P.x(far * 96, look.eyeY + 50, 6))} cy={n2(look.eyeY + 50)} rx={n2(34 + 14 * smooth(at / 0.8))} ry={64} fill={`url(#${id}-shade)`} opacity={n2(0.5 * smooth(at / 0.5) * P.see(far * 96, look.eyeY + 50))} />
-        )}
         <Forehead design={design} look={look} e={e} lift={lift} P={P} />
         {look.freckles && freckles.map(([x0, dy], i) => {
           const y = look.noseY + dy - 12 + (i % 3);

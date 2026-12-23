@@ -38,17 +38,17 @@ export const lookOf = (design: CharacterDesign): Look => {
   const child = design.age === "child";
   const elder = design.age === "elder";
   const masc = design.figure === "masculine";
-  const eyeY = child ? 26 : elder ? 2 : -2;
+  const eyeY = child ? 30 : elder ? 12 : 8;
   return {
-    eyeX: child ? 68 : 64,
+    eyeX: child ? 62 : 58,
     eyeY,
-    browY: eyeY - (child ? 34 : elder ? 38 : 38),
-    noseY: eyeY + (child ? 54 : 56),
-    mouthY: eyeY + (child ? 112 : 124),
-    eyeRx: 31 * Math.pow(f.eyes, 0.55) * (child ? 1.05 : 1),
-    eyeRy: 22 * Math.pow(f.eyes, 1.25) * (child ? 1.12 : elder ? 0.92 : 1),
+    browY: eyeY - (child ? 32 : elder ? 34 : 34),
+    noseY: eyeY + (child ? 30 : 27),
+    mouthY: eyeY + (child ? 90 : 109),
+    eyeRx: 29.5 * Math.pow(f.eyes, 0.55) * (child ? 1.1 : 1),
+    eyeRy: 21 * Math.pow(f.eyes, 1.25) * (child ? 1.35 : elder ? 0.98 : 1),
     iris: f.iris * (child ? 1.08 : 1),
-    browThick: 13.5 * f.brows * (masc ? 1.12 : 1),
+    browThick: 10.5 * f.brows * (masc ? 1.12 : 1),
     browStrength: clamp(f.brows, 0.4, 1.2),
     browArchBias: child ? 3 : elder ? -2 : 0,
     browLift: child ? -2 : elder ? -3 : -1,
@@ -57,13 +57,13 @@ export const lookOf = (design: CharacterDesign): Look => {
     lowerLid: child ? 3.2 : elder ? 5.5 : 4.2,
     noseW: Math.pow(f.nose, 0.9) * (child ? 0.82 : 1),
     noseH: Math.pow(f.nose, 1.2) * (child ? 0.8 : 1),
-    noseLen: 31 * Math.pow(f.nose, 0.8) * (child ? 0.62 : elder ? 1.08 : 1),
+    noseLen: 52 * Math.pow(f.nose, 0.8) * (child ? 0.62 : elder ? 1.08 : 1),
     lipK: Math.pow(f.lips, 1.7),
-    mouthW: child ? 0.9 : elder ? 1.04 : 1,
+    mouthW: child ? 0.78 : elder ? 0.88 : 0.82,
     cornerShift: elder ? -2.5 : -0.5,
     frown: 0,
     freckles: child,
     cheek: child ? 1.15 : 1,
-    earY: child ? 22 : 6,
+    earY: child ? 52 : 38,
   };
 };
