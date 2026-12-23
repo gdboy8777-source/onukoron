@@ -44,7 +44,7 @@ export const PROPORTIONS: Record<CharacterDesign["age"], Proportions> = {
   child: {
     hs: 0.68, thigh: 160, shin: 130, ankle: 30, hipHalf: 42, footHalf: 50, footScale: 0.88,
     torsoLen: 240, shoulderHalf: 106, waistHalf: 94, hemHalf: 100, upper: 125, fore: 112,
-    limb: 0.88, hand: 0.84, neckW: 66, lean0: 0, strideLimit: 1.0,
+    limb: 0.88, hand: 0.8, neckW: 66, lean0: 0, strideLimit: 1.0,
   },
   elder: {
     ...ADULT, shoulderHalf: 116, waistHalf: 102, hemHalf: 112, upper: 146, fore: 130, limb: 0.97,
