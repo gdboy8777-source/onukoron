@@ -154,8 +154,8 @@ export const Character = (props: RigProps) => {
   const legSt = (lowT: number): Stn[] => {
     const r = p.limb * (fem ? 0.97 : 1.03);
     const st: [number, number, number][] = [
-      [-0.1, 38, 40], [0, 41, 43], [0.5, 36, 38], [0.92, 28, 28], [1, 30, 25], [1.12, 27, 26],
-      [1.38, 24, 32], [1.75, 19, 21], [1.95, 17.5, 17.5], [2, 17, 17],
+      [-0.1, 33, 35], [0, 35.5, 37], [0.5, 30.5, 32], [0.92, 23.5, 24], [1, 25, 22], [1.12, 23, 22],
+      [1.38, 20.5, 26], [1.75, 16.5, 18.5], [1.95, 15.5, 16], [2, 15, 15],
     ];
     return st
       .filter((s) => s[0] <= lowT + 1e-6 || s[0] === 2)
@@ -179,6 +179,27 @@ export const Character = (props: RigProps) => {
     return l;
   });
   const legSkin = ([0, 1] as const).map((i) => legOf(i, 0, 1.97));
+
+  const botMat: Material = bot.kind === "jeans" ? "denim" : bot.kind === "leggings" ? "jersey" : bot.kind === "joggers" ? "fleece" : "blouse";
+  /** Gradient along the leg, a seam, creases behind the knee and gathers at the ankle. */
+  const legVol = (i: 0 | 1, near: boolean) => {
+    const stn = legSt(2);
+    const wOf = (t: number) => {
+      const lo = [...stn].reverse().find((q) => q.t <= t) ?? stn[0];
+      const hi = stn.find((q) => q.t >= t) ?? stn[stn.length - 1];
+      const m = hi.t === lo.t ? 0 : (t - lo.t) / (hi.t - lo.t);
+      return { a: lerp(lo.a, hi.a, m) + bk.g, b: lerp(lo.b, hi.b, m) + bk.g };
+    };
+    const [hp, kn, an] = [S.hips[i], S.knees[i], S.ankles[i]];
+    const raw = Math.abs((kn.x - hp.x) * (an.y - kn.y) - (kn.y - hp.y) * (an.x - kn.x)) / (Math.hypot(kn.x - hp.x, kn.y - hp.y) * Math.hypot(an.x - kn.x, an.y - kn.y));
+    return (
+      <SleeveVolume
+        uid={id(`lv${i}`)} l={legCloth[i]} w={wOf} endT={Math.min(bk.hem, 1.97)} color={bot.color} shade={bot.shade} lightX={lightX}
+        bend={clamp(raw * 3, 0, 1)} bendSide={bendSide(hp, kn, an)} mat={botMat} tex={small ? undefined : url("tex-bot")}
+        thread={bot.kind === "jeans" ? "#c9a063" : undefined} small={small} near={near}
+      />
+    );
+  };
 
   // ---------- trunk ----------
   const pelvisO = outline(cutSecs(SECS, 46, -T * 0.27), yawAt, bot.kind === "joggers" ? 4 : bk.g, 4);
@@ -239,7 +260,7 @@ export const Character = (props: RigProps) => {
   const neckD = `M ${pt(bl)} C ${pt(v(bl.x, lerp(bl.y, tL.y, 0.5)))} ${pt(v(tL.x, lerp(bl.y, tL.y, 0.55)))} ${pt(tL)} L ${pt(tR)} C ${pt(v(tR.x, lerp(br.y, tR.y, 0.55)))} ${pt(v(br.x, lerp(br.y, tR.y, 0.5)))} ${pt(br)} Z`;
 
   // ---------- shoes ----------
-  const shoeEl = (i: 0 | 1, shade: boolean) => {
+  const shoeSide = (i: 0 | 1, shade: boolean, op: number) => {
     const fs = p.footScale;
     const fx = lerp(0.72, 1, sinY);
     const c = shade ? dark(shoes.color, 0.2) : shoes.color;
@@ -254,7 +275,7 @@ export const Character = (props: RigProps) => {
           : "M -24 -16 C -29 4 -29 24 -23 30 L 64 30 C 92 30 98 14 88 5 C 78 -3 56 -2 42 -12 C 32 -20 22 -24 14 -36 Z";
     const pt0 = S.ankles[i];
     return (
-      <g key={`shoe${i}`} transform={`translate(${pt0.x} ${pt0.y}) rotate(${S.footAngle[i]}) scale(${fs * fx} ${fs})`}>
+      <g key={`shoe${i}`} opacity={op} transform={`translate(${pt0.x} ${pt0.y}) rotate(${S.footAngle[i]}) scale(${fs * fx} ${fs})`}>
         {(shoes.kind === "flats" || shoes.kind === "slippers") && <path d="M -20 -40 L 22 -40 L 24 -8 L -22 -8 Z" fill={shade ? farSkin : skin} />}
         {shoes.kind === "slippers" && <path d="M -12 -2 C 8 -14 40 -10 70 4" fill="none" stroke={light(shoes.color, 0.35)} strokeWidth={5} strokeLinecap="round" opacity={0.7} />}
         <path d={body} fill={c} stroke={outl} strokeWidth={sw * 2} paintOrder="stroke" strokeLinejoin="round" />
@@ -278,6 +299,53 @@ export const Character = (props: RigProps) => {
           </>
         )}
         <path d="M -26 -6 C -28 6 -26 18 -22 22" fill="none" stroke={light(shoes.color, 0.3)} strokeWidth={3} opacity={0.35} strokeLinecap="round" />
+      </g>
+    );
+  };
+
+  /** Seen from the front (or the back) a shoe points at the viewer: a rounded toe box, not a squeezed side view. */
+  const frontness = clamp(1 - sinY / 0.5, 0, 1);
+  const shoeFront = (i: 0 | 1, shade: boolean, op: number) => {
+    const fs = p.footScale;
+    const c = shade ? dark(shoes.color, 0.2) : shoes.color;
+    const outl = dark(shoes.color, 0.5);
+    const toward = Math.cos((S.yaw * Math.PI) / 180) > 0;
+    const sole = shoes.kind === "sneakers" ? "#efe9dc" : shoes.kind === "slippers" ? light(shoes.color, 0.15) : dark(shoes.color, 0.45);
+    const flat = shoes.kind === "flats" || shoes.kind === "slippers";
+    const body = shoes.kind === "boots"
+      ? "M -24 -80 L 24 -80 C 25 -52 26 -34 28 -20 C 35 -13 38 3 36 24 C 35 29 33 30 30 30 L -30 30 C -33 30 -35 29 -36 24 C -38 3 -35 -13 -28 -20 C -26 -34 -25 -52 -24 -80 Z"
+      : flat
+        ? "M -19 -12 L 19 -12 C 25 -6 33 0 33 14 C 33 25 31 30 26 30 L -26 30 C -31 30 -33 25 -33 14 C -33 0 -25 -6 -19 -12 Z"
+        : "M -20 -24 L 20 -24 C 23 -14 33 -6 34 12 C 35 24 32 30 27 30 L -27 30 C -32 30 -35 24 -34 12 C -33 -6 -23 -14 -20 -24 Z";
+    const gid = id(`sg${i}${shade ? 1 : 0}`);
+    const [x1, x2] = dir > 0 ? [0, 1] : [1, 0];
+    const sw = ow / fs;
+    const pt0 = S.ankles[i];
+    return (
+      <g key={`shoef${i}`} opacity={op} transform={`translate(${pt0.x} ${pt0.y}) rotate(${S.footAngle[i] * 0.2}) scale(${fs})`}>
+        <linearGradient id={gid} x1={x1} y1={0} x2={x2} y2={0}>
+          <stop offset="0" stopColor={light(c, 0.45)} stopOpacity={0.4} />
+          <stop offset="0.45" stopColor={c} stopOpacity={0} />
+          <stop offset="1" stopColor={dark(c, 0.5)} stopOpacity={0.5} />
+        </linearGradient>
+        {flat && <path d="M -19 -40 L 19 -40 L 21 -6 L -21 -6 Z" fill={shade ? farSkin : skin} />}
+        <path d={body} fill={c} stroke={outl} strokeWidth={sw * 2} paintOrder="stroke" strokeLinejoin="round" />
+        <path d={body} fill={`url(#${gid})`} />
+        <path d="M -35 21 L 35 21 L 36 30 L -36 30 Z" fill={sole} opacity={flat ? 0.7 : 1} />
+        <path d="M -35 21 L 35 21" stroke={outl} strokeWidth={sw} opacity={0.5} />
+        {toward && shoes.kind !== "slippers" && <path d={flat ? "M -28 6 Q 0 -6 28 6" : "M -26 8 Q 0 -14 26 8"} fill="none" stroke={dark(shoes.color, 0.4)} strokeWidth={sw * 1.4} strokeLinecap="round" opacity={0.7} />}
+        {toward && shoes.kind === "sneakers" && <path d="M -9 -16 L 9 -10 M -9 -8 L 9 -2 M -8 -22 L 8 -18" stroke={dark(shoes.color, 0.35)} strokeWidth={3} strokeLinecap="round" />}
+        {toward && shoes.kind === "boots" && <path d="M -28 -62 L 28 -62" stroke={dark(shoes.color, 0.5)} strokeWidth={sw * 1.1} />}
+        {!toward && <path d="M -30 -4 Q 0 8 30 -4" fill="none" stroke={dark(shoes.color, 0.4)} strokeWidth={sw * 1.3} opacity={0.6} />}
+      </g>
+    );
+  };
+  const shoeEl = (i: 0 | 1, shade: boolean) => {
+    const f = clamp((frontness - 0.25) / 0.5, 0, 1);
+    return (
+      <g key={`shoeg${i}`}>
+        {f < 1 && shoeSide(i, shade, 1)}
+        {f > 0 && shoeFront(i, shade, f)}
       </g>
     );
   };
@@ -530,6 +598,7 @@ export const Character = (props: RigProps) => {
         {patDef(id("patTop"), top.pattern, top.color, top.shade, false)}
         {patDef(id("patLayer"), layer?.pattern, layer?.color ?? "#000000", layer?.shade ?? "#000000", true)}
         {!small && <Texture id={id("tex-top")} mat={topMat} color={top.color} />}
+        {!small && <Texture id={id("tex-bot")} mat={botMat} color={bot.color} />}
         {!small && layer && <Texture id={id("tex-layer")} mat={layerMat} color={layer.color} />}
         {([0, 1] as const).map((i) => {
           const ang = (a: V, b2: V) => (Math.atan2(b2.y - a.y, b2.x - a.x) * 180) / Math.PI - 90;
@@ -596,14 +665,14 @@ export const Character = (props: RigProps) => {
             </g>
           )}
         </g>
-        <path d={legCloth[1].shade(lside, 0.25)} fill={bot.shade} />
+        {legVol(1, false)}
         <g fill={botLine} stroke={botLine} strokeWidth={ow * 2} strokeLinejoin="round">
           {bot.kind === "shorts" && <path d={legSkin[0].d} fill={line} stroke={line} />}
           <path d={legCloth[0].d} />
         </g>
         {bot.kind === "shorts" && <path d={legSkin[0].d} fill={skin} />}
         <path d={legCloth[0].d} fill={bot.color} />
-        <path d={legCloth[0].shade(lside, 0.25)} fill={bot.shade} />
+        {legVol(0, true)}
         {/* near leg: its edges give it form against the other leg, knee and cuff */}
         {[0, 1].map((n) => (
           <path key={n} d={n === 0 ? legCloth[0].edgeA : legCloth[0].edgeB} fill="none" stroke={botLine} strokeWidth={ow * 0.9} opacity={0.65} strokeLinecap="round" />

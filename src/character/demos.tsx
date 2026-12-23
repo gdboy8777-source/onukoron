@@ -424,7 +424,23 @@ const CloseUp = ({ view, turn, who }: { view: BodyView; turn: number; who: Chara
   );
 };
 
+/** Hands in the pockets, from three sides. */
+const Pockets = () => {
+  const frame = useCurrentFrame();
+  const list: [CharacterDesign, BodyView, number][] = [[NORA, "front", 0], [SAM, "quarter", 1], [TYLER, "side", 2], [NORA, "quarter", 1]];
+  return (
+    <AbsoluteFill style={{ background: "#d9d2c7" }}>
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
+        {list.map(([design, view, turn], n) => (
+          <Character key={n} design={design} frame={frame + 90} x={260 + n * 470} y={1020} scale={1.05} view={view} turn={turn} rest="pocket" shadow={false} head={head} actions={[{ frame: -300, action: "stand", view }]} />
+        ))}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const demos: Demo[] = [
+  { id: "cloth-pocket", component: Pockets, durationInFrames: 120 },
   { id: "cloth-close-front", component: () => <CloseUp view="front" turn={0} who={[NORA, SAM]} />, durationInFrames: 120 },
   { id: "cloth-close-quarter", component: () => <CloseUp view="quarter" turn={1} who={[NORA, SAM]} />, durationInFrames: 120 },
   { id: "cloth-close-soft", component: () => <CloseUp view="quarter" turn={1} who={[ROSA, TYLER]} />, durationInFrames: 120 },

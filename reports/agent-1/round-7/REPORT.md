@@ -3,8 +3,8 @@
 ## Summary
 Every garment now has soft volume instead of flat colour: light on the lit side, dark at both edges of a sleeve, creases at elbow, armpit
 and waist, a fine weave per material, and topstitching. Plaid and stripes turn with each upper arm and forearm. Items 1 and 2 of the
-task are done (Nora and the other five go through the same `Outfit` code). Legs, feet and the acting poses (items 3 to 5) are **not done
-yet** in this submission.
+task are done (Nora and the other five go through the same `Outfit` code). Item 3 (legs and feet) is done in a first version. Item 4 (acting) is only
+partly done: no new upper-body poses, because `Action` lives in `src/shared/types.ts` (manager's file). Item 5: `pocket` is now its own rest pose, but it reads as hands on the hips.
 
 ## What I delivered
 - `src/character/cloth.tsx` (new): material textures (denim twill, flannel twill, knit V-stitches, fleece grain, blouse weave, jersey), `TorsoVolume`
@@ -14,6 +14,7 @@ yet** in this submission.
   Weave and stitching are left out when a person is under 450 px high (`small`).
 - `src/character/demos.tsx`: new demos `cloth-front`, `cloth-quarter` (all six from the waist up at zoom 2), `cloth-close-front`, `cloth-close-quarter`, `cloth-close-soft`.
 - `match-front-before-after-study.jpg`, `match-sam-before-after-study.jpg`: before (main), after, and the study bust side by side.
+- `src/character/pose.ts`: narrower stance (`hipHalf * 0.84`), `pocket` rest pose. `Character.tsx`: narrower leg stations, `legVol`, `shoeFront` (front and back view shoes), demo `cloth-pocket`.
 - `clips/`, `showreel.json`, `showreel.mp4`.
 
 ## Findings / design
@@ -29,15 +30,15 @@ yet** in this submission.
 - Compared `match-front`, `match-sam` with `main` (before) and `study-face` frame 112: `match-*-before-after-study.jpg`.
 
 ## Not done / known problems (the worst first, compared with `study-face`)
-1. Legs are still thick, wide apart and bent; jeans have no seam/pocket detail yet; boots point sideways in the front view (item 3, not started).
+1. Legs: narrower (about 15% less wide), jeans have a topstitched seam, creases behind the knee and gathers at the ankle, and the front-view shoes now point at the viewer. Still weaker than the study: the legs are a little apart in the front view and the hips have no shape of their own.
 2. The sleeve cap at the shoulder still puffs a little above the shoulder line, and in the front view there is a visible armhole seam; the study has none.
 3. The neck is a plain column in the quarter view (head and neck belong to Agent 2; I only made its base fade into the collar).
-4. No acting poses yet (shrug, crossed arms, hand to mouth, pointing, handing over, leaning, turning away) and no `pocket` pose (items 4 and 5).
+4. Acting: shrug, crossArms, point, coverFace, laugh, phone already existed and now wear the new cloth. NOT built: hand on the chest, hand to the mouth, handing over, leaning in, turning away (they need new `Action` names, see Requests). `pocket` (hands at the hip) is a first version: the hands meet in front of the belt, not in a pocket. Seated with a phone: not done.
 5. Torso is still symmetric left-right in its folds; the chest has no shape of its own, so a tee looks like a tube.
 6. `film-robot` and `film-thursday` were not re-watched in full this round (check passes); no jumps expected because no pose maths changed.
 
 ## Requests to manager
-None.
+- Please add to `Action` in `src/shared/types.ts`: `handOnChest`, `handToMouth`, `handOver`, `leanIn`, `turnAway`, so I can build them.
 
 ## Suggested next step
-Legs and feet (item 3): narrower leg stations in `legSt`, knees straighter, jeans seam/pocket, front-view shoe turned towards the viewer.
+Smooth the shoulder joint (no cap above the shoulder line); the new acting poses once the `Action` names exist.
