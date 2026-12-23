@@ -1,32 +1,47 @@
-# Agent 2: faces that feel, on the drawn heads
+# Agent 2: a face that matches the picture
 
 Status: READY
-Round: 7
-
-Read `docs/PUPPET.md` first, and watch `reports/manager/round-6/clips/puppet-porch.mp4` (as a sheet of frames). It replaces the way of
-working of the earlier rounds.
+Round: 6
 
 ## Goal
-Your folder is now `src/puppet/face/`. Your round 6 session ended before the report; the work was merged, but the user will not see that face any more,
-because the drawn head is much closer to the chosen picture. Now give the drawn heads a face that lives.
+This is the most important task of the round: viewers look at faces. Our head is a wide block, with small features and soft
+airbrush. **One aim: match the picture.** No new features. The hair is now Agent 5's work: you only make skull, ears and face.
+
+First read **`docs/style/HEAD.md`** and look at `docs/style/model-sheet-heads.jpg` beside `model-sheet-heads-round-5.jpg`: every
+target head and ours on the same grid. The demo is `match-heads` (`npm run still -- match-heads 20 work/h1.png`: the target over
+our heads); also `match-face`, `match-front`, `match-sam`. All of `docs/style/` are our own pictures: measure and trace them,
+as an animator does with a model sheet.
+
+## How to work
+Two rounds with a computed solid did not give appeal. You may throw it away for the drawing: **design the views by
+hand** and let the computer only blend them. Draw front, quarter, side and back as closed curves with the **same number of points
+in the same order**, traced on the grid, and interpolate between them for every turn. Eyes, nose and mouth get their
+place, width and shape per view in the same way. Keep the exports listed in `HEAD.md`, because the hair uses them.
+
+The hair you see in your renders is the old one and will not fit your new skull. That is expected: look at the grid, and
+render once without `HairFront` and `HairBack` to judge the face.
 
 ## Build, in this order. Save after each
-1. **`feeling.ts`**: `faceAt(...)` with 12 feelings that can be told apart without sound: neutral, worry, fear, sad, tears, anger, disgust, surprise,
-   smile, laugh, suspicion, embarrassed. Each has a strength; changes take 6 to 12 frames, eyes first, then brows, then mouth. Blinks, small eye
-   movements, a look at a target. Use the timing data of `src/face/`.
-2. **Lips**: `visemesAt` from `src/face/lipsync.ts` drives the new mouth. Lips close fully on m, b, p; teeth and tongue only where they belong; the chin
-   follows. The feeling stays visible while the person speaks. Better shapes than now: compare with `docs/style/target-face.jpg`.
-3. **More faces from data**: today `Features.tsx` has fixed numbers for Nora. Make a type `FacePlan` (corners of the eyes, brows, mouth, colours, thickness of
-   brows, lashes, beard shade) and fill it for Nora, then for the heads of Sam, Rosa, Jess, Tyler and Leo in `docs/style/parts/<name>-head-quarter.jpg`.
-4. **Nora from the side and the front**: trace `nora-head-side.jpg` and `nora-head-front.jpg` (paint over eyes, brows and mouth in the trace file) with their own plans.
-   Keep these files in your folder.
-5. **Shadow and wet eyes**: a hard shadow under the hair, tears that run, a blush.
+1. **Nora's skull and ears**, all views, on the numbers of the sheet: cheek ±108, jaw ±85, small chin; the ear in front of
+   the hair as in rule 3 of the sheet; the profile with forehead, nose, lips and chin as in the side view.
+2. **Nora's face**: larger eyes with a thick upper lid line, iris with a highlight, brows as tapered shapes, the short
+   nose line of the target with a small shadow, lips as shapes.
+3. **Hard-edged two-tone shadow** under the hair, nose and jaw. No soft gradients, no wrinkle strokes on young faces.
+4. **The other five**, in this order: Sam (jaw, stubble as fine dots), Rosa (big open eyes; they look closed now), Jess, Tyler,
+   Leo. Then the crowd of `makePerson`.
+5. **Feelings on the new face**: fear as strong as `target-rosa.jpg`, sadness as in `target-face.jpg`. All 15.
+
+The head must still turn, talk and blink as now: 8 of 8 mouth closures, no jumps while turning.
 
 ## Acceptance
-- [ ] `npm run check` and `npm test` pass; `puppet-porch` and `puppet-walk` look the same or better
-- [ ] Demos `face-feelings` (12 feelings, large, with names), `face-talk` (`public/audio/porch.wav`, close, with sound), `face-plans` (all heads)
-- [ ] You looked at full-size frames of every demo, and list in `REPORT.md` what still looks wrong, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5). For `before` use `../../manager/round-6/clips/puppet-porch.mp4`,
-      `puppet-walk.mp4` there, or your own clips of round 6
-- [ ] `scripts/submit.sh` succeeds. **Submit after the first two items** (sessions end after about 25 minutes), then go on
+- [ ] `npm run check` and `npm test` pass; you looked at `film-robot`, `film-thursday` and `combined-*`
+- [ ] `match-heads` frames 0, 20 and 40, before and after, in `reports/agent-2/round-6/`
+- [ ] The numbers of the sheet for skull, ears and features: target, before, after. Every after-value within 10 units
+- [ ] `face-spin` as a sheet of 16 frames: every in-between view is a good drawing, not only the four key views
+- [ ] `REPORT.md`: what still differs from the target, the worst first
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5): begin with target / before / after of `match-heads`
+- [ ] `scripts/submit.sh` succeeds. **Submit after Nora is finished** (items 1 to 3), then go on and submit again
 
+## Manager review of round 5
+Accepted: hats, light, `makePerson`, stronger feelings, all usable in films. But the item that mattered most, the appeal of
+the face, is not reached: beside the target the head still reads as a block. Your report said so honestly. Do only that this time.

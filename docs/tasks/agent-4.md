@@ -1,31 +1,47 @@
-# Agent 4: the first film with drawn people
+# Agent 4: the director skill, speed, better shots
 
 Status: READY
-Round: 7
-
-Read `docs/PUPPET.md` first, and watch `reports/manager/round-6/clips/puppet-porch.mp4` (as a sheet of frames). It replaces the way of
-working of the earlier rounds.
+Round: 6
 
 ## Goal
-The engine, `SKILL.md`, warnings and the self-test of round 6 are what the product needs. Now a film must be able to use the drawn puppets and places.
-You cannot wait for the others: `src/puppet/` in `main` has one person, one place and one pose type, and `docs/PUPPET.md` has the names the
-others will export. Write small stand-ins where theirs are missing.
+You are new in this project, and you own the product itself. The user makes narrated, fictional life stories in English. In the
+end the user gives this repository and a narration to **any AI agent**, and that agent directs and renders the whole video
+with your **`SKILL.md`** alone. That you know nothing about the code yet is useful: write down every question you had.
+
+Read `docs/PLAN.md`, `docs/ANIMATION.md`, `src/film/GUIDE.md` and `src/film/scripts/robot.ts`, and watch
+`reports/agent-3/round-5/clips/film-robot.mp4` and `film-thursday.mp4` (as sheets of frames). Agent 3 built this film engine;
+from now on `src/film/`, the sound, `Stage.tsx` and the camera are yours. The places stay with Agent 3.
 
 ## Build, in this order. Save after each
-1. **Puppets in the engine**: a scene in a script can say `look: "drawn"`; people come from `PUPPETS`, moves from `poseAt`, faces from `faceAt`, the place from `Place`, all with the
-   same words of the narration as before (`W("knocked.")`). Old films still render.
-2. **`film-porch`**: 25 to 30 seconds with drawn Nora on the porch, from the second half of `public/audio/thursday.wav` ("So I knocked. The woman opened the door ...") or `porch.wav`. At least
-   six shots of clearly different size and angle, and sound effects. Where Jess is needed and not there yet, show only Nora: hands, steps, face, the door.
-3. **Camera**: over the shoulder, close-up, detail (a hand, boots), slow push, whip to a face; a slight blur of the place behind a close-up. Nobody's head is cut by the edge by accident.
-4. **Speed**, still open from round 6: `film-thursday` needs 164 ms per frame, `puppet-porch` about 200. Measure what costs most and halve it: for example curves of parts that do not
-   move are calculated once, and a place is one picture. The picture must stay the same.
-5. **`SKILL.md`**: the new parts, and how a director adds a new person or place with `scripts/trace.py`. Under 200 lines.
+1. **`SKILL.md`** in the repository root, at most 200 lines, simple English, made from `src/film/GUIDE.md`:
+   what the agent gets (sound and text), the commands in order (install, `align`, `cues`, script, check, sheet, render), how to
+   break a story into scenes and shots, how to choose feelings, postures and pictures for each sentence, when to
+   hold and when to cut, a list of all parts with their names, how to add a missing prop, person or place, and a **final
+   checklist by eye**. Long tables go to `docs/skill/*.md`. Add `examples/`: links to the two finished scripts.
+2. **Test it on yourself**: write a new 20-second script for the first half of `public/audio/robot.txt` with only `SKILL.md` open, not a
+   copy of the old one. Repair `SKILL.md` at every place where you had to look into the code.
+3. **Speed.** Rendering `film-thursday` (31 s) takes 13 minutes. Measure which layers cost most (blur, blend modes, filters in
+   `Stage.tsx`, sets, people), draw what does not move once and reuse it, and give the time of 120 frames before and after on the
+   same machine, bundle ready. Aim: half. The picture stays the same: compare 10 frames pixel by pixel or by eye.
+   Files of other agents that cost much: name file, line and a proposal in your report. If `scripts/remotion.mjs` should
+   change, put the new version in your report.
+4. **Weak shots** in `film-robot`: Tyler does not hold the robot, it stands behind his legs; Rosa's first close-up is missing (we
+   stay wide); at "why" half of Nora's face is cut by the edge; the officer's close-ups are long and alike; the shot at "One" is
+   crowded. In `film-thursday` Sam and Jess overlap in the doorway. The hall that is too dark is Agent 3's.
+5. **Warnings for the director**: `validate.ts` says so in plain words when a head is cut by the frame, two people overlap, a shot is
+   longer than 6 seconds without change, or nothing new is seen for 4 seconds.
 
 ## Acceptance
-- [ ] `npm run check` and `npm test` pass; `puppet-porch` and `puppet-walk` look the same or better
-- [ ] `film-porch` as a clip with sound; a table of milliseconds per frame before and after
-- [ ] You looked at full-size frames of every demo, and list in `REPORT.md` what still looks wrong, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5). For `before` use `../../manager/round-6/clips/puppet-porch.mp4`,
-      `puppet-walk.mp4` there, or your own clips of round 6
-- [ ] `scripts/submit.sh` succeeds. **Submit after the first two items** (sessions end after about 25 minutes), then go on
+- [ ] `npm run check` and `npm test` pass; both films still play; sync tests stay green
+- [ ] `SKILL.md` with the self-test: which places were unclear and what you changed; the 20-second film as a clip
+- [ ] Time of 120 frames before and after, measured in the same way, and a table of what costs how much
+- [ ] Each repaired shot as before / after pictures in `reports/agent-4/round-6/`
+- [ ] `REPORT.md`: what a fresh agent would still not manage, the worst first
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5): begin with the film you made from `SKILL.md` alone. For `before` use
+      `../../agent-3/round-5/clips/film-robot.mp4`
+- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 and 2**, then go on and submit again
 
+## Manager review of round 5
+This part was Agent 3's. `film-robot` is a real comedy with timing, the script is pure data, and the shot helpers and the guide are what
+the product needs. When all parts came together the manager repaired `plan.ts` and the scripts: a pose at frame 0 is
+now already taken; `focus` finds the head of a person who sits or lies; `rest` on a character; `Head` gets the light.
