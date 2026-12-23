@@ -1,6 +1,6 @@
 # Progress: agent 1, round 1
 
-State: IN PROGRESS
+State: SUBMITTED
 
 The next session knows only what is written here. Update this file before every save.
 
