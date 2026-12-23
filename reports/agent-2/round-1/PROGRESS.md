@@ -5,11 +5,11 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Download the video (`bash scripts/get-reference.sh`), install imageio-ffmpeg, survey contact sheets.
+Shots studied so far: 0:26, 2:14, 2:26, 3:14, 5:02, 6:07, 8:31, 10:55 (see notes-raw.md). Next: detail crops (anger brow, head turn, blink frequency), then face.json and REPORT.md.
 
 ## Steps
-- [ ] 1. Download reference video to work/reference.mp4 and get a recent ffmpeg
-- [ ] 2. Survey whole video (contact sheets, 1 fps)
+- [x] 1. Download reference video to work/reference.mp4 and get a recent ffmpeg
+- [x] 2. Survey whole video (contact sheets, 1 fps)
 - [ ] 3. Study the named shots at 60 fps: 0:26, 2:14, 2:26, 3:14, 5:02, 6:07, 8:31, 10:55
 - [ ] 4. Study extra shots across the video (blink, listening, head turn)
 - [ ] 5. Write face.json (values with units in key names, source fps)
