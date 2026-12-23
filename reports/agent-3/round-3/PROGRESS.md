@@ -5,7 +5,7 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Clips are rendering in background to reports/agent-3/round-3/clips/ (log work/clips.log): film-cake, scene-moods, scene-sets, combined-sets. When done: check sizes (film-cake <5MB, all <10MB), write showreel.json (Bengali, before from ../round-2/clips for scene-moods and scene-sets), run `npm run reel -- reports/agent-3/round-3`, write REPORT.md (how to write a script + weak list), run scripts/submit.sh. Also: delete /app/view and run the final validation in /app (typegen, tsc, build, build_and_start).
+Clips are DONE (film-cake 2.7MB with sound, scene-moods, scene-sets, combined-sets; total 8.4MB). showreel.json and REPORT.md are written. Next: run `npm run reel -- reports/agent-3/round-3` (slow, background, log work/reel.log), look at frames, check <5MB, then save and run scripts/submit.sh. Then clean /app/view and do final validation in /app.
 OLD: Step 5: look at contact sheet of film-cake (npm run sheet -- film-cake work/f.jpg 0 1515 24), fix what looks wrong; write src/film/film.test.ts (NOT YET WRITTEN); then clips, REPORT, showreel.
 
 ## Steps
@@ -15,8 +15,8 @@ OLD: Step 5: look at contact sheet of film-cake (npm run sheet -- film-cake work
 - [x] 3. src/film/Film.tsx (plays script, audio, cues, listeners look at speaker)
 - [x] 4. (first version, needs visual check) film-cake script (src/film/cake.script.json or .ts) + demo in src/film/demos.tsx, register in Root
 - [x] 5. (sheets saved: film-cake-overview-48-frames.jpg, film-cake-dialogue-40-frames.jpg; clips pending) Contact sheets (40+ frames), before/after stills, film-cake.mp4 with sound (<5MB)
-- [ ] 6. REPORT.md (how to write a script, weak list)
-- [ ] 7. clips/ + showreel.json + npm run reel (Bengali)
+- [x] 6. REPORT.md (how to write a script, weak list)
+- [ ] 7. (json written, mp4 pending) clips/ + showreel.json + npm run reel (Bengali)
 - [ ] 8. save + scripts/submit.sh
 
 ## Where things are
