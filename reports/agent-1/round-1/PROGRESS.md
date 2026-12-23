@@ -5,15 +5,15 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 4 (in progress: done 0:02,0:14,2:44,5:14,4:26,6:42 - still to do 8:19,8:43,9:55,10:55,11:02,3:25 shopping, full-res frames for outline): write work/analyze.py (frame diffs + frame strips), study shots at 60 fps. Shots chosen: 0:02, 0:14, 2:44-2:50 walk, 3:25 shopping, 4:26 fan, 5:14 silhouettes, 6:43 mop, 8:19 phone, 8:43 car, 9:55 snow, 10:55 older variant, 11:02 hug.
+Step 7: write REPORT.md (copy structure of reports/REPORT_TEMPLATE.md; numbers are in motion.json). Then step 8: save and run scripts/submit.sh 1 "Character structure and movement study".
 
 ## Steps
 - [x] 1. Read AGENTS.md, task, STATUS, reference README
 - [x] 2. Download video (get-reference.sh OK), ffmpeg 9.0.2 via `pip install --user --break-system-packages imageio-ffmpeg pillow numpy`; path in work/env.sh (FF=...)
 - [x] 3. Survey whole video with contact sheets (1 fps) - all 24 sheets viewed
-- [ ] 4. Study shots at 60 fps: 0:02, 2:50 (walk), 0:14 (hand-over), 4:26 (fan), 6:43 (mop), 8:19 (phone), 8:43 (two characters), 10:55 (older variant)
-- [ ] 5. Study extra shots across the video (need >= 8 shots total, spread out)
-- [ ] 6. Write motion.json
+- [x] 4. Study shots at 60 fps: 0:02, 2:50 (walk), 0:14 (hand-over), 4:26 (fan), 6:43 (mop), 8:19 (phone), 8:43 (two characters), 10:55 (older variant)
+- [x] 5. Study extra shots across the video (need >= 8 shots total, spread out)
+- [x] 6. Write motion.json (saved)
 - [ ] 7. Write REPORT.md (>=10 findings, Remotion method each, top 5 ranked, 3 weaknesses)
 - [ ] 8. Save, then run scripts/submit.sh
 
@@ -46,3 +46,7 @@ Step 4 (in progress: done 0:02,0:14,2:44,5:14,4:26,6:42 - still to do 8:19,8:43,
 - 2:44-2:50 hallway walk (Ada, side view): cuts at 164.67 165.42 166.62 167.38 168.62 169.10 169.57 (shots 0.5-1.25 s each). Stride (same foot to same foot) = 22-23 frames (0.375 s, 2.67 strides/s), step = ~11.3 frames; torso vertical bob 27-28 px of 360 (7.6% of frame height) with alternating big (28 px) and small (~13 px) dips = 2 contacts per stride of unequal depth; jeans bbox width 67-103 px of 640 (leg spread); Ada screen speed 294 px of 640 in 68 frames (4.3 px/frame @640 = ~780 px/s @1920), stride length ~97 px @640 (~0.75 of her body height).
 - 4:26-4:29 night fan: fan centroid x 347..437 of 640 (90 px, 14% width), sinusoid period ~78-80 frames (1.3 s), y 212..223 (11 px) at double frequency (arc), smooth ease-in-out; shot ends in a cross-dissolve at ~4:29.
 - 6:42-6:43.6 mopping: body sway x 424..431 of 640 (7 px), period 51 frames (0.85 s), vertical 2 px; camera static.
+
+- CORRECTION: 3:25 is the US 'Sick days' bedroom scene (Emma in bed, Mom brings juice), not shopping (shopping is ~3:02-3:15). 5:14 silhouettes: frame-diff numbers only, strip not viewed.
+- Shots studied with strips + 60 fps numbers: 0:02, 0:14, 2:44-2:50, 3:25, 4:26, 6:42, 8:19, 8:43, 9:55, 10:55, 11:02 (11 shots) + numbers-only 5:14 + full-res frames at 0:00.5, 1:38, 2:07 (electricity bill hands).
+- More measured: fan->kitchen cross-dissolve ~13 frames; snow shot: motion eases to rest over 13 frames then hard cut, next shot holds ~10 frames then eases in over 5 frames; Mom standing idle: dress centroid moves <=3px of 360 in 2.2 s, 43% of frames nearly unchanged.

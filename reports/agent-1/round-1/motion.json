@@ -1,0 +1,371 @@
+{
+  "_readme": "Agent 1 round 1. Values measured on reference.mp4 (1920x1080, 60 fps). 'measured' = computed from frames by script (frame-difference or colour tracking, done at 640x360 then x3 to 1920x1080 px); 'estimated' = read by eye from frame strips or full-resolution frames. Times are in the full video. Units are in key names.",
+  "sourceFps": 60,
+  "sourceFrameSizePx": {
+    "width": 1920,
+    "height": 1080
+  },
+  "measurementFrameSizePx": {
+    "width": 640,
+    "height": 360,
+    "scaleToSource": 3
+  },
+  "cadence": {
+    "status": "measured",
+    "motionOnOnes": true,
+    "meanAbsFrameDiffAbove0p12FractionOfFrames": {
+      "0:02": 1.0,
+      "0:14": 0.974,
+      "2:44-2:50": 0.994,
+      "4:26": 0.996,
+      "5:14": 0.995,
+      "6:42": 0.955,
+      "8:43": 1.0,
+      "9:55": 0.972,
+      "11:02": 1.0
+    },
+    "note": "Every shot changes on >95% of frames. No drawing on twos or threes. The 2-5% of unchanged frames sit at turn-around points of slow motion or at the start of a shot (hold of ~10 frames).",
+    "remotionMethod": "Animate every frame with interpolate()/spring() at fps=60. Do not quantise time."
+  },
+  "shotRhythm": {
+    "status": "measured",
+    "avgShotLengthSeconds": 2.2,
+    "avgShotLengthSecondsSource": "manager survey, 326 cuts / 706 s",
+    "cutTimesSeconds": {
+      "0:02 hallway": [
+        3.4
+      ],
+      "0:14 hand-over": [
+        15.92
+      ],
+      "2:44-2:50 walk": [
+        164.67,
+        165.42,
+        166.62,
+        167.38,
+        168.62,
+        169.1,
+        169.57
+      ],
+      "5:14 silhouettes": [
+        314.63,
+        315.02,
+        315.47,
+        315.65,
+        315.7,
+        316.2,
+        316.88
+      ],
+      "3:25 sick bed": [
+        206.23,
+        207.53
+      ],
+      "8:19 phone": [
+        499.4,
+        502.73
+      ]
+    },
+    "shortestShotsSeconds": {
+      "5:14": 0.05,
+      "2:44": 0.47
+    },
+    "remotionMethod": "<Series> of <Sequence> blocks with durationInFrames; walk montage 30-75 frames per shot."
+  },
+  "shotEnds": {
+    "status": "measured",
+    "easeOutBeforeCut": {
+      "at": "9:55 (597.38 s)",
+      "diffFrom": 4.3,
+      "diffTo": 0.6,
+      "durationFrames": 13,
+      "then": "hard cut"
+    },
+    "holdAfterCut": {
+      "at": "9:57",
+      "durationFrames": 10,
+      "diffDuringHold": 0.1
+    },
+    "easeInAfterHold": {
+      "diffFrom": 0.6,
+      "diffTo": 3.2,
+      "durationFrames": 5
+    },
+    "crossDissolve": {
+      "at": "4:29 (fan to kitchen)",
+      "durationFrames": 13,
+      "durationSeconds": 0.22,
+      "motionBeforeDissolve": "fan eases down from diff 2.8 to 0.6 over 20 frames"
+    },
+    "remotionMethod": "Easing.out(Easing.cubic) on the last 13-20 frames of a move; hold 10 frames; dissolve = two <Sequence> overlapping 13 frames with opacity interpolate [0,1]."
+  },
+  "leapOverGoat": {
+    "at": "0:02-0:03.4",
+    "status": "measured (shirt centroid)",
+    "durationFrames": 84,
+    "airborneFramesApprox": 60,
+    "anticipationCrouch": {
+      "durationFrames": 4,
+      "downPx": 30
+    },
+    "verticalTravelPx": 258,
+    "verticalTravelFractionOfFrameHeight": 0.24,
+    "apexFrames": [
+      28,
+      32
+    ],
+    "horizontalSpeedPxPerFrame": 9.75,
+    "horizontalMotion": "constant velocity, no easing, about 585 px/s (260 px of 640 in 80 frames, x3)",
+    "doubleHumpInArc": true,
+    "cameraFollowsCharacter": true,
+    "remotionMethod": "x = interpolate(frame,[0,84],[1300,520]) linear; y = ground - arc, arc from interpolate with Easing.out then Easing.in plus 4-frame crouch; camera <div> translateX tracks x."
+  },
+  "remoteHandOver": {
+    "at": "0:14-0:15.9",
+    "status": "measured (dark-object centroid, contaminated by sleeves) + estimated from strip",
+    "holdBeforeFrames": 30,
+    "slideStartFrame": 32,
+    "slideDurationFrames": 44,
+    "easing": "fast start, slow end (ease-out)",
+    "overshoot": false,
+    "verticalPathPx640": [
+      133,
+      212,
+      167
+    ],
+    "verticalPathPx1920": [
+      399,
+      636,
+      501
+    ],
+    "pathShape": "dips down about 79px640 (237px1920) then rises to Ada's hand level: a shallow arc, not a straight line",
+    "holdAfterFrames": 39,
+    "cutAtSeconds": 15.92,
+    "handShapes": [
+      "flat open palm (Mom, offering)",
+      "fingers curled round remote (Ada, taking)"
+    ],
+    "remotionMethod": "object translate via interpolate with Easing.out(Easing.cubic); y path as keyframes [0,0.5,1]->[0,+237,+102]px; swap hand component at frame 60."
+  },
+  "walkCycleSide": {
+    "at": "2:44-2:50 (also 0:02 and 6:30 hallway)",
+    "status": "measured (shirt and jeans colour tracking, windows 165.45-166.57 s and 167.42-168.57 s)",
+    "strideFrames": 22.5,
+    "strideSeconds": 0.375,
+    "stridesPerSecond": 2.67,
+    "stepFrames": 11.25,
+    "contactsPerStride": 2,
+    "bobDeepPx": 84,
+    "bobShallowPx": 39,
+    "bobFractionOfFrameHeight": 0.078,
+    "bobPattern": "deep dip, rise to highest 6 frames later, shallow dip at half stride, rise",
+    "highestAfterDeepContactFrames": 6,
+    "legSpreadMinPx": 201,
+    "legSpreadMaxPx": 303,
+    "legSpreadMaxAt": "deep contact",
+    "screenSpeedPxPerFrame": 12.9,
+    "screenSpeedPxPerSecond": 780,
+    "strideLengthPx": 291,
+    "strideLengthPerBodyHeight": 0.75,
+    "directions": [
+      "left to right (x 163->457 of 640 in 68 frames)",
+      "right to left (x 475->180 of 640 in 70 frames)"
+    ],
+    "flipMethod": "mirrored (scaleX -1) rig for the other direction",
+    "camera": "background scrolls behind; parallax between door layer and wall layer (estimated)",
+    "remotionMethod": "phase = (frame/22.5)*2*PI; bodyY = -84*max(0,cos(phase))**1.5 ... or two cosines (deep at phase 0, shallow at PI); legAngle = 28deg*sin(phase) (estimated); x = linear speed 12.9px/frame.",
+    "strideLengthPerBodyHeightStatus": "estimated: body height read by eye as ~130 px of 360"
+  },
+  "fanSwing": {
+    "at": "4:26-4:29",
+    "status": "measured (fan colour centroid, 4 s)",
+    "periodFrames": 78,
+    "periodSeconds": 1.3,
+    "horizontalAmplitudePxPeakToPeak": 270,
+    "horizontalFractionOfFrameWidth": 0.14,
+    "verticalAmplitudePxPeakToPeak": 33,
+    "verticalPeriodFrames": 39,
+    "curve": "sinusoid (ease in and out at both ends of the swing)",
+    "pathShape": "shallow arc: y has twice the frequency of x",
+    "remotionMethod": "x = x0 + 135*sin(2*PI*frame/78); y = y0 + 16*(1-cos(2*PI*frame/39))/... (use 33px p2p); rotate fan +/-8deg estimated about the wrist."
+  },
+  "mopSweep": {
+    "at": "6:42-6:43.6",
+    "status": "measured (shirt centroid)",
+    "periodFrames": 51,
+    "periodSeconds": 0.85,
+    "bodySwayPxPeakToPeak": 21,
+    "bodyBobPxPeakToPeak": 6,
+    "camera": "static",
+    "heldFramesFraction": 0.045,
+    "remotionMethod": "x = 10.5*sin(2*PI*frame/51); mop rotates about the hands (angle estimated +/-12deg) with the same phase; add soft elliptical floor shadow that follows the mop head."
+  },
+  "phoneCall": {
+    "at": "8:19-8:22.7",
+    "status": "measured (frame diff) + estimated (strip)",
+    "nearlyUnchangedFramesFraction": 0.45,
+    "medianFrameDiff": 0.476,
+    "arm": "raised arm holds phone at ear for 60+ frames with almost no motion (static layer)",
+    "faceAnimatesOnly": true,
+    "cutsAtSeconds": [
+      499.4,
+      502.73
+    ],
+    "remotionMethod": "Arm+phone as one fixed group; animate only face group; add 0.3-0.5deg head sway at 0.2 Hz (not in reference, suggested)."
+  },
+  "carTwoCharacters": {
+    "at": "8:43-8:46",
+    "status": "measured (teal shirt colour tracking) + estimated (strip)",
+    "nearlyUnchangedFramesFraction": 0.011,
+    "meanFrameDiff": 2.185,
+    "momTorsoDriftPx": {
+      "x": -153,
+      "y": 81,
+      "overFrames": 180
+    },
+    "momTorsoDriftFractionOfFrame": {
+      "x": 0.08,
+      "y": 0.075
+    },
+    "driftEasing": "almost linear, slow",
+    "hands": "both characters make a heart with fingers across the car door; hands held as one rigid pose",
+    "layerOrder": "house background, car body back, Emma, car window glass, car door front, Mom (outside) arm over the door",
+    "remotionMethod": "Slow drift = scale 1.00->1.04 plus translate over the whole shot via interpolate; faces animate independently."
+  },
+  "idleStanding": {
+    "at": "1:37-1:39.5",
+    "status": "measured (dress centroid) + estimated",
+    "torsoVerticalMovePxPeakToPeak": 9,
+    "torsoVerticalMoveFractionOfFrameHeight": 0.008,
+    "nearlyUnchangedFramesFraction": 0.43,
+    "meaning": "idle = almost rigid body; the face (eyes, brows, mouth, blinks) carries the performance",
+    "remotionMethod": "breath = 1.5*sin(2*PI*frame/180) px on torso only; head 2px; everything else rigid."
+  },
+  "olderVariant": {
+    "at": "10:55-10:58",
+    "status": "measured (purple tracking, frame diff) + estimated (strip, full-res)",
+    "headPositionDriftPxPeakToPeakX": 24,
+    "headPositionDriftPxPeakToPeakY": 6,
+    "nearlyUnchangedFramesFraction": 0.24,
+    "medianFrameDiff": 0.522,
+    "sharedWithYoungerMom": [
+      "head egg shape",
+      "eye shape and size",
+      "nose",
+      "mouth set",
+      "puff-sleeve dress with the same flower print",
+      "two-strand pearl necklace",
+      "body and neck proportions",
+      "sofa pose"
+    ],
+    "changed": [
+      "afro and yellow headband -> grey hair under a purple gele-style striped head wrap",
+      "wrinkle overlay on forehead, eye corners, mouth lines and neck",
+      "skin tone slightly warmer and lighter",
+      "brows lighter (grey)",
+      "slower, smaller expressions"
+    ],
+    "howMade": "same rig with the hair layer set swapped, a wrinkle texture layer added on the head and neck, and a head-wrap accessory layer; colours re-tinted",
+    "remotionMethod": "<Character rig={momRig} age='old' hair='grey' headwear='gele' wrinkles={0.8} /> ; wrinkles = PNG/SVG overlay clipped to head path with opacity prop."
+  },
+  "snowSweater": {
+    "at": "9:55-9:57.4",
+    "status": "measured (diff) + estimated (strip)",
+    "oneHeadTiltAndSmile": "head tilts about 5-8deg while eyes close (estimated)",
+    "particleOverlay": "snow dots drift over the character (foreground layer, not in the rig)",
+    "cutAtSeconds": 597.38,
+    "remotionMethod": "snow = array of circles with deterministic random(seed) positions, y = (frame*speed + seed*h) % h; sweater as a separate prop layer rotated by interpolate."
+  },
+  "hug": {
+    "at": "11:02-11:04.4",
+    "status": "measured (diff) + estimated (strip)",
+    "nearlyUnchangedFramesFraction": 0.006,
+    "meanFrameDiff": 3.2,
+    "headTiltDegEstimated": [
+      10,
+      15
+    ],
+    "headsTiltTowardEachOtherAndTouch": true,
+    "eyes": "both close; cheeks lift",
+    "arms": "rigid arm shapes cross over the other body; character in front overlaps the one behind",
+    "cutAtSeconds": 664.38,
+    "remotionMethod": "Rotate each head group around the neck base: rotate = interpolate(frame,[0,40],[0,-12]) with Easing.inOut(Easing.quad); z-order swap so one body overlaps the other."
+  },
+  "rigProportions": {
+    "status": "estimated from full-resolution frames at 0:00.5 and 1:38",
+    "momHeadWithHairHeightFractionOfFrameHeight": 0.42,
+    "momHeadWithHairWidthFractionOfFrameWidth": 0.19,
+    "shouldersWidthOverHeadWidth": 1.2,
+    "adaHeadWidthOverMomHeadWidth": 0.84,
+    "adaHeadsTall": 4.7,
+    "neck": "short, about 35px of 882 tall; two faint vertical tendon strokes",
+    "sleeves": "puff sleeves are separate pieces, wider than the shoulder",
+    "arms": "thin straight tubes, seam at the elbow, long highlight stripe",
+    "dress": "bodice and skirt separated by a seam near the hip",
+    "faceOffsetForThreeQuarterFractionOfHeadWidth": 0.08,
+    "outlineWidthPxAt1920": {
+      "character": [
+        1,
+        2
+      ],
+      "props": [
+        3,
+        4
+      ]
+    },
+    "outlineColour": "darker tone of the fill (dark brown on skin), not black",
+    "textures": [
+      "skin grain",
+      "cheek blush",
+      "curl strokes in hair",
+      "fabric print patterns"
+    ]
+  },
+  "layerOrder": {
+    "status": "estimated",
+    "backToFront": [
+      "back hair (puffs, afro)",
+      "neck (with shadow)",
+      "torso / dress",
+      "necklace",
+      "far arm",
+      "head egg + skin grain + blush",
+      "face group (brows, eyes, nose, mouth)",
+      "front hair / headband / clips / headwrap",
+      "near sleeve puff",
+      "near upper arm",
+      "near forearm",
+      "hand",
+      "held prop (remote, phone, fan, mop)"
+    ]
+  },
+  "pivotsEstimated": {
+    "head": "neck base, centred under the chin",
+    "upperArm": "centre of the puff sleeve",
+    "forearm": "elbow seam",
+    "hand": "wrist cuff",
+    "hip": "seam between bodice and skirt (dress) / waist (jeans)",
+    "prop": "centre of the palm"
+  },
+  "views": {
+    "status": "estimated",
+    "front": true,
+    "threeQuarterByShiftingFeatures": true,
+    "sideFullBodyWalk": true,
+    "silhouetteFlatShape": true,
+    "backView": false,
+    "turnMethod": "in-place feature slide inside a fixed head shape for small turns; hard cut between views for big turns"
+  },
+  "handLibrary": {
+    "status": "estimated from 0:14, 2:07, 4:26, 6:42, 8:19, 8:43",
+    "poses": [
+      "flat open palm",
+      "pinch hold (paper)",
+      "grip round remote",
+      "grip round phone",
+      "grip fan handle",
+      "grip mop handle",
+      "fingers forming a heart"
+    ],
+    "construction": "each finger a separate rounded shape; thumb separate; cuff at wrist"
+  }
+}
