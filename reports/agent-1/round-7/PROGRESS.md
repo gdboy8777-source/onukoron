@@ -2,25 +2,29 @@
 
 State: IN PROGRESS
 
-The next session knows only what is written here. Update this file before every save.
-
 ## Next step
-Read src/check/study.tsx and src/character/Character.tsx, then do step 1 (Nora upper body with volume).
+Item 3: legs and feet in `src/character/Character.tsx` (`legSt`, `shoeEl`, `LegFolds`, jeans details). Then item 4 (upper-body acting in `pose.ts`/`actions.ts`).
+Run `npm run still -- cloth-close-front 30 work/c.png` and `cloth-front` to look. Before images: `git worktree add work/before origin/main`.
 
 ## Steps
-- [ ] 1. Nora, neck to waist, front and quarter (shoulders, collar, jacket, sleeves with gradients, folds, weave)
-- [ ] 2. Other five through `Outfit`: flannel plaid, cardigan ribs, hoodie folds+cords, tee, blouse dots
-- [ ] Submit #1 (after 1 and 2): reel, REPORT.md, scripts/submit.sh
-- [ ] 3. Legs and feet (narrower, jeans seam/pocket/folds, shoes point to viewer in front view)
-- [ ] 4. Upper-body acting (shrug, crossed arms, hand to chest/mouth, pointing, handing over, lean in, turn away)
-- [ ] 5. pocket pose, seated with phone (if time)
+- [x] 1. Nora neck to waist with volume (cloth.tsx, Character.tsx) - saved
+- [x] 2. Other five via Outfit (materials: denim, flannel plaid, knit, fleece, blouse dots, jersey) - saved
+- [x] Submit #1 prep: clips, showreel.json, REPORT.md, before/after pictures
+- [ ] 3. Legs and feet
+- [ ] 4. Upper-body acting
+- [ ] 5. pocket pose, seated with phone
 - [ ] Submit #2
 
 ## Where things are
-(file or folder: what it holds, and whether it is finished or half done)
+- `src/character/cloth.tsx`: new, finished for round 7 part 1.
+- `src/character/Character.tsx`: garment(), sleeveEl(), arm(), torsoFolds(), collar flaps changed.
+- `src/character/demos.tsx`: demos cloth-front, cloth-quarter, cloth-close-*.
+- `reports/agent-1/round-7/`: REPORT.md, showreel.json, clips/, comparison jpgs.
 
 ## Problems and errors
-(none yet)
+- `read_file`/images: view renders from `work/` by copying to a path the viewer can read. (session detail only)
 
 ## Decisions
-(none yet)
+- Gradients are stacked low-opacity strokes along the limb edges, no blur filter.
+- Texture and stitching are off when the person is under 450 px high.
+- The old hard shade (`shadeR`) was removed; the new gradient replaces it.
