@@ -1,38 +1,42 @@
-# Agent 1: character structure and movement
+# Agent 1: build the character
 
 Status: READY
-Round: 1
+Round: 2
 
 ## Goal
-Study the reference video (`reference/README.md`). Explain how its characters are built and how they move
-so precisely that another agent could rebuild it in Remotion (React + SVG) without seeing the
-video. Do not build it yet.
+Build a reusable `Character` in `src/character/`: one rig that draws every character in
+`src/shared/cast.ts` and moves naturally. Read `docs/SPEC.md`, your round 1 report, and
+`CharacterProps` in `src/shared/types.ts`.
 
-## Study
-- Body parts, pivot points, layer order, proportions, outline style
-- Idle motion, gestures, walk cycle (frames per step, contact and passing poses)
-- Timing: easing, anticipation, overshoot, follow-through, held frames
-- Whether motion is drawn on every frame, or on twos or threes
-- **Reuse:** which parts are shared between characters, and how a variant (older, other
-  clothes or hair) is made from the same rig
-- Which views exist (front, three-quarter, side) and how a character turns
-- How hands hold and pass objects
+## Build
+1. `Character.tsx`, exported from `src/character/index.ts`, implementing `CharacterProps`.
+   - Feet at `(x, y)`; heights from `BODY_HEIGHT`; the head drawn in head space with `HEAD_PATH`.
+   - Order: back hair, neck, far arm, body, head, `face`, front hair, near arm, `held`.
+   - Three hair styles, three top patterns, wrinkle support, and limbs with real joints.
+2. Actions: `stand`, `talk` (hand gestures), `point`, `hold` and `walk`. Blend for 8-12 frames
+   when an action starts; no jumps.
+3. At least four hand poses: relaxed, open palm, pointing, grip.
+4. Walking: side view. Set leg angles from the foot position (two-bone IK), and take stride
+   length from `speed`, so that feet stay planted.
+5. Breathing, small weight shifts, and hair that follows the head 2-4 frames later.
 
-**Start with these shots:** 0:02 and 2:50 (walk), 0:14 (hand-over), 4:26 (fanning), 6:43 (mopping),
-8:19 (phone), 8:43 (two characters interacting), 10:55 (older variant).
+Build in this order, saving after each: standing figure, cast, idle, gestures, walk.
 
-## Deliver, in `reports/agent-1/round-1/`
-- `REPORT.md`: the report
-- `motion.json`: the same values as data, with units in the key names (for example
-  `durationFrames`, `angleDeg`), plus the source fps
+## Demos, in `src/character/demos.tsx` (replace the starter)
+`character-cast`, `character-idle`, `character-gestures`, `character-walk`. Use `PlaceholderFace`.
 
 ## Acceptance
-- [ ] Whole video surveyed; at least 8 shots, spread across it, studied at native frame rate
-- [ ] At least 10 findings with a timestamp and a measured value
-- [ ] Each technique has a proposed Remotion method (`spring`, `interpolate`, SVG path, ...)
-- [ ] The five techniques that matter most to the look are ranked, with reasons
-- [ ] Three weaknesses of the reference that we could improve on
+- [ ] `npm run check` passes, and all four demos render
+- [ ] Nora, Leo and Rosa come from one rig; only their design data differs
+- [ ] A test (`src/character/walk.test.ts`, run with `npx tsx`) shows that a planted foot moves
+      less than 2 px on the stage during contact, at two speeds and two scales
+- [ ] No gaps at the joints and no part popping, checked on `npm run sheet` images of each demo
+- [ ] In `character-idle`, no two frames 15 frames apart look identical
+- [ ] Hands read clearly as hands at zoom 2
+- [ ] One contact sheet per demo saved as `reports/agent-1/round-2/<demo>.jpg`
+- [ ] `REPORT.md` has a short usage example and an honest list of what still looks weak
 - [ ] `scripts/submit.sh` succeeds
 
 ## Manager review
-None yet.
+None yet for round 2. Round 1 accepted. The walk timing was confirmed; the 84/39 px bob was
+not, so choose a bob that looks right. Your limb angles were estimates: tune them by eye.

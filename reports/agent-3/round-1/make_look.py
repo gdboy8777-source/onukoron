@@ -23,28 +23,29 @@ look = dict(
   punchInScaleVsWide=dict(snowStreet595s=1.23, snowStreet595_5s=1.36),
   streetPushIn0s=dict(scaleFrom=1.0, scaleTo=1.06, durationFrames=48, note='noisy'),
   cutsAreHard=True, minPeakFrameDiff0to255=26),
- shotRhythm=dict(totalCuts=326, totalShots=327, avgShotLengthS=2.16, avgShotLengthFrames=130, medianShotLengthS=1.73, longestShotS=13.75, longestShotStartS=473.3,
+ shotRhythm=dict(totalCuts=327, totalShots=328, avgShotLengthS=2.15, avgShotLengthFrames=129, medianShotLengthS=1.73, longestShotS=13.75, longestShotStartS=473.3,
   cutsInsideSameScenePercent=66.3, cutsBetweenScenesPercent=33.7, doubleCutFlashesAtS=[26.05, 247.25, 315.7]),
  transitions=dict(
-  hardCutDescription='all 326 detected cuts change in one frame (peak diff >= 26 of 255)',
+  hardCutDescription='the 326 detected cuts change in one frame (peak diff >= 26 of 255)',
   crossDissolve=[dict(atS=593.0, durationFrames=21, measured=True, fromShot='sweater desk insert', toShot='snow street'), dict(atS=256.0, durationFramesEst='6-12', fromShot='bedroom day', toShot='bedroom night'),
-                 dict(atS=198.2, durationFramesEst='6-12', toShot='kitchen_ng'), dict(atS=641.4, durationFramesEst='6-12', toShot='memory handbag shot'), dict(atS=384.4, note='paper into blurred bin insert')],
+                 dict(atS=198.2, durationFramesEst='6-12', toShot='kitchen_ng'), dict(atS=641.4, durationFramesEst='6-12', toShot='dim bedroom handbag shot'), dict(atS=268.6, durationFramesEst=14), dict(atS=384.4, note='paper into blurred bin insert')],
+  wipe=[dict(atS=30.3, durationFrames=11, measured=True, note='slanted edge, new scene enters from the right')],
   captionOverlay=dict(font='bold geometric sans, white, about 4.5 percent of frame height', position='lower left, x about 2 percent, y about 83-95 percent', scrim='vertical gradient from transparent to dark navy/plum at bottom edge',
     fadeInFramesEst='6-9', visibleSEst=1.5, fadeOutFramesEst=12, crossesCuts=True, startsS=[109.5, 174, 201.5, 277.5, 325, 344, 387, 432, 479, 516.5, 570.5, 596]),
   inSceneTitle=dict(pepperSoup=dict(startS=241.1, endS=246, camera='static', extras='chili drops into bowl, steam wisps'), africanMomAmericanMom=dict(startS=67, endS=70, style='red italic script plus white block letters')),
   timeLabels=dict(atS=[259, 261, 262.5], text=['11:00 PM', '2:00 AM', '5:00 AM'], position='top right, white bold, small')),
  graphics=dict(
   map=dict(startS=61.2, endS=64.2, pins='circular face avatars with flag label', plane='white plane on dotted arc'), globe=dict(startS=79, endS=81),
-  clock=dict(atS=[12, 559], note='round white clock, dark rim, red second hand'), papers='ruled sheets on wooden desk, top-down, hands enter from sides', phone='dark rounded phone, incoming call UI, blue glow on desk when ringing',
+  clock=dict(atS=[42, 559], note='round white clock, dark rim, red second hand'), papers='ruled sheets on wooden desk, top-down, hands enter from sides', phone='dark rounded phone, incoming call UI, blue glow on desk when ringing',
   infographic=dict(startS=369, endS=374, grid='dot grid 97 vs 3 with avatars', bg='dark navy to teal'), snow=dict(startS=593, particlesEst='30-40 small white dots, slow fall, 2-3 sizes')),
  setReuse=[dict(set='living_ng', scenes=32, totalS=210.9), dict(set='kitchen_us', scenes=21, totalS=97.8), dict(set='ada_bedroom', scenes=7, totalS=57.5), dict(set='emma_bedroom', scenes=9, totalS=44.8), dict(set='kitchen_ng', scenes=10, totalS=39.0), dict(set='street_us', scenes=5, totalS=22.2)],
  techniquesRanked=[
-  dict(rank=1, name='One set, many framings (hard-cut punch-ins)', why='66 percent of cuts stay in the same set; 6 sets cover about 75 percent of runtime', remotion='one Set component with camera prop {scale,x,y}; one Sequence per shot; a cut = new camera prop, no tween'),
+  dict(rank=1, name='One set, many framings (hard-cut punch-ins)', why='65 percent of cuts stay in the same set; 6 sets cover about 67 percent of runtime', remotion='one Set component with camera prop {scale,x,y}; one Sequence per shot; a cut = new camera prop, no tween'),
   dict(rank=2, name='Global mood grade per scene (day, dusk, night, memory)', why='the only thing that makes a re-used set read as another time or as a memory', remotion='AbsoluteFill overlays: mix-blend-mode multiply blue, SVG feColorMatrix saturate, radial-gradient vignette, interpolate() for the dissolve'),
   dict(rank=3, name='Top-down desk inserts and UI graphics (papers, phones, bills)', why='they carry story data and break the face-only rhythm every 8-10 s', remotion='SVG components on a wood plate; spring() for hands and papers entering; interpolate for stamps and counters'),
   dict(rank=4, name='Cut rhythm: 2.2 s average, holds of 8-13 s on dialogue', why='sets comic timing; cuts land on speech beats', remotion='shot list [{durationFrames, camera}]; at 60 fps the mean shot is 130 frames'),
   dict(rank=5, name='Caption system (lower-left white card, gradient scrim, persists across a cut)', why='the only structure device; makes 12 chapters readable', remotion='Caption in its own Sequence above all shots; interpolate opacity 8 frames in, 12 out; linearGradient scrim')],
  weaknesses=['Holds are near-static (0.1-0.7 percent scale drift per second) and sets are flat single plates: no parallax or depth. Improve: 3-4 SVG layers moving at different speeds plus an eased 1-2 percent breathing push on every hold.',
   'Night and memory are plain tints with no light sources, cast shadows or glow (only the ringing phone glows). Improve: radial light spill, rim light, grain and a consistent vignette as Remotion overlays.',
-  'Living room is 211 s of 707 s (30 percent) with near-identical framings, and punch-ins are 1-frame jump cuts. Improve: more angles per set, match cuts, short eased pushes, props that change between visits.'])
+  'Living room is 213 s of 707 s (30 percent) with near-identical framings, and punch-ins are 1-frame jump cuts. Improve: more angles per set, match cuts, short eased pushes, props that change between visits.'])
 json.dump(look, open('look.json', 'w'), indent=1)

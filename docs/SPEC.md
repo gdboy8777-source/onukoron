@@ -1,0 +1,66 @@
+# Build spec
+
+The agreed values for our engine. If a round 1 report says something else, this file wins.
+Code contracts are in `src/shared/`: read `types.ts` and `head.ts` first.
+
+**Language:** English only, for speech, lip sync and on-screen text. Keep text and audio as
+input data, so another language can be added later without changing components.
+
+## Coordinates and time
+
+- 1920x1080, 60 fps, animation on every frame. Durations are in frames.
+- Components are pure functions of their props. Pass `frame` in; do not call
+  `useCurrentFrame()` inside `Character`, `Face` or `Stage`, only in a demo.
+- No `Math.random()`, `Date` or CSS animation: they break renders. Use `seeded()` and `tween()`.
+- `Character` and `Face` return SVG elements. The head uses head space (`head.ts`):
+  the character draws head shape, neck, hair and head roll; the face draws features only.
+- Import from `../shared` only, never from another agent's folder. Test with the placeholders.
+- SVG ids (gradients, clips) must be unique per instance: use React `useId()`.
+
+## Look
+
+- Large heads, simple cut-out bodies, soft shading, skin and fabric detail.
+- Outline: 2 px on characters, 3-4 px on props, always a darker tone of the fill, never black.
+- Font: Rubik 800 for titles, 500 for labels (`FONT`).
+- Use the original designs in `src/shared/cast.ts`. Nothing may resemble the reference cast,
+  rooms, logo or posters.
+
+## Motion
+
+| What | Value | Source |
+|---|---|---|
+| Walk stride (two steps) | 22.5 frames; bob twice per stride | measured, checked by manager |
+| Settle after a move | ease out, no large overshoot | measured |
+| Hair follows the head | 2-4 frames later | estimated |
+| Head turn | features slide up to 10% of head width | estimated |
+| Blink | 3 closing, 4 closed, 4 opening frames; every 2-4 s | one blink measured; interval is our choice |
+| Mouth change | 3-4 frames, always with in-between shapes | our choice, softer than the reference |
+| Expression change | mouth first; brows and lids settle in 8-12 frames | measured on one shot |
+| Lip sync | within 2-3 frames of the sound | weakly measured; our target |
+
+## Scene
+
+| What | Value | Source |
+|---|---|---|
+| Shot length | average 2.1 s, median 1.7 s | measured |
+| Same-scene cuts (punch-in) | 65% of cuts; zoom 1.2-2.5 | cuts measured, zoom partly estimated |
+| Long push-in | 1.00 to 1.24 over 144 frames, ease in-out | measured |
+| Night | navy multiply; brightness 17-41% lower | measured |
+| Memory | saturation about 60% lower, brighter, lavender edges | measured |
+| Dissolve | 12-24 frames | measured on two, others estimated |
+| Wipe between places | slanted edge, 11 frames | measured |
+| Caption | own top layer; in 8, out 12 frames; may cross a cut | measured |
+
+## Where we must be better than the reference
+
+1. Bodies breathe and shift weight; they are never frozen.
+2. Listeners react: small nods, brow and gaze changes, blinks.
+3. Feet do not slide while walking.
+4. Sets have depth: foreground and background move at different speeds.
+5. Night has light sources, not only a blue tint.
+6. No leftover 1-3 frame shots. The reference has three (26.05, 247.25 and 315.65 s).
+
+## Open questions
+
+- Is there real parallax in the reference walk? Reports disagree. We add it anyway.
+- Hand-fan period: 78 frames reported, not confirmed.

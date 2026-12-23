@@ -1,37 +1,46 @@
-# Agent 2: face and expressions
+# Agent 2: build the face and English lip sync
 
 Status: READY
-Round: 1
+Round: 2
 
 ## Goal
-Study the reference video (`reference/README.md`). Explain how its characters' faces show emotion and speech
-so precisely that another agent could rebuild it in Remotion (React + SVG) without seeing the
-video. Do not build it yet.
+Build a reusable `Face` in `src/face/`: expressive, alive, and speaking in time with English
+audio. Read `docs/SPEC.md`, your round 1 report, and `FaceProps` in `src/shared/types.ts`.
 
-## Study
-- Each expression as a set of parts: brows, eyelids, pupils, mouth, head tilt
-- How one expression changes to another: order of parts, duration, easing
-- Blinks: length, frequency, what triggers them; where the eyes look
-- Mouth shapes used for speech and how closely they follow the audio
-- **Reuse:** the smallest set of face parts and mouth shapes that covers every expression
-- How head turns are faked (features sliding over the head, or a redrawn head)
-- What a listening character does while another speaks
+## Build
+1. `Face.tsx`, exported from `src/face/index.ts`, implementing `FaceProps`. It draws brows,
+   eyes, lids, nose, mouth, cheeks, creases and wrinkles, but **not** the head shape or hair.
+2. All 8 expressions, blended from keyframes, with `intensity`.
+3. One mouth with a dark inside, teeth and tongue that morphs between the 8 mouth shapes.
+4. Blinks from `seed`; gaze; `turn` that slides and slightly narrows the features.
+5. `listening`: small nods of the features, brow and gaze changes. Never frozen.
+6. Lip sync from `cues`:
+   - `npm run cues -- public/audio/<name>.wav` already makes Rhubarb cues from speech plus a
+     `.txt` with the words. Map shapes A-H and X to our mouth shapes.
+   - Closed sounds (m, b, p) must really close. Very short cues need smoothing, but smoothing
+     must not remove a closure.
+   - Speech combines with the expression: an angry line keeps angry brows and mouth corners.
 
-**Start with these shots:** 0:26, 2:14, 2:26 (two people talking), 3:14, 5:02 (anger), 6:07 (anger,
-extreme close-up), 8:31, 10:55.
+Test line, already in the repo: `public/audio/test-line-en.wav`, with `.txt`, `.cues.json` and
+`.closures.json` (approximate times of every m, b and p, from the voice generator).
 
-## Deliver, in `reports/agent-2/round-1/`
-- `REPORT.md`: the report
-- `face.json`: the same values as data, with units in the key names (for example
-  `durationFrames`, `angleDeg`), plus the source fps
+## Demos, in `src/face/demos.tsx` (replace the starter)
+`face-expressions` (all 8 on one frame), `face-talk` (the test line with its audio, 600 frames),
+`face-listen`, `face-turn`. Use `PlaceholderHead`, and show at least two cast members.
 
 ## Acceptance
-- [ ] Whole video surveyed; at least 8 shots, spread across it, studied at native frame rate
-- [ ] At least 10 findings with a timestamp and a measured value
-- [ ] Each technique has a proposed Remotion method (`spring`, `interpolate`, SVG path, ...)
-- [ ] The five techniques that matter most to the look are ranked, with reasons
-- [ ] Three weaknesses of the reference that we could improve on
+- [ ] `npm run check` passes, and all four demos render
+- [ ] Each expression is recognisable with the labels hidden
+- [ ] A test (`src/face/lipsync.test.ts`, run with `npx tsx`) shows, for every entry in
+      `.closures.json`, that the mouth is closed at some frame within 4 frames of the interval,
+      and prints how many passed
+- [ ] The mouth never changes fully in one frame
+- [ ] At turn -1 and 1 no feature leaves the head outline
+- [ ] `face-talk` rendered as video with sound, and compared frame by frame around three closures
+- [ ] One contact sheet per demo saved as `reports/agent-2/round-2/<demo>.jpg`
+- [ ] `REPORT.md` has a short usage example and an honest list of what still looks weak
 - [ ] `scripts/submit.sh` succeeds
 
 ## Manager review
-None yet.
+None yet for round 2. Round 1 accepted. The blink timing was confirmed. The lip-sync evidence
+was weak and most angles were estimates, so tune by eye and rely on the test above.

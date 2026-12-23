@@ -7,17 +7,18 @@ ana = json.load(open(sys.argv[1])); out = sys.argv[2]
 cuts = ana['cuts']; ct = [c['timeS'] for c in cuts]
 DUR = 706.5
 # On-screen chapter cards (white caption, lower left) = chapter starts (seconds)
-CH = [(0, 'Cold open: the two houses, Emma and the macaroni'), (61, 'Two worlds (map, "African Mom vs American Mom")'), (110, 'The sleepover'), (174, 'Shopping'),
+CH = [(0, 'Cold open: the remote (Nigeria), then the macaroni (US)'), (61, 'Two worlds (map, "African Mom vs American Mom")'), (110, 'The sleepover'), (174, 'Shopping'),
       (201, 'Sick days'), (277, 'Accidents'), (325, 'School'), (344, 'Report cards'), (387, 'Visitors'), (432, 'The door'),
       (479, 'The boyfriend'), (516, 'Leaving home'), (570, 'The phone call'), (596, 'Motherhood')]
 E, M, A, MN, D, AU, GM = 'emma', 'mom_us', 'ada', 'mom_ng', 'dad_ng', 'aunt_ng', 'grandma_ng'
 S = [  # (start, set, [characters], note)
- (0, 'street_us', [], 'two houses, push-in on house 24'), (2, 'kitchen_us', [M], 'mac and cheese plate'), (6, 'emma_bedroom', [E], 'headphones, laptop, planet poster'),
- (9, 'kitchen_us', [M], 'mom close-ups'), (12, 'kitchen_us', [M], 'clock insert, day to dusk to night'), (15, 'kitchen_us', [M], 'mom carries plate'),
- (18, 'kitchen_us', [], 'plate insert'), (20, 'emma_bedroom', [E, M], 'mom at door'), (24, 'emma_bedroom', [E], 'Emma angry'), (27, 'emma_hall_door', [M], 'knock knock text'),
- (29, 'living_ng', [A], 'Ada birthday cake'), (30, 'living_ng', [MN], 'mom_ng close'), (32, 'hallway_ng', [A], 'Ada walks, goat'), (33, 'living_ng_corridor', [A], ''),
- (34, 'living_ng', [MN, A], 'remote handover, 11 cm insert'), (50, 'endcard_subscribe', [], 'Moralisa Subscribed insert'), (51, 'living_ng', [MN, A], ''),
- (60, 'kitchen_us', [E], 'Emma birthday cake, balloons'), (61, 'map_atlantic', [], 'animated map, pins, plane'), (64, 'kitchen_us', [M, E], 'broccoli dinner'), (65, 'kitchen_ng', [MN, A], 'jollof and plantain'),
+ # Manager correction: the first two 30 s contact sheets had been read in the wrong order.
+ (0, 'living_ng', [MN], 'mom_ng close'), (1.617, 'hallway_ng', [A], 'Ada leaps over the goat'), (3.417, 'living_ng_corridor', [A], 'Ada peeks in'),
+ (4.25, 'living_ng', [MN, A], 'remote handover, 11 cm insert'), (19.533, 'endcard_subscribe', [], 'Moralisa Subscribed insert'), (20.967, 'living_ng', [MN, A], ''),
+ (30.45, 'street_us', [], 'slanted wipe in from the left scene; two houses, push-in on house 24'), (31.8, 'kitchen_us', [M], 'mom puts down mac and cheese'), (36.433, 'emma_bedroom', [E], 'headphones, laptop, planet poster'),
+ (38.533, 'kitchen_us', [M], 'mom calls'), (41.967, 'kitchen_us', [], 'clock insert, day to dusk to night'), (45.367, 'kitchen_us', [M], 'mom carries plate'),
+ (47.767, 'kitchen_us', [], 'plate insert'), (49.7, 'emma_bedroom', [E, M], 'mom at door with plate'), (58.867, 'living_ng', [A], 'Ada birthday cake'),
+ (59.95, 'kitchen_us', [E], 'Emma birthday cake, balloons'), (61, 'map_atlantic', [], 'animated map, pins, plane'), (64, 'kitchen_us', [M, E], 'broccoli dinner'), (65, 'kitchen_ng', [MN, A], 'jollof and plantain'),
  (67, 'title_graphic', [MN, M], '"African Mom" / "American Mom" cards over kitchens'), (70, 'kitchen_us', [M, E], ''), (75, 'kitchen_us', [M], 'mom close-ups'),
  (79, 'globe_map', [], 'globe Ohio to Lagos, zoom to Nigeria'), (81, 'living_ng', [MN, A], 'wide'), (85, 'insert_fan', [], 'ceiling fan'), (86, 'insert_bird', [], 'weaver bird'),
  (87, 'curtain_peek', [AU], 'neighbour peeks through curtains'), (89, 'living_ng', [MN], 'angry close'), (90, 'living_ng_corridor', [A], ''), (94, 'living_ng', [MN, A], 'scolding, arrow overlay text'),
@@ -42,8 +43,8 @@ S = [  # (start, set, [characters], note)
  (546, 'yam_market', [A], ''), (551, 'kitchen_ng', [MN], 'bowl'), (554, 'insert_sweater', [], 'sweaters, I love you heart'), (557, 'living_ng_night', [MN], 'night: phone, clock 11:55'), (562, 'living_ng', [MN], 'remote, 11 cm'),
  (570, 'insert_phone', [], 'The phone call title, Mom calling'), (573, 'kitchen_us', [M], 'socks joke'), (581, 'living_ng', [MN], ''), (584, 'ada_bedroom', [A], 'adult Ada on phone'), (590, 'insert_sweater', [], 'sweater packing'),
  (593, 'street_us_snow', [A], 'snow, house 24/26'), (596, 'kitchen_us', [M, E], 'Motherhood title'), (598, 'living_ng', [A], ''), (600, 'kitchen_us', [E, M], 'adult Emma with child'),
- (603, 'kitchen_us_memory', [M], 'desaturated vignette'), (607, 'living_ng_memory', [A], 'desaturated'), (615, 'kitchen_us', [E, M], 'stick figure drawing'), (622, 'kitchen_us_memory', [E, M], ''),
- (630, 'kitchen_us', [E, M], ''), (631, 'living_ng', [A, GM], 'Zina 97, handbag, grandma'), (642, 'living_ng_memory', [GM], 'handbag, 97 paper'), (650, 'living_ng', [GM], 'grandma close-ups'),
+ (603, 'kitchen_us_memory', [M], 'desaturated vignette'), (606.8, 'living_ng', [A], 'adult Ada, normal grade'), (610, 'living_ng_memory', [MN, A], 'desaturated'), (615, 'kitchen_us', [E, M], 'stick figure drawing'), (622, 'kitchen_us_memory', [E, M], ''),
+ (630, 'kitchen_us', [E, M], ''), (631, 'living_ng', [A, GM], 'Zina 97, handbag, grandma'), (641.4, 'bedroom_dim', [GM], 'handbag; grey room, character keeps her colours'), (647, 'insert_paper_desk', [], '97 paper'), (648.4, 'living_ng_memory', [MN, A], '97 paper, desaturated'), (651.4, 'living_ng', [A, GM], 'close-ups'),
  (660, 'living_ng', [GM, A], 'hug'), (664, 'kitchen_us', [M, E], 'drawing'), (666, 'ada_bedroom_night', [MN], 'flashback fan'), (672, 'living_ng', [GM], ''), (678, 'insert_bird', [], 'bird'),
  (680, 'living_ng', [GM, A], 'remote'), (690, 'insert_photo', [], 'Me & Mum / Me & Mom polaroids, phone chat'), (697, 'endcard', [A], '"What video should we make next?"; More from Moralisa'), (DUR, None, [], '')]
 def snap(t):

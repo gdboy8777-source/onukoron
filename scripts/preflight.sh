@@ -41,6 +41,16 @@ if [[ "$draft" != "--draft" ]]; then
   while IFS= read -r -d '' json; do
     python3 -m json.tool "$json" >/dev/null 2>&1 || bad "$json is not valid JSON"
   done < <(find "$dir" -name '*.json' -print0 2>/dev/null)
+
+  if ! git diff --quiet "$base" HEAD -- src; then
+    for folder in "${owned[@]}"; do
+      [[ "$folder" == src/* && -d "$folder" ]] || continue
+      others="$(printf '%s\n' character face scene | grep -vx "$(basename "$folder")" | paste -sd'|')"
+      if grep -rnE "from ['\"](\.\./)+($others)" "$folder"; then bad "import from ../shared only, not from another agent's folder"; fi
+    done
+    [[ -d node_modules ]] || npm ci
+    npm run -s check || bad "npm run check failed"
+  fi
 fi
 
 [[ $fail == 0 ]] || exit 1

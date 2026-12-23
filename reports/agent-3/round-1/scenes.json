@@ -6,7 +6,7 @@
  "chapters": [
   {
    "startS": 0,
-   "title": "Cold open: the two houses, Emma and the macaroni"
+   "title": "Cold open: the remote (Nigeria), then the macaroni (US)"
   },
   {
    "startS": 61,
@@ -68,237 +68,207 @@
    "endS": 1.617,
    "startFrame": 0,
    "endFrame": 97,
-   "set": "street_us",
-   "characters": [],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "two houses, push-in on house 24",
+   "set": "living_ng",
+   "characters": [
+    "mom_ng"
+   ],
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "mom_ng close",
    "cutsInside": 1
   },
   {
    "id": 2,
    "startS": 1.617,
-   "endS": 5.967,
+   "endS": 3.417,
    "startFrame": 97,
-   "endFrame": 358,
+   "endFrame": 205,
+   "set": "hallway_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "Ada leaps over the goat",
+   "cutsInside": 1
+  },
+  {
+   "id": 3,
+   "startS": 3.417,
+   "endS": 4.25,
+   "startFrame": 205,
+   "endFrame": 255,
+   "set": "living_ng_corridor",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "Ada peeks in",
+   "cutsInside": 1
+  },
+  {
+   "id": 4,
+   "startS": 4.25,
+   "endS": 19.533,
+   "startFrame": 255,
+   "endFrame": 1172,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "remote handover, 11 cm insert",
+   "cutsInside": 12
+  },
+  {
+   "id": 5,
+   "startS": 19.533,
+   "endS": 20.967,
+   "startFrame": 1172,
+   "endFrame": 1258,
+   "set": "endcard_subscribe",
+   "characters": [],
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "Moralisa Subscribed insert",
+   "cutsInside": 1
+  },
+  {
+   "id": 6,
+   "startS": 20.967,
+   "endS": 30.45,
+   "startFrame": 1258,
+   "endFrame": 1827,
+   "set": "living_ng",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "",
+   "cutsInside": 3
+  },
+  {
+   "id": 7,
+   "startS": 30.45,
+   "endS": 31.8,
+   "startFrame": 1827,
+   "endFrame": 1908,
+   "set": "street_us",
+   "characters": [],
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "slanted wipe in from the left scene; two houses, push-in on house 24",
+   "cutsInside": 1
+  },
+  {
+   "id": 8,
+   "startS": 31.8,
+   "endS": 36.433,
+   "startFrame": 1908,
+   "endFrame": 2186,
    "set": "kitchen_us",
    "characters": [
     "mom_us"
    ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "mac and cheese plate",
-   "cutsInside": 3
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "mom puts down mac and cheese",
+   "cutsInside": 2
   },
   {
-   "id": 3,
-   "startS": 5.967,
-   "endS": 8.833,
-   "startFrame": 358,
-   "endFrame": 530,
+   "id": 9,
+   "startS": 36.433,
+   "endS": 38.533,
+   "startFrame": 2186,
+   "endFrame": 2312,
    "set": "emma_bedroom",
    "characters": [
     "emma"
    ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
    "note": "headphones, laptop, planet poster",
-   "cutsInside": 2
+   "cutsInside": 1
   },
   {
-   "id": 4,
-   "startS": 8.833,
-   "endS": 11.767,
-   "startFrame": 530,
-   "endFrame": 706,
+   "id": 10,
+   "startS": 38.533,
+   "endS": 41.967,
+   "startFrame": 2312,
+   "endFrame": 2518,
    "set": "kitchen_us",
    "characters": [
     "mom_us"
    ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "mom close-ups",
-   "cutsInside": 3
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "mom calls",
+   "cutsInside": 1
   },
   {
-   "id": 5,
-   "startS": 11.767,
-   "endS": 15.917,
-   "startFrame": 706,
-   "endFrame": 955,
+   "id": 11,
+   "startS": 41.967,
+   "endS": 45.367,
+   "startFrame": 2518,
+   "endFrame": 2722,
    "set": "kitchen_us",
-   "characters": [
-    "mom_us"
-   ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "characters": [],
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
    "note": "clock insert, day to dusk to night",
-   "cutsInside": 3
+   "cutsInside": 1
   },
   {
-   "id": 6,
-   "startS": 15.917,
-   "endS": 17.35,
-   "startFrame": 955,
-   "endFrame": 1041,
+   "id": 12,
+   "startS": 45.367,
+   "endS": 47.767,
+   "startFrame": 2722,
+   "endFrame": 2866,
    "set": "kitchen_us",
    "characters": [
     "mom_us"
    ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
    "note": "mom carries plate",
    "cutsInside": 1
   },
   {
-   "id": 7,
-   "startS": 17.35,
-   "endS": 19.533,
-   "startFrame": 1041,
-   "endFrame": 1172,
+   "id": 13,
+   "startS": 47.767,
+   "endS": 49.7,
+   "startFrame": 2866,
+   "endFrame": 2982,
    "set": "kitchen_us",
    "characters": [],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
    "note": "plate insert",
-   "cutsInside": 2
+   "cutsInside": 1
   },
   {
-   "id": 8,
-   "startS": 19.533,
-   "endS": 24.0,
-   "startFrame": 1172,
-   "endFrame": 1440,
+   "id": 14,
+   "startS": 49.7,
+   "endS": 58.867,
+   "startFrame": 2982,
+   "endFrame": 3532,
    "set": "emma_bedroom",
    "characters": [
     "emma",
     "mom_us"
    ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "mom at door",
-   "cutsInside": 1
-  },
-  {
-   "id": 9,
-   "startS": 24.0,
-   "endS": 26.05,
-   "startFrame": 1440,
-   "endFrame": 1563,
-   "set": "emma_bedroom",
-   "characters": [
-    "emma"
-   ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "Emma angry",
-   "cutsInside": 1
-  },
-  {
-   "id": 10,
-   "startS": 26.05,
-   "endS": 29.0,
-   "startFrame": 1563,
-   "endFrame": 1740,
-   "set": "emma_hall_door",
-   "characters": [
-    "mom_us"
-   ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "knock knock text",
-   "cutsInside": 1
-  },
-  {
-   "id": 11,
-   "startS": 29.0,
-   "endS": 30.0,
-   "startFrame": 1740,
-   "endFrame": 1800,
-   "set": "living_ng",
-   "characters": [
-    "ada"
-   ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "Ada birthday cake",
-   "cutsInside": 0
-  },
-  {
-   "id": 12,
-   "startS": 30.0,
-   "endS": 31.8,
-   "startFrame": 1800,
-   "endFrame": 1908,
-   "set": "living_ng",
-   "characters": [
-    "mom_ng"
-   ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "mom_ng close",
-   "cutsInside": 0
-  },
-  {
-   "id": 13,
-   "startS": 31.8,
-   "endS": 33.633,
-   "startFrame": 1908,
-   "endFrame": 2018,
-   "set": "hallway_ng",
-   "characters": [
-    "ada"
-   ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "Ada walks, goat",
-   "cutsInside": 1
-  },
-  {
-   "id": 14,
-   "startS": 33.633,
-   "endS": 33.633,
-   "startFrame": 2018,
-   "endFrame": 2018,
-   "set": "living_ng_corridor",
-   "characters": [
-    "ada"
-   ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "",
-   "cutsInside": 0
-  },
-  {
-   "id": 15,
-   "startS": 33.633,
-   "endS": 49.7,
-   "startFrame": 2018,
-   "endFrame": 2982,
-   "set": "living_ng",
-   "characters": [
-    "mom_ng",
-    "ada"
-   ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "remote handover, 11 cm insert",
-   "cutsInside": 6
-  },
-  {
-   "id": 16,
-   "startS": 49.7,
-   "endS": 51.867,
-   "startFrame": 2982,
-   "endFrame": 3112,
-   "set": "endcard_subscribe",
-   "characters": [],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "Moralisa Subscribed insert",
-   "cutsInside": 1
-  },
-  {
-   "id": 17,
-   "startS": 51.867,
-   "endS": 59.95,
-   "startFrame": 3112,
-   "endFrame": 3597,
-   "set": "living_ng",
-   "characters": [
-    "mom_ng",
-    "ada"
-   ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
-   "note": "",
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "mom at door with plate",
    "cutsInside": 4
   },
   {
-   "id": 18,
+   "id": 15,
+   "startS": 58.867,
+   "endS": 59.95,
+   "startFrame": 3532,
+   "endFrame": 3597,
+   "set": "living_ng",
+   "characters": [
+    "ada"
+   ],
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
+   "note": "Ada birthday cake",
+   "cutsInside": 1
+  },
+  {
+   "id": 16,
    "startS": 59.95,
    "endS": 61.033,
    "startFrame": 3597,
@@ -307,12 +277,12 @@
    "characters": [
     "emma"
    ],
-   "chapter": "Cold open: the two houses, Emma and the macaroni",
+   "chapter": "Cold open: the remote (Nigeria), then the macaroni (US)",
    "note": "Emma birthday cake, balloons",
    "cutsInside": 1
   },
   {
-   "id": 19,
+   "id": 17,
    "startS": 61.033,
    "endS": 63.767,
    "startFrame": 3662,
@@ -324,7 +294,7 @@
    "cutsInside": 1
   },
   {
-   "id": 20,
+   "id": 18,
    "startS": 63.767,
    "endS": 65.15,
    "startFrame": 3826,
@@ -339,7 +309,7 @@
    "cutsInside": 1
   },
   {
-   "id": 21,
+   "id": 19,
    "startS": 65.15,
    "endS": 66.517,
    "startFrame": 3909,
@@ -354,7 +324,7 @@
    "cutsInside": 1
   },
   {
-   "id": 22,
+   "id": 20,
    "startS": 66.517,
    "endS": 70.0,
    "startFrame": 3991,
@@ -369,7 +339,7 @@
    "cutsInside": 1
   },
   {
-   "id": 23,
+   "id": 21,
    "startS": 70.0,
    "endS": 75.3,
    "startFrame": 4200,
@@ -384,7 +354,7 @@
    "cutsInside": 1
   },
   {
-   "id": 24,
+   "id": 22,
    "startS": 75.3,
    "endS": 78.85,
    "startFrame": 4518,
@@ -398,7 +368,7 @@
    "cutsInside": 1
   },
   {
-   "id": 25,
+   "id": 23,
    "startS": 78.85,
    "endS": 81.0,
    "startFrame": 4731,
@@ -410,7 +380,7 @@
    "cutsInside": 1
   },
   {
-   "id": 26,
+   "id": 24,
    "startS": 81.0,
    "endS": 85.083,
    "startFrame": 4860,
@@ -425,7 +395,7 @@
    "cutsInside": 1
   },
   {
-   "id": 27,
+   "id": 25,
    "startS": 85.083,
    "endS": 86.3,
    "startFrame": 5105,
@@ -437,7 +407,7 @@
    "cutsInside": 1
   },
   {
-   "id": 28,
+   "id": 26,
    "startS": 86.3,
    "endS": 87.217,
    "startFrame": 5178,
@@ -449,7 +419,7 @@
    "cutsInside": 1
   },
   {
-   "id": 29,
+   "id": 27,
    "startS": 87.217,
    "endS": 88.567,
    "startFrame": 5233,
@@ -463,7 +433,7 @@
    "cutsInside": 1
   },
   {
-   "id": 30,
+   "id": 28,
    "startS": 88.567,
    "endS": 89.717,
    "startFrame": 5314,
@@ -477,7 +447,7 @@
    "cutsInside": 1
   },
   {
-   "id": 31,
+   "id": 29,
    "startS": 89.717,
    "endS": 93.833,
    "startFrame": 5383,
@@ -491,7 +461,7 @@
    "cutsInside": 1
   },
   {
-   "id": 32,
+   "id": 30,
    "startS": 93.833,
    "endS": 108.633,
    "startFrame": 5630,
@@ -506,7 +476,7 @@
    "cutsInside": 7
   },
   {
-   "id": 33,
+   "id": 31,
    "startS": 108.633,
    "endS": 112.217,
    "startFrame": 6518,
@@ -520,7 +490,7 @@
    "cutsInside": 3
   },
   {
-   "id": 34,
+   "id": 32,
    "startS": 112.217,
    "endS": 115.933,
    "startFrame": 6733,
@@ -535,7 +505,7 @@
    "cutsInside": 2
   },
   {
-   "id": 35,
+   "id": 33,
    "startS": 115.933,
    "endS": 121.533,
    "startFrame": 6956,
@@ -550,7 +520,7 @@
    "cutsInside": 3
   },
   {
-   "id": 36,
+   "id": 34,
    "startS": 121.533,
    "endS": 124.0,
    "startFrame": 7292,
@@ -562,7 +532,7 @@
    "cutsInside": 0
   },
   {
-   "id": 37,
+   "id": 35,
    "startS": 124.0,
    "endS": 127.417,
    "startFrame": 7440,
@@ -577,7 +547,7 @@
    "cutsInside": 0
   },
   {
-   "id": 38,
+   "id": 36,
    "startS": 127.417,
    "endS": 129.183,
    "startFrame": 7645,
@@ -589,7 +559,7 @@
    "cutsInside": 1
   },
   {
-   "id": 39,
+   "id": 37,
    "startS": 129.183,
    "endS": 134.767,
    "startFrame": 7751,
@@ -604,7 +574,7 @@
    "cutsInside": 3
   },
   {
-   "id": 40,
+   "id": 38,
    "startS": 134.767,
    "endS": 138.05,
    "startFrame": 8086,
@@ -618,7 +588,7 @@
    "cutsInside": 2
   },
   {
-   "id": 41,
+   "id": 39,
    "startS": 138.05,
    "endS": 144.0,
    "startFrame": 8283,
@@ -633,7 +603,7 @@
    "cutsInside": 4
   },
   {
-   "id": 42,
+   "id": 40,
    "startS": 144.0,
    "endS": 149.483,
    "startFrame": 8640,
@@ -648,7 +618,7 @@
    "cutsInside": 1
   },
   {
-   "id": 43,
+   "id": 41,
    "startS": 149.483,
    "endS": 163.1,
    "startFrame": 8969,
@@ -663,7 +633,7 @@
    "cutsInside": 7
   },
   {
-   "id": 44,
+   "id": 42,
    "startS": 163.1,
    "endS": 164.667,
    "startFrame": 9786,
@@ -677,7 +647,7 @@
    "cutsInside": 1
   },
   {
-   "id": 45,
+   "id": 43,
    "startS": 164.667,
    "endS": 170.05,
    "startFrame": 9880,
@@ -691,7 +661,7 @@
    "cutsInside": 7
   },
   {
-   "id": 46,
+   "id": 44,
    "startS": 170.05,
    "endS": 174.0,
    "startFrame": 10203,
@@ -707,7 +677,7 @@
    "cutsInside": 0
   },
   {
-   "id": 47,
+   "id": 45,
    "startS": 174.0,
    "endS": 185.617,
    "startFrame": 10440,
@@ -722,7 +692,7 @@
    "cutsInside": 6
   },
   {
-   "id": 48,
+   "id": 46,
    "startS": 185.617,
    "endS": 198.0,
    "startFrame": 11137,
@@ -737,7 +707,7 @@
    "cutsInside": 8
   },
   {
-   "id": 49,
+   "id": 47,
    "startS": 198.0,
    "endS": 201.0,
    "startFrame": 11880,
@@ -751,7 +721,7 @@
    "cutsInside": 0
   },
   {
-   "id": 50,
+   "id": 48,
    "startS": 201.0,
    "endS": 209.6,
    "startFrame": 12060,
@@ -766,7 +736,7 @@
    "cutsInside": 4
   },
   {
-   "id": 51,
+   "id": 49,
    "startS": 209.6,
    "endS": 215.333,
    "startFrame": 12576,
@@ -781,7 +751,7 @@
    "cutsInside": 2
   },
   {
-   "id": 52,
+   "id": 50,
    "startS": 215.333,
    "endS": 232.95,
    "startFrame": 12920,
@@ -796,7 +766,7 @@
    "cutsInside": 13
   },
   {
-   "id": 53,
+   "id": 51,
    "startS": 232.95,
    "endS": 235.25,
    "startFrame": 13977,
@@ -810,7 +780,7 @@
    "cutsInside": 1
   },
   {
-   "id": 54,
+   "id": 52,
    "startS": 235.25,
    "endS": 237.15,
    "startFrame": 14115,
@@ -822,7 +792,7 @@
    "cutsInside": 1
   },
   {
-   "id": 55,
+   "id": 53,
    "startS": 237.15,
    "endS": 240.983,
    "startFrame": 14229,
@@ -836,7 +806,7 @@
    "cutsInside": 1
   },
   {
-   "id": 56,
+   "id": 54,
    "startS": 240.983,
    "endS": 247.25,
    "startFrame": 14459,
@@ -845,10 +815,10 @@
    "characters": [],
    "chapter": "Sick days",
    "note": "Nigerian Pepper Soup title graphic, steam",
-   "cutsInside": 2
+   "cutsInside": 1
   },
   {
-   "id": 57,
+   "id": 55,
    "startS": 247.25,
    "endS": 256.0,
    "startFrame": 14835,
@@ -863,7 +833,7 @@
    "cutsInside": 4
   },
   {
-   "id": 58,
+   "id": 56,
    "startS": 256.0,
    "endS": 269.0,
    "startFrame": 15360,
@@ -878,7 +848,7 @@
    "cutsInside": 4
   },
   {
-   "id": 59,
+   "id": 57,
    "startS": 269.0,
    "endS": 276.0,
    "startFrame": 16140,
@@ -893,7 +863,7 @@
    "cutsInside": 0
   },
   {
-   "id": 60,
+   "id": 58,
    "startS": 276.0,
    "endS": 277.433,
    "startFrame": 16560,
@@ -905,7 +875,7 @@
    "cutsInside": 0
   },
   {
-   "id": 61,
+   "id": 59,
    "startS": 277.433,
    "endS": 282.467,
    "startFrame": 16646,
@@ -920,7 +890,7 @@
    "cutsInside": 3
   },
   {
-   "id": 62,
+   "id": 60,
    "startS": 282.467,
    "endS": 282.467,
    "startFrame": 16948,
@@ -932,7 +902,7 @@
    "cutsInside": 0
   },
   {
-   "id": 63,
+   "id": 61,
    "startS": 282.467,
    "endS": 295.167,
    "startFrame": 16948,
@@ -947,7 +917,7 @@
    "cutsInside": 7
   },
   {
-   "id": 64,
+   "id": 62,
    "startS": 295.167,
    "endS": 295.817,
    "startFrame": 17710,
@@ -959,7 +929,7 @@
    "cutsInside": 1
   },
   {
-   "id": 65,
+   "id": 63,
    "startS": 295.817,
    "endS": 299.55,
    "startFrame": 17749,
@@ -974,7 +944,7 @@
    "cutsInside": 2
   },
   {
-   "id": 66,
+   "id": 64,
    "startS": 299.55,
    "endS": 306.567,
    "startFrame": 17973,
@@ -989,7 +959,7 @@
    "cutsInside": 4
   },
   {
-   "id": 67,
+   "id": 65,
    "startS": 306.567,
    "endS": 308.75,
    "startFrame": 18394,
@@ -1003,7 +973,7 @@
    "cutsInside": 1
   },
   {
-   "id": 68,
+   "id": 66,
    "startS": 308.75,
    "endS": 312.117,
    "startFrame": 18525,
@@ -1017,7 +987,7 @@
    "cutsInside": 2
   },
   {
-   "id": 69,
+   "id": 67,
    "startS": 312.117,
    "endS": 315.017,
    "startFrame": 18727,
@@ -1032,7 +1002,7 @@
    "cutsInside": 3
   },
   {
-   "id": 70,
+   "id": 68,
    "startS": 315.017,
    "endS": 316.883,
    "startFrame": 18901,
@@ -1046,7 +1016,7 @@
    "cutsInside": 4
   },
   {
-   "id": 71,
+   "id": 69,
    "startS": 316.883,
    "endS": 325.867,
    "startFrame": 19013,
@@ -1061,7 +1031,7 @@
    "cutsInside": 4
   },
   {
-   "id": 72,
+   "id": 70,
    "startS": 325.867,
    "endS": 336.317,
    "startFrame": 19552,
@@ -1076,7 +1046,7 @@
    "cutsInside": 3
   },
   {
-   "id": 73,
+   "id": 71,
    "startS": 336.317,
    "endS": 344.0,
    "startFrame": 20179,
@@ -1091,7 +1061,7 @@
    "cutsInside": 1
   },
   {
-   "id": 74,
+   "id": 72,
    "startS": 344.0,
    "endS": 356.567,
    "startFrame": 20640,
@@ -1106,7 +1076,7 @@
    "cutsInside": 4
   },
   {
-   "id": 75,
+   "id": 73,
    "startS": 356.567,
    "endS": 369.217,
    "startFrame": 21394,
@@ -1121,7 +1091,7 @@
    "cutsInside": 6
   },
   {
-   "id": 76,
+   "id": 74,
    "startS": 369.217,
    "endS": 373.5,
    "startFrame": 22153,
@@ -1136,7 +1106,7 @@
    "cutsInside": 1
   },
   {
-   "id": 77,
+   "id": 75,
    "startS": 373.5,
    "endS": 380.0,
    "startFrame": 22410,
@@ -1148,7 +1118,7 @@
    "cutsInside": 0
   },
   {
-   "id": 78,
+   "id": 76,
    "startS": 380.0,
    "endS": 382.2,
    "startFrame": 22800,
@@ -1162,7 +1132,7 @@
    "cutsInside": 0
   },
   {
-   "id": 79,
+   "id": 77,
    "startS": 382.2,
    "endS": 384.417,
    "startFrame": 22932,
@@ -1174,7 +1144,7 @@
    "cutsInside": 1
   },
   {
-   "id": 80,
+   "id": 78,
    "startS": 384.417,
    "endS": 387.0,
    "startFrame": 23065,
@@ -1186,7 +1156,7 @@
    "cutsInside": 0
   },
   {
-   "id": 81,
+   "id": 79,
    "startS": 387.0,
    "endS": 398.083,
    "startFrame": 23220,
@@ -1202,7 +1172,7 @@
    "cutsInside": 3
   },
   {
-   "id": 82,
+   "id": 80,
    "startS": 398.083,
    "endS": 399.683,
    "startFrame": 23885,
@@ -1216,7 +1186,7 @@
    "cutsInside": 1
   },
   {
-   "id": 83,
+   "id": 81,
    "startS": 399.683,
    "endS": 401.983,
    "startFrame": 23981,
@@ -1230,7 +1200,7 @@
    "cutsInside": 2
   },
   {
-   "id": 84,
+   "id": 82,
    "startS": 401.983,
    "endS": 403.633,
    "startFrame": 24119,
@@ -1244,7 +1214,7 @@
    "cutsInside": 1
   },
   {
-   "id": 85,
+   "id": 83,
    "startS": 403.633,
    "endS": 424.967,
    "startFrame": 24218,
@@ -1260,7 +1230,7 @@
    "cutsInside": 8
   },
   {
-   "id": 86,
+   "id": 84,
    "startS": 424.967,
    "endS": 427.85,
    "startFrame": 25498,
@@ -1275,7 +1245,7 @@
    "cutsInside": 3
   },
   {
-   "id": 87,
+   "id": 85,
    "startS": 427.85,
    "endS": 431.467,
    "startFrame": 25671,
@@ -1291,7 +1261,7 @@
    "cutsInside": 3
   },
   {
-   "id": 88,
+   "id": 86,
    "startS": 431.467,
    "endS": 436.9,
    "startFrame": 25888,
@@ -1305,7 +1275,7 @@
    "cutsInside": 1
   },
   {
-   "id": 89,
+   "id": 87,
    "startS": 436.9,
    "endS": 442.65,
    "startFrame": 26214,
@@ -1319,7 +1289,7 @@
    "cutsInside": 2
   },
   {
-   "id": 90,
+   "id": 88,
    "startS": 442.65,
    "endS": 448.817,
    "startFrame": 26559,
@@ -1333,7 +1303,7 @@
    "cutsInside": 3
   },
   {
-   "id": 91,
+   "id": 89,
    "startS": 448.817,
    "endS": 451.283,
    "startFrame": 26929,
@@ -1347,7 +1317,7 @@
    "cutsInside": 2
   },
   {
-   "id": 92,
+   "id": 90,
    "startS": 451.283,
    "endS": 455.233,
    "startFrame": 27077,
@@ -1362,7 +1332,7 @@
    "cutsInside": 2
   },
   {
-   "id": 93,
+   "id": 91,
    "startS": 455.233,
    "endS": 457.283,
    "startFrame": 27314,
@@ -1377,7 +1347,7 @@
    "cutsInside": 1
   },
   {
-   "id": 94,
+   "id": 92,
    "startS": 457.283,
    "endS": 467.783,
    "startFrame": 27437,
@@ -1392,7 +1362,7 @@
    "cutsInside": 6
   },
   {
-   "id": 95,
+   "id": 93,
    "startS": 467.783,
    "endS": 470.15,
    "startFrame": 28067,
@@ -1404,7 +1374,7 @@
    "cutsInside": 3
   },
   {
-   "id": 96,
+   "id": 94,
    "startS": 470.15,
    "endS": 473.3,
    "startFrame": 28209,
@@ -1419,7 +1389,7 @@
    "cutsInside": 1
   },
   {
-   "id": 97,
+   "id": 95,
    "startS": 473.3,
    "endS": 479.0,
    "startFrame": 28398,
@@ -1433,7 +1403,7 @@
    "cutsInside": 0
   },
   {
-   "id": 98,
+   "id": 96,
    "startS": 479.0,
    "endS": 480.0,
    "startFrame": 28740,
@@ -1447,7 +1417,7 @@
    "cutsInside": 0
   },
   {
-   "id": 99,
+   "id": 97,
    "startS": 480.0,
    "endS": 487.05,
    "startFrame": 28800,
@@ -1463,7 +1433,7 @@
    "cutsInside": 0
   },
   {
-   "id": 100,
+   "id": 98,
    "startS": 487.05,
    "endS": 493.417,
    "startFrame": 29223,
@@ -1475,7 +1445,7 @@
    "cutsInside": 4
   },
   {
-   "id": 101,
+   "id": 99,
    "startS": 493.417,
    "endS": 495.5,
    "startFrame": 29605,
@@ -1487,7 +1457,7 @@
    "cutsInside": 1
   },
   {
-   "id": 102,
+   "id": 100,
    "startS": 495.5,
    "endS": 497.033,
    "startFrame": 29730,
@@ -1501,7 +1471,7 @@
    "cutsInside": 1
   },
   {
-   "id": 103,
+   "id": 101,
    "startS": 497.033,
    "endS": 510.217,
    "startFrame": 29822,
@@ -1515,7 +1485,7 @@
    "cutsInside": 8
   },
   {
-   "id": 104,
+   "id": 102,
    "startS": 510.217,
    "endS": 513.917,
    "startFrame": 30613,
@@ -1530,7 +1500,7 @@
    "cutsInside": 2
   },
   {
-   "id": 105,
+   "id": 103,
    "startS": 513.917,
    "endS": 516.0,
    "startFrame": 30835,
@@ -1542,7 +1512,7 @@
    "cutsInside": 0
   },
   {
-   "id": 106,
+   "id": 104,
    "startS": 516.0,
    "endS": 521.917,
    "startFrame": 30960,
@@ -1556,7 +1526,7 @@
    "cutsInside": 1
   },
   {
-   "id": 107,
+   "id": 105,
    "startS": 521.917,
    "endS": 521.917,
    "startFrame": 31315,
@@ -1570,7 +1540,7 @@
    "cutsInside": 0
   },
   {
-   "id": 108,
+   "id": 106,
    "startS": 521.917,
    "endS": 529.483,
    "startFrame": 31315,
@@ -1585,7 +1555,7 @@
    "cutsInside": 1
   },
   {
-   "id": 109,
+   "id": 107,
    "startS": 529.483,
    "endS": 541.7,
    "startFrame": 31769,
@@ -1600,7 +1570,7 @@
    "cutsInside": 7
   },
   {
-   "id": 110,
+   "id": 108,
    "startS": 541.7,
    "endS": 546.383,
    "startFrame": 32502,
@@ -1614,7 +1584,7 @@
    "cutsInside": 1
   },
   {
-   "id": 111,
+   "id": 109,
    "startS": 546.383,
    "endS": 550.867,
    "startFrame": 32783,
@@ -1628,7 +1598,7 @@
    "cutsInside": 1
   },
   {
-   "id": 112,
+   "id": 110,
    "startS": 550.867,
    "endS": 554.317,
    "startFrame": 33052,
@@ -1642,7 +1612,7 @@
    "cutsInside": 1
   },
   {
-   "id": 113,
+   "id": 111,
    "startS": 554.317,
    "endS": 557.383,
    "startFrame": 33259,
@@ -1654,7 +1624,7 @@
    "cutsInside": 1
   },
   {
-   "id": 114,
+   "id": 112,
    "startS": 557.383,
    "endS": 561.567,
    "startFrame": 33443,
@@ -1668,7 +1638,7 @@
    "cutsInside": 1
   },
   {
-   "id": 115,
+   "id": 113,
    "startS": 561.567,
    "endS": 570.133,
    "startFrame": 33694,
@@ -1682,7 +1652,7 @@
    "cutsInside": 5
   },
   {
-   "id": 116,
+   "id": 114,
    "startS": 570.133,
    "endS": 572.55,
    "startFrame": 34208,
@@ -1694,7 +1664,7 @@
    "cutsInside": 1
   },
   {
-   "id": 117,
+   "id": 115,
    "startS": 572.55,
    "endS": 580.517,
    "startFrame": 34353,
@@ -1708,7 +1678,7 @@
    "cutsInside": 4
   },
   {
-   "id": 118,
+   "id": 116,
    "startS": 580.517,
    "endS": 584.0,
    "startFrame": 34831,
@@ -1722,7 +1692,7 @@
    "cutsInside": 1
   },
   {
-   "id": 119,
+   "id": 117,
    "startS": 584.0,
    "endS": 590.067,
    "startFrame": 35040,
@@ -1736,7 +1706,7 @@
    "cutsInside": 3
   },
   {
-   "id": 120,
+   "id": 118,
    "startS": 590.067,
    "endS": 593.0,
    "startFrame": 35404,
@@ -1748,7 +1718,7 @@
    "cutsInside": 0
   },
   {
-   "id": 121,
+   "id": 119,
    "startS": 593.0,
    "endS": 596.0,
    "startFrame": 35580,
@@ -1762,7 +1732,7 @@
    "cutsInside": 0
   },
   {
-   "id": 122,
+   "id": 120,
    "startS": 596.0,
    "endS": 597.383,
    "startFrame": 35760,
@@ -1777,7 +1747,7 @@
    "cutsInside": 0
   },
   {
-   "id": 123,
+   "id": 121,
    "startS": 597.383,
    "endS": 599.75,
    "startFrame": 35843,
@@ -1791,7 +1761,7 @@
    "cutsInside": 2
   },
   {
-   "id": 124,
+   "id": 122,
    "startS": 599.75,
    "endS": 602.867,
    "startFrame": 35985,
@@ -1806,7 +1776,7 @@
    "cutsInside": 1
   },
   {
-   "id": 125,
+   "id": 123,
    "startS": 602.867,
    "endS": 606.683,
    "startFrame": 36172,
@@ -1820,21 +1790,36 @@
    "cutsInside": 1
   },
   {
-   "id": 126,
+   "id": 124,
    "startS": 606.683,
-   "endS": 614.683,
+   "endS": 609.817,
    "startFrame": 36401,
-   "endFrame": 36881,
-   "set": "living_ng_memory",
+   "endFrame": 36589,
+   "set": "living_ng",
    "characters": [
     "ada"
    ],
    "chapter": "Motherhood",
-   "note": "desaturated",
-   "cutsInside": 4
+   "note": "adult Ada, normal grade",
+   "cutsInside": 2
   },
   {
-   "id": 127,
+   "id": 125,
+   "startS": 609.817,
+   "endS": 614.683,
+   "startFrame": 36589,
+   "endFrame": 36881,
+   "set": "living_ng_memory",
+   "characters": [
+    "mom_ng",
+    "ada"
+   ],
+   "chapter": "Motherhood",
+   "note": "desaturated",
+   "cutsInside": 2
+  },
+  {
+   "id": 126,
    "startS": 614.683,
    "endS": 621.983,
    "startFrame": 36881,
@@ -1849,7 +1834,7 @@
    "cutsInside": 4
   },
   {
-   "id": 128,
+   "id": 127,
    "startS": 621.983,
    "endS": 630.0,
    "startFrame": 37319,
@@ -1864,7 +1849,7 @@
    "cutsInside": 3
   },
   {
-   "id": 129,
+   "id": 128,
    "startS": 630.0,
    "endS": 631.0,
    "startFrame": 37800,
@@ -1879,11 +1864,11 @@
    "cutsInside": 0
   },
   {
-   "id": 130,
+   "id": 129,
    "startS": 631.0,
-   "endS": 642.0,
+   "endS": 641.4,
    "startFrame": 37860,
-   "endFrame": 38520,
+   "endFrame": 38484,
    "set": "living_ng",
    "characters": [
     "ada",
@@ -1894,35 +1879,63 @@
    "cutsInside": 3
   },
   {
-   "id": 131,
-   "startS": 642.0,
-   "endS": 650.0,
-   "startFrame": 38520,
-   "endFrame": 39000,
-   "set": "living_ng_memory",
+   "id": 130,
+   "startS": 641.4,
+   "endS": 646.55,
+   "startFrame": 38484,
+   "endFrame": 38793,
+   "set": "bedroom_dim",
    "characters": [
     "grandma_ng"
    ],
    "chapter": "Motherhood",
-   "note": "handbag, 97 paper",
-   "cutsInside": 2
+   "note": "handbag; grey room, character keeps her colours",
+   "cutsInside": 1
+  },
+  {
+   "id": 131,
+   "startS": 646.55,
+   "endS": 648.1,
+   "startFrame": 38793,
+   "endFrame": 38886,
+   "set": "insert_paper_desk",
+   "characters": [],
+   "chapter": "Motherhood",
+   "note": "97 paper",
+   "cutsInside": 1
   },
   {
    "id": 132,
-   "startS": 650.0,
-   "endS": 660.683,
-   "startFrame": 39000,
-   "endFrame": 39641,
-   "set": "living_ng",
+   "startS": 648.1,
+   "endS": 651.367,
+   "startFrame": 38886,
+   "endFrame": 39082,
+   "set": "living_ng_memory",
    "characters": [
-    "grandma_ng"
+    "mom_ng",
+    "ada"
    ],
    "chapter": "Motherhood",
-   "note": "grandma close-ups",
-   "cutsInside": 2
+   "note": "97 paper, desaturated",
+   "cutsInside": 1
   },
   {
    "id": 133,
+   "startS": 651.367,
+   "endS": 660.683,
+   "startFrame": 39082,
+   "endFrame": 39641,
+   "set": "living_ng",
+   "characters": [
+    "ada",
+    "grandma_ng"
+   ],
+   "chapter": "Motherhood",
+   "note": "close-ups",
+   "cutsInside": 2
+  },
+  {
+   "id": 134,
    "startS": 660.683,
    "endS": 664.383,
    "startFrame": 39641,
@@ -1937,7 +1950,7 @@
    "cutsInside": 2
   },
   {
-   "id": 134,
+   "id": 135,
    "startS": 664.383,
    "endS": 666.05,
    "startFrame": 39863,
@@ -1952,7 +1965,7 @@
    "cutsInside": 1
   },
   {
-   "id": 135,
+   "id": 136,
    "startS": 666.05,
    "endS": 672.0,
    "startFrame": 39963,
@@ -1966,7 +1979,7 @@
    "cutsInside": 1
   },
   {
-   "id": 136,
+   "id": 137,
    "startS": 672.0,
    "endS": 678.55,
    "startFrame": 40320,
@@ -1980,7 +1993,7 @@
    "cutsInside": 3
   },
   {
-   "id": 137,
+   "id": 138,
    "startS": 678.55,
    "endS": 679.5,
    "startFrame": 40713,
@@ -1992,7 +2005,7 @@
    "cutsInside": 1
   },
   {
-   "id": 138,
+   "id": 139,
    "startS": 679.5,
    "endS": 690.0,
    "startFrame": 40770,
@@ -2007,7 +2020,7 @@
    "cutsInside": 8
   },
   {
-   "id": 139,
+   "id": 140,
    "startS": 690.0,
    "endS": 697.35,
    "startFrame": 41400,
@@ -2019,7 +2032,7 @@
    "cutsInside": 1
   },
   {
-   "id": 140,
+   "id": 141,
    "startS": 697.35,
    "endS": 706.5,
    "startFrame": 41841,

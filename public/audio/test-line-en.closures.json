@@ -1,0 +1,10 @@
+[
+  {"startS": 0.0, "endS": 0.162, "phoneme": "m"},
+  {"startS": 0.327, "endS": 0.473, "phoneme": "m"},
+  {"startS": 1.664, "endS": 1.701, "phoneme": "p"},
+  {"startS": 3.056, "endS": 3.093, "phoneme": "p"},
+  {"startS": 3.929, "endS": 4.007, "phoneme": "b"},
+  {"startS": 8.633, "endS": 8.737, "phoneme": "m"},
+  {"startS": 8.856, "endS": 8.923, "phoneme": "b"},
+  {"startS": 9.156, "endS": 9.246, "phoneme": "m"}
+]

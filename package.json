@@ -1,0 +1,34 @@
+{
+  "name": "onukoron",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "check": "tsc --noEmit && node scripts/remotion.mjs check",
+    "still": "node scripts/remotion.mjs still",
+    "sheet": "node scripts/remotion.mjs sheet",
+    "video": "node scripts/remotion.mjs video",
+    "cues": "node scripts/cues.mjs"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "5.3.1",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "@remotion/noise": "4.0.551",
+    "@remotion/paths": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "158.0.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "rhubarb-lip-sync-wasm": "0.1.8",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
