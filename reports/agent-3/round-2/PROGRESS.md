@@ -5,11 +5,11 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 1: write `src/scene/` core files (geometry/camera, draw helpers, livingRoom set, Stage).
+Step 3-5: moods are coded in Stage/moods.tsx (needs tuning by measurement); write Caption, Transition, kitchen, street, demos.
 
 ## Steps
-- [ ] 1. Core: `geometry.ts` (world bounds, camera maths, shot validation), `draw.tsx` helpers, one set (`livingRoom`), `Stage.tsx`, `index.ts`
-- [ ] 2. Camera: shots, eased moves, clamping, `shots.test.ts` (5-frame shot must throw)
+- [x] 1. Core: `geometry.ts` (world bounds, camera maths, shot validation), `draw.tsx` helpers, one set (`livingRoom`), `Stage.tsx`, `index.ts`
+- [x] 2. Camera: shots, eased moves, clamping, `shots.test.ts` (5-frame shot must throw)
 - [ ] 3. Moods: day / dusk / night / memory, lamp + window light
 - [ ] 4. `Caption.tsx` and `Transition.tsx` (dissolve, slanted wipe)
 - [ ] 5. Sets `kitchen` and `street`
@@ -20,7 +20,8 @@ Step 1: write `src/scene/` core files (geometry/camera, draw helpers, livingRoom
 - [ ] 10. `REPORT.md`, final save, `scripts/submit.sh`
 
 ## Where things are
-(nothing written yet; code is in /tmp/onukoron/src/scene/)
+src/scene/: geometry.ts (camera, done, tested), draw.tsx, light.tsx, sky.tsx, moods.tsx, Stage.tsx, sets/livingRoom.tsx (done, looks good), shots.test.ts (passes). Caption.tsx and Transition.tsx are EMPTY STUBS. Stage maps kitchen and street to livingRoom for now. demos.tsx is a temporary single demo.
+Tip: image viewer can only read inside the sandbox root; copy renders to /home/user/sandbox/view/.
 
 ## Problems and errors
 None yet.
