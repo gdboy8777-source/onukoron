@@ -55,6 +55,7 @@ if [[ "$draft" != "--draft" ]]; then
   if ! git diff --quiet "$base" HEAD -- src; then
     for folder in "${owned[@]}"; do
       [[ "$folder" == src/* && -d "$folder" ]] || continue
+      [[ "$folder" == src/film/ ]] && continue  # puts the parts together, so it may import them all
       others="$(printf '%s\n' character face scene | grep -vx "$(basename "$folder")" | paste -sd'|')"
       if grep -rnE "from ['\"](\.\./)+($others)" "$folder"; then bad "import from ../shared only, not from another agent's folder"; fi
     done

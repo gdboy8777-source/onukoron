@@ -19,8 +19,10 @@ export type CharacterDesign = {
   topPattern: "plain" | "stripes" | "dots";
   bottom: string;
   shoes: string;
-  /** 0 = none, 1 = strong. */
+  /** 0 = none, 1 = strong. All face wrinkles are drawn by the face, never by the character. */
   wrinkles: number;
+  /** What makes this face different from the others. 1 = the standard size. */
+  features?: { eyes: number; iris: number; brows: number; lashes: number; nose: number; lips: number };
 };
 
 export type Expression =
@@ -60,6 +62,9 @@ export type FaceProps = {
 
 export type Action = "stand" | "talk" | "point" | "hold" | "walk";
 
+/** From `frame` on, do `action`. `speed` is for walking; `facing` turns the character. */
+export type ActionKey = { frame: number; action: Action; speed?: number; facing?: "left" | "right" };
+
 /** Returns SVG elements (a <g>), not an <svg>. */
 export type CharacterProps = {
   design: CharacterDesign;
@@ -75,10 +80,17 @@ export type CharacterProps = {
   actionStartFrame?: number;
   /** Walking speed in stage px per second. */
   speed?: number;
+  /**
+   * A whole performance. If given, it replaces `action`, `actionStartFrame` and `speed`.
+   * The character blends between the entries and, after a walk, stays where the walk ended.
+   */
+  actions?: ActionKey[];
   /** Extra head roll in degrees. */
   headRoll?: number;
   /** Item drawn in the near hand; origin = grip point. */
   held?: ReactNode;
+  /** Soft contact shadow on the floor under each foot. Default true. */
+  shadow?: boolean;
   /** The character places this inside its head, between the head shape and the front hair. */
   face?: (head: { frame: number; turn: number; design: CharacterDesign }) => ReactNode;
 };

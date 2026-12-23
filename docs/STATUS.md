@@ -1,12 +1,12 @@
 # Status
 
-Only the manager edits this file. **Round 2: build the core parts.**
+Only the manager edits this file. **Round 3: put the parts together.**
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [Character rig and walk](tasks/agent-1.md) | READY |
-| 2 | [Face and English lip sync](tasks/agent-2.md) | READY |
-| 3 | [Sets, camera, light, captions](tasks/agent-3.md) | READY |
+| 1 | [Body: walk, shoulders, hands, performances](tasks/agent-1.md) | READY |
+| 2 | [Three different faces, clearer speech](tasks/agent-2.md) | READY |
+| 3 | [Film from a script, better light](tasks/agent-3.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -22,3 +22,7 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
 - 2026-12-22: shared Remotion project added; round 2 opened. All three agents can work at once.
 - 2026-12-22: every round now ends with a showreel for the user (`npm run reel`): optional in
   round 2, required from round 3.
+- 2026-12-23: round 2 reviewed and merged (pull requests 7, 8, 9): all checks and tests pass, also
+  with the three parts together. The combined renders showed crouched walking, a hand that jumps
+  when talking stops, lights in front of people and doubled wrinkles; these are the round 3 tasks.
+- 2026-12-23: `combined-*` demos added in `src/check/`; the manager keeps them the same every round.

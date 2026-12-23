@@ -13,9 +13,13 @@ input data, so another language can be added later without changing components.
 - Components are pure functions of their props. Pass `frame` in; do not call
   `useCurrentFrame()` inside `Character`, `Face` or `Stage`, only in a demo.
 - No `Math.random()`, `Date` or CSS animation: they break renders. Use `seeded()` and `tween()`.
+- All face wrinkles are drawn by the face; contact shadows under the feet by the character.
+- Light sources and flares are drawn behind people. Only a weak glow and the mood lie over them.
 - `Character` and `Face` return SVG elements. The head uses head space (`head.ts`):
   the character draws head shape, neck, hair and head roll; the face draws features only.
-- Import from `../shared` only, never from another agent's folder. Test with the placeholders.
+- Import from `../shared` only, never from another agent's folder. Only `src/film/` puts the parts
+  together, through their `index.ts`. Use the placeholders in your own demos, and look at your part
+  on the real thing with the `combined-*` demos (`src/check/`).
 - SVG ids (gradients, clips) must be unique per instance: use React `useId()`.
 
 ## Look
@@ -31,6 +35,7 @@ input data, so another language can be added later without changing components.
 | What | Value | Source |
 |---|---|---|
 | Walk stride (two steps) | 22.5 frames; bob twice per stride | measured, checked by manager |
+| Knee of the leg on the ground | at least 165 degrees at heel strike and mid-stance | our choice, after round 2 |
 | Settle after a move | ease out, no large overshoot | measured |
 | Hair follows the head | 2-4 frames later | estimated |
 | Head turn | features slide up to 10% of head width | estimated |
