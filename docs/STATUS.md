@@ -6,8 +6,10 @@ The goal of the project is in [PLAN.md](PLAN.md).
 | Agent | Task | Status |
 |---|---|---|
 | 1 | [A body that matches the picture](tasks/agent-1.md) | READY |
-| 2 | [A head that matches the picture](tasks/agent-2.md) | READY |
-| 3 | [Places that match the picture, `SKILL.md`, speed](tasks/agent-3.md) | READY |
+| 2 | [A face that matches the picture](tasks/agent-2.md) | READY |
+| 3 | [Places that match the picture](tasks/agent-3.md) | READY |
+| 4 | [`SKILL.md`, speed, better shots](tasks/agent-4.md) | READY |
+| 5 | [Hair and hands that match the picture](tasks/agent-5.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -48,3 +50,6 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
   grey faces at night, and staged `film-thursday` again.
 - 2026-12-23: `match-*` demos and four more target pictures added. Side by side the heads, hair, shoulders and shading are
   still far from the chosen look, so round 6 does only that, plus the first `SKILL.md`.
+- 2026-12-23: the user now runs **five agents**. Nobody had started round 6, so it was split again: hair, hats and hands
+  moved out to `src/hair/` and `src/hands/` (Agent 5); film, skill and speed are Agent 4; Agent 3 keeps the places. The
+  model sheet `docs/style/HEAD.md` and the demo `match-heads` fix how face and hair fit together.

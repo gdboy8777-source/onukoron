@@ -242,33 +242,6 @@ const Feelings = () => {
 };
 
 
-// ---- face-hair: all styles, turning through every view -----------------------------------------------
-const HAIR_KEYS = [0, 1, 2, 3, 4, -3, -2, -1];
-const hairTurn = (frame: number) => {
-  const f = frame % 360;
-  const i = Math.floor(f / 45), k = f % 45;
-  const a = HAIR_KEYS[i], b = HAIR_KEYS[(i + 1) % 8];
-  const u = Math.max(0, Math.min(1, (k - 15) / 30));
-  const e = u * u * (3 - 2 * u);
-  // 4 and -4 are the same view from behind: go through it.
-  const bb = a === 4 && b === -3 ? -4 : b;
-  return a + (bb - a) * e;
-};
-const HairDemo = () => {
-  const frame = useCurrentFrame();
-  const turn = hairTurn(frame);
-  return (
-    <Backdrop>
-      {PEOPLE.map((design, col) => (
-        <Person key={design.id} design={design} x={160 + col * 320} y={420} scale={0.78} frame={frame} turn={turn} seed={`hair-${design.id}`} expressions={hold("neutral")}
-          hairAngle={0} />
-      ))}
-      {PEOPLE.map((design, col) => <Label key={design.id} x={160 + col * 320} y={800} text={design.id} size={30} />)}
-      <Label x={960} y={60} text={`turn ${turn.toFixed(2)}`} size={36} />
-    </Backdrop>
-  );
-};
-
 // ---- face-people: six faces, as the film will see them ---------------------------------------------------
 const PEOPLE_FEEL: { expression: Expression; intensity: number; turn: number }[] = [
   { expression: "worry", intensity: 0.7, turn: 1 }, { expression: "delight", intensity: 0.8, turn: 0 }, { expression: "smile", intensity: 0.6, turn: -1 },
@@ -349,7 +322,6 @@ export const demos: Demo[] = [
   { id: "face-views", component: Views, durationInFrames: 120 },
   { id: "face-spin", component: Spin, durationInFrames: SPIN_FRAMES + 30 },
   { id: "face-feelings", component: Feelings, durationInFrames: 120 },
-  { id: "face-hair", component: HairDemo, durationInFrames: 360 },
   { id: "face-people", component: PeopleDemo, durationInFrames: 150 },
   { id: "face-feelings-15", component: Feelings15, durationInFrames: 120 },
   { id: "face-crowd", component: CrowdDemo, durationInFrames: 120 },

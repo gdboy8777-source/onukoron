@@ -1,15 +1,14 @@
-# Agent 3: places that match the picture, and the director skill
+# Agent 3: places that match the picture
 
 Status: READY
 Round: 6
 
 ## Goal
-Two things. First the **places**: match `docs/style/target-look.jpg` (porch in the evening), `target-rosa.jpg` (bedroom at
-night) and the street of houses in `target-side-view.jpg`. Second, the product itself: **`SKILL.md`**, so that the user can give this
-repository and a narration to any AI agent, and that agent directs and renders the whole video.
+Match `docs/style/target-look.jpg` (porch in the evening), `target-rosa.jpg` (bedroom at night) and the street of houses in
+`target-side-view.jpg`. Film, skill and speed are Agent 4's work now: you have the whole round for the places.
 
 First look at `npm run still -- match-porch 0 work/f1.png`: the target and our porch, same size. Frame 20 lays one over the
-other, frame 40 is ours. People belong to Agents 1 and 2; judge only the place. The targets are our own pictures:
+other, frame 40 is ours. People belong to others; judge only the place. The targets are our own pictures:
 measure and trace them.
 
 ## Build, in this order. Save after each
@@ -18,35 +17,27 @@ measure and trace them.
    depth (stairs, coat rack, picture). A street with lit houses, trees and a lamp far away, softer and bluer. Light: a
    warm pool from the lamp and the door on floor and wall, everything else blue. Objects have a light side and a dark
    side with a hard edge. Keep `doorOpen`, the walking line and all heights, so both films still play.
-2. **`bedroom` at night like `target-rosa.jpg`**: real bed with a blanket with folds, pillows, dresser, curtains, a lamp
+2. **`suburb`** (new, day and evening): the street of houses in `target-side-view.jpg`, lawn, pavement, depth. Replace the stand-in
+   `src/scene/sets/suburb.tsx`; it is already connected.
+3. **`bedroom` at night like `target-rosa.jpg`**: real bed with a blanket with folds, pillows, dresser, curtains, a lamp
    that lights one half of the room.
-3. **`suburb`** (new set, day and evening): the street of houses in `target-side-view.jpg`, lawn, pavement, depth. The name exists; `street` is the stand-in in `Stage.tsx`.
-4. **`SKILL.md`** in the repository root (you own this file for this round), at most 200 lines, simple English, made from `src/film/GUIDE.md`:
-   what the agent gets (sound and text), the commands in order (install, `align`, `cues`, script, check, sheet, render), how to
-   break a story into scenes and shots, how to choose feelings, postures and pictures for each sentence, when to
-   hold and when to cut, a list of all parts with their names, how to add a missing prop, person or place, and a **final checklist by
-   eye**. Long tables go to `docs/skill/*.md`. Add `examples/`: links to the two finished scripts.
-   Then **test it on yourself**: delete nothing, but write a new 20-second script for the first half of `robot.txt` with only
-   `SKILL.md` open, and repair every place where you had to look into the code.
-5. **Speed.** Rendering `film-thursday` (31 s) takes 13 minutes. Find the slowest layers (blur, blend modes, filters), draw
-   what does not move once and reuse it, and give the time of 120 frames before and after on the same machine, bundle ready.
-   Aim: half. The picture stays the same.
-6. **Weak shots** in `film-robot`: the dark hall is too dark to read; Tyler does not hold the robot, it stands behind his legs; Rosa's
-   first close-up is missing (we stay wide); at "why" half of Nora's face is cut by the edge.
+4. **`hallway` at night** is too dark to read in `film-robot`: the robot on the floor must be seen at once. Light from the open
+   door or a small lamp, floor lighter than the furniture.
+5. If time is left, the same hard-edged light and depth for `diningRoom`, then `livingRoom` and `kitchen`.
+
+**Keep it cheap to render:** no blur filters and no blend modes that you can replace by a drawn shape or a gradient. Soft things far away are
+drawn paler and bluer, not blurred. Agent 4 makes the engine faster at the same time; `Stage.tsx`, the camera
+and the captions are theirs. If you need a change there, ask in your report.
 
 ## Acceptance
-- [ ] `npm run check` and `npm test` pass; both films still play; sync tests stay green
-- [ ] `match-porch` frames 0 and 20, before and after, in `reports/agent-3/round-6/`; the same for bedroom and suburb
-      beside their targets
-- [ ] `SKILL.md` with the self-test: which places were unclear and what you changed
-- [ ] Time of 120 frames before and after, measured in the same way
+- [ ] `npm run check` and `npm test` pass; both films still play, nobody stands in a wall or floats
+- [ ] `match-porch` frames 0, 20 and 40, before and after, in `reports/agent-3/round-6/`; suburb and bedroom beside their targets
+- [ ] Each place with people at three zooms (1, 1.4 and 2.2): no empty edges, no thin or blurry parts
+- [ ] Render time of 60 frames of each place you changed, before and after, on the same machine: not slower than before
 - [ ] `REPORT.md`: what still differs from the targets, the worst first
 - [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5): begin with target / before / after of the porch
-- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 and 4**, then go on and submit again
+- [ ] `scripts/submit.sh` succeeds. **Submit after item 1**, then go on and submit again
 
 ## Manager review of round 5
-Accepted. `film-robot` is a real comedy with timing, the script is pure data, the shot helpers and the guide are what
-the product needs. When all parts came together the camera missed a person who lies in bed, people sat down in
-the first second of a scene, and the officers had no uniform; the manager fixed this in `plan.ts` and the scripts
-(a pose at frame 0 is now already taken; a `focus` finds the head of a person who sits or lies; `rest` on a character;
-`Head` gets the light). `film-thursday`: the family now sits at the table and the last picture is Nora alone.
+Accepted. The bedroom, the hallway and the evening street made a whole story possible, and people stand in them at the right size.
+Beside the target the porch is flat, like a stage wall seen from the front, and there is nothing far away to look at.
