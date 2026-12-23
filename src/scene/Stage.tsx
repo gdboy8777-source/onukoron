@@ -8,7 +8,7 @@ import { kitchen } from "./sets/kitchen";
 import { street } from "./sets/street";
 import type { SetBuilder } from "./sets/types";
 
-const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street };
+const SETS: Record<StageProps["set"], SetBuilder> = { livingRoom, kitchen, street, bedroom: livingRoom /* stand-in until round 4 builds it */ };
 
 const channel = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255;
 

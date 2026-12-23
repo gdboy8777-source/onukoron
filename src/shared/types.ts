@@ -11,7 +11,7 @@ export type CharacterDesign = {
   blush: string;
   hair: string;
   hairShade: string;
-  hairStyle: "curlyShort" | "bob" | "bun";
+  hairStyle: "curlyShort" | "bob" | "bun" | "short" | "ponytail";
   iris: string;
   lip: string;
   top: string;
@@ -23,11 +23,15 @@ export type CharacterDesign = {
   wrinkles: number;
   /** What makes this face different from the others. 1 = the standard size. */
   features?: { eyes: number; iris: number; brows: number; lashes: number; nose: number; lips: number };
+  /** Drawn by the face. `beard`: 0 = none, 1 = full, in the hair colour. `glasses`: frame colour. */
+  beard?: number;
+  glasses?: string;
 };
 
 export type Expression =
   | "neutral" | "surprise" | "smile" | "delight"
-  | "worry" | "anger" | "shout" | "sideEye";
+  | "worry" | "anger" | "shout" | "sideEye"
+  | "sad" | "laugh" | "think" | "sleepy";
 
 /** Move to `expression`, starting at `frame`. `intensity` is 0..1, default 1. */
 export type ExpressionKey = { frame: number; expression: Expression; intensity?: number };
@@ -60,10 +64,13 @@ export type FaceProps = {
   seed?: string;
 };
 
-export type Action = "stand" | "talk" | "point" | "hold" | "walk";
+export type Action = "stand" | "talk" | "point" | "hold" | "walk" | "sit";
 
-/** From `frame` on, do `action`. `speed` is for walking; `facing` turns the character. */
-export type ActionKey = { frame: number; action: Action; speed?: number; facing?: "left" | "right" };
+/**
+ * From `frame` on, do `action`. `speed` is for walking; `facing` turns the character.
+ * `seat` is for sitting: height of the seat above the floor in stage px (default: a chair that fits).
+ */
+export type ActionKey = { frame: number; action: Action; speed?: number; facing?: "left" | "right"; seat?: number };
 
 /** Returns SVG elements (a <g>), not an <svg>. */
 export type CharacterProps = {
@@ -85,6 +92,11 @@ export type CharacterProps = {
    * The character blends between the entries and, after a walk, stays where the walk ended.
    */
   actions?: ActionKey[];
+  /**
+   * How strongly this person speaks at a frame, 0..1 (`speechStress` of the face). If given, the
+   * hands and the head follow the voice while `talk` is running. Must be a pure function.
+   */
+  stress?: (frame: number) => number;
   /** Extra head roll in degrees. */
   headRoll?: number;
   /** Item drawn in the near hand; origin = grip point. */
@@ -103,9 +115,11 @@ export type CameraView = { x: number; y: number; zoom: number };
 /** Hard cut between shots; inside a shot the camera moves from `from` to `to`. */
 export type Shot = { durationInFrames: number; from: CameraView; to?: CameraView };
 
+export type SetName = "livingRoom" | "kitchen" | "street" | "bedroom";
+
 /** `children` are SVG elements in stage px, drawn between the set and its foreground. */
 export type StageProps = {
-  set: "livingRoom" | "kitchen" | "street";
+  set: SetName;
   frame: number;
   mood?: Mood;
   shots?: Shot[];

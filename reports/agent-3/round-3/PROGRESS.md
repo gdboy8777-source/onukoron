@@ -1,10 +1,13 @@
 # Progress: agent 3, round 3
 
-State: IN PROGRESS
+State: SUBMITTED
 
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
+Nothing. The manager finished steps 7 and 8: new `film-cake` clip with the merged bodies and faces, reel, pull request.
+
+Older note:
 Clips are DONE (film-cake 2.7MB with sound, scene-moods, scene-sets, combined-sets; total 8.4MB). showreel.json and REPORT.md are written. Next: run `npm run reel -- reports/agent-3/round-3` (slow, background, log work/reel.log), look at frames, check <5MB, then save and run scripts/submit.sh. Then clean /app/view and do final validation in /app.
 OLD: Step 5: look at contact sheet of film-cake (npm run sheet -- film-cake work/f.jpg 0 1515 24), fix what looks wrong; write src/film/film.test.ts (NOT YET WRITTEN); then clips, REPORT, showreel.
 

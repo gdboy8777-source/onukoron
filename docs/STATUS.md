@@ -1,12 +1,12 @@
 # Status
 
-Only the manager edits this file. **Round 3: put the parts together.**
+Only the manager edits this file. **Round 4: improve, and widen what the engine can do.**
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [Body: walk, shoulders, hands, performances](tasks/agent-1.md) | READY |
-| 2 | [Three different faces, clearer speech](tasks/agent-2.md) | READY |
-| 3 | [Film from a script, better light](tasks/agent-3.md) | READY |
+| 1 | [Body: head turn, sitting, voice, two new people](tasks/agent-1.md) | READY |
+| 2 | [Face: 3/4 view, new feelings, beard and glasses](tasks/agent-2.md) | READY |
+| 3 | [Second film from a script, sound, bedroom](tasks/agent-3.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -26,3 +26,10 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
   with the three parts together. The combined renders showed crouched walking, a hand that jumps
   when talking stops, lights in front of people and doubled wrinkles; these are the round 3 tasks.
 - 2026-12-23: `combined-*` demos added in `src/check/`; the manager keeps them the same every round.
+- 2026-12-23: round 3 reviewed. Agents 1 and 2 merged (pull requests 11, 12). Agent 3's session ended
+  before its reel and pull request; the manager merged the branch, made the film clip again with the
+  new bodies and faces, and rendered the reel. All tests pass on the merged code. The renders
+  showed crossed legs after a stop, a head that does not turn with the face, and feet that jump
+  in the film when a walk ends; these lead the round 4 tasks.
+- 2026-12-23: two new people (`SAM`, `MIA`), `sit`, `stress`, four expressions and `bedroom` added to
+  the shared types, with stand-ins until the agents build them. `npm test` runs all tests.
