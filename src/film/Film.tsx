@@ -7,7 +7,7 @@ import { Caption, Stage, Transition, lightOf } from "../scene";
 import { BODY_HEIGHT, GROUND_Y } from "../shared";
 import sfxManifest from "../../public/sfx/manifest.json";
 import { PROPS } from "./props";
-import { allSounds, bodyAt, cuesOf, designOf, expressionsOf, gazeAt, heldAt, listeningAt, placeAt, propAt, resolveShots, sceneStarts, filmLength as lengthOf, stateAt, transitionFrames, turnAt, useDesigns } from "./plan";
+import { allSounds, bodyAt, cuesOf, designOf, expressionsOf, gazeAt, heldAt, listeningAt, placeAt, propAt, resolveShots, sceneStarts, filmLength as lengthOf, shotIndexAt, stateAt, transitionFrames, turnAt, useDesigns } from "./plan";
 import { plainScript } from "./narration";
 import type { FilmCharacter, FilmScene, FilmScript, NarratedScript } from "./types";
 import { lineFrames, validateFilm } from "./validate";
@@ -44,17 +44,27 @@ const SceneView = ({ scene, frame }: { scene: FilmScene; frame: number }) => {
   people.sort((a, b) => a.y - b.y || a.i - b.i);
   const mood = scene.mood ?? "day";
   const light = lightOf(scene.set, mood, scene.lightDir);
+  const soft = new Set(scene.shots[shotIndexAt(scene, frame)]?.soft ?? []);
+  const front = (scene.foreground ?? []).some((f) => frame >= (f.from ?? 0) && frame < (f.to ?? Infinity)) ? (
+    <>
+      {(scene.foreground ?? []).map((f, i) => (frame < (f.from ?? 0) || frame >= (f.to ?? Infinity) ? null : (
+        <g key={`fg${i}`} transform={`translate(${f.x} ${f.y}) rotate(${f.rotate ?? 0}) scale(${f.scale ?? 1})`} style={{ filter: `blur(${f.blur ?? 7}px)` }}>{PROPS[f.prop](frame)}</g>
+      )))}
+    </>
+  ) : undefined;
   return (
-    <Stage set={scene.set} mood={mood} frame={frame} shots={shots} state={stateAt(scene, frame)} lightDir={scene.lightDir}>
+    <Stage set={scene.set} mood={mood} frame={frame} shots={shots} state={stateAt(scene, frame)} lightDir={scene.lightDir} front={front}>
       {(scene.props ?? []).map((p, i) => {
         if (frame < (p.from ?? 0) || frame >= (p.to ?? Infinity)) return null;
         const now = propAt(p, frame);
-        return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop]()}</g>;
+        return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop](frame)}</g>;
       })}
       {people.filter(({ c }) => presence(c, frame) > 0).map(({ c, y }) => (
         <FloorShadow key={`sh${c.who}`} id={`${uid}sh${c.who}`} x={placeAt(scene, c, frame).x} y={y} height={BODY_HEIGHT[designOf(c.who).age] * (c.scale ?? 1)} dir={light.dir} night={mood !== "day"} />
       ))}
-      {people.map(({ c }) => <Person key={c.who} scene={scene} c={c} frame={frame} />)}
+      {people.map(({ c }) => (soft.has(c.who)
+        ? <g key={c.who} style={{ filter: "blur(6px)" }}><Person scene={scene} c={c} frame={frame} /></g>
+        : <Person key={c.who} scene={scene} c={c} frame={frame} />))}
     </Stage>
   );
 };
