@@ -10,6 +10,14 @@ export const GRADE: Record<Mood, Grade> = {
   memory: null,
 };
 
+/**
+ * Extra blue for the set only (not the people), laid on with the `color` blend: it keeps the light
+ * and dark of the walls but turns their hue to deep blue, so night walls are not grey-lilac.
+ */
+export const SET_HUE: Record<Mood, { color: string; opacity: number; shade?: { color: string; opacity: number } } | null> = {
+  day: null, dusk: null, night: { color: "#1b3aa6", opacity: 0.72, shade: { color: "#1b2c7a", opacity: 0.5 } }, memory: null,
+};
+
 /** Soft darker or lavender frame edge. */
 export const VIGNETTE: Record<Mood, { color: string; opacity: number }> = {
   day: { color: "#5a3320", opacity: 0.12 },

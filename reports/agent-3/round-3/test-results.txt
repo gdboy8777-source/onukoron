@@ -1,0 +1,18 @@
+ok  the cake film is valid and can be saved as JSON
+      -> Scene 1 ("who-ate-it"): line 0 names "norah", but there is no such character. Known names: nora, leo, rosa.
+ok  error 1: an unknown name says who is unknown and who is known
+ok  error 1b: a known name that is not in the scene is also caught
+      -> Scene 1 ("who-ate-it"), line 1 ("leo") runs from frame 456 to 622, but the scene is only 500 frames long. Make the scene at least 622 frames, start the line earlier, or play a shorter part of the audio.
+ok  error 2: a line longer than its scene
+      -> Scene 0 ("last-night"), shot 1 is 7 frames long. A shot must be at least 12 whole frames: shorter shots look like a glitch. Make it longer or remove it.
+ok  error 3: a shot under 12 frames
+ok  other mistakes get clear messages too
+ok  scenes overlap by the length of their dissolve
+ok  only the speaker gets mouth shapes, each in their own part of the recording
+ok  listeners listen, speakers talk, and everyone looks at the speaker
+ok  a walk gives both the whole list and the single current entry
+ok  after a finished walk, the list starts where the person stopped
+ok  a camera focus finds the person, and every shot is 12 frames or more
+ok  the film cuts to the listener at least twice in scene 2
+
+13 tests passed

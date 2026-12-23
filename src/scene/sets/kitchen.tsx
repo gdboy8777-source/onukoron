@@ -74,20 +74,33 @@ export const kitchen: SetBuilder = ({ frame, mood, uid }) => {
     </g>
   );
 
-  // ---------- floor: checkered in perspective ----------
-  const rows = [780, 806, 840, 882, 934, 996, 1070, 1160, 1300];
+  // ---------- floor: clean checkerboard in perspective ----------
+  // Rows are equal steps of depth seen from a camera; column lines run to one vanishing point,
+  // so every tile is a quadrilateral that shrinks towards the wall.
+  const VP = { x: 880, y: -300 };
+  const FLOOR_Y = 776;
+  const rowY = (i: number) => VP.y + (FLOOR_Y - VP.y) / (1 - 0.075 * i);
+  const tileW = (y: number) => 150 * ((y - VP.y) / (FLOOR_Y - VP.y));
+  const floorRows = [0, 1, 2, 3, 4, 5, 6, 7];
   const floor = (
     <g>
-      <rect x={-320} y={776} width={2580} height={540} fill="#efe0c0" />
-      {rows.slice(0, -1).map((y, i) => {
-        const h = rows[i + 1] - y;
-        const tile = 90 + i * 34;
-        return times(Math.ceil(2580 / tile) + 2, (j) => (
-          <rect key={`${i}-${j}`} x={-320 + (j - 1) * tile + (i % 2 ? tile : 0) * 0} y={y} width={tile} height={h} fill={(i + j) % 2 ? "#c4623f" : "#efe0c0"} stroke="#a14a2d" strokeWidth={1.5} opacity={1} />
-        ));
+      <rect x={-320} y={FLOOR_Y - 4} width={2580} height={560} fill="#efe0c0" />
+      {floorRows.map((i) => {
+        const y0 = rowY(i);
+        const y1 = rowY(i + 1);
+        const w0 = tileW(y0);
+        const w1 = tileW(y1);
+        return times(Math.ceil(2580 / w0) + 4, (n) => {
+          const j = n - Math.ceil(880 / w0) - 2;
+          const dark = (i + j) % 2 !== 0;
+          if (!dark) return null;
+          const d = `M ${VP.x + j * w0} ${y0} L ${VP.x + (j + 1) * w0} ${y0} L ${VP.x + (j + 1) * w1} ${y1} L ${VP.x + j * w1} ${y1} Z`;
+          return <path key={`${i}-${n}`} d={d} fill="#c4623f" />;
+        });
       })}
-      <rect x={-320} y={776} width={2580} height={80} fill="#2a1820" opacity={0.2} />
-      <rect x={-320} y={776} width={2580} height={560} fill="#fff4e0" opacity={0.03} />
+      {/* soft shading toward the wall and a faint gloss; no outlines, so it reads as clean tile */}
+      <rect x={-320} y={FLOOR_Y - 4} width={2580} height={90} fill="#2a1820" opacity={0.16} />
+      <rect x={-320} y={FLOOR_Y - 4} width={2580} height={560} fill="#fff4e0" opacity={0.03} />
     </g>
   );
 
@@ -235,14 +248,21 @@ export const kitchen: SetBuilder = ({ frame, mood, uid }) => {
   );
 
   // ---------- light ----------
+  // Sources and beams are behind the people; only a faint warm veil lies over them.
   const lights = (
     <g>
-      <Beam uid={uid} k="sun" points={[[1090, 146], [1090, 430], [560, 1150], [140, 1150]]} from={[1090, 300]} to={[300, 1140]} color={lv.windowColor} opacity={lv.window * 0.34} />
+      <Beam uid={uid} k="sun" soften={34} points={[[1090, 146], [1090, 430], [560, 1150], [140, 1150]]} from={[1090, 300]} to={[300, 1140]} color={lv.windowColor} opacity={lv.window * 0.34} />
       <Glow uid={uid} k="win" x={1290} y={290} rx={470} ry={380} color={lv.windowColor} opacity={lv.window * 0.5} />
       {[[410, 400], [1900, 400]].map(([x, y], i) => <Glow key={i} uid={uid} k={`uc${i}`} x={x} y={y + 60} rx={420} ry={260} color={lv.lampColor} opacity={lv.lamp * 0.8} />)}
       <Glow uid={uid} k="hood" x={810} y={400} rx={360} ry={300} color={lv.lampColor} opacity={lv.lamp * 0.95} />
       <Glow uid={uid} k="hoodc" x={810} y={350} rx={90} ry={70} color="#fff4d0" opacity={lv.lamp} />
       {glowOn && <rect x={720} y={346} width={180} height={6} rx={3} fill="#fff4d0" opacity={lv.lamp} />}
+    </g>
+  );
+  const veil = (
+    <g>
+      <Glow uid={uid} k="vwin" x={1100} y={480} rx={900} ry={700} color={lv.windowColor} opacity={lv.window * 0.1} />
+      <Glow uid={uid} k="vhood" x={900} y={520} rx={900} ry={650} color={lv.lampColor} opacity={lv.lamp * 0.1} />
     </g>
   );
 
@@ -252,5 +272,6 @@ export const kitchen: SetBuilder = ({ frame, mood, uid }) => {
     stage: <g>{floor}{baseCab}{fridge}{table}</g>,
     foreground: [{ p: PARALLAX.foreground, node: fg }],
     lights,
+    veil,
   };
 };

@@ -27,8 +27,8 @@ export const Glow = ({ uid, k, x, y, rx, ry = rx, color, opacity = 1 }: { uid: s
   );
 };
 
-/** Slanted beam of light that fades along the line from (x1, y1) to (x2, y2). */
-export const Beam = ({ uid, k, points, from, to, color, opacity = 1 }: { uid: string; k: string; points: [number, number][]; from: [number, number]; to: [number, number]; color: string; opacity?: number }) => {
+/** Slanted beam of light that fades along the line from (x1, y1) to (x2, y2). Edges are soft (blurred). */
+export const Beam = ({ uid, k, points, from, to, color, opacity = 1, soften = 26 }: { uid: string; k: string; points: [number, number][]; from: [number, number]; to: [number, number]; color: string; opacity?: number; soften?: number }) => {
   if (opacity <= 0.001) return null;
   const id = `${uid}b${k}`;
   return (
@@ -38,8 +38,11 @@ export const Beam = ({ uid, k, points, from, to, color, opacity = 1 }: { uid: st
           <stop offset="0" stopColor={color} stopOpacity={0.9} />
           <stop offset="1" stopColor={color} stopOpacity={0.05} />
         </linearGradient>
+        <filter id={`${id}f`} filterUnits="userSpaceOnUse" x={-1200} y={-1000} width={4800} height={3600}>
+          <feGaussianBlur stdDeviation={soften} />
+        </filter>
       </defs>
-      <polygon points={points.map((p) => p.join(",")).join(" ")} fill={`url(#${id})`} opacity={opacity} />
+      <polygon points={points.map((p) => p.join(",")).join(" ")} fill={`url(#${id})`} opacity={opacity} filter={soften > 0 ? `url(#${id}f)` : undefined} />
     </g>
   );
 };
