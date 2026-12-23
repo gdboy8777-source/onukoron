@@ -396,7 +396,40 @@ const Clothes = () => {
   );
 };
 
+/** Round 7: all six people from the waist up, big. `view` is the body view; the head turns with it. */
+const Lineup = ({ view, turn }: { view: BodyView; turn: number }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: "#d9d2c7" }}>
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
+        {[NORA, SAM, ROSA, JESS, TYLER, LEO].map((design, n) => (
+          <Character key={design.id} design={design} frame={frame + 90} x={160 + n * 320} y={design.age === "child" ? 1190 : 1290} scale={design.age === "child" ? 1.5 : 1.45} view={view} turn={turn} shadow={false} head={head} actions={[{ frame: -300, action: "stand", view }]} />
+        ))}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/** Two people very close, to judge cloth and folds at full size. */
+const CloseUp = ({ view, turn, who }: { view: BodyView; turn: number; who: CharacterDesign[] }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: "#d9d2c7" }}>
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
+        {who.map((design, n) => (
+          <Character key={design.id} design={design} frame={frame + 90} x={560 + n * 800} y={2330} scale={2.6} view={view} turn={turn} shadow={false} head={head} actions={[{ frame: -300, action: "stand", view }]} />
+        ))}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const demos: Demo[] = [
+  { id: "cloth-close-front", component: () => <CloseUp view="front" turn={0} who={[NORA, SAM]} />, durationInFrames: 120 },
+  { id: "cloth-close-quarter", component: () => <CloseUp view="quarter" turn={1} who={[NORA, SAM]} />, durationInFrames: 120 },
+  { id: "cloth-close-soft", component: () => <CloseUp view="quarter" turn={1} who={[ROSA, TYLER]} />, durationInFrames: 120 },
+  { id: "cloth-front", component: () => <Lineup view="front" turn={0} />, durationInFrames: 120 },
+  { id: "cloth-quarter", component: () => <Lineup view="quarter" turn={1} />, durationInFrames: 120 },
   { id: "character-cast", component: Cast, durationInFrames: 120 },
   { id: "character-idle", component: Idle, durationInFrames: 360 },
   { id: "character-gestures", component: Gestures, durationInFrames: 480 },

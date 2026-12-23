@@ -5,11 +5,13 @@ import type { Action, ActionKey, BodyView, CharacterProps, Outfit } from "../sha
 import { Hand } from "../hands";
 import { buildTimeline } from "./actions";
 import type { ActionKeyX } from "./actions";
-import { cr, cutSecs, extent, frontPoint, limb, outline, poly, pt, secAt, curve, bendSide } from "./geometry";
-import type { Outline, Sec, Stn } from "./geometry";
+import { cutSecs, extent, frontPoint, limb, outline, poly, pt, secAt, curve, bendSide } from "./geometry";
+import type { Sec, Stn } from "./geometry";
 import { add, clamp, lerp, mix, rot, safeId, smooth, v } from "./math";
 import type { V } from "./math";
 import type { WalkMood } from "./moods";
+import { Fold, SleeveVolume, Stitch, Texture, TorsoVolume, materialOf, ribLines } from "./cloth";
+import type { Material } from "./cloth";
 import { solve } from "./pose";
 import type { RestName, Solved } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
@@ -88,6 +90,10 @@ export const Character = (props: RigProps) => {
   const dir = now.dir;
 
   const ow = 2 / ssc; // outline: 2 px on the stage
+  /** Weave and stitching are left out when the person is under about 450 px high. */
+  const small = BODY_HEIGHT[design.age] * scale < 450;
+  /** The light comes from the left of the picture; in rig space (mirrored by `dir`) that is this x side. */
+  const lightX = -dir;
   const outfit = outfitOf(design);
   const fem = (design.figure ?? "feminine") === "feminine";
   const skin = design.skin;
@@ -136,19 +142,14 @@ export const Character = (props: RigProps) => {
   const layer = outfit.layer;
   const bot = outfit.bottom;
   const shoes = outfit.shoes;
+  const topMat = materialOf(top.kind);
+  const layerMat = layer ? materialOf(layer.kind) : topMat;
   const topLine = dark(top.color, 0.42);
   const layerLine = layer ? dark(layer.color, 0.42) : topLine;
   const botLine = dark(bot.color, 0.45);
   const farBot = mix(bot.color, dark(bot.color, 0.2), clamp(sinY * 1.4, 0, 1));
   /** The light comes from the left of the picture: the shade lies on the right, whichever way the body faces. */
   const lside: 1 | -1 = dir > 0 ? 1 : -1;
-  /** A hard-edged shade for the right side of a trunk outline (torso space), from `frac` of the half-width outwards. */
-  const shadeR = (o: Outline, frac: number) => {
-    const inner = o.left.map((l, i) => { const r = o.right[i]; return v((l.x + r.x) / 2 + ((r.x - l.x) / 2) * frac, l.y); });
-    const outer = o.right.map((r) => v(r.x + 60, r.y));
-    return `M ${pt(inner[0])}${cr(inner)} L ${pt(outer[outer.length - 1])}${cr([...outer].reverse())} Z`;
-  };
-
   // ---------- legs ----------
   const legSt = (lowT: number): Stn[] => {
     const r = p.limb * (fem ? 0.97 : 1.03);
@@ -310,7 +311,7 @@ export const Character = (props: RigProps) => {
   const seen = (arr: { vis: number }[]) => arr.every((q) => q.vis > 0.04);
 
   /** A cuff band across a sleeve at `t`, in the colour `c`, with an outline. */
-  const cuffBand = (l: ReturnType<typeof limb>, st: Stn[], t0: number, t1: number, c: string, lc: string, g: number) => {
+  const cuffBand = (l: ReturnType<typeof limb>, st: Stn[], t0: number, t1: number, c: string, lc: string, g: number, ribs = false) => {
     const w = (t: number) => {
       const lo = [...st].reverse().find((s) => s.t <= t) ?? st[0];
       const hi = st.find((s) => s.t >= t) ?? st[st.length - 1];
@@ -326,35 +327,57 @@ export const Character = (props: RigProps) => {
     return (
       <g>
         <path d={poly([ends[0][0], ends[1][0], ends[1][1], ends[0][1]])} fill={c} stroke={lc} strokeWidth={ow * 1.1} strokeLinejoin="round" />
+        {ribs && !small && ribLines([ends[0][0], ends[0][1]], [ends[1][0], ends[1][1]], 7, lc)}
       </g>
     );
   };
 
-  /** A sleeve: fill with the outline outside the trunk only (so it is one shape with the shoulder), folds, cuff. */
+  /** Pattern ids for a sleeve: the upper arm and the forearm each carry the pattern turned along their own bone. */
+  const sleevePat = (nm: string, i: 0 | 1) => ({ u: url(`${nm}-pu${i}`), f: url(`${nm}-pf${i}`) });
+  /** A sleeve: fill with the outline outside the trunk only (so it is one shape with the shoulder), volume, folds, cuff. */
   const sleeveEl = (
-    i: 0 | 1, l: ReturnType<typeof limb>, color: string, shade: string, lc: string, pat: string | undefined,
-    endT: number, g: number, band: boolean, rolled: boolean, near: boolean, maskIt: boolean,
+    i: 0 | 1, l: ReturnType<typeof limb>, color: string, shade: string, lc: string, nm: string, hasPat: boolean,
+    endT: number, g: number, band: boolean, rolled: boolean, near: boolean, maskIt: boolean, mat: Material, thread?: string,
   ) => {
     const dim = near ? 1 : 0.9;
     const bs = bendSide(S.shoulders[i], S.elbows[i], S.wrists[i]);
-    const nEl = l.normalAt(1);
-    const el = l.at(1);
-    const folds = [-9, 0, 9].map((o2) => {
-      const q0 = v(el.x + nEl.x * bs * (18 + g), el.y + nEl.y * bs * (18 + g) + o2);
-      const q1 = v(q0.x - nEl.x * bs * 20, q0.y - nEl.y * bs * 20 + 3);
-      return `M ${pt(q0)} L ${pt(q1)}`;
-    });
+    const stn = armSt();
+    const wOf = (t: number) => {
+      const lo = [...stn].reverse().find((q) => q.t <= t) ?? stn[0];
+      const hi = stn.find((q) => q.t >= t) ?? stn[stn.length - 1];
+      const m = hi.t === lo.t ? 0 : (t - lo.t) / (hi.t - lo.t);
+      return { a: lerp(lo.a, hi.a, m) + g, b: lerp(lo.b, hi.b, m) + g };
+    };
     const bend = Math.abs((S.elbows[i].x - S.shoulders[i].x) * (S.wrists[i].y - S.elbows[i].y) - (S.elbows[i].y - S.shoulders[i].y) * (S.wrists[i].x - S.elbows[i].x));
-    const foldOp = clamp(bend / 9000, 0, 0.55);
+    const el = l.at(1);
+    const ne = l.normalAt(1);
+    const de = l.dirAt(1);
+    const R = 700;
+    const half = (sg: number) => poly([v(el.x + ne.x * R, el.y + ne.y * R), v(el.x - ne.x * R, el.y - ne.y * R), v(el.x - ne.x * R + de.x * sg * R, el.y - ne.y * R + de.y * sg * R), v(el.x + ne.x * R + de.x * sg * R, el.y + ne.y * R + de.y * sg * R)]);
+    const pats = sleevePat(nm, i);
+    const tex = small ? undefined : url(`tex-${nm}`);
     return (
       <g key={`sl${i}${color}`}>
         <path d={l.d} fill="none" stroke={lc} strokeWidth={ow * 2} strokeLinejoin="round" mask={maskIt ? url("outside") : undefined} />
         <path d={l.d} fill={dim < 1 ? dark(color, 0.1) : color} />
-        {pat && <path d={l.d} fill={pat} opacity={near ? 1 : 0.85} />}
-        <path d={l.shade(lside, 0.3)} fill={shade} opacity={pat ? 0.55 : near ? 1 : 0.9} />
-        <path d={folds.join(" ")} stroke={shade} strokeWidth={4} strokeLinecap="round" fill="none" opacity={foldOp} />
-        {band && cuffBand(l, armSt(), endT - 0.1, endT, mix(color, shade, 0.5), lc, g)}
+        {hasPat && (
+          <g opacity={near ? 1 : 0.85}>
+            <clipPath id={id(`sc${nm}${i}`)}><path d={l.d} /></clipPath>
+            <clipPath id={id(`su${nm}${i}`)}><path d={half(-1)} /></clipPath>
+            <clipPath id={id(`sf${nm}${i}`)}><path d={half(1)} /></clipPath>
+            <g clipPath={url(`sc${nm}${i}`)}>
+              <g clipPath={url(`su${nm}${i}`)}><path d={l.d} fill={pats.u} /></g>
+              <g clipPath={url(`sf${nm}${i}`)}><path d={l.d} fill={pats.f} /></g>
+            </g>
+          </g>
+        )}
+        <SleeveVolume
+          uid={id(`sv${nm}${i}`)} l={l} w={wOf} endT={endT} color={color} shade={shade} lightX={lightX}
+          bend={clamp(bend / 9000, 0, 1)} bendSide={bs} mat={mat} tex={tex} thread={thread} small={small} near={near}
+        />
+        {band && cuffBand(l, armSt(), endT - 0.1, endT, mix(color, shade, 0.5), lc, g, mat === "knit" || mat === "fleece")}
         {rolled && cuffBand(l, armSt(), endT - 0.17, endT, light(color, 0.12), lc, g + 3)}
+        {rolled && !small && <Stitch d={curve([l.at(endT - 0.14), l.at(endT - 0.14)].map((q, n) => v(q.x + l.normalAt(endT - 0.14).x * (wOf(endT - 0.14).a + 1) * (n ? -1 : 1) * (n ? wOf(endT - 0.14).b / wOf(endT - 0.14).a : 1), q.y + l.normalAt(endT - 0.14).y * (wOf(endT - 0.14).a + 1) * (n ? -1 : 1) * (n ? wOf(endT - 0.14).b / wOf(endT - 0.14).a : 1))))} color={thread ?? lc} w={1.2} o={0.7} />}
         {near && <path d={l.edgeA} fill="none" stroke={lc} strokeWidth={ow * 0.9} opacity={0.7} strokeLinecap="round" />}
         {near && <path d={l.edgeB} fill="none" stroke={lc} strokeWidth={ow * 0.9} opacity={0.7} strokeLinecap="round" />}
       </g>
@@ -364,18 +387,16 @@ export const Character = (props: RigProps) => {
   /** A whole arm: skin, shirt sleeve, layer sleeve, hand. Skin shows only where the sleeve is short. */
   const arm = (i: 0 | 1, near: boolean) => {
     const skinC = near ? skin : farSkin;
-    const patTop = top.pattern && top.pattern !== "plain" ? url("patTop") : undefined;
-    const patLayer = layer?.pattern && layer.pattern !== "plain" ? url("patLayer") : undefined;
-    const fa = farSkin;
+    const hasTop = !!top.pattern && top.pattern !== "plain";
+    const hasLayer = !!layer?.pattern && layer.pattern !== "plain";
     return (
       <g>
         <path d={armSkin[i].d} fill={line} stroke={line} strokeWidth={ow * 2} strokeLinejoin="round" />
         <path d={armSkin[i].d} fill={skinC} />
         {/* the arm is a little darker under the sleeve */}
-        <path d={armSkin[i].shade(lside, 0.3)} fill={design.skinShade} />
-        {sleeveEl(i, sleeveBase[i], top.color, top.shade, topLine, patTop, topCfg.sleeve, topCfg.sg, topCfg.band || (!layer && (top.kind === "longSleeve" || top.kind === "blouse")), false, near, !layer && near)}
-        {layerCfg && layer && sleeveLayer[i] && sleeveEl(i, sleeveLayer[i]!, layer.color, layer.shade, layerLine, patLayer, layerCfg.sleeve, layerCfg.sg, layer.kind !== "denimJacket", layer.kind === "denimJacket", near, near)}
-        {void fa}
+        <path d={armSkin[i].shade(lside, 0.3)} fill={design.skinShade} opacity={0.8} />
+        {sleeveEl(i, sleeveBase[i], top.color, top.shade, topLine, "top", hasTop, topCfg.sleeve, topCfg.sg, topCfg.band || (!layer && (top.kind === "longSleeve" || top.kind === "blouse")), false, near, !layer && near, topMat)}
+        {layerCfg && layer && sleeveLayer[i] && sleeveEl(i, sleeveLayer[i]!, layer.color, layer.shade, layerLine, "layer", hasLayer, layerCfg.sleeve, layerCfg.sg, layer.kind !== "denimJacket", layer.kind === "denimJacket", near, near, layerMat, layer.kind === "denimJacket" ? "#e6c67e" : undefined)}
         {hand(i, near)}
       </g>
     );
@@ -416,11 +437,7 @@ export const Character = (props: RigProps) => {
     <g key={name}>
       <path d={o.d} fill={color} stroke={lc} strokeWidth={ow * 2} paintOrder="stroke" strokeLinejoin="round" />
       {pat && <path d={o.d} fill={pat} />}
-      {name === "layer" || !layerO ? (
-        <g clipPath={url(`clip-${name}`)}>
-          <path d={shadeR(o, 0.5)} fill={shade} opacity={pat ? 0.5 : 1} />
-        </g>
-      ) : null}
+      <TorsoVolume uid={id(`tv-${name}`)} d={o.d} color={color} shade={shade} dir={dir} tex={small ? undefined : url(`tex-${name}`)} kind={name === "layer" ? layerMat : topMat} />
     </g>
   );
 
@@ -452,6 +469,32 @@ export const Character = (props: RigProps) => {
     return { pts: [a.p, b.p, c.p, e.p], vis: Math.min(a.vis, b.vis, c.vis, e.vis) };
   };
 
+  /** Soft creases: pulls at the waist, folds from the armholes towards the chest. `u0` is how far from the middle they lie. */
+  const torsoFolds = (color: string, shade: string, g: number, mat: Material, u0: number, open: boolean) => {
+    const sh2 = dark(shade, 0.15);
+    const hi = light(color, 0.35);
+    const big = mat === "fleece" ? 1.6 : mat === "knit" ? 1.15 : mat === "denim" ? 0.8 : 1;
+    const o = open ? 0.8 : 1;
+    const line = (pts: [number, number][]) => pts.map(([yy, u]) => front(yy, u, g));
+    const waistA = line([[-T * 0.42, -u0], [-T * 0.31, -u0 * 0.95], [-T * 0.2, -u0 * 0.7]]);
+    const waistB = line([[-T * 0.38, u0 * 0.9], [-T * 0.27, u0], [-T * 0.17, u0 * 0.75]]);
+    const pitA = line([[-T + 62, -0.97], [-T + 78, -0.78], [-T + 92, -0.52]]);
+    const pitB = line([[-T + 62, 0.97], [-T + 78, 0.78], [-T + 92, 0.52]]);
+    const belly = line([[-T * 0.22, -u0 * 0.6], [-T * 0.17, 0], [-T * 0.22, u0 * 0.6]]);
+    if (!seen([...waistA, ...waistB])) {
+      return <Fold d={`M ${lerp(-30, 10, sinY)} ${-T * 0.3} q 14 -8 30 0`} shade={sh2} hi={hi} w={3 * big} o={0.7} />;
+    }
+    return (
+      <g>
+        <Fold d={curve(waistA.map((q) => q.p))} shade={sh2} hi={hi} w={3.2 * big} o={o} />
+        <Fold d={curve(waistB.map((q) => q.p))} shade={sh2} hi={hi} w={3.2 * big} o={o} />
+        {seen(pitA) && <Fold d={curve(pitA.map((q) => q.p))} shade={sh2} hi={hi} w={2.6 * big} o={0.9 * o} />}
+        {seen(pitB) && <Fold d={curve(pitB.map((q) => q.p))} shade={sh2} hi={hi} w={2.6 * big} o={0.9 * o} />}
+        {(mat === "fleece" || mat === "knit") && !open && seen(belly) && <Fold d={curve(belly.map((q) => q.p))} shade={sh2} hi={hi} w={3.4 * big} o={0.7} />}
+      </g>
+    );
+  };
+
   // ---------- hair, head ----------
   const headTransform = (angle: number, s: Solved) =>
     `translate(${s.pivot.x} ${s.pivot.y}) rotate(${angle}) scale(${hs}) translate(${-NECK_PIVOT.x} ${-NECK_PIVOT.y})`;
@@ -479,19 +522,22 @@ export const Character = (props: RigProps) => {
           <rect x={-900} y={-1400} width={1800} height={1800} fill="#ffffff" />
           <g transform={torsoT}><path d={outerO.d} fill="#000000" /></g>
         </mask>
-        <pattern id={id("patTop")} patternUnits="userSpaceOnUse" width="120" height="48">
-          {top.pattern === "stripes" && <rect x="0" y="0" width="120" height="17" fill={top.shade} opacity="0.7" />}
-          {top.pattern === "dots" && (
-            <>
-              <circle cx="12" cy="12" r="6.5" fill={mix(top.color, "#ffffff", 0.6)} opacity="0.85" />
-              <circle cx="36" cy="36" r="6.5" fill={mix(top.color, "#ffffff", 0.6)} opacity="0.85" />
-            </>
-          )}
-          {top.pattern === "plaid" && <PlaidParts c={top.color} s={top.shade} />}
-        </pattern>
-        <pattern id={id("patLayer")} patternUnits="userSpaceOnUse" width="64" height="64">
-          {layer?.pattern === "plaid" && <PlaidParts c={layer.color} s={layer.shade} big />}
-        </pattern>
+        {patDef(id("patTop"), top.pattern, top.color, top.shade, false)}
+        {patDef(id("patLayer"), layer?.pattern, layer?.color ?? "#000000", layer?.shade ?? "#000000", true)}
+        {!small && <Texture id={id("tex-top")} mat={topMat} color={top.color} />}
+        {!small && layer && <Texture id={id("tex-layer")} mat={layerMat} color={layer.color} />}
+        {([0, 1] as const).map((i) => {
+          const ang = (a: V, b2: V) => (Math.atan2(b2.y - a.y, b2.x - a.x) * 180) / Math.PI - 90;
+          const tf = (a: V, b2: V) => `translate(${a.x} ${a.y}) rotate(${ang(a, b2)})`;
+          return (
+            <g key={`sp${i}`}>
+              {patDef(id(`top-pu${i}`), top.pattern, top.color, top.shade, false, tf(S.shoulders[i], S.elbows[i]))}
+              {patDef(id(`top-pf${i}`), top.pattern, top.color, top.shade, false, tf(S.elbows[i], S.wrists[i]))}
+              {layer && patDef(id(`layer-pu${i}`), layer.pattern, layer.color, layer.shade, true, tf(S.shoulders[i], S.elbows[i]))}
+              {layer && patDef(id(`layer-pf${i}`), layer.pattern, layer.color, layer.shade, true, tf(S.elbows[i], S.wrists[i]))}
+            </g>
+          );
+        })}
       </defs>
 
       {/* contact shadow under each foot: fades and shrinks while the foot is up */}
@@ -609,20 +655,10 @@ export const Character = (props: RigProps) => {
             {S.yawChest < 110 && <rect x={-9 + 0} y={3} width={18} height={11} rx={2} fill="#b9b2a0" stroke="#6b6558" strokeWidth={2} />}
           </g>
         )}
-        {/* folds at the waist and under the chest */}
-        {(() => {
-          const l1 = frontLine([-T * 0.4, -T * 0.3, -T * 0.2], -0.45, topCfg.g);
-          const l2 = frontLine([-T * 0.36, -T * 0.26, -T * 0.16], 0.4, topCfg.g);
-          return seen([...l1, ...l2]) ? (
-            <g fill="none" stroke={top.shade} strokeWidth={4} strokeLinecap="round" opacity={0.4}>
-              <path d={curve(l1.map((q) => q.p))} />
-              <path d={curve(l2.map((q) => q.p))} />
-            </g>
-          ) : (
-            <path d={`M ${lerp(-30, 10, sinY)} ${-T * 0.3} q 14 -8 30 0`} fill="none" stroke={top.shade} strokeWidth={4} strokeLinecap="round" opacity={0.4} />
-          );
-        })()}
+        {/* soft folds at the waist and the armpits */}
+        {torsoFolds(top.color, top.shade, topCfg.g, topMat, layer ? 0.8 : 0.45, !!layer)}
         {layerO && layer && layerCfg && garment(layerO, layer.color, layer.shade, layerLine, layerPat, "layer")}
+        {layerO && layer && layerCfg && torsoFolds(layer.color, layer.shade, layerCfg.g, layerMat, 0.8, false)}
         {/* the shirt under an open layer, and below it the waistband of the jeans */}
         {layerO && layer && layerCfg && S.yawChest < 104 && (() => {
           const L = stripEdge(-1);
@@ -754,6 +790,27 @@ export const Character = (props: RigProps) => {
   function hmFlat(h: number) {
     return h - 6;
   }
+};
+
+/** A pattern tile of the shirt: stripes, dots or plaid. `transform` turns it along a sleeve. */
+const patDef = (pid: string, kind: string | undefined, c: string, sh: string, big: boolean, transform?: string) => {
+  if (!kind || kind === "plain") return null;
+  const [w, h] = kind === "dots" ? [22, 22] : kind === "plaid" && big ? [64, 64] : [120, 48];
+  const dot = mix(c, "#ffffff", 0.62);
+  return (
+    <pattern id={pid} patternUnits="userSpaceOnUse" width={w} height={h} patternTransform={transform}>
+      {kind === "stripes" && <rect x="0" y="0" width="120" height="17" fill={sh} opacity="0.7" />}
+      {kind === "dots" && (
+        <>
+          <circle cx="5.5" cy="5.5" r="2.7" fill={dot} opacity="0.9" />
+          <circle cx="4.6" cy="4.6" r="0.9" fill="#ffffff" opacity="0.5" />
+          <circle cx="16.5" cy="16.5" r="2.7" fill={dot} opacity="0.9" />
+          <circle cx="15.6" cy="15.6" r="0.9" fill="#ffffff" opacity="0.5" />
+        </>
+      )}
+      {kind === "plaid" && <PlaidParts c={c} s={sh} big={big} />}
+    </pattern>
+  );
 };
 
 /** Lines of the plaid shirt pattern. */
