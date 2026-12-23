@@ -4,6 +4,7 @@ import { FONT, GROUND_Y, LEO, NORA, PlaceholderCharacter, ROSA, type Demo, type 
 import { Caption } from "./Caption";
 import { Stage } from "./Stage";
 import { Transition } from "./Transition";
+import { placeDemos } from "./sets/placesDemo";
 
 const NORA_X = 760;
 const LEO_X = 1180;
@@ -135,4 +136,5 @@ export const demos: Demo[] = [
   { id: "scene-transitions", component: TransitionsDemo, durationInFrames: 420 },
   { id: "scene-edges", component: EdgesDemo, durationInFrames: 13 * 12 * 3 },
   { id: "scene-feet", component: FeetDemo, durationInFrames: 120 },
+  ...placeDemos,
 ];
