@@ -9,7 +9,7 @@
       "seconds": 6,
       "before": "clips/before-cloth-close-front.mp4",
       "src": "clips/cloth-close-front.mp4",
-      "rate": 0.4,
+      "rate": 0.3,
       "steps": [
         {
           "atS": 0,
@@ -27,7 +27,7 @@
       "seconds": 6,
       "before": "clips/before-cloth-close-quarter.mp4",
       "src": "clips/cloth-close-quarter.mp4",
-      "rate": 0.4,
+      "rate": 0.3,
       "steps": [
         {
           "atS": 0,
@@ -57,7 +57,7 @@
       "seconds": 8,
       "before": "clips/before-character-cast.mp4",
       "src": "clips/character-cast.mp4",
-      "rate": 0.6,
+      "rate": 0.23,
       "steps": [
         {
           "atS": 0,
@@ -79,7 +79,8 @@
           "atS": 0,
           "text": "সামনে, কোণাকুণি, পাশ থেকে"
         }
-      ]
+      ],
+      "rate": 0.3
     },
     {
       "title": "হাঁটা দৃশ্যে",
