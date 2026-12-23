@@ -1,34 +1,59 @@
 import type { ComponentType } from "react";
 import { Film, filmLength } from "../../film";
 import type { FilmScript } from "../../film";
-import type { Demo } from "../../shared";
+import type { Demo, RhubarbCue } from "../../shared";
+import cueData from "../../../public/audio/test-line-en.cues.json";
 
 /**
  * Each place with people in it at three zooms (1, 1.4 and 2.2), 40 frames each: for checking edges, thin parts and light by eye.
  * `npm run sheet -- places-suburb-day work/a.jpg`. The scripts are data only; the film engine does the rest.
  */
-type Place = { id: string; set: FilmScript["scenes"][number]["set"]; mood: "day" | "dusk" | "night"; state?: Record<string, number>; cast: { who: string; x: number; facing: "left" | "right" }[]; look: { x: number; y: number } };
+type Place = { id: string; set: FilmScript["scenes"][number]["set"]; mood: "day" | "dusk" | "night"; state?: Record<string, number>; cast: { who: string; x: number; facing: "left" | "right"; sit?: number; scale?: number }[]; look: { x: number; y: number };
+  /** The two people talk (the test recording, split between them), and the shots are 1, 1.6 and 2.4 with 140 frames each. */
+  talk?: boolean };
 const PLACES: Place[] = [
   { id: "places-suburb-day", set: "suburb", mood: "day", cast: [{ who: "nora", x: 980, facing: "right" }], look: { x: 980, y: 560 } },
   { id: "places-suburb-dusk", set: "suburb", mood: "dusk", cast: [{ who: "sam", x: 900, facing: "right" }, { who: "jess", x: 1250, facing: "left" }], look: { x: 1080, y: 560 } },
   { id: "places-bedroom", set: "bedroom", mood: "night", cast: [{ who: "rosa", x: 1100, facing: "right" }], look: { x: 1100, y: 560 } },
   { id: "places-hallway", set: "hallway", mood: "night", state: { doorOpen: 1 }, cast: [{ who: "rosa", x: 1440, facing: "right" }, { who: "nora", x: 1000, facing: "right" }], look: { x: 1200, y: 560 } },
   { id: "places-hallway-dark", set: "hallway", mood: "night", state: { lampOn: 0 }, cast: [{ who: "rosa", x: 1000, facing: "right" }], look: { x: 1000, y: 700 } },
+  { id: "places-diner-day", set: "diner", mood: "day", talk: true, cast: [{ who: "nora", x: 700, facing: "right", sit: 190, scale: 0.62 }, { who: "sam", x: 1220, facing: "left", sit: 190, scale: 0.62 }], look: { x: 960, y: 560 } },
+  { id: "places-diner-night", set: "diner", mood: "night", talk: true, cast: [{ who: "jess", x: 700, facing: "right", sit: 190, scale: 0.62 }, { who: "tyler", x: 1220, facing: "left", sit: 190, scale: 0.62 }], look: { x: 960, y: 560 } },
+  { id: "places-car-day", set: "car", mood: "day", talk: true, state: { speed: 0.6 }, cast: [{ who: "nora", x: 700, facing: "right", sit: 120, scale: 0.8 }, { who: "sam", x: 1250, facing: "left", sit: 120, scale: 0.8 }], look: { x: 960, y: 520 } },
+  { id: "places-car-night", set: "car", mood: "night", talk: true, state: { speed: 0.6 }, cast: [{ who: "jess", x: 700, facing: "right", sit: 120, scale: 0.8 }, { who: "tyler", x: 1250, facing: "left", sit: 120, scale: 0.8 }], look: { x: 960, y: 520 } },
 ];
 
-const script = (p: Place): FilmScript => ({
-  title: p.id,
-  autoSteps: false,
-  scenes: [{
-    id: p.id, set: p.set, mood: p.mood, durationInFrames: 120, state: p.state,
-    shots: [
-      { durationInFrames: 40, from: { x: 960, y: 540, zoom: 1 } },
-      { durationInFrames: 40, from: { x: p.look.x, y: p.look.y, zoom: 1.4 } },
-      { durationInFrames: 40, from: { x: p.look.x, y: p.look.y - 120, zoom: 2.2 } },
-    ],
-    characters: p.cast.map((c) => ({ who: c.who as "nora", x: c.x, facing: c.facing })),
-  }],
-});
+const cues = cueData as RhubarbCue[];
+const AUDIO = "audio/test-line-en.wav";
+const SWITCH = 432;
+const END = 598;
+
+const script = (p: Place): FilmScript => {
+  const talk = p.talk && p.cast.length === 2;
+  const len = talk ? 420 : 120;
+  const d = talk ? 140 : 40;
+  const zs = talk ? [1, 1.6, 2.4] : [1, 1.4, 2.2];
+  return {
+    title: p.id,
+    autoSteps: false,
+    scenes: [{
+      id: p.id, set: p.set, mood: p.mood, durationInFrames: len, state: p.state,
+      shots: [
+        { durationInFrames: d, from: { x: 960, y: 540, zoom: zs[0] } },
+        { durationInFrames: d, from: { x: p.look.x, y: p.look.y, zoom: zs[1] } },
+        { durationInFrames: d, from: { x: p.look.x, y: p.look.y - 120, zoom: zs[2] } },
+      ],
+      characters: p.cast.map((c) => ({
+        who: c.who as "nora", x: c.x, facing: c.facing, scale: c.scale,
+        actions: c.sit ? [{ frame: 0, action: "sit" as const, seat: c.sit, view: "quarter" as const }] : undefined,
+      })),
+      lines: talk ? [
+        { who: p.cast[0].who, audio: AUDIO, start: 10, audioFrom: 0, audioTo: 200, cues, text: "Mum, who ate the last piece of cake?" },
+        { who: p.cast[1].who, audio: AUDIO, start: 220, audioFrom: SWITCH, audioTo: END, cues, text: "No way. Maybe the moon did it." },
+      ] : undefined,
+    }],
+  };
+};
 
 export const placeDemos: Demo[] = PLACES.map((p) => {
   const s = script(p);
