@@ -1,23 +1,42 @@
 # Plan
 
+## What we are building
+
+The user makes English story videos, narrated like popular online stories: **fictional** tales of
+relationships, families and strange, dark or painful moments in life. Some are funny, some disturbing.
+The style follows our own look, with techniques learned from the reference.
+
+The finished product is a **skill**: the user gives an AI agent this project and a narration
+(sound and text). The agent works as the **director** and returns a complete video:
+
+1. The narration is read word by word: who, where, what happens, what they feel.
+2. It is cut into scenes and shots. Every picture shows what is being said **at that moment**.
+3. Sets, people, clothes and props are chosen, or drawn if they are missing.
+4. The people act, with classic animation ([ANIMATION.md](ANIMATION.md)).
+5. The video is rendered and checked: sync, readability, no strange pictures.
+
+So everything we build must be reusable data and parts, not a trick for one film. The stories are our own:
+never copy a real post. Keep violence and sex off screen; show it by reactions, shadows and sound.
+
+## Rounds
+
 | Round | Goal | Done when |
 |---|---|---|
-| 1. Study | Each agent analyses one part of the reference | Another agent could rebuild each technique from the report alone |
-| 2. Core | Manager adds the Remotion project, shared types and [SPEC.md](SPEC.md); agents build their modules | Each module has a demo composition that renders |
-| 3. Combine | One short original film, made from a script, uses all modules; faults seen in the combined renders are fixed | Film renders and is compared with the reference |
-| 4. Improve | Repeat: manager audits, writes tasks, agents fix | User is satisfied with the result |
-| 5. Skill | `SKILL.md`, templates, examples | A fresh agent makes a new video from `SKILL.md` alone |
+| 1-3 | Study, core parts, first film from a script | Done |
+| 4. Look | People that look right from every side, half-realistic heads, everyday clothes; films timed by the words of a narration | `film-thursday` renders from narration, and nobody looks odd in any view |
+| 5. Acting | Classic animation everywhere: a library of acting (sit, phone, hug, cry, argue, slam a door), more places and people | The feeling of a scene is clear without sound |
+| 6. Director | `SKILL.md`, checks, examples, faster rendering | A fresh agent makes a 2-3 minute video from a new narration alone |
 
-Every round also ends with something the user can **watch**: a showreel from each agent
-(`AGENTS.md`, section 5) and one from the manager.
+Rounds 5 and 6 repeat until the user is satisfied. Every round also ends with something the user can
+**watch**: a showreel from each agent (`AGENTS.md`, section 5) and one from the manager.
 
 ## Areas
 
 | Agent | Area |
 |---|---|
-| 1 | Character: structure, rig, poses, walking, body motion |
-| 2 | Face: expressions, eyes, blinking, mouth, lip sync |
-| 3 | Scene: colour, light, backgrounds, camera, transitions |
+| 1 | Body: everything below the head, clothes, hands, walking, acting |
+| 2 | Head: skull, ears, hair, face, expressions, lip sync, in every view |
+| 3 | World and film: places, light, camera, props, sound, narration, story scripts |
 
 ## Manager audit, for each pull request
 

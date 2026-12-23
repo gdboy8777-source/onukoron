@@ -1,5 +1,17 @@
 import type { ComponentType, ReactNode } from "react";
 
+/**
+ * Everyday North American clothes. The body draws them. A character can wear something else in
+ * another scene: only this data changes.
+ */
+export type Outfit = {
+  top: { kind: "tee" | "longSleeve" | "hoodie" | "sweater" | "blouse"; color: string; shade: string; pattern?: "plain" | "stripes" | "dots" | "plaid" };
+  /** Worn open over the top. */
+  layer?: { kind: "flannel" | "denimJacket" | "cardigan"; color: string; shade: string; pattern?: "plain" | "plaid" };
+  bottom: { kind: "jeans" | "chinos" | "leggings" | "joggers" | "shorts"; color: string; shade: string };
+  shoes: { kind: "sneakers" | "boots" | "flats"; color: string; shade: string };
+};
+
 /** Look of one character. Same rig for everyone; only this data changes. */
 export type CharacterDesign = {
   id: string;
@@ -11,7 +23,7 @@ export type CharacterDesign = {
   blush: string;
   hair: string;
   hairShade: string;
-  hairStyle: "curlyShort" | "bob" | "bun" | "short" | "ponytail";
+  hairStyle: "curlyShort" | "bob" | "bun" | "short" | "long" | "messy";
   iris: string;
   lip: string;
   top: string;
@@ -19,6 +31,12 @@ export type CharacterDesign = {
   topPattern: "plain" | "stripes" | "dots";
   bottom: string;
   shoes: string;
+  /** Body shape under the clothes. Default "feminine". */
+  figure?: "feminine" | "masculine";
+  /** If given, it replaces `top`, `bottom` and `shoes` above. */
+  outfit?: Outfit;
+  /** Shape of the skull, 1 = standard: `width` of the head, `jaw` = width of the jaw, `chin` = length. */
+  skull?: { width: number; jaw: number; chin: number };
   /** 0 = none, 1 = strong. All face wrinkles are drawn by the face, never by the character. */
   wrinkles: number;
   /** What makes this face different from the others. 1 = the standard size. */
@@ -31,7 +49,26 @@ export type CharacterDesign = {
 export type Expression =
   | "neutral" | "surprise" | "smile" | "delight"
   | "worry" | "anger" | "shout" | "sideEye"
-  | "sad" | "laugh" | "think" | "sleepy";
+  | "sad" | "cry" | "fear" | "suspicious" | "disgust" | "laugh" | "think";
+
+/**
+ * Direction of a head as the viewer sees it. One step is 45 degrees: 0 = front, 1 = three-quarter
+ * to the right, 2 = right profile, 4 = from behind; negative = to the left. Values between are real.
+ */
+export type Turn = number;
+
+/** What the character hands to its `head`: draw everything above the neck, in head space (head.ts). */
+export type HeadSlot = {
+  /** Called twice: "back" lies behind the neck and body (long hair), "front" on top of them. */
+  layer: "back" | "front";
+  design: CharacterDesign;
+  frame: number;
+  turn: Turn;
+  /** Extra angle of the hair in degrees, because hair follows the head a few frames later. */
+  hairAngle: number;
+  /** Width of the outline in head space, so that it matches the body. */
+  outline: number;
+};
 
 /** Move to `expression`, starting at `frame`. `intensity` is 0..1, default 1. */
 export type ExpressionKey = { frame: number; expression: Expression; intensity?: number };
@@ -50,8 +87,8 @@ export type RhubarbCue = { startS: number; endS: number; shape: "A" | "B" | "C" 
 export type FaceProps = {
   design: CharacterDesign;
   frame: number;
-  /** -1 = fully left, 0 = front, 1 = fully right (as the viewer sees it). */
-  turn?: number;
+  /** See `Turn`. */
+  turn?: Turn;
   /** Where the eyes look, each axis -1..1. */
   gaze?: { x: number; y: number };
   expressions?: ExpressionKey[];
@@ -64,13 +101,16 @@ export type FaceProps = {
   seed?: string;
 };
 
-export type Action = "stand" | "talk" | "point" | "hold" | "walk" | "sit";
+export type Action = "stand" | "talk" | "point" | "hold" | "walk" | "sit" | "knock" | "reach";
+
+export type BodyView = "front" | "quarter" | "side" | "back";
 
 /**
  * From `frame` on, do `action`. `speed` is for walking; `facing` turns the character.
- * `seat` is for sitting: height of the seat above the floor in stage px (default: a chair that fits).
+ * `view` is the side of the body we see: people who talk to each other stand in "quarter" view.
+ * `seat` is for sitting (round 5): height of the seat above the floor in stage px.
  */
-export type ActionKey = { frame: number; action: Action; speed?: number; facing?: "left" | "right"; seat?: number };
+export type ActionKey = { frame: number; action: Action; speed?: number; facing?: "left" | "right"; view?: BodyView; seat?: number };
 
 /** Returns SVG elements (a <g>), not an <svg>. */
 export type CharacterProps = {
@@ -81,7 +121,8 @@ export type CharacterProps = {
   y: number;
   scale?: number;
   facing?: "left" | "right";
-  turn?: number;
+  /** Turn of the head. */
+  turn?: Turn;
   action?: Action;
   /** Frame at which `action` starts. */
   actionStartFrame?: number;
@@ -103,8 +144,11 @@ export type CharacterProps = {
   held?: ReactNode;
   /** Soft contact shadow on the floor under each foot. Default true. */
   shadow?: boolean;
-  /** The character places this inside its head, between the head shape and the front hair. */
-  face?: (head: { frame: number; turn: number; design: CharacterDesign }) => ReactNode;
+  /**
+   * Draws the whole head: skull, ears, face and hair (`Head` in src/face). It is drawn as the
+   * viewer sees it, never mirrored, whatever `facing` is.
+   */
+  head?: (slot: HeadSlot) => ReactNode;
 };
 
 export type Mood = "day" | "dusk" | "night" | "memory";
@@ -115,7 +159,7 @@ export type CameraView = { x: number; y: number; zoom: number };
 /** Hard cut between shots; inside a shot the camera moves from `from` to `to`. */
 export type Shot = { durationInFrames: number; from: CameraView; to?: CameraView };
 
-export type SetName = "livingRoom" | "kitchen" | "street" | "bedroom";
+export type SetName = "livingRoom" | "kitchen" | "street" | "diningRoom" | "houseNight";
 
 /** `children` are SVG elements in stage px, drawn between the set and its foreground. */
 export type StageProps = {

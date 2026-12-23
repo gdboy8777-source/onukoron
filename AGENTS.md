@@ -20,7 +20,8 @@ The script finds your task and branch and tells you which case you are in:
   saved files match it, and continue from "Next step". Do not start over or redo ticked steps.
 - **STOP**: do no work. Pass the message on to the user.
 
-Then read `docs/tasks/agent-<N>.md`, `docs/STATUS.md` and `docs/SPEC.md`. For the reference video,
+Then read `docs/tasks/agent-<N>.md`, `docs/PLAN.md`, `docs/SPEC.md`, `docs/ANIMATION.md` and
+`docs/STATUS.md`. For the reference video,
 see `reference/README.md`.
 
 For code tasks, install once per session with `npm ci`, then:
@@ -32,6 +33,7 @@ For code tasks, install once per session with `npm ci`, then:
 | `npm run sheet -- <id> work/a.jpg [from] [to] [count]` | Many frames in one image. **Look at it** after each change |
 | `npm run still -- <id> <frame> work/a.png` | One full-size frame |
 | `npm run video -- <id> work/a.mp4 [scale] [from] [to]` | Video, or a part of it; scale 0.5 is faster |
+| `npm run align -- public/audio/x.wav` | When each word of a narration is spoken |
 | `npm run cues -- public/audio/x.wav` | Mouth shapes from English speech |
 | `npm run reel -- reports/agent-<N>/round-<R>` | Showreel for the user, see section 5 |
 
@@ -133,6 +135,11 @@ it. If it leaks, tell the user at once to revoke it on GitHub.
 
 ## 8. Quality
 
+- **Look with the eyes of a viewer.** After each change render it, open the picture at full size, and
+  ask: does anything look odd, crooked, stiff or creepy? The user judges only by eye. A passed test
+  does not make an ugly picture good. Compare with `docs/style/` and the reference.
+- Work in passes: get one thing really good before you start the next, and save. Three finished
+  things are better than eight half-finished ones; say honestly what you did not reach.
 - Do not claim something works unless you ran it. Say what you ran and what you saw.
 - Mark each finding as **measured** (give the timestamp or frame) or **estimated**.
 - Learn techniques and style from the reference. Do not copy its characters, artwork,

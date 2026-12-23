@@ -215,6 +215,7 @@ export function walkParams(f: number, P: number, ctx: Ctx): Params {
 export function paramsFor(action: Action, f: number, t: number, ctx: Ctx): Params {
   switch (action) {
     case "talk": return talkParams(f, t, ctx);
+    case "knock": case "reach": // stand-ins by the manager until round 4 builds them
     case "point": return pointParams(f, ctx);
     case "hold": return holdParams(f, ctx);
     default: return standParams(f, ctx);

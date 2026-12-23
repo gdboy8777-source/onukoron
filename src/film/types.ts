@@ -24,7 +24,7 @@ export type FilmShot = {
   focus?: { who: string; zoom: number; zoomTo?: number; at?: "face" | "body" | "hands" | "feet"; dx?: number; dy?: number; follow?: boolean };
 };
 
-/** One person in a scene. `who` is a cast id: "nora", "leo" or "rosa". */
+/** One person in a scene. `who` is a cast id: "nora", "leo", "rosa".... */
 export type FilmCharacter = {
   who: string;
   /** Start position in stage px. A walk starts here. */

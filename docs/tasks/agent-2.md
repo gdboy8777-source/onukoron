@@ -1,55 +1,64 @@
-# Agent 2: a better side view, more feelings, two new faces
+# Agent 2: real heads from every side, half-realistic faces
 
 Status: READY
 Round: 4
 
 ## Goal
-The three faces are now three people, and speech is easy to see. Make the 3/4 view as good as the
-front view, because the film uses it all the time. Then give stories more feelings. Look first at
-`npm run sheet -- film-cake work/a.jpg` and `combined-talk`. Read the new notes in
-`src/shared/types.ts`, `cast.ts` and `HEAD_TURN` in `head.ts`.
+The user says: all noses look crooked since round 3, and the side view is a front view and "very creepy".
+Both are true. **You now own the whole head**: `src/face/Head.tsx` (skull, ears, face, hair; `hair.tsx`
+came from Agent 1). Rebuild it as half-realistic heads that turn like real ones. First open
+`docs/style/target-face.jpg`, `target-look.jpg` and `target-side-view.jpg` next to
+`npm run sheet -- face-turn work/a.jpg` and `film-cake`.
 
-## Fix, in this order
-1. **3/4 view.** The nose becomes a long straight line down the middle, and the far eye and brow are
-   cut off by a hard vertical edge. Draw a short nose with a tip and a nostril, and let the
-   far eye be narrower without a visible cut. Agent 1 is now shaping the head: at turn 1 the far
-   edge is at x = 176 at eye height (`HEAD_TURN`). Keep a margin of 8 px inside it.
-2. **Small turns.** The film mostly uses 0.3 to 0.6. Check these as carefully as 1.
-3. **Yawns.** The loudest vowels look like yawns (`film-cake`, frames 589, 720 and 762). Make them
-   wider and less tall, with upper teeth, and let the brows and cheeks take part. Average opening
-   on the test line stays above 28 px.
-4. **Cheerful Rosa.** Her eyes nearly vanish when she laughs or turns. Keep the iris visible in
-   `smile` and `delight` at medium strength.
+## Build, in this order. Save after each
 
-## New
-5. **Four expressions**: `sad`, `laugh`, `think`, `sleepy`. The manager put stand-ins in
-   `expressions.ts`; replace them. `laugh` moves (eyes, cheeks, a rhythm of the jaw), `sad` has a
-   lower lip that may tremble, `think` looks up to a side, `sleepy` has slow, heavy blinks.
-6. **Beard and glasses** (`beard`, `glasses` in the design), turning with the face. The mouth must
-   stay readable in a beard; glasses must not hide the look of the eyes. They work on anyone.
-7. **`speechStress` from the sound, if you can.** Now it is guessed from mouth shapes. A script may
-   write loudness into the cues folder data (`public/audio/` is the manager's: put a proposal and
-   sample file in your report folder). Optional; the present signature must keep working.
+1. **Nose, now.** `Nose` in `Face.tsx` draws two bridge lines from y = -36, and bridge, wings and nostrils
+   shift by different amounts, so the long line leans. Draw it as one form: straight bridge shown by
+   soft shade, a clear tip, wings and nostrils that belong together. Front: hardly any line. Quarter: one
+   short line on the far side. Every nose stands straight on the face's centre line in every view.
+2. **Head shapes.** `HEAD_PATH` is a ball. Draw an original outline per view with forehead, cheekbone, jaw and
+   chin, changed by `skull` in the design, by age and by `figure`. Adults have longer faces and eyes at
+   half height; children rounder. Keep head space and `NECK_EDGES`, `SIDE_HEAD` (`head.ts`); you may
+   put your own outlines in `src/face/`.
+3. **Real views.** `Turn`: 0 front, 1 quarter, 2 side, 4 back, negative to the left.
+   - **Side**: a true profile. One eye (a wedge, iris narrow), one brow, one ear behind the middle, nose,
+     lips and chin on the outline, a full back of the head.
+   - **Quarter**: far cheek and eye socket shape the outline, far eye narrower, far ear gone.
+   - **Back**: hair, nape, ears. No face.
+   - Between views blend for 0 to 1; between 1 and 2 use good in-betweens, or swap the drawing inside a
+     fast turn with a blink. No frame may look broken.
+4. **Hair in every view**, for bob, curly, bun, `short` (Sam), `long` (Jess), `messy` (Tyler): a mass with
+   a hairline, a few big locks and a shine, no helmet. `layer: "back"` is what falls behind the neck. Hair is
+   late by a few frames (`hairAngle`) and long hair swings.
+5. **Half-realistic finish.** Eyes a little smaller, with lids, lashes, soft white and a shadow from the upper
+   lid; brows with form; lips with an upper and a lower plane; one soft shadow side for cheek, nose, neck side.
+   `beard` works as stubble (0.35) and full; `glasses` turn with the head. Rosa's eyes stay visible
+   when she smiles.
+6. **Feelings in all views.** Lip sync in profile too: the mouth opens on the outline. Loud vowels must not look
+   like yawns (`film-cake`, 589, 720, 762). Build `sad`, `cry` (wet eyes, tear, trembling lip), `fear`,
+   `suspicious`, `disgust`, `laugh` (moves), `think`; stand-ins are in `expressions.ts`. Changes follow
+   `docs/ANIMATION.md`: a small anticipation or blink, then mouth, brows and lids at different moments,
+   then a micro-movement while holding. Left and right are never equal.
 
-Do 1-4 first and save; they matter most.
+If you run out of time, 1-4 done well beat all six done badly.
 
 ## Demos, in `src/face/demos.tsx`
-Keep the ids. Add `face-feelings` (the four new expressions, large, each for 2 seconds) and
-`face-cast` (all five of `PEOPLE`, talking and turning).
+Keep the ids; draw with `Head`, not with the placeholder. Add `face-views` (six `PEOPLE`, five directions),
+`face-spin` (one head turning slowly from left profile to right profile while talking) and `face-feelings`.
 
 ## Acceptance
 - [ ] `npm run check` and `npm test` pass; you looked at `combined-*` and `film-cake`
-- [ ] Turn sheet: 0, 0.3, 0.45, 0.6, 1 in both directions for five people at large size, before and
-      after next to each other
-- [ ] Tests still pass: 8 of 8 closures; no feature outside the outline, now also outside
-      `HEAD_TURN` minus 8 px at turn 1; both also for Sam's beard and glasses
-- [ ] The new expressions can be named without a caption: write for each what makes it readable
-- [ ] One contact sheet per demo in `reports/agent-2/round-4/`; `REPORT.md` with an honest list of
+- [ ] Turn sheet for all six people at large size: -2, -1, -0.5, 0, 0.5, 1, 2 and 4. No crooked nose, no front eye
+      on a side head, no feature outside the outline (test adapted from `HEAD_PATH` to your outlines)
+- [ ] `face-spin`: every frame from 1 to 2 looked at; write which is the worst
+- [ ] 8 of 8 closures on the test line in front, quarter and side; average mouth opening above 28 px in front
+- [ ] Each feeling can be named without a caption, front and quarter; write what makes it readable
+- [ ] Full-size stills of Nora, Sam and Leo next to `docs/style/`; write what still looks odd, fix the worst
+- [ ] Sheets in `reports/agent-2/round-4/`; `REPORT.md` with how to use `Head`, and an honest list of
       what still looks weak
 - [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from `../round-3/clips/`
 - [ ] `scripts/submit.sh` succeeds
 
-## Manager review
-Round 3 accepted; the best result of the round. The faces can be told apart also in grey, mouth
-opening went from 18.7 to 34.4 px, and your list of weak points was exact. Your wishes for Leo and
-Rosa are in `cast.ts` now, and Agent 1 has the task to turn the head.
+## Manager review of round 3
+Accepted: three different people, clear speech, an exact list of weak points. The new nose lines were a step
+back in turned heads; you and I both saw them and should have stopped there.

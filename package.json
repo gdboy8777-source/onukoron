@@ -10,7 +10,8 @@
     "sheet": "node scripts/remotion.mjs sheet",
     "video": "node scripts/remotion.mjs video",
     "reel": "node scripts/remotion.mjs reel",
-    "cues": "node scripts/cues.mjs"
+    "cues": "node scripts/cues.mjs",
+    "align": "python3 scripts/align.py"
   },
   "dependencies": {
     "@fontsource/hind-siliguri": "5.3.1",

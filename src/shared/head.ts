@@ -1,5 +1,5 @@
 /**
- * Head space, shared by the character (draws head, neck, hair) and the face (draws features).
+ * Head space, shared by the body (draws the neck) and the head (src/face: skull, ears, face, hair).
  * Origin = centre of the head, y down.
  */
 export const HEAD = { width: 400, height: 380 } as const;
@@ -21,11 +21,20 @@ export const FACE = {
 /** At turn = 1 or -1 the features slide this far sideways. */
 export const TURN_SLIDE = HEAD.width * 0.1;
 
-/**
- * Head outline in a 3/4 view, at turn = 1 (mirror it for -1, blend for values between).
- * The character draws it; the face keeps its features inside. `far` is the side the nose points to.
- */
-export const HEAD_TURN = { farEyeX: 176, farCheekX: 184, chinX: 26 } as const;
-
 /** Neck pivot: the head rolls around this point. */
 export const NECK_PIVOT = { x: 0, y: 176 } as const;
+
+/**
+ * Where head and neck meet, so that body and head can be drawn separately. x in head space for a
+ * head that looks to the RIGHT (mirror it for the left); blend between the views.
+ * `back` and `front` are the two edges of the neck where it goes under the jaw. The jaw covers the
+ * front edge; the back edge runs into the hair or the nape. The neck ends inside the head at y = 150.
+ */
+export const NECK_EDGES = {
+  front: { back: -66, front: 66 },
+  quarter: { back: -84, front: 46 },
+  side: { back: -108, front: 26 },
+} as const;
+
+/** Side view, looking right: back of the skull, forehead and tip of the nose in head space. */
+export const SIDE_HEAD = { back: -190, forehead: 128, noseTip: 176 } as const;
