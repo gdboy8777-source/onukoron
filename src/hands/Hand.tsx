@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import type { CharacterDesign } from "../shared";
 import { RAD, clamp, mix } from "./math";
 import type { HandP } from "./poses";
@@ -23,7 +23,7 @@ const LEN: [number, number, number][] = [[21, 13, 11], [23, 14, 11], [21, 13, 10
 const FR = [5.5, 5.7, 5.4, 4.8];
 /** Palm cross-sections: y, half width on the little finger side, on the thumb side, half thickness. */
 const SECS: [number, number, number, number][] = [
-  [0, 14.5, 15.5, 8], [8, 15, 19, 9.5], [18, 16.5, 23, 10], [30, 18.5, 22, 9], [42, 20.5, 22.5, 8], [PL - 2, 22, 22.5, 7], [PL + 3, 21, 21.5, 6],
+  [0, 11.5, 12.5, 7], [8, 13.5, 17, 8.5], [18, 16.5, 23, 10], [30, 18.5, 22, 9], [42, 20.5, 22.5, 8], [PL - 2, 22, 22.5, 7], [PL + 3, 21, 21.5, 6],
 ];
 
 /** Where a held item sits, in hand space: the middle of the palm. */
@@ -111,6 +111,7 @@ function thumbChain(hand: HandP): Chain {
  * inside a finger segment.
  */
 export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, line, held, heldTransform, roll }: Props) => {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const S = 1.08;
   const o = ow / (size * S);
   const crease = mix(skinShade, line, 0.4);
@@ -157,6 +158,21 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
       <path d={d} fill={fill} />
     </>
   );
+  /**
+   * Soft volume (round 7): inside the shape a crescent of shade on the side turned away from the light (up-left), a thin
+   * light stripe on the lit edge, and a darker rim at the end. Same trick as in the study: no new outline, only tone.
+   */
+  const dark = mix(skinShade, "#3a1a0c", 0.25);
+  const volume = (d: string, key: string, k = 1) => (
+    <g>
+      <clipPath id={`${uid}${key}`}><path d={d} /></clipPath>
+      <g clipPath={`url(#${uid}${key})`}>
+        <path d={d} fill={dark} opacity={0.5} />
+        <path d={d} fill={skin} transform={`translate(${f2(-2.6 * k)} ${f2(-1.4 * k)})`} />
+        <path d={d} fill="none" stroke={light} strokeWidth={2.4 * k} opacity={0.5} transform={`translate(${f2(1.8 * k)} ${f2(1.6 * k)})`} />
+      </g>
+    </g>
+  );
   const wr = design.wrinkles;
   const GRIPX = 12 * sr; // the item sits towards the palm side of the hand
 
@@ -172,6 +188,16 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
         {thumbBehind && sh(thumbD, mix(skin, skinShade, 0.15))}
         {/* palm */}
         {sh(palmD, skin)}
+        {volume(palmD, "p", 2.2)}
+        {/* the pad of the thumb and the soft web between thumb and finger (palm side) */}
+        {palmView && (
+          <g>
+            <clipPath id={`${uid}pc`}><path d={palmD} /></clipPath>
+            <g clipPath={`url(#${uid}pc)`}>
+              <ellipse cx={R[2].x - 8} cy={22} rx={10} ry={16} fill={light} opacity={0.3} transform={`rotate(-14 ${f2(R[2].x - 8)} 22)`} />
+            </g>
+          </g>
+        )}
         <path d={palmD} fill={skinShade} opacity={0.16} transform="translate(0 0)" clipPath="none" />
         {/* shade on the little-finger edge, light on the thumb side */}
         <path d={smoothPath([...L.slice(0, 5), { x: L[4].x + 8, y: 46 }, { x: L[0].x + 7, y: 6 }], true)} fill={skinShade} opacity={0.3} />
@@ -205,6 +231,7 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
           return (
             <g key={f.i}>
               {sh(d, skin)}
+              {volume(d, `f${f.i}`)}
               {/* joint creases where a finger is bent, nail when the back of the hand is seen */}
               {hand.c[f.i] > 0.18 && !back && (
                 <path d={`M ${f2(f.pj[1].x - f.ch.radii[1] * 0.6)} ${f2(f.pj[1].y)} q ${f2(f.ch.radii[1] * 0.6)} ${f2(f.ch.radii[1] * 0.4)} ${f2(f.ch.radii[1] * 1.2)} 0`} fill="none" stroke={crease} strokeWidth={1.4} strokeLinecap="round" opacity={0.5} />
@@ -213,7 +240,7 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
                 <ellipse
                   cx={tip.x - Math.cos(ang) * 3.6} cy={tip.y - Math.sin(ang) * 3.6} rx={3.6} ry={f.ch.radii[3] * 0.62}
                   transform={`rotate(${f2((ang * 180) / Math.PI)} ${f2(tip.x - Math.cos(ang) * 3.6)} ${f2(tip.y - Math.sin(ang) * 3.6)})`}
-                  fill={mix(skin, "#fff4ea", 0.55)} opacity={0.55}
+                  fill={mix(skin, "#fff4ea", 0.6)} stroke={crease} strokeWidth={0.9} opacity={0.9}
                 />
               )}
               <ellipse cx={tip.x} cy={tip.y} rx={f.ch.radii[3] * 0.34} ry={f.ch.radii[3] * 0.28} fill={light} opacity={0.3} />
@@ -223,6 +250,7 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
         {!thumbBehind && (
           <g>
             {sh(thumbD, skin)}
+            {volume(thumbD, "t")}
             <ellipse cx={tj[3].x} cy={tj[3].y} rx={2.2} ry={1.8} fill={light} opacity={0.3} />
           </g>
         )}
