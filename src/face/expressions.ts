@@ -109,11 +109,11 @@ const MOUTH_THINK: MouthParams = { w: 29, cl: 3, up: -1.5, lo: 2, tu: 10, tl: 11
 /** The feelings. What makes each one readable is written in REPORT.md. */
 const FEELINGS: Record<"sad" | "cry" | "fear" | "suspicious" | "disgust" | "laugh" | "think", Partial<ExprParams>> = {
   // Sad: inner brows pulled up and together, heavy lids, eyes down, corners down, chin pushed up.
-  sad: { bYL: 4, bYR: 3, bTilt: -19, bArch: 3, bIn: -2, eCover: 0.36, eLower: 0.04, eTilt: -4, gazeY: 0.45, ...fromMouth(MOUTH_SAD), m_open: 0.7, blush: 0.12, crGlab: 0.35, crBags: 0.55, crForehead: 0.3 },
+  sad: { bYL: 2, bYR: 1, bTilt: -23, bArch: 4, bIn: -3, eCover: 0.32, eLower: 0.06, eTilt: -5, gazeY: 0.45, wet: 0.45, ...fromMouth(MOUTH_SAD), m_open: 0.7, blush: 0.12, crGlab: 0.35, crBags: 0.55, crForehead: 0.3 },
   // Cry: sad pushed further, eyes narrowed and wet, a tear, mouth open and trembling.
   cry: { bYL: 4, bYR: 3, bTilt: -19, bArch: 2, bIn: -3, eCover: 0.4, eLower: 0.32, eTilt: -5, gazeY: 0.4, ...fromMouth(MOUTH_CRY), m_open: 0.9, blush: 0.55, crGlab: 0.7, crBags: 0.8, crNasal: 0.4, noseFlare: 0.3, wet: 1 },
   // Fear: brows high and together, eyes wide with small pupils, lips pulled back flat.
-  fear: { bYL: -15, bYR: -14, bTilt: -17, bArch: 3, bIn: 4, eOpen: 1.34, eCover: 0, eLower: 0, ePupil: 0.62, eIris: 0.88, gazeY: -0.05, ...fromMouth(MOUTH_FEAR), m_open: 1.0, blush: 0, crForehead: 0.85, crGlab: 0.5, noseFlare: 0.3 },
+  fear: { bYL: -24, bYR: -23, bTilt: -22, bArch: 5, bIn: 5, eOpen: 1.62, eCover: 0, eLower: 0, ePupil: 0.5, eIris: 0.86, gazeY: -0.05, ...fromMouth(MOUTH_FEAR), m_open: 1.0, blush: 0, crForehead: 0.85, crGlab: 0.5, noseFlare: 0.3 },
   // Suspicious: one brow low and one high, narrowed eyes, glance to the side, mouth pressed.
   suspicious: { bYL: 11, bYR: -14, bTilt: 7, bArch: 8, eCover: 0.44, eLower: 0.45, eTilt: 4, gazeX: 1,  gazeY: 0.05, ...fromMouth(MOUTH_SUSPECT), m_open: 0.8, blush: 0.2, crGlab: 0.4, crNasal: 0.2 },
   // Disgust: nose wrinkled, upper lip lifted over the teeth, brows down, cheeks pushing the eyes narrow.

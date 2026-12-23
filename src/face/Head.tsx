@@ -33,7 +33,7 @@ const Ear = ({ design, shape, turn, side, ow, over }: { design: CharacterDesign;
   const skin = design.skin;
   const sw = ow / Math.sqrt(Math.max(0.25, Math.abs(k * size)));
   return (
-    <g transform={`translate(${n2(cx)} ${look.earY}) scale(${n2(k * size)} ${n2(0.93 * size)})`}>
+    <g transform={`translate(${n2(cx)} ${n2(look.earY - 14 * Math.abs(s))}) scale(${n2(k * size)} ${n2(0.93 * size)})`}>
       <path d="M 17 -8 C 19 -34 4 -44 -10 -40 C -26 -36 -26 -8 -21 10 C -17 30 -8 42 4 40 C 15 37 16 22 17 -8 Z" fill={skin} stroke={design.line} strokeWidth={sw} strokeLinejoin="round" />
       <path d="M 9 -6 C 9 -24 -5 -27 -10 -16 C -13 -3 -8 14 0 25 C 7 26 10 8 9 -6 Z" fill={design.skinShade} opacity={0.75} />
       <path d="M -17 -24 C -22 -8 -17 18 -4 32" fill="none" stroke={design.line} strokeWidth={Math.max(1.4, sw * 0.5)} strokeLinecap="round" opacity={0.55} />
@@ -86,10 +86,26 @@ const Beard = ({ design, shape, turn, mouthY }: { design: CharacterDesign; shape
   const d = `M ${[...poly, ...leftUp].map(([x, y]) => `${n2(x)} ${n2(y)}`).join(" L ")} Z`;
   const opacity = full > 0.5 ? 0.96 : clamp(amount * 1.0, 0, 0.9);
   const id = `beard${design.id}`;
+  const dots = mix(design.hair, "#000000", 0.25);
+  if (full <= 0.5) {
+    // Stubble: a faint flat tint with a hard edge, and fine dots on it. No blur.
+    return (
+      <g>
+        <defs>
+          <pattern id={`${id}-dots`} patternUnits="userSpaceOnUse" width={9} height={8}>
+            <circle cx={1.4} cy={1.6} r={1.05} fill={dots} /><circle cx={5.6} cy={3.1} r={0.9} fill={dots} /><circle cx={3} cy={5.6} r={1} fill={dots} />
+            <circle cx={7.4} cy={6.4} r={0.8} fill={dots} /><circle cx={7.6} cy={0.6} r={0.7} fill={dots} /><circle cx={0.6} cy={4.2} r={0.7} fill={dots} />
+          </pattern>
+        </defs>
+        <path d={d} fill={design.hair} opacity={0.13} />
+        <path d={d} fill={`url(#${id}-dots)`} opacity={clamp(0.2 + amount, 0, 0.7)} />
+      </g>
+    );
+  }
   return (
     <g>
-      <defs><filter id={id} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={full > 0.5 ? 0.8 : 3} /></filter></defs>
-      <path d={d} fill={design.hair} opacity={n2(full > 0.5 ? opacity : opacity * 0.8)} filter={`url(#${id})`} stroke={full > 0.5 ? mix(design.hair, "#000000", 0.4) : "none"} strokeWidth={2} strokeLinejoin="round" />
+      <defs><filter id={id} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={0.8} /></filter></defs>
+      <path d={d} fill={design.hair} opacity={n2(opacity)} filter={`url(#${id})`} stroke={mix(design.hair, "#000000", 0.4)} strokeWidth={2} strokeLinejoin="round" />
     </g>
   );
 };

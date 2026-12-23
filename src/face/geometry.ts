@@ -26,12 +26,31 @@ export const SKULL_BOTTOM = 190;
  * far eye 140, nose tip 150). So the lower face bulges forward between the front and the side, and not at all in the
  * front, side or back views. It fades out above the brow so that the hair needs no change.
  */
-export const QUARTER_BULGE = 0.27;
+export const QUARTER_BULGE = 0.47;
 export const bulge = (y: number, yaw: number) => {
   const a = Math.abs(yaw);
   if (a >= Math.PI / 2) return 1;
   const w = Math.sin(2 * a) ** 2;
-  return 1 + QUARTER_BULGE * smooth((y + 70) / 60) * w;
+  // Strongest at the eyes and the cheek, gone at the mouth and the chin (sheet: eyes 62/140, nose tip 150, mouth 105).
+  return 1 + QUARTER_BULGE * smooth((y + 70) / 60) * (1 - smooth((y - 30) / 100)) * w;
+};
+
+/** The face is flatter across the front than an ellipse: a super-ellipse of this power (2 = ellipse). */
+export const FACE_POWER = 2.5;
+const faceZ = (zf: number, a: number, x0: number) => {
+  const r = Math.min(1, Math.abs(x0) / Math.max(a, 1));
+  return zf * Math.pow(Math.max(0, 1 - Math.pow(r, FACE_POWER)), 1 / FACE_POWER);
+};
+/** Screen extent of the front half of a section turned by an angle with cos `c`, sin `s`: the farthest point of the face curve. */
+const frontExtent = (a: number, zf: number, c: number, s: number) => {
+  const ac = Math.abs(c), as = Math.abs(s);
+  if (as < 1e-4) return a * ac;
+  let best = 0;
+  for (let i = 0; i <= 28; i++) {
+    const u = i / 28;
+    best = Math.max(best, a * u * ac + faceZ(zf, a, a * u) * as);
+  }
+  return best;
 };
 
 export type Section = { a: number; zf: number; zb: number };
@@ -101,8 +120,8 @@ const BASE: Key[] = [
   [-100, 126, 130, 160],
   [-60, 122, 140, 168],
   [-40, 118, 143, 168],
-  [-8, 113, 118, 164],
-  [20, 110, 117, 150],
+  [-8, 113, 109, 164],
+  [20, 110, 108, 150],
   [50, 110, 124, 124],
   [85, 103, 134, 92],
   [120, 90, 142, 58],
@@ -147,7 +166,7 @@ export const silhouettePoints = (shape: Shape, turn: number, n = 72) => {
     const u = i / n;
     const y = shape.y0 + (shape.y1 - shape.y0) * (0.5 - 0.5 * Math.cos(Math.PI * u));
     const g = shape.at(y);
-    const ef = Math.hypot(g.a * c, g.zf * bulge(y, th) * s), eb = Math.hypot(g.a * c, g.zb * s);
+    const ef = frontExtent(g.a, g.zf * bulge(y, th), c, s), eb = Math.hypot(g.a * c, g.zb * s);
     if (th >= 0) { right.push([ef, y]); left.push([-eb, y]); } else { right.push([eb, y]); left.push([-ef, y]); }
   }
   return { right, left };
@@ -166,7 +185,7 @@ export const edgesAt = (shape: Shape, turn: number, y: number) => {
   const th = clamp(turn, -4, 4) * YAW_PER_TURN;
   const c = Math.cos(th), s = Math.sin(th);
   const g = shape.at(y);
-  const ef = Math.hypot(g.a * c, g.zf * bulge(y, th) * s), eb = Math.hypot(g.a * c, g.zb * s);
+  const ef = frontExtent(g.a, g.zf * bulge(y, th), c, s), eb = Math.hypot(g.a * c, g.zb * s);
   return th >= 0 ? { l: -eb, r: ef } : { l: -ef, r: eb };
 };
 
@@ -191,16 +210,14 @@ export const viewOf = (shape: Shape, turn: number): View => {
     const g = shape.at(y);
     const zf = g.zf * bulge(y, yaw);
     if (g.a <= 1) return zf;
-    const r = clamp(x0 / g.a, -1, 1);
-    return zf * Math.sqrt(1 - r * r);
+    return faceZ(zf, g.a, x0);
   };
   const nv = (x0: number, y: number) => {
     const g = shape.at(y);
     const a = Math.max(g.a, 8), zf = Math.max(g.zf * bulge(y, yaw), 8);
-    const r = clamp(x0 / a, -0.995, 0.995);
-    const z = zf * Math.sqrt(1 - r * r);
-    const nx = x0 / (a * a), nz = z / (zf * zf);
-    return (nz * c - nx * s) / (Math.hypot(nx, nz) || 1);
+    const xc = clamp(x0, -a * 0.995, a * 0.995);
+    const slope = (faceZ(zf, a, Math.min(a, xc + 1)) - faceZ(zf, a, Math.max(-a, xc - 1))) / 2;
+    return (c + slope * s) / Math.hypot(slope, 1);
   };
   return {
     turn: t, yaw, c, s, zs, nv,

@@ -237,7 +237,7 @@ export const Face = (props: FaceProps) => {
   const mouthSee = P.see(0, mouthY) * (1 - profile) + 0;
   const profSee = profile * smooth((130 - (at * 180) / Math.PI) / 25);
 
-  const lidCover = e.eCover + s.life.cover + look.lid * 0.12 * (1 - clamp((e.eOpen - 1.03) * 4, 0, 1));
+  const lidCover = e.eCover + s.life.cover + look.lid * 0.06 * (1 - clamp((e.eOpen - 1.03) * 4, 0, 1));
   const eyeScale = (side: -1 | 1) => clamp(P.nv(side * look.eyeX, look.eyeY) / Math.max(0.4, P0.nv(side * look.eyeX, look.eyeY)), 0.2, 1.08);
   const eyeFor = (side: -1 | 1) => {
     const see = P.see(side * look.eyeX, look.eyeY);
