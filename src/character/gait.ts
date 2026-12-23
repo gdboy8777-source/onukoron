@@ -8,7 +8,7 @@ import type { Derived } from "./proportions";
 
 export const STRIDE_FRAMES = 22.5; // fastest cadence, measured in the reference (two steps)
 export const BLEND_FRAMES = 10; // from standing into the walk
-const DUTY = 0.56; // fraction of the cycle with the foot on the ground
+export const DUTY = 0.56; // fraction of the cycle with the foot on the ground
 const HEEL_END = 0.14; // heel strike roll ends at this fraction of the stance
 const BALL_START = 0.72; // toe-off roll starts at this fraction of the stance
 const HEEL_ANGLE = -14; // degrees, toe up (screen clockwise is positive)
@@ -36,7 +36,7 @@ export function gaitFor(speedRig: number, d: Derived): Gait {
   let T = clamp((preferred / speed) * 60, STRIDE_FRAMES, 70);
   T = Math.max(12, Math.min(T, (longest / speed) * 60));
   const fs = d.p.footScale;
-  return { T, L: (speed * T) / 60, lift: 34 * fs, dip: 0.04 * d.legReach, heel: 22 * fs, ball: 58 * fs, ankle: d.p.ankle };
+  return { T, L: (speed * T) / 60, lift: 42 * fs, dip: 0.04 * d.legReach, heel: 22 * fs, ball: 58 * fs, ankle: d.p.ankle };
 }
 
 export type FootState = {
@@ -99,18 +99,49 @@ export function footState(p: number, g: Gait): FootState {
   };
 }
 
-/** Pelvis dip at cycle position p of the near foot: lowest at both heel strikes. */
-export const pelvisDip = (p: number, g: Gait) => g.dip * (0.5 + 0.5 * Math.cos(4 * Math.PI * p));
+/** Knee angle (degrees, 180 = straight) that the leg on the ground keeps at heel strike and in mid-stance. */
+export const STANCE_KNEE = 167.5;
+
+/** Distance hip to ankle for a knee angle of `deg`. */
+export const legSpan = (d: Derived, deg: number) => {
+  const { thigh, shin } = d.p;
+  return Math.sqrt(thigh * thigh + shin * shin - 2 * thigh * shin * Math.cos(deg * RAD_));
+};
+const RAD_ = Math.PI / 180;
+
+/**
+ * Pelvis height above the ground for the walk. Each leg may be at most `legSpan(STANCE_KNEE)` long
+ * from hip to ankle, so the leg on the ground is almost straight at heel strike and in the middle of the
+ * stance, and the pelvis sinks only as far as the feet spread (no crouch). The swing leg also counts, so
+ * the foot that is about to land never has to stretch beyond its reach. Continuous in time.
+ */
+export function pelvisHeight(feet: { x: number; lift: number }[], hipX: number[], d: Derived): number {
+  const span = legSpan(d, STANCE_KNEE);
+  let h = Infinity;
+  feet.forEach((f, i) => {
+    const dx = f.x - hipX[i];
+    h = Math.min(h, d.p.ankle + f.lift + Math.sqrt(Math.max(0, span * span - dx * dx)));
+  });
+  return h;
+}
+
+/** Speed factor 0..1 of the walk start: the body accelerates over BLEND_FRAMES. */
+export const walkUnits = (t: number) => {
+  if (t <= 0) return 0;
+  const B = BLEND_FRAMES;
+  const ramp = t >= B ? B / 2 : B * (Math.pow(t / B, 3) - Math.pow(t / B, 4) / 2);
+  return ramp + Math.max(0, t - B);
+};
+
+/** Cycle phase of the near foot (when the walk is at full speed) with the decelerating end. */
+export const MID_STANCE = DUTY / 2;
 
 /** 0..1 weight of the walk while it blends in; `t` is frames since the walk started. */
 export const walkWeight = (t: number) => smooth(t / BLEND_FRAMES);
 
 /** Stage distance walked after `t` frames at `speed` px/s: the speed ramps up with the blend. */
 export function walkDistance(t: number, speed: number) {
-  if (t <= 0) return 0;
-  const B = BLEND_FRAMES;
-  const ramp = t >= B ? B / 2 : B * (Math.pow(t / B, 3) - Math.pow(t / B, 4) / 2);
-  return (speed / 60) * (ramp + Math.max(0, t - B));
+  return (speed / 60) * walkUnits(t);
 }
 
 /** Cycle position of the near foot after `t` frames. */

@@ -4,15 +4,19 @@ import { BODY_HEIGHT, HEAD_PATH, NECK_PIVOT } from "../shared";
 import type { Action, CharacterProps } from "../shared";
 import { Hand } from "./hands";
 import { HairBack, HairFront } from "./hair";
-import { walkDistance } from "./gait";
-import { add, clamp, lerp, mix, rot, safeId, v } from "./math";
-import { makeCtx, poseAt, solve } from "./pose";
+import { buildTimeline } from "./actions";
+import { add, clamp, lerp, mix, rot, safeId, smooth, v } from "./math";
+import { solve } from "./pose";
 import type { Solved } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
 import { capsule } from "./shapes";
 
-/** CharacterProps plus `fromAction`: the action before this one, so the blend starts from it. */
-export type RigProps = CharacterProps & { fromAction?: Action };
+/**
+ * CharacterProps plus `fromAction`: the action before this one, so the blend starts from it, and
+ * `fromActionStartFrame`: when that action started (default 0), so the blend starts from the pose that
+ * was really on screen. With `actions` you need neither.
+ */
+export type RigProps = CharacterProps & { fromAction?: Action; fromActionStartFrame?: number };
 
 /** Frames the hair lags behind the head. */
 const HAIR_LAG = 3;
@@ -24,17 +28,19 @@ const dark = (c: string, k = 0.16) => mix(c, "#000000", k);
  * `held` is drawn in stage px (not rig units), with its origin at the grip point and kept upright.
  */
 export const Character = (props: RigProps) => {
-  const { design, frame, x, y, scale = 1, facing = "right", action = "stand", actionStartFrame = 0, speed = 360, headRoll = 0, held, face, fromAction } = props;
+  const { design, frame, x, y, scale = 1, facing = "right", action = "stand", actionStartFrame = 0, speed = 360, headRoll = 0, held, face, fromAction, fromActionStartFrame = 0, actions, shadow = true } = props;
   const uid = safeId(useId());
   const d = derive(design.age);
   const { p } = d;
   const ssc = (BODY_HEIGHT[design.age] / RIG_HEIGHT) * scale;
-  const dir = facing === "left" ? -1 : 1;
-  const ctx = makeCtx(design, speed / ssc);
-  const params = poseAt(ctx, action, frame, actionStartFrame, fromAction);
-  const S = solve(params, d);
-  const lag = solve(poseAt(ctx, action, frame - HAIR_LAG, actionStartFrame, fromAction), d);
-  const travel = action === "walk" ? walkDistance(frame - actionStartFrame, speed) : 0;
+  const timeline = buildTimeline(design, actions ?? [{ frame: actionStartFrame, action, speed }], {
+    x, facing, scale, speed,
+    before: !actions && fromAction && fromAction !== "walk" ? { action: fromAction, start: fromActionStartFrame } : undefined,
+  });
+  const now = timeline.at(frame);
+  const S = solve(now.params, d);
+  const lag = solve(timeline.at(frame - HAIR_LAG).params, d);
+  const dir = now.dir;
 
   const ow = 2 / ssc; // outline: 2 px on the stage
   const skin = design.skin;
@@ -47,7 +53,8 @@ export const Character = (props: RigProps) => {
   const topLine = dark(design.top, 0.42);
   const bottomLine = dark(design.bottom, 0.45);
   const hs = p.hs;
-  const viewerTurn = clamp(props.turn ?? (action === "walk" ? dir * 0.75 * S.side : 0), -1, 1);
+  const baseTurn = props.turn ?? dir * 0.75 * S.side;
+  const viewerTurn = clamp(now.headTurn ? lerp(baseTurn, now.headTurn.value, now.headTurn.weight) : baseTurn, -1, 1);
   const turnLocal = viewerTurn * dir;
   const headAngle = S.headAngle + headRoll * dir;
   const hairAngle = lag.headAngle + headRoll * dir;
@@ -76,14 +83,26 @@ export const Character = (props: RigProps) => {
   });
   const pelvisPath = capsule(S.hips[0], 46 * p.limb, S.hips[1], 46 * p.limb);
 
+  const sleeveEnds = ([0, 1] as const).map((i) => v(lerp(S.shoulders[i].x, S.elbows[i].x, 0.6), lerp(S.shoulders[i].y, S.elbows[i].y, 0.6)));
   const armPaths = ([0, 1] as const).map((i) => {
     const r = p.limb;
-    const sleeveEnd = v(lerp(S.shoulders[i].x, S.elbows[i].x, 0.6), lerp(S.shoulders[i].y, S.elbows[i].y, 0.6));
     return {
       arm: capsule(S.shoulders[i], 31 * r, S.elbows[i], 26 * r) + " " + capsule(S.elbows[i], 25 * r, S.wrists[i], 19 * r),
-      sleeve: capsule(S.shoulders[i], 35 * r, sleeveEnd, 30 * r),
+      // The sleeve starts a little lower than the top of the shoulder, so it grows out of the shirt.
+      sleeve: capsule(S.shoulders[i], 34 * r, sleeveEnds[i], 29 * r),
     };
   });
+  /** The rounded end of a sleeve (the cuff), the only part of its outline that is drawn on top. */
+  const cuff = (i: 0 | 1) => {
+    const r = 29 * p.limb;
+    const c = sleeveEnds[i];
+    const a = Math.atan2(S.elbows[i].y - S.shoulders[i].y, S.elbows[i].x - S.shoulders[i].x);
+    return Array.from({ length: 13 }, (_, n) => {
+      const th = a - Math.PI / 2 + (Math.PI * n) / 12;
+      return `${n ? "L" : "M"} ${(c.x + r * Math.cos(th)).toFixed(2)} ${(c.y + r * Math.sin(th)).toFixed(2)}`;
+    }).join(" ");
+  };
+  const torsoT = `translate(${S.pelvis.x} ${S.pelvis.y}) rotate(${S.lean}) scale(${S.torsoSx} ${S.torsoSy})`;
 
   const shoe = (i: 0 | 1, shade: boolean) => {
     const fs = p.footScale;
@@ -101,30 +120,39 @@ export const Character = (props: RigProps) => {
     );
   };
 
-  const arm = (i: 0 | 1, near: boolean) => {
+  const armSkin = (i: 0 | 1, near: boolean) => {
     const skinC = near ? skin : farSkin;
-    const topC = near ? top : farTop;
-    const ts: 1 | -1 = S.side > 0.5 ? 1 : i === 0 ? -1 : 1;
-    const theta = S.handAngle[i];
-    const heldTransform = `scale(${1 / ssc}) rotate(${-theta}) scale(${dir} 1)`;
     return (
-      <g key={`arm${i}`}>
+      <g>
         <g fill={line} stroke={line} strokeWidth={2 * ow} strokeLinejoin="round">
           <path d={armPaths[i].arm} />
         </g>
         <path d={armPaths[i].arm} fill={skinC} />
-        <path d={armPaths[i].sleeve} fill={topC} stroke={topLine} strokeWidth={ow} strokeLinejoin="round" />
-        <path d={armPaths[i].sleeve} fill={url("pat")} opacity={near ? 1 : 0.8} />
-        <g transform={`translate(${S.wrists[i].x} ${S.wrists[i].y}) rotate(${theta})`}>
-          <Hand
-            design={design} hand={S.hands[i]} thumbSide={ts} ow={ow} size={p.hand}
-            skin={skinC} skinShade={design.skinShade} line={line}
-            held={near ? (held as ReactNode) : undefined} heldTransform={heldTransform}
-          />
-        </g>
       </g>
     );
   };
+  const hand = (i: 0 | 1, near: boolean) => {
+    const skinC = near ? skin : farSkin;
+    const ts: 1 | -1 = S.side > 0.5 ? 1 : i === 0 ? -1 : 1;
+    const theta = S.handAngle[i];
+    const heldTransform = `scale(${1 / ssc}) rotate(${-theta}) scale(${dir} 1)`;
+    return (
+      <g transform={`translate(${S.wrists[i].x} ${S.wrists[i].y}) rotate(${theta})`}>
+        <Hand
+          design={design} hand={S.hands[i]} thumbSide={ts} ow={ow} size={p.hand}
+          skin={skinC} skinShade={design.skinShade} line={line}
+          held={near ? (held as ReactNode) : undefined} heldTransform={heldTransform}
+        />
+      </g>
+    );
+  };
+  const sleeveFill = (i: 0 | 1, near: boolean) => (
+    <g>
+      <path d={armPaths[i].sleeve} fill={near ? top : farTop} />
+      <path d={armPaths[i].sleeve} fill={url("pat")} opacity={near ? 1 : 0.8} />
+      <path d={cuff(i)} fill="none" stroke={topLine} strokeWidth={ow} strokeLinecap="round" />
+    </g>
+  );
 
   // ---------- head ----------
   const headTransform = (angle: number, s: Solved) =>
@@ -135,7 +163,7 @@ export const Character = (props: RigProps) => {
   const earX = 194;
 
   return (
-    <g transform={`translate(${x + dir * travel} ${y}) scale(${dir * ssc} ${ssc})`}>
+    <g transform={`translate(${now.x} ${y}) scale(${dir * ssc} ${ssc})`}>
       <defs>
         <radialGradient id={id("skin")} cx="0.5" cy="0.42" r="0.62">
           <stop offset="0.55" stopColor={skin} />
@@ -150,6 +178,9 @@ export const Character = (props: RigProps) => {
           <stop offset="0.5" stopColor="#ffffff" stopOpacity="0" />
           <stop offset="1" stopColor={design.topShade} stopOpacity="0.55" />
         </linearGradient>
+        <clipPath id={id("clipTorso")}>
+          <path d={torsoPath} transform={torsoT} />
+        </clipPath>
         <pattern id={id("pat")} patternUnits="userSpaceOnUse" width="120" height="48">
           {design.topPattern === "stripes" && <rect x="0" y="0" width="120" height="17" fill={design.topShade} opacity="0.6" />}
           {design.topPattern === "dots" && (
@@ -160,6 +191,20 @@ export const Character = (props: RigProps) => {
           )}
         </pattern>
       </defs>
+
+      {/* contact shadow under each foot: fades and shrinks while the foot is up */}
+      {shadow && ([0, 1] as const).map((i) => {
+        const a = S.footAngle[i] * (Math.PI / 180);
+        const sole = -(S.ankles[i].y + 30 * Math.cos(a) + Math.max(-23 * Math.sin(a), 64 * Math.sin(a)));
+        const up = smooth(Math.max(0, sole - 2) / 46);
+        const fx = lerp(0.62, 1, S.side);
+        return (
+          <ellipse
+            key={`sh${i}`} cx={S.ankles[i].x + 18 * p.footScale * fx} cy={3} rx={(62 * p.footScale * fx) * (1 - 0.35 * up)} ry={9 * p.footScale * (1 - 0.3 * up)}
+            fill="#2a1d14" opacity={0.3 * (1 - up)}
+          />
+        );
+      })}
 
       {/* back hair */}
       <g transform={headTransform(hairAngle, S)}>
@@ -192,12 +237,23 @@ export const Character = (props: RigProps) => {
         {shoe(0, false)}
       </g>
 
-      {/* far arm */}
-      {arm(1, false)}
+      {/* far arm: skin and hand first, then the shirt over it */}
+      {armSkin(1, false)}
+      {hand(1, false)}
 
-      {/* body */}
-      <g transform={`translate(${S.pelvis.x} ${S.pelvis.y}) rotate(${S.lean}) scale(${S.torsoSx} ${S.torsoSy})`}>
-        <path d={torsoPath} fill={top} stroke={topLine} strokeWidth={ow} strokeLinejoin="round" />
+      {/*
+        Shirt: one silhouette. The outline of the body and of both sleeves is drawn first, as one wide
+        stroke; the fills come after and cover every outline line inside, so there is no seam
+        between sleeve and body, with the arm down, forward or raised.
+      */}
+      <g fill={topLine} stroke={topLine} strokeWidth={2 * ow} strokeLinejoin="round">
+        <path d={torsoPath} transform={torsoT} />
+        <path d={armPaths[1].sleeve} />
+        <path d={armPaths[0].sleeve} />
+      </g>
+      {sleeveFill(1, false)}
+      <g transform={torsoT}>
+        <path d={torsoPath} fill={top} />
         <path d={torsoPath} fill={url("pat")} />
         <path d={torsoPath} fill={url("torso")} />
         <path d={`M ${-nk} ${-T - 6} Q 0 ${-T + 24} ${nk} ${-T - 6}`} fill="none" stroke={topLine} strokeWidth={ow} />
@@ -214,22 +270,19 @@ export const Character = (props: RigProps) => {
           </g>
         ))}
         <path d={HEAD_PATH} fill={url("skin")} stroke={line} strokeWidth={owH} strokeLinejoin="round" />
-        {wr > 0.05 && (
-          <g fill="none" stroke={wrinkleColor} strokeWidth={3.5} strokeLinecap="round" opacity={0.5 * wr + 0.1}>
-            <path d="M -76 -106 Q 0 -118 76 -106 M -62 -92 Q 0 -102 62 -92" />
-            {([-1, 1] as const).map((sg) => (
-              <path key={sg} d={`M ${sg * 128} -30 L ${sg * 160} -44 M ${sg * 130} -18 L ${sg * 164} -18 M ${sg * 128} -6 L ${sg * 160} 8 M ${sg * 40} 10 Q ${sg * 74} 30 ${sg * 108} 10 M ${sg * 58} 54 C ${sg * 86} 72 ${sg * 94} 98 ${sg * 86} 124`} />
-            ))}
-          </g>
-        )}
         <g transform={`scale(${dir} 1)`}>{face?.({ frame, turn: viewerTurn, design })}</g>
       </g>
       <g transform={headTransform(hairAngle, S)}>
         <HairFront design={design} ow={owH} turn={turnLocal} />
       </g>
 
-      {/* near arm and held item */}
-      {arm(0, true)}
+      {/* near arm and held item; a soft shade on the body next to the sleeve keeps the arm readable */}
+      <g clipPath={url("clipTorso")}>
+        <path d={armPaths[0].sleeve} fill="none" stroke={design.topShade} strokeWidth={16} opacity={0.32} strokeLinejoin="round" />
+      </g>
+      {armSkin(0, true)}
+      {sleeveFill(0, true)}
+      {hand(0, true)}
     </g>
   );
 };

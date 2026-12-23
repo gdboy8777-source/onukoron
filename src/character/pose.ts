@@ -1,7 +1,7 @@
 // Pose: from an action and a frame number to joint positions. Pure functions, no React.
 import { seeded } from "../shared";
 import type { Action, CharacterDesign } from "../shared";
-import { BLEND_FRAMES, cyclePhase, footState, gaitFor, pelvisDip, walkWeight } from "./gait";
+import { footState, gaitFor, pelvisHeight } from "./gait";
 import type { FootState } from "./gait";
 import { RAD, add, blend, clamp, ik2, lerp, rot, sineInOut, smooth, sub, v } from "./math";
 import type { V } from "./math";
@@ -12,11 +12,13 @@ import type { Derived } from "./proportions";
 
 /** A hand is four finger curls (0 straight, 1 curled), a thumb, and how far the fingers fan out. */
 export type HandP = { c: [number, number, number, number]; thumb: number; tcurl: number; spread: number };
-export type HandName = "relaxed" | "open" | "point" | "grip";
+export type HandName = "relaxed" | "open" | "soft" | "loose" | "point" | "grip";
 
 export const HANDS: Record<HandName, HandP> = {
-  relaxed: { c: [0.3, 0.36, 0.42, 0.5], thumb: 0.3, tcurl: 0.3, spread: 0.18 },
-  open: { c: [0.04, 0.02, 0.05, 0.1], thumb: 0.95, tcurl: 0, spread: 0.5 },
+  relaxed: { c: [0.26, 0.32, 0.4, 0.48], thumb: 0.22, tcurl: 0.3, spread: 0.1 },
+  open: { c: [0.06, 0.03, 0.07, 0.14], thumb: 0.8, tcurl: 0.1, spread: 0.4 },
+  soft: { c: [0.16, 0.2, 0.26, 0.34], thumb: 0.5, tcurl: 0.25, spread: 0.22 },
+  loose: { c: [0.1, 0.12, 0.2, 0.3], thumb: 0.65, tcurl: 0.15, spread: 0.3 },
   point: { c: [0, 0.96, 0.97, 0.98], thumb: 0.45, tcurl: 0.85, spread: 0.08 },
   grip: { c: [0.8, 0.84, 0.86, 0.88], thumb: 0.55, tcurl: 0.9, spread: 0 },
 };
@@ -42,11 +44,15 @@ export type Params = {
   foot: [FootP, FootP];
 };
 
-export type Ctx = { d: Derived; id: string; speedRig: number; ph: [number, number, number, number] };
+export type Ctx = {
+  d: Derived; id: string; speedRig: number; ph: [number, number, number, number];
+  /** Swaps which foot stands on which side. A walk that stops on the other foot sets this. */
+  swap?: boolean;
+};
 
-export function makeCtx(design: CharacterDesign, speedRig: number): Ctx {
+export function makeCtx(design: CharacterDesign, speedRig: number, swap = false): Ctx {
   const ph = [1, 2, 3, 4].map((n) => seeded(`${design.id}-phase-${n}`) * Math.PI * 2) as Ctx["ph"];
-  return { d: derive(design.age), id: design.id, speedRig, ph };
+  return { d: derive(design.age), id: design.id, speedRig, ph, swap };
 }
 
 const TAU = Math.PI * 2;
@@ -81,22 +87,26 @@ export function standParams(f: number, ctx: Ctx): Params {
     hy: 1.6 * breath + 1.2 * wave(f, 121, ctx.ph[3]),
     arm: [restArm(f, ctx, 0), restArm(f, ctx, 1)],
     foot: [
-      { x: d.p.footHalf, lift: 0, angle: 0 },
-      { x: -d.p.footHalf, lift: 0, angle: 0 },
+      { x: (ctx.swap ? -1 : 1) * d.p.footHalf, lift: 0, angle: 0 },
+      { x: (ctx.swap ? 1 : -1) * d.p.footHalf, lift: 0, angle: 0 },
     ],
   };
 }
 
 // ---------- talk ----------
 
-type Variant = { tx: number; ty: number; hand: HandName; wrist: number; both?: boolean; strong?: boolean };
+type Variant = { tx: number; ty: number; hand: HandName; wrist: number; both?: boolean };
+// Calm explaining gestures. The hand stays within 60% of the arm length sideways from the shoulder,
+// so it stays near the speaker's own body and never reaches a neighbour's face. No fists, no pointing.
 const VARIANTS: Variant[] = [
-  { tx: 0.52, ty: 0.42, hand: "open", wrist: -12 },
-  { tx: 0.78, ty: 0.34, hand: "open", wrist: -30 },
-  { tx: 0.42, ty: 0.5, hand: "grip", wrist: 0, strong: true },
-  { tx: 0.5, ty: 0.46, hand: "open", wrist: -10, both: true },
-  { tx: 0.5, ty: 0.28, hand: "point", wrist: 25 },
+  { tx: 0.4, ty: 0.52, hand: "open", wrist: -10 },
+  { tx: 0.52, ty: 0.42, hand: "loose", wrist: -20 },
+  { tx: 0.3, ty: 0.58, hand: "soft", wrist: -6, both: true },
+  { tx: 0.44, ty: 0.48, hand: "open", wrist: -12, both: true },
+  { tx: -0.2, ty: 0.3, hand: "soft", wrist: 4 },
 ];
+/** Largest sideways reach of a talk gesture, as a fraction of the arm length. */
+export const TALK_REACH = 0.6;
 const SEGMENT = 190;
 
 /** 0..1 envelope of one gesture: raise, hold, release, rest. */
@@ -119,7 +129,7 @@ export function talkParams(f: number, t: number, ctx: Ctx): Params {
     const k2 = i === 0 ? 1 : 0.8;
     return {
       tx: lerp(rest.tx, variant.tx, env),
-      ty: lerp(rest.ty, variant.ty - (variant.strong ? 0.1 : 0.045) * beat * k2, env),
+      ty: lerp(rest.ty, variant.ty - 0.04 * beat * k2, env),
       bias: 0.4,
       wrist: lerp(rest.wrist, variant.wrist + 5 * beat, env),
       hand: blend(rest.hand, HANDS[variant.hand], smooth(env * 1.4)),
@@ -163,67 +173,52 @@ export function holdParams(f: number, ctx: Ctx): Params {
 
 // ---------- walk ----------
 
-/** Cycle state of both feet at `t` frames since the walk started (steady cycle, no blend). */
-export function walkFeet(t: number, ctx: Ctx): { near: FootState; far: FootState; P: number } {
+/** Cycle state of both feet at cycle phase `P` of the near foot. */
+export function walkFeet(P: number, ctx: Ctx): { near: FootState; far: FootState } {
   const g = gaitFor(ctx.speedRig, ctx.d);
-  const P = cyclePhase(t, g);
-  return { near: footState(P, g), far: footState(P + 0.5, g), P };
+  return { near: footState(P, g), far: footState(P + 0.5, g) };
 }
 
-export function walkParams(f: number, t: number, ctx: Ctx): Params {
+/** Walking pose at cycle phase `P` (a continuous number; one stride per 1.0). `f` is for idle details. */
+export function walkParams(f: number, P: number, ctx: Ctx): Params {
   const { d } = ctx;
   const g = gaitFor(ctx.speedRig, d);
-  const w = walkWeight(t);
-  const { near, far, P } = walkFeet(t, ctx);
+  const { near, far } = walkFeet(P, ctx);
   const base = standParams(f, ctx);
-  const swing = clamp(18 + (g.L / d.legReach) * 12, 20, 32);
+  const swing = clamp(16 + (g.L / d.legReach) * 12, 18, 28);
   const arm = (i: 0 | 1): ArmP => {
     const th = (i === 0 ? -1 : 1) * swing * Math.cos(P * TAU) * RAD;
     const r = 0.95 - 0.07 * Math.max(0, Math.sin(th));
     return { tx: r * Math.sin(th), ty: r * Math.cos(th), bias: -0.5, wrist: 0, hand: HANDS.relaxed };
   };
-  const walk: Params = {
+  const hipX = [0.15 * d.p.hipHalf, -0.15 * d.p.hipHalf];
+  return {
     side: 1,
     px: 0,
-    hipH: d.p.ankle + d.legReach * 0.955 - pelvisDip(P, g),
-    lean: d.p.lean0 + 3,
+    hipH: pelvisHeight([near, far], hipX, d),
+    lean: d.p.lean0 + 2.5,
     breath: base.breath,
     roll: 1.2 * Math.sin(P * TAU * 2 + 1),
     hx: 0,
-    hy: 1.5 * Math.cos(P * TAU * 4),
+    hy: 1.2 * Math.cos(P * TAU * 4),
     arm: [arm(0), arm(1)],
     foot: [
       { x: near.x, lift: near.lift, angle: near.angle },
       { x: far.x, lift: far.lift, angle: far.angle },
     ],
   };
-  return blend(base, walk, w);
 }
 
 // ---------- put it together ----------
 
+/** Pose of any action except walking (a walk needs its cycle phase, see actions.ts). */
 export function paramsFor(action: Action, f: number, t: number, ctx: Ctx): Params {
   switch (action) {
     case "talk": return talkParams(f, t, ctx);
     case "point": return pointParams(f, ctx);
     case "hold": return holdParams(f, ctx);
-    case "walk": return walkParams(f, t, ctx);
     default: return standParams(f, ctx);
   }
-}
-
-/**
- * Pose at `frame`. The action blends in over BLEND_FRAMES from `from` (default: standing), so
- * nothing jumps. `from` cannot be "walk": end a walk with a cut, or blend through "stand".
- */
-export function poseAt(ctx: Ctx, action: Action, frame: number, start: number, from: Action = "stand"): Params {
-  const t = frame - start;
-  const before = from === "walk" ? "stand" : from;
-  if (action === "walk" && t >= 0) return walkParams(frame, t, ctx); // blends itself
-  if (t >= BLEND_FRAMES) return paramsFor(action, frame, t, ctx);
-  const prev = paramsFor(before, frame, t + 1000, ctx);
-  if (t <= 0) return prev;
-  return blend(prev, paramsFor(action, frame, t, ctx), smooth(t / BLEND_FRAMES));
 }
 
 // ---------- solving ----------
@@ -249,6 +244,8 @@ export type Solved = {
 };
 
 const SIGN = [1, -1] as const;
+/** The arm joint sits this far below the top of the shirt, so the sleeve grows out of it smoothly. */
+const SHOULDER_DROP = 28;
 
 /** Joint positions in rig units: origin between the feet on the ground, y down, +x forward. */
 export function solve(P: Params, d: Derived): Solved {
@@ -273,7 +270,7 @@ export function solve(P: Params, d: Derived): Solved {
     const leg = ik2(hip, v(P.foot[i].x, -(p.ankle + P.foot[i].lift)), p.thigh, p.shin, v(sa, 0));
     hips.push(hip); knees.push(leg.mid); ankles.push(leg.end);
 
-    const sh = torsoPt(sg * (p.shoulderHalf - 12) * lerp(1, 0.2, P.side), -p.torsoLen);
+    const sh = torsoPt(sg * (p.shoulderHalf - 12) * lerp(1, 0.2, P.side), -(p.torsoLen - SHOULDER_DROP));
     const a = P.arm[i];
     const target = add(sh, v(sa * a.tx * d.armReach, a.ty * d.armReach));
     const arm = ik2(sh, target, p.upper, p.fore, v(a.bias * sa * 0.5, 1));

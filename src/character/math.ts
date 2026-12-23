@@ -40,7 +40,9 @@ export function ik2(root: V, target: V, l1: number, l2: number, pref: V): { mid:
   const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
   const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
   const perp = v(-dir.y, dir.x);
-  const sign = dot(perp, pref) >= 0 ? 1 : -1;
+  // Soft side choice: while `pref` is nearly parallel to the limb the joint goes through the
+  // straight position, instead of flipping to the other side in one frame (that was a visible pop).
+  const sign = clamp(dot(perp, pref) / 0.12, -1, 1);
   const base = add(root, mul(dir, a));
   return { mid: add(base, mul(perp, h * sign)), end: add(root, mul(dir, d)) };
 }

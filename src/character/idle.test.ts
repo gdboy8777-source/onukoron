@@ -2,14 +2,15 @@
 // In idle, no two frames 15 apart may be the same: the smallest joint movement over 15 frames,
 // over 20 seconds, must be clearly above zero for every character.
 import { CAST } from "../shared";
-import { makeCtx, poseAt, solve } from "./pose";
+import { buildTimeline } from "./actions";
+import { solve } from "./pose";
 import { derive } from "./proportions";
 
 let failed = false;
 for (const design of CAST) {
   const d = derive(design.age);
-  const ctx = makeCtx(design, 360);
-  const at = (f: number) => solve(poseAt(ctx, "stand", f, 0), d);
+  const tl = buildTimeline(design, [], { x: 0, facing: "right", scale: 1, speed: 360 });
+  const at = (f: number) => solve(tl.at(f).params, d);
   let min = Infinity;
   let sum = 0;
   for (let f = 0; f < 1200; f++) {
