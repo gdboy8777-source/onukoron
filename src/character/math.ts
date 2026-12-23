@@ -64,11 +64,13 @@ export function mix(a: string, b: string, t: number): string {
 export function blend<T>(a: T, b: T, t: number): T {
   if (t <= 0) return a;
   if (t >= 1) return b;
+  if (a === undefined && typeof b === "number") return lerp(0, b, t) as T;
+  if (b === undefined && typeof a === "number") return lerp(a, 0, t) as T;
   if (typeof a === "number") return lerp(a, b as number, t) as T;
   if (Array.isArray(a)) return a.map((item, i) => blend(item, (b as unknown[])[i], t)) as T;
   if (a && typeof a === "object") {
     const out: Record<string, unknown> = {};
-    for (const key of Object.keys(a)) out[key] = blend((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key], t);
+    for (const key of new Set([...Object.keys(a), ...Object.keys((b ?? {}) as object)])) out[key] = blend((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key], t);
     return out as T;
   }
   return (t < 0.5 ? a : b) as T;

@@ -17,7 +17,7 @@ import { blend, clamp, lerp, smooth } from "./math";
 import { MOODS } from "./moods";
 import type { WalkMood } from "./moods";
 import { VIEW_PARAMS, makeCtx, paramsFor, standAt, walkParams } from "./pose";
-import type { Ctx, Params } from "./pose";
+import type { Ctx, Params, RestName } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
 
 /** Frames of a turn round, and the frame in it where the character is mirrored. */
@@ -34,7 +34,7 @@ type Anchor = { foot: 0 | 1; ref: number };
 
 type Stop = { t: number; phiE: number; phiC: number; delta: number; N: number };
 type Common = { t0: number; blendIn: number; ctx: Ctx; xBase: number; anchor?: Anchor };
-type IdleSeg = Common & { kind: "idle"; action: Exclude<Action, "walk">; dir: Dir; view: BodyView };
+type IdleSeg = Common & { kind: "idle"; action: Exclude<Action, "walk">; dir: Dir; view: BodyView; from?: "stand" | "sit" | "lie" };
 type TurnSeg = Common & { kind: "turn"; dirFrom: Dir; dirTo: Dir; viewFrom: BodyView; viewTo: BodyView };
 type WalkSeg = Common & {
   kind: "walk"; dir: Dir; gait: Gait; stop?: Stop;
@@ -44,13 +44,18 @@ type WalkSeg = Common & {
 type Seg = IdleSeg | TurnSeg | WalkSeg;
 
 /** An action key with a mood for walking (the manager may move `mood` to the shared type). */
-export type ActionKeyX = ActionKey;
+export type ActionKeyX = ActionKey & {
+  /** Resting pose while standing or sitting, chosen by person and feeling. It stays until another key sets it. */
+  rest?: RestName;
+};
 
 export type PerformanceOptions = {
   /** View of the body while standing when a key has none. Default "quarter". */
   view?: BodyView;
   /** Mood of walks when a key has none. */
   mood?: WalkMood;
+  /** Resting pose when a key has none. Default "relaxed". */
+  rest?: RestName;
   /** Voice strength 0..1 per frame: talk follows it. */
   stress?: (frame: number) => number;
   /** Stage x of the point between the feet at the start. */
@@ -154,7 +159,16 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKeyX[], o: Pe
     switch (s.kind) {
       case "walk": return walkParams(f, phiOf(s, f), s.ctx);
       case "turn": return turnParams(f, f - s.t0, s.ctx, s.viewFrom, s.viewTo);
-      default: return paramsFor(s.action, f, f - s.t0, s.ctx);
+      default: {
+        const P = paramsFor(s.action, f, f - s.t0, s.ctx);
+        const t = f - s.t0;
+        const bump = (at: number, w: number) => Math.exp(-(((t - at) / w) ** 2));
+        // Sitting down: lean forward first, land, settle. Standing up: lean forward, then rise. Sitting up in bed: rock back.
+        if (s.from === "stand" && s.ctx.seat !== undefined && !s.ctx.lie) return { ...P, lean: P.lean + 11 * bump(14, 9) * (1 - 0) * 1 + 0 * t, hipH: P.hipH - 5 * bump(36, 6), hy: P.hy + 4 * bump(30, 8) };
+        if (s.from === "sit" && s.ctx.seat === undefined) return { ...P, lean: P.lean + 13 * bump(8, 8) };
+        if (s.from === "lie" && !s.ctx.lie) return { ...P, lean: P.lean - 5 * bump(22, 8), hy: P.hy + 5 * bump(20, 7) };
+        return P;
+      }
     }
   };
   const poseOf = (i: number, f: number): Params => {
@@ -179,16 +193,19 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKeyX[], o: Pe
 
   // ---------- cut the key list into segments ----------
   let dir = dirOf(o.facing);
+  let curRest: RestName | undefined = o.rest;
+  const state = (sg: Seg): "stand" | "sit" | "lie" => (sg.ctx.lie ? "lie" : sg.ctx.seat !== undefined ? "sit" : "stand");
   const first: IdleSeg = {
     kind: "idle", action: o.before && o.before.action !== "walk" ? o.before.action : "stand",
     t0: o.before ? o.before.start : -100000, blendIn: 0, xBase: o.x, dir,
-    view: o.view ?? "quarter", ctx: makeCtx(design, 0, false, o.view ?? "quarter", o.mood, o.stress),
+    view: o.view ?? "quarter", ctx: makeCtx(design, 0, false, o.view ?? "quarter", o.mood, o.stress, { rest: o.rest }),
   };
   segs.push(first);
 
   const sorted = keys.map((k, n) => ({ k, n })).sort((a, b) => a.k.frame - b.k.frame || a.n - b.n).map((e) => e.k);
   for (const key of sorted) {
     const lastIdx = segs.length - 1;
+    curRest = key.rest ?? curRest;
     const last = segs[lastIdx];
     let t = key.frame;
     let xBase: number;
@@ -230,9 +247,23 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKeyX[], o: Pe
         gait: gaitFor(speed / ssc, d, MOODS[mood]),
       });
     } else {
+      // Seated or lying: `sit` and `lie` say so; any key with a `seat` too; a seated person stays seated while talking, on the phone and so on.
+      const before = state(segs[segs.length - 1]);
+      const quiet = key.action === "stand" || key.action === "knock" || key.action === "reach";
+      const lie = key.action === "lie";
+      const seated = lie || key.action === "sit" || key.seat !== undefined || (before !== "stand" && !quiet);
+      const prevSeat = segs[segs.length - 1].ctx.seat;
+      const seatPx = key.seat !== undefined ? key.seat : seated ? prevSeat !== undefined ? prevSeat * ssc : (lie ? 130 : 230 * ssc) : undefined;
+      const seat = seatPx === undefined ? undefined : seatPx / ssc;
+      const now: "stand" | "sit" | "lie" = lie ? "lie" : seated ? "sit" : "stand";
+      const changed = now !== before;
+      const big = (a: string) => a === "phone" || a === "crossArms" || a === "coverFace" || a === "laugh" || a === "shrug";
+      const prevAct = (segs[segs.length - 1] as IdleSeg).action;
+      const blendIn = afterWalk ? BLEND_AFTER_WALK : !changed ? (big(key.action) || big(prevAct) ? 34 : BLEND_IDLE) : before === "lie" && now === "sit" ? 26 : now === "lie" || before === "lie" ? 56 : 46;
       segs.push({
-        kind: "idle", action: key.action, t0: t, blendIn: afterWalk ? BLEND_AFTER_WALK : BLEND_IDLE,
-        view: key.view ?? o.view ?? "quarter", ctx: makeCtx(design, 0, swap, key.view ?? o.view ?? "quarter", "normal", o.stress), xBase, anchor, dir,
+        kind: "idle", action: key.action, t0: t, blendIn, from: changed ? before : undefined,
+        view: key.view ?? o.view ?? "quarter", xBase, anchor, dir,
+        ctx: makeCtx(design, 0, swap, key.view ?? o.view ?? "quarter", "normal", o.stress, { seat, lie, rest: curRest }),
       });
     }
   }
