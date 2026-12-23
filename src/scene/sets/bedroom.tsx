@@ -1,6 +1,6 @@
 import { seeded } from "../../shared";
 import { Box, dark, ink, light, mix, times } from "../draw";
-import { Beam, Glow, LIGHT } from "../light";
+import { Glow, LIGHT } from "../light";
 import { PARALLAX } from "../geometry";
 import { Sky } from "../sky";
 import type { SetBuilder } from "./types";
@@ -12,9 +12,9 @@ import type { SetBuilder } from "./types";
  * `state.lampOn` (0..1, default 1 at night and dusk): the bedside lamp. With the lamp off the room is lit by the window only.
  * `state.phone` (0..1, default 1): the phone lies on the bedside table; 0 = it was picked up.
  */
-const WALL = "#d3b3a6";
-const WAIN = "#efe4d2";
-const WOOD = "#9a6a49";
+const WALL = "#5f7db2";
+const WAIN = "#cdd6ea";
+const WOOD = "#8a6a62";
 const BED = { x0: 690, x1: 1590, top: 810 };
 const WIN = { x: 200, y: 110, w: 330, h: 400 };
 const TABLE = { x: 1650, w: 170, top: 755 };
@@ -31,23 +31,15 @@ export const bedroom: SetBuilder = ({ frame, mood, uid, state }) => {
         <clipPath id={`${uid}bwall`}>
           <path clipRule="evenodd" d={`M -320 -240 H 2260 V 800 H -320 Z M ${WIN.x} ${WIN.y} H ${WIN.x + WIN.w} V ${WIN.y + WIN.h} H ${WIN.x} Z`} />
         </clipPath>
+        <linearGradient id={`${uid}bleft`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0c1230" stopOpacity={0.4} /><stop offset="1" stopColor="#0c1230" stopOpacity={0} /></linearGradient>
         <linearGradient id={`${uid}bshade`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#3a2430" stopOpacity={0.28} /><stop offset="0.5" stopColor="#3a2430" stopOpacity={0} /><stop offset="1" stopColor="#3a2430" stopOpacity={0.12} />
         </linearGradient>
       </defs>
       <g clipPath={`url(#${uid}bwall)`}>
         <rect x={-320} y={-240} width={2580} height={1040} fill={WALL} />
-        {/* small flowers in rows */}
-        {times(26, (c) => times(6, (r) => {
-          const x = -290 + c * 100 + (r % 2) * 50;
-          const y = -170 + r * 112;
-          return (
-            <g key={`f${c}-${r}`} opacity={0.5} transform={`translate(${x} ${y})`}>
-              {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx={0} cy={-9} rx={4.5} ry={8} fill="#b9807a" transform={`rotate(${a})`} />)}
-              <circle r={3.5} fill="#e5c58a" />
-            </g>
-          );
-        }))}
+        {/* a darker left half: the lamp only lights the right half of the room */}
+        <rect x={-320} y={-240} width={1500} height={1040} fill={`url(#${uid}bleft)`} />
         <rect x={-320} y={-240} width={2580} height={1040} fill={`url(#${uid}bshade)`} />
       </g>
       {/* dado rail and wainscot */}
@@ -72,26 +64,29 @@ export const bedroom: SetBuilder = ({ frame, mood, uid, state }) => {
           {times(4, (i) => {
             const fx = x0 + i * 22;
             const s = sway * (side ? -1 : 1) * (0.4 + i * 0.12);
-            return <path key={i} d={`M ${fx} -250 L ${fx + 22} -250 L ${fx + 22 + s} 560 L ${fx + s} 560 Z`} fill={i % 2 ? "#c58f8a" : "#a97069"} stroke={dark("#a97069", 0.4)} strokeWidth={2} />;
+            return <path key={i} d={`M ${fx} -250 L ${fx + 22} -250 L ${fx + 22 + s} 560 L ${fx + s} 560 Z`} fill={i % 2 ? "#4a63a0" : "#384c84"} stroke={dark("#384c84", 0.4)} strokeWidth={2} />;
           })}
-          <path d={`M ${x0 - 2} 330 Q ${x0 + 44} 358 ${x0 + 90} 330 L ${x0 + 90} 356 Q ${x0 + 44} 384 ${x0 - 2} 356 Z`} fill="#e5c58a" stroke={dark("#e5c58a", 0.45)} strokeWidth={3} />
+          <path d={`M ${x0 - 2} 330 Q ${x0 + 44} 358 ${x0 + 90} 330 L ${x0 + 90} 356 Q ${x0 + 44} 384 ${x0 - 2} 356 Z`} fill="#9fb0d4" stroke={dark("#9fb0d4", 0.45)} strokeWidth={3} />
         </g>
       ))}
       <rect x={WIN.x - 170} y={36} width={WIN.w + 340} height={14} rx={7} fill="#5e3b2c" stroke={dark("#5e3b2c", 0.4)} strokeWidth={3} />
       {/* pictures above the bed: a big one and two small ones */}
       <g>
-        <rect x={1000} y={150} width={300} height={210} fill="#6b4630" stroke={dark("#6b4630", 0.4)} strokeWidth={4} />
-        <rect x={1018} y={168} width={264} height={174} fill="#f1e2c4" />
-        <circle cx={1150} cy={248} r={44} fill="#e2a93b" />
-        <path d="M 1018 342 V 298 Q 1090 240 1150 298 Q 1210 244 1282 298 V 342 Z" fill="#7c9a6b" />
-        <path d="M 1018 342 V 318 Q 1100 286 1180 326 Q 1230 300 1282 322 V 342 Z" fill="#4f7a8f" />
-        {[[780, 210], [870, 250]].map(([x, y], i) => (
-          <g key={i}>
-            <rect x={x} y={y} width={66} height={84} fill="#8c5a3c" stroke={dark("#8c5a3c", 0.4)} strokeWidth={3} />
-            <rect x={x + 8} y={y + 8} width={50} height={68} fill={i ? "#e0d0e4" : "#d4e4d3"} />
-            <circle cx={x + 33} cy={y + 34} r={12} fill={i ? "#8a4f7d" : "#6e8f4e"} />
-          </g>
-        ))}
+        <rect x={1130} y={110} width={300} height={210} fill="#6b4630" stroke={dark("#6b4630", 0.4)} strokeWidth={4} />
+        <rect x={1148} y={128} width={264} height={174} fill="#d8c9b0" />
+        <circle cx={1280} cy={208} r={44} fill="#e2a93b" />
+        <path d="M 1148 302 V 258 Q 1220 200 1280 258 Q 1340 204 1412 258 V 302 Z" fill="#7c9a6b" />
+        <path d="M 1148 302 V 278 Q 1230 246 1310 286 Q 1360 260 1412 282 V 302 Z" fill="#4f7a8f" />
+        {/* a dresser with a mirror and a photo, behind the bed */}
+        <rect x={770} y={330} width={230} height={270} rx={60} fill="#8a6a4e" stroke="#3a2820" strokeWidth={4} />
+        <rect x={788} y={348} width={194} height={234} rx={48} fill="#5873ae" />
+        <polygon points="800,346 850,346 800,470" fill="#7f9ad0" opacity={0.35} />
+        <polygon points="880,346 902,346 800,584 786,584 786,566" fill="#7f9ad0" opacity={0.18} />
+        <rect x={700} y={618} width={370} height={130} rx={6} fill="#6e4a3c" stroke="#2f2020" strokeWidth={4} />
+        <rect x={700} y={618} width={370} height={16} fill="#8a6050" stroke="#2f2020" strokeWidth={3} />
+        <rect x={930} y={634} width={140} height={114} fill="#4a3228" opacity={0.55} />
+        {[0, 1].map((r) => [0, 1].map((c) => <g key={`${r}${c}`}><rect x={714 + c * 178} y={646 + r * 52} width={166} height={44} rx={4} fill="none" stroke="#3a2620" strokeWidth={3} /><circle cx={797 + c * 178} cy={668 + r * 52} r={6} fill="#c9a86a" stroke="#6b5420" strokeWidth={2} /></g>))}
+        <g><rect x={720} y={566} width={46} height={52} fill="#7a5a44" stroke="#2f2020" strokeWidth={3} /><rect x={727} y={573} width={32} height={38} fill="#c9b7d8" /><circle cx={743} cy={588} r={8} fill="#7a5a8a" /></g>
       </g>
       {/* a framed photo shelf with books on the right */}
       <rect x={1930} y={330} width={260} height={16} rx={4} {...ink("#8c5a3c", 3)} />
@@ -127,8 +122,7 @@ export const bedroom: SetBuilder = ({ frame, mood, uid, state }) => {
   );
 
   // ---------- the bed (side view, long side to the viewer) ----------
-  const patch = ["#9c5a6a", "#c88f6e", "#7d8fae", "#d9b66b"];
-  const bed = (
+    const bed = (
     <g>
       <ellipse cx={1140} cy={960} rx={500} ry={26} fill="#120a1c" opacity={0.3} />
       {/* legs, footboard, headboard */}
@@ -142,17 +136,24 @@ export const bedroom: SetBuilder = ({ frame, mood, uid, state }) => {
       <rect x={BED.x0 + 24} y={BED.top + 70} width={BED.x1 - BED.x0 - 52} height={10} fill={light("#8c5a3c", 0.3)} opacity={0.6} />
       {/* mattress */}
       <rect x={BED.x0 + 14} y={BED.top - 6} width={BED.x1 - BED.x0 - 36} height={70} rx={22} {...ink("#f1e8d8", 4)} />
-      {/* patchwork quilt, hanging over the side */}
-      <path d={`M ${BED.x0 + 20} ${BED.top - 4} H ${BED.x1 - 300} V ${BED.top + 126} Q ${BED.x1 - 380} ${BED.top + 140} ${BED.x1 - 460} ${BED.top + 122} Q ${BED.x1 - 600} ${BED.top + 140} ${BED.x1 - 720} ${BED.top + 118} Q ${BED.x1 - 800} ${BED.top + 130} ${BED.x0 + 20} ${BED.top + 112} Z`} {...ink("#c88f6e", 4)} />
-      {times(9, (i) => (
-        <path key={i} d={`M ${BED.x0 + 20 + i * 62} ${BED.top - 2} h 62 v 118 h -62 Z`} fill={patch[i % 4]} opacity={0.55} stroke={dark(patch[i % 4], 0.4)} strokeWidth={2} clipPath={`url(#${uid}quilt)`} />
+      {/* the blanket: thick, with a wavy top, folds with a dark and a light side, and a hem that hangs over the side */}
+      <path d={`M ${BED.x0 + 20} ${BED.top + 4} C ${BED.x0 + 90} ${BED.top - 38} ${BED.x0 + 170} ${BED.top - 16} ${BED.x0 + 250} ${BED.top - 30} S ${BED.x0 + 410} ${BED.top - 38} ${BED.x0 + 490} ${BED.top - 26} S ${BED.x0 + 570} ${BED.top - 18} ${BED.x0 + 600} ${BED.top - 6} V ${BED.top + 122} Q ${BED.x0 + 540} ${BED.top + 140} ${BED.x0 + 470} ${BED.top + 122} Q ${BED.x0 + 380} ${BED.top + 142} ${BED.x0 + 290} ${BED.top + 120} Q ${BED.x0 + 160} ${BED.top + 138} ${BED.x0 + 20} ${BED.top + 112} Z`} {...ink("#6e83b0", 4)} />
+      {/* lit top: a hard-edged lighter band; shade: a darker band at the hem */}
+      <path d={`M ${BED.x0 + 24} ${BED.top + 2} C ${BED.x0 + 90} ${BED.top - 36} ${BED.x0 + 170} ${BED.top - 14} ${BED.x0 + 250} ${BED.top - 28} S ${BED.x0 + 410} ${BED.top - 36} ${BED.x0 + 490} ${BED.top - 24} S ${BED.x0 + 570} ${BED.top - 16} ${BED.x0 + 596} ${BED.top - 4} V ${BED.top + 14} C ${BED.x0 + 500} ${BED.top + 8} ${BED.x0 + 380} ${BED.top + 20} ${BED.x0 + 250} ${BED.top + 8} S ${BED.x0 + 90} ${BED.top + 24} ${BED.x0 + 24} ${BED.top + 20} Z`} fill="#8ea3cf" />
+      <path d={`M ${BED.x0 + 20} ${BED.top + 84} Q ${BED.x0 + 160} ${BED.top + 100} ${BED.x0 + 290} ${BED.top + 88} Q ${BED.x0 + 380} ${BED.top + 104} ${BED.x0 + 470} ${BED.top + 90} Q ${BED.x0 + 540} ${BED.top + 100} ${BED.x0 + 600} ${BED.top + 88} V ${BED.top + 122} Q ${BED.x0 + 540} ${BED.top + 140} ${BED.x0 + 470} ${BED.top + 122} Q ${BED.x0 + 380} ${BED.top + 142} ${BED.x0 + 290} ${BED.top + 120} Q ${BED.x0 + 160} ${BED.top + 138} ${BED.x0 + 20} ${BED.top + 112} Z`} fill="#4f6290" />
+      {[[70, 14, 96], [190, 6, 100], [330, 2, 104], [450, 8, 100], [540, 4, 94]].map(([x, y0, y1], i) => (
+        <g key={i}>
+          <path d={`M ${BED.x0 + x} ${BED.top + y0} Q ${BED.x0 + x + 26} ${BED.top + 50} ${BED.x0 + x - 8} ${BED.top + y1}`} stroke="#43557f" strokeWidth={5} fill="none" strokeLinecap="round" />
+          <path d={`M ${BED.x0 + x + 9} ${BED.top + y0 + 6} Q ${BED.x0 + x + 34} ${BED.top + 50} ${BED.x0 + x + 3} ${BED.top + y1 - 6}`} stroke="#a3b6dc" strokeWidth={3.5} fill="none" strokeLinecap="round" opacity={0.8} />
+        </g>
       ))}
-      <defs><clipPath id={`${uid}quilt`}><rect x={BED.x0 + 20} y={BED.top - 4} width={BED.x1 - 300 - BED.x0 - 20} height={126} /></clipPath></defs>
-      <path d={`M ${BED.x0 + 20} ${BED.top + 20} Q ${BED.x0 + 300} ${BED.top + 4} ${BED.x1 - 300} ${BED.top + 20}`} stroke={light("#c88f6e", 0.5)} strokeWidth={5} fill="none" opacity={0.7} />
-      {/* two pillows */}
-      <ellipse cx={BED.x1 - 130} cy={BED.top - 26} rx={110} ry={36} {...ink("#f6efe4", 4)} />
-      <ellipse cx={BED.x1 - 150} cy={BED.top - 38} rx={70} ry={16} fill="#ffffff" opacity={0.45} />
-      <ellipse cx={BED.x1 - 190} cy={BED.top - 12} rx={96} ry={30} {...ink("#e3d3c6", 4)} />
+      <path d={`M ${BED.x0 + 600} ${BED.top - 6} V ${BED.top + 60} L ${BED.x0 + 640} ${BED.top + 56} V ${BED.top - 2} Z`} fill="#dfe6f4" stroke="#6c7aa0" strokeWidth={3} />
+      {/* two plump pillows, the lit one behind */}
+      <path d={`M ${BED.x1 - 230} ${BED.top - 8} Q ${BED.x1 - 246} ${BED.top - 72} ${BED.x1 - 170} ${BED.top - 88} Q ${BED.x1 - 80} ${BED.top - 100} ${BED.x1 - 24} ${BED.top - 70} Q ${BED.x1 - 4} ${BED.top - 40} ${BED.x1 - 22} ${BED.top - 6} Q ${BED.x1 - 130} ${BED.top + 8} ${BED.x1 - 230} ${BED.top - 8} Z`} {...ink("#e6ebf6", 4)} />
+      <path d={`M ${BED.x1 - 110} ${BED.top - 92} Q ${BED.x1 - 40} ${BED.top - 96} ${BED.x1 - 24} ${BED.top - 70} Q ${BED.x1 - 4} ${BED.top - 40} ${BED.x1 - 22} ${BED.top - 6} Q ${BED.x1 - 70} ${BED.top + 2} ${BED.x1 - 100} ${BED.top - 4} Q ${BED.x1 - 70} ${BED.top - 50} ${BED.x1 - 110} ${BED.top - 92} Z`} fill="#b9c4de" />
+      <path d={`M ${BED.x1 - 210} ${BED.top - 46} Q ${BED.x1 - 150} ${BED.top - 62} ${BED.x1 - 90} ${BED.top - 44}`} stroke="#aab6d4" strokeWidth={3} fill="none" />
+      <path d={`M ${BED.x1 - 330} ${BED.top - 6} Q ${BED.x1 - 346} ${BED.top - 48} ${BED.x1 - 290} ${BED.top - 56} Q ${BED.x1 - 220} ${BED.top - 62} ${BED.x1 - 196} ${BED.top - 36} Q ${BED.x1 - 186} ${BED.top - 10} ${BED.x1 - 206} ${BED.top - 2} Q ${BED.x1 - 270} ${BED.top + 6} ${BED.x1 - 330} ${BED.top - 6} Z`} {...ink("#cfd8ec", 4)} />
+      <path d={`M ${BED.x1 - 250} ${BED.top - 56} Q ${BED.x1 - 200} ${BED.top - 58} ${BED.x1 - 196} ${BED.top - 36} Q ${BED.x1 - 186} ${BED.top - 10} ${BED.x1 - 206} ${BED.top - 2} Q ${BED.x1 - 230} ${BED.top - 20} ${BED.x1 - 250} ${BED.top - 56} Z`} fill="#a4b0cf" />
     </g>
   );
 
@@ -179,7 +180,12 @@ export const bedroom: SetBuilder = ({ frame, mood, uid, state }) => {
           <path d="M 6 -3 L 32 -4.5 L 33 -9 L 8 -10 Z" fill="#9fd4ff" opacity={0.75} />
         </g>
       )}
-      {/* a glass of water and a small book */}
+      <g transform={`translate(${TABLE.x - 4} ${TABLE.top - 10})`}>
+        <rect x={0} y={-26} width={96} height={16} fill="#6e6a42" stroke="#2f2a18" strokeWidth={3} />
+        <rect x={4} y={-24} width={88} height={5} fill="#d9d2b0" />
+        <rect x={10} y={-42} width={84} height={16} fill="#8a7a4a" stroke="#2f2a18" strokeWidth={3} />
+      </g>
+      {/* a glass of water */}
       <g transform={`translate(${TABLE.x + 142} ${TABLE.top - 12})`}>
         <path d="M -9 0 L -11 -32 H 11 L 9 0 Z" fill="#cfe7f0" stroke="#7aa0b0" strokeWidth={2.5} opacity={0.9} />
       </g>
@@ -192,7 +198,12 @@ export const bedroom: SetBuilder = ({ frame, mood, uid, state }) => {
   const ly = TABLE.top - 160;
   const lights = (
     <g>
-      <Beam uid={uid} k="moon" soften={40} points={[[WIN.x, WIN.y + 6], [WIN.x + WIN.w, WIN.y + 6], [WIN.x + WIN.w + 400, 1100], [WIN.x - 360, 1100]]} from={[WIN.x + 150, 300]} to={[WIN.x + 100, 1100]} color={mood === "night" ? "#8fa8e8" : lv.windowColor} opacity={lv.window * 0.38} />
+      {/* moonlight from the window: a pale shape on the wall and one on the floor, hard edges */}
+      <polygon points="250,790 590,790 800,1150 60,1150" fill="#a9c0ff" opacity={mood === "day" ? 0 : 0.1} />
+      <polygon points="250,790 262,790 100,1150 60,1150" fill="#a9c0ff" opacity={mood === "day" ? 0 : 0.06} />
+      {/* the lamp lights the right half of the wall: a wide shape with a hard edge and a smaller, brighter one */}
+      <polygon points={`${lx - 36},${ly - 70} ${lx + 36},${ly - 70} ${lx + 150},-60 ${lx - 330},-60`} fill="#ffc070" opacity={lampOn * 0.1} />
+      <polygon points={`${lx - 40},${ly + 20} ${lx + 40},${ly + 20} ${lx + 90},740 ${lx - 330},740`} fill="#ffc070" opacity={lampOn * 0.07} />
       <Glow uid={uid} k="win" x={WIN.x + WIN.w / 2} y={WIN.y + 200} rx={420} ry={380} color={mood === "night" ? "#7f9fff" : lv.windowColor} opacity={lv.window * 0.4} />
       <Glow uid={uid} k="lamp" x={lx} y={ly} rx={520 * breathe} ry={420 * breathe} color="#ffb85e" opacity={lampOn * 0.95} />
       <Glow uid={uid} k="lampc" x={lx} y={ly + 10} rx={90} ry={90} color="#fff1c8" opacity={lampOn} />

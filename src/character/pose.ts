@@ -104,6 +104,7 @@ function restArm(f: number, ctx: Ctx, i: 0 | 1): ArmP {
     tx: 0.1 + 0.012 * wave(f, 170, ctx.ph[1] + k) + 0.006 * wave(f, 73, ctx.ph[2] + k),
     ty: 0.965 + 0.006 * wave(f, 210, ctx.ph[2] + 0.5),
     bias: 0.4,
+    ax: -17,
     wrist: 3 * wave(f, 150, ctx.ph[0] + k),
     hand: HANDS.relaxed,
   };
@@ -510,7 +511,7 @@ export function solve(P: Params, d: Derived): Solved {
     }
     hips.push(turnAll(hip)); knees.push(turnAll(knee)); ankles.push(turnAll(ankle));
 
-    const sh0 = torsoPt(lat * (p.shoulderHalf * 0.86 - 4) * cC + 6 * sinY, -(p.torsoLen - SHOULDER_DROP));
+    const sh0 = torsoPt(lat * (p.shoulderHalf * 0.8 - 4) * cC + 6 * sinY, -(p.torsoLen - SHOULDER_DROP));
     const sh = v(sh0.x, sh0.y - 20 * P.sh);
     const a = P.arm[i];
     const target = add(sh, v(sa * a.tx * d.armReach - lat * cC * (a.ax ?? 0), a.ty * d.armReach));
@@ -599,8 +600,8 @@ function restArms(f: number, ctx: Ctx, b: Params, k: number, seated: boolean): [
     }
     default: {
       // both hands hang, the one of the free leg a little bent; never a hand on the hip (that is `proud`)
-      arms[free] = { ...b.arm[free], tx: 0.13, ty: 0.955, ax: 4, out: 0.4 };
-      arms[k as 0 | 1] = { ...b.arm[k], tx: 0.12, ty: 0.96 };
+      arms[free] = { ...b.arm[free], tx: 0.12, ty: 0.95, ax: -17, out: 0.35 };
+      arms[k as 0 | 1] = { ...b.arm[k], tx: 0.1, ty: 0.96, ax: -19 };
     }
   }
   return arms;
@@ -641,11 +642,11 @@ function posture(f: number, ctx: Ctx, vw: { side: number; back: number }, b: Par
   }
   const w = sp.w;
   const px = b.px + lat * 15 * w * c;
-  const spread = (sp.stance - 1) * 30;
+  const spread = (sp.stance - 1) * 30 + 16 * vw.back; // seen from behind the legs stood too close together
   const foot = [0, 1].map((i) => {
     const isFree = i !== k;
     const stagger = b.foot[i].x - LAT[i] * p.footHalf * 0.78 * c; // the near foot stands a little behind the far one
-    const x = px + LAT[i] * c * (p.hipHalf * 0.98 + spread + (isFree ? 38 * w : 0)) + stagger
+    const x = px + LAT[i] * c * (p.hipHalf * 0.98 + spread + (isFree ? 9 * w : 0)) + stagger
       + (isFree ? (i === 1 ? 1 : -1) * 24 * w * s : 0);
     return { x, lift: 0, angle: isFree ? LAT[i] * 7 * w * c : 0 };
   }) as Params["foot"];

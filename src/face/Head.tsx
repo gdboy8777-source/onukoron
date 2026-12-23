@@ -11,26 +11,32 @@ import { expressionAt } from "./expressions";
 type Pt = [number, number];
 
 // ---- ears -------------------------------------------------------------------------------------
-/** One ear, drawn as the flat shape it is, placed on the side of the skull and turned with it. */
+/**
+ * One ear, a flat shape on the side of the skull, turned with it. Numbers from the sheet (Nora): in front view x 105 to 137,
+ * y 0 to 80; in profile x -93 to -38, y -15 to 65. The shape is narrow from the front and wide from the side.
+ */
+const EAR_FRONT = 0.75, EAR_SIDE = 1.28, EAR_SIDE_Z = -65;
 const Ear = ({ design, shape, turn, side, ow, over }: { design: CharacterDesign; shape: Shape; turn: number; side: -1 | 1; ow: number; over: boolean }) => {
   const look = lookOf(design);
   const th = clamp(turn, -4, 4) * (Math.PI / 4);
   const c = Math.cos(th), s = Math.sin(th);
   const g = shape.at(look.earY);
-  const X = side * (g.a + 7), Z = -16;
+  const X = side * (g.a + 11), Z = EAR_SIDE_Z;
   const depth = Z * c - X * s;
   if (over !== depth > 0) return null;
-  const k = 0.45 * side * c + s; // the ear faces forward and a little sideways
-  if (Math.abs(k) < 0.08) return null;
-  const cx = X * c + Z * s;
-  const size = design.age === "child" ? 0.8 : 1;
-  const skin = mix(design.skin, design.skinShade, 0.2);
+  // From behind the ear is under the hair (rule 3 of the sheet).
+  if (c < -0.35 && ["bob", "long", "bun", "ponytail"].includes(design.hairStyle)) return null;
+  const k = EAR_SIDE * s - EAR_FRONT * side * c; // negative: the ear turns its attachment towards the face
+  if (Math.abs(k) < 0.1) return null;
+  const size = design.age === "child" ? 0.82 : design.age === "elder" ? 1.06 : 1;
+  const cx = X * c + Z * s + 4.5 * k * size;
+  const skin = design.skin;
+  const sw = ow / Math.sqrt(Math.max(0.25, Math.abs(k * size)));
   return (
-    <g transform={`translate(${n2(cx)} ${look.earY}) scale(${n2(k * size)} ${size})`}>
-      <path d="M 17 -8 C 19 -34 4 -44 -10 -40 C -26 -36 -26 -8 -21 10 C -17 30 -8 42 4 40 C 15 37 16 22 17 -8 Z" fill={skin} stroke={design.line} strokeWidth={ow / Math.sqrt(Math.max(0.25, Math.abs(k * size)))} strokeLinejoin="round" />
-      <path d="M 8 -8 C 8 -26 -6 -28 -11 -16 C -14 -2 -8 16 0 24 C 7 26 9 8 8 -8 Z" fill={design.skinShade} opacity={0.55} />
-      <path d="M -17 -22 C -22 -6 -17 20 -4 33" fill="none" stroke={design.line} strokeWidth={2} strokeLinecap="round" opacity={0.4} />
-      <ellipse cx={-1} cy={30} rx={9} ry={7} fill={mix(design.skin, design.blush, 0.3)} opacity={0.5} />
+    <g transform={`translate(${n2(cx)} ${n2(look.earY - 14 * Math.abs(s))}) scale(${n2(k * size)} ${n2(0.93 * size)})`}>
+      <path d="M 17 -8 C 19 -34 4 -44 -10 -40 C -26 -36 -26 -8 -21 10 C -17 30 -8 42 4 40 C 15 37 16 22 17 -8 Z" fill={skin} stroke={design.line} strokeWidth={sw} strokeLinejoin="round" />
+      <path d="M 9 -6 C 9 -24 -5 -27 -10 -16 C -13 -3 -8 14 0 25 C 7 26 10 8 9 -6 Z" fill={design.skinShade} opacity={0.75} />
+      <path d="M -17 -24 C -22 -8 -17 18 -4 32" fill="none" stroke={design.line} strokeWidth={Math.max(1.4, sw * 0.5)} strokeLinecap="round" opacity={0.55} />
     </g>
   );
 };
@@ -80,10 +86,26 @@ const Beard = ({ design, shape, turn, mouthY }: { design: CharacterDesign; shape
   const d = `M ${[...poly, ...leftUp].map(([x, y]) => `${n2(x)} ${n2(y)}`).join(" L ")} Z`;
   const opacity = full > 0.5 ? 0.96 : clamp(amount * 1.0, 0, 0.9);
   const id = `beard${design.id}`;
+  const dots = mix(design.hair, "#000000", 0.25);
+  if (full <= 0.5) {
+    // Stubble: a faint flat tint with a hard edge, and fine dots on it. No blur.
+    return (
+      <g>
+        <defs>
+          <pattern id={`${id}-dots`} patternUnits="userSpaceOnUse" width={9} height={8}>
+            <circle cx={1.4} cy={1.6} r={1.05} fill={dots} /><circle cx={5.6} cy={3.1} r={0.9} fill={dots} /><circle cx={3} cy={5.6} r={1} fill={dots} />
+            <circle cx={7.4} cy={6.4} r={0.8} fill={dots} /><circle cx={7.6} cy={0.6} r={0.7} fill={dots} /><circle cx={0.6} cy={4.2} r={0.7} fill={dots} />
+          </pattern>
+        </defs>
+        <path d={d} fill={design.hair} opacity={0.13} />
+        <path d={d} fill={`url(#${id}-dots)`} opacity={clamp(0.2 + amount, 0, 0.7)} />
+      </g>
+    );
+  }
   return (
     <g>
-      <defs><filter id={id} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={full > 0.5 ? 0.8 : 3} /></filter></defs>
-      <path d={d} fill={design.hair} opacity={n2(full > 0.5 ? opacity : opacity * 0.8)} filter={`url(#${id})`} stroke={full > 0.5 ? mix(design.hair, "#000000", 0.4) : "none"} strokeWidth={2} strokeLinejoin="round" />
+      <defs><filter id={id} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={0.8} /></filter></defs>
+      <path d={d} fill={design.hair} opacity={n2(opacity)} filter={`url(#${id})`} stroke={mix(design.hair, "#000000", 0.4)} strokeWidth={2} strokeLinejoin="round" />
     </g>
   );
 };
@@ -153,26 +175,24 @@ export const Head = ({ layer, hairAngle, outline, light, ...face }: HeadSlot & O
   const earsOverHair = design.hairStyle !== "curlyShort" && design.hairStyle !== "messy";
   const path = outlinePath(shape, turn);
   const edge = edgesAt(shape, turn, 150);
-  const jawShadow = `M ${n2(edge.l * 0.9)} 160 C ${n2(edge.l * 0.5)} 196 ${n2(edge.r * 0.5)} 204 ${n2(edge.r * 0.9)} 160 L ${n2(edge.r)} 176 C ${n2(edge.r * 0.5)} 226 ${n2(edge.l * 0.5)} 226 ${n2(edge.l)} 176 Z`;
+  const cxHair = viewOf(shape, turn).x(0, -100, 0) * 0.9;
   const ears = (over: boolean) => ([-1, 1] as const).map((side) => <Ear key={`${side}${over}`} design={design} shape={shape} turn={turn} side={side} ow={outline} over={over} />);
   return (
     <g transform={lean}>
       <defs>
-        <linearGradient id={`${uid}-skin`} x1="0" y1="0" x2="1" y2="0.15">
-          <stop offset="0" stopColor={mix(skin, "#ffffff", 0.07)} />
-          <stop offset="0.5" stopColor={skin} />
-          <stop offset="1" stopColor={shade} />
-        </linearGradient>
         <clipPath id={`${uid}-clip`}><path d={path} /></clipPath>
-        <radialGradient id={`${uid}-chin`} cx="0.5" cy="1" r="0.6">
-          <stop offset="0" stopColor={design.skinShade} stopOpacity="0.5" />
-          <stop offset="1" stopColor={design.skinShade} stopOpacity="0" />
-        </radialGradient>
+        {/* Hard-edged two-tone shade: the skull minus the same skull moved towards the light (upper left). */}
+        <mask id={`${uid}-crescent`} maskUnits="userSpaceOnUse" x={-320} y={-260} width={640} height={520}>
+          <path d={path} fill="#fff" />
+          <path d={path} fill="#000" transform={`translate(${n2(-(9 + 24 * smooth(Math.abs(turn) / 1.2)))} ${n2(-15 - 4 * smooth(Math.abs(turn) / 1.5))})`} />
+        </mask>
       </defs>
       {ears(false)}
-      <path d={path} fill={`url(#${uid}-skin)`} stroke={design.line} strokeWidth={outline} strokeLinejoin="round" />
+      <path d={path} fill={skin} stroke={design.line} strokeWidth={outline} strokeLinejoin="round" />
       <g clipPath={`url(#${uid}-clip)`}>
-        <ellipse cx={0} cy={186} rx={Math.max(60, (edge.r - edge.l) * 0.55)} ry={46} fill={`url(#${uid}-chin)`} />
+        <rect x={-320} y={-260} width={640} height={520} fill={shade} mask={`url(#${uid}-crescent)`} opacity={0.8} />
+        {/* shadow of the hair on the forehead: one flat band with a curved lower edge */}
+        <path d={`M -320 -260 L 320 -260 L 320 -62 L ${n2(cxHair + 170)} -68 C ${n2(cxHair + 100)} -104 ${n2(cxHair - 90)} -104 ${n2(cxHair - 170)} -68 L -320 -62 Z`} fill={shade} opacity={0.8} />
       </g>
       {light && light.strength > 0.01 ? (() => {
         const sd = light.side === "left" ? -1 : 1;
@@ -208,7 +228,6 @@ export const Head = ({ layer, hairAngle, outline, light, ...face }: HeadSlot & O
       {earsOverHair ? ears(true) : null}
       <Glasses design={design} shape={shape} turn={turn} />
       <Hat design={design} ow={outline} turn={turn} layer="front" sway={sway} />
-      <path d={jawShadow} fill="none" />
     </g>
   );
 };

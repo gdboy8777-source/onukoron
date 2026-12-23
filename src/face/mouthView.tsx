@@ -51,10 +51,10 @@ export const Mouth = ({ uid, design, m, wl, wr, e, foldTop, foldK }: MouthViewPr
           </g>
         </>
       )}
-      <path d={paths.upperLip} fill={mix(design.lip, "#000000", 0.08)} stroke={outline} strokeWidth={2} strokeLinejoin="round" />
-      <path d={paths.lowerLip} fill={mix(design.lip, "#ffffff", 0.1)} stroke={outline} strokeWidth={2} strokeLinejoin="round" />
+      <path d={paths.upperLip} fill={mix(design.lip, "#000000", 0.2)} stroke={outline} strokeWidth={1.6} strokeLinejoin="round" />
+      <path d={paths.lowerLip} fill={mix(design.lip, "#ffffff", 0.12)} stroke={outline} strokeWidth={1.6} strokeLinejoin="round" />
       <path d={paths.seam} fill="none" stroke={mix(design.lip, "#1a0709", 0.7)} strokeWidth={2.8} strokeLinecap="round" opacity={clamp(1 - gap / 6, 0, 1)} />
-      <ellipse cx={n2(mid - half * 0.15)} cy={n2(lo + m.tl * 0.5)} rx={n2(half * 0.28)} ry={n2(m.tl * 0.2)} fill="#ffffff" opacity={0.24} />
+      <ellipse cx={n2(mid - half * 0.15)} cy={n2(lo + m.tl * 0.5)} rx={n2(half * 0.28)} ry={n2(m.tl * 0.2)} fill="#ffffff" opacity={0.34} />
     </g>
   );
 };

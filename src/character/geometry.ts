@@ -111,7 +111,7 @@ export function outline(secs: Sec[], yawAt: (y: number) => number, g = 0, sag = 
 /** A half width on each side of a limb at a place `t` along its two bones (0..1 first bone, 1..2 second). */
 export type Stn = { t: number; a: number; b: number };
 
-export type Limb = { d: string; edgeA: string; edgeB: string; at: (t: number) => V; dirAt: (t: number) => V; normalAt: (t: number) => V };
+export type Limb = { d: string; edgeA: string; edgeB: string; shade: (side: 1 | -1, frac: number) => string; at: (t: number) => V; dirAt: (t: number) => V; normalAt: (t: number) => V };
 
 /**
  * A limb of two bones, with width that changes along it: `a` is the side towards the front in a side
@@ -166,7 +166,16 @@ export function limb(A: V, B: V, C: V, stations: Stn[], g = 0, tFrom = -Infinity
     B_.push(v(p.x - n.x * (s.b + g), p.y - n.y * (s.b + g)));
   }
   const d = `M ${P(A_[0])}${cr(A_)} L ${P(B_[B_.length - 1])}${cr([...B_].reverse())} Z`;
-  return { d, edgeA: curve(A_), edgeB: curve(B_), at, dirAt, normalAt };
+  // Hard-edged shade: the part of one side of the limb from `frac` of the half-width (from the middle line) to the edge.
+  const shade = (side: 1 | -1, frac: number) => {
+    const edge = side > 0 ? A_ : B_;
+    const inner = used.map((s, i) => {
+      const p = at(s.t);
+      return v(p.x + (edge[i].x - p.x) * frac, p.y + (edge[i].y - p.y) * frac);
+    });
+    return `M ${P(inner[0])}${cr(inner)} L ${P(edge[edge.length - 1])}${cr([...edge].reverse())} Z`;
+  };
+  return { d, edgeA: curve(A_), edgeB: curve(B_), shade, at, dirAt, normalAt };
 }
 
 /** Which side of a limb is on the inside of its bend: +1 for the `a` side, -1 for the `b` side. */
