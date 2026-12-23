@@ -13,6 +13,13 @@ video. Do not build it yet.
 - Idle motion, gestures, walk cycle (frames per step, contact and passing poses)
 - Timing: easing, anticipation, overshoot, follow-through, held frames
 - Whether motion is drawn on every frame, or on twos or threes
+- **Reuse:** which parts are shared between characters, and how a variant (older, other
+  clothes or hair) is made from the same rig
+- Which views exist (front, three-quarter, side) and how a character turns
+- How hands hold and pass objects
+
+**Start with these shots:** 0:02 and 2:50 (walk), 0:14 (hand-over), 4:26 (fanning), 6:43 (mopping),
+8:19 (phone), 8:43 (two characters interacting), 10:55 (older variant).
 
 ## Deliver, in `reports/agent-1/round-1/`
 - `REPORT.md`: the report

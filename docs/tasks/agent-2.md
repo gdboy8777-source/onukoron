@@ -13,6 +13,12 @@ video. Do not build it yet.
 - How one expression changes to another: order of parts, duration, easing
 - Blinks: length, frequency, what triggers them; where the eyes look
 - Mouth shapes used for speech and how closely they follow the audio
+- **Reuse:** the smallest set of face parts and mouth shapes that covers every expression
+- How head turns are faked (features sliding over the head, or a redrawn head)
+- What a listening character does while another speaks
+
+**Start with these shots:** 0:26, 2:14, 2:26 (two people talking), 3:14, 5:02 (anger), 6:07 (anger,
+extreme close-up), 8:31, 10:55.
 
 ## Deliver, in `reports/agent-2/round-1/`
 - `REPORT.md`: the report

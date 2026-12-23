@@ -15,3 +15,4 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
 
 ## Log
 - 2026-12-22: rules, plan and scripts created; reference video added; round 1 opened.
+- 2026-12-22: manager surveyed the video; shots and format notes added to the tasks.
