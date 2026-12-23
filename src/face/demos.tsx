@@ -7,6 +7,7 @@ import {
 import cueData from "../../public/audio/test-line-en.cues.json";
 import { Head } from "./Head";
 import { mix } from "./color";
+import { makePerson, type PersonSpec } from "./people";
 
 void TYLER; void SAM; void JESS;
 const CUES = cueData as RhubarbCue[];
@@ -28,9 +29,9 @@ const neckEdges = (turn: number) => {
 type HeadProps = Omit<FaceProps, "design" | "frame" | "turn">;
 
 /** A head with a plain neck and shoulders, so the head is seen the way a viewer will see it. */
-const Person = ({ design, x, y, scale, frame, turn = 0, ...rest }: { design: CharacterDesign; x: number; y: number; scale: number; frame: number; turn?: number } & HeadProps) => {
+const Person = ({ design, x, y, scale, frame, turn = 0, hairAngle = 0, ...rest }: { design: CharacterDesign; x: number; y: number; scale: number; frame: number; turn?: number; hairAngle?: number } & HeadProps) => {
   const n = neckEdges(turn);
-  const slot = { design, frame, turn, hairAngle: 0, outline: 3 };
+  const slot = { design, frame, turn, hairAngle, outline: 3 };
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       <Head layer="back" {...slot} {...rest} />
@@ -240,6 +241,105 @@ const Feelings = () => {
   );
 };
 
+
+// ---- face-hair: all styles, turning through every view -----------------------------------------------
+const HAIR_KEYS = [0, 1, 2, 3, 4, -3, -2, -1];
+const hairTurn = (frame: number) => {
+  const f = frame % 360;
+  const i = Math.floor(f / 45), k = f % 45;
+  const a = HAIR_KEYS[i], b = HAIR_KEYS[(i + 1) % 8];
+  const u = Math.max(0, Math.min(1, (k - 15) / 30));
+  const e = u * u * (3 - 2 * u);
+  // 4 and -4 are the same view from behind: go through it.
+  const bb = a === 4 && b === -3 ? -4 : b;
+  return a + (bb - a) * e;
+};
+const HairDemo = () => {
+  const frame = useCurrentFrame();
+  const turn = hairTurn(frame);
+  return (
+    <Backdrop>
+      {PEOPLE.map((design, col) => (
+        <Person key={design.id} design={design} x={160 + col * 320} y={420} scale={0.78} frame={frame} turn={turn} seed={`hair-${design.id}`} expressions={hold("neutral")}
+          hairAngle={0} />
+      ))}
+      {PEOPLE.map((design, col) => <Label key={design.id} x={160 + col * 320} y={800} text={design.id} size={30} />)}
+      <Label x={960} y={60} text={`turn ${turn.toFixed(2)}`} size={36} />
+    </Backdrop>
+  );
+};
+
+// ---- face-people: six faces, as the film will see them ---------------------------------------------------
+const PEOPLE_FEEL: { expression: Expression; intensity: number; turn: number }[] = [
+  { expression: "worry", intensity: 0.7, turn: 1 }, { expression: "delight", intensity: 0.8, turn: 0 }, { expression: "smile", intensity: 0.6, turn: -1 },
+  { expression: "suspicious", intensity: 0.8, turn: 1 }, { expression: "surprise", intensity: 0.7, turn: 0 }, { expression: "sad", intensity: 0.8, turn: -1 },
+];
+const PeopleDemo = () => {
+  const frame = useCurrentFrame();
+  return (
+    <Backdrop>
+      {PEOPLE.map((design, i) => {
+        const f = PEOPLE_FEEL[i];
+        const cx = 330 + (i % 3) * 630, top = i < 3 ? 0 : 540;
+        return (
+          <g key={design.id}>
+            <Person design={design} x={cx} y={top + 290} scale={1.15} frame={frame} turn={f.turn} seed={`ppl-${design.id}`} listening
+              gaze={{ x: -f.turn * 0.6, y: 0 }} expressions={[{ frame: 0, expression: "neutral" }, { frame: 30, expression: f.expression, intensity: f.intensity }]} />
+          </g>
+        );
+      })}
+    </Backdrop>
+  );
+};
+
+// ---- face-crowd: 12 people from makePerson -----------------------------------------------------------
+const CROWD_SPECS: PersonSpec[] = [
+  { seed: 1, age: "adult", figure: "feminine" }, { seed: 2, age: "elder", figure: "masculine", role: "neighbor" }, { seed: 3, age: "adult", figure: "masculine", role: "police" },
+  { seed: 4, age: "adult", figure: "feminine", role: "teacher" }, { seed: 5, age: "child", figure: "feminine" }, { seed: 6, age: "adult", figure: "masculine", override: { hat: { kind: "baseballCap", color: "#3a6ea5", shade: "#27507e" } } },
+  { seed: 7, age: "elder", figure: "feminine", role: "neighbor" }, { seed: 8, age: "adult", figure: "feminine", role: "police" }, { seed: 9, age: "child", figure: "masculine", override: { hat: { kind: "beanie", color: "#c4523a", shade: "#8f3a28" } } },
+  { seed: 10, age: "adult", figure: "masculine", role: "teacher" }, { seed: 11, age: "adult", figure: "feminine", role: "cook" }, { seed: 12, age: "adult", figure: "masculine", skin: 0.9 },
+];
+const CROWD = CROWD_SPECS.map(makePerson);
+const CROWD_TURN = [0, 1, -1, 0.5, 0, 1, -0.5, 1, 0, -1, 0.5, 0];
+const CrowdDemo = () => {
+  const frame = useCurrentFrame();
+  return (
+    <Backdrop>
+      <defs>{[0, 1].map((r) => <clipPath key={r} id={`crowd-row${r}`}><rect x={0} y={r * 540} width={WIDTH} height={540} /></clipPath>)}</defs>
+      {CROWD.map((design, i) => {
+        const row = Math.floor(i / 6), col = i % 6;
+        const kids = design.age === "child" ? 0.88 : 1;
+        return (
+          <g key={design.id} clipPath={`url(#crowd-row${row})`}>
+            <Person design={design} x={160 + col * 320} y={row * 540 + 300 + (design.age === "child" ? 28 : 0)} scale={0.72 * kids} frame={frame} turn={CROWD_TURN[i]} seed={`crowd-${i}`} listening expressions={hold(i % 3 === 0 ? "smile" : "neutral", 0.5)} />
+          </g>
+        );
+      })}
+    </Backdrop>
+  );
+};
+
+// ---- face-feelings-15: all 15 expressions at intensity 1, heads 150 px high (scale 0.4), held after the take ----------
+const ALL15: Expression[] = ["neutral", "surprise", "smile", "delight", "worry", "anger", "shout", "sideEye", "sad", "cry", "fear", "suspicious", "disgust", "laugh", "think"];
+const Feelings15 = () => {
+  const frame = useCurrentFrame();
+  const who = PEOPLE;
+  return (
+    <Backdrop>
+      {ALL15.map((expression, i) => {
+        const cx = 190 + (i % 5) * 385, top = Math.floor(i / 5) * 360;
+        const keys: ExpressionKey[] = [{ frame: 0, expression: "neutral" }, { frame: 20, expression, intensity: 1 }];
+        return (
+          <g key={expression}>
+            <Person design={who[i % 6]} x={cx} y={top + 165} scale={0.4} frame={frame} turn={i % 3 === 1 ? 0.6 : 0} expressions={keys} seed={`f15-${i}`} />
+            <Label x={cx} y={top + 350} text={expression} size={28} weight={800} />
+          </g>
+        );
+      })}
+    </Backdrop>
+  );
+};
+
 export const demos: Demo[] = [
   { id: "face-expressions", component: () => <Expressions labels />, durationInFrames: 150 },
   { id: "face-expressions-plain", component: () => <Expressions labels={false} />, durationInFrames: 150 },
@@ -249,5 +349,9 @@ export const demos: Demo[] = [
   { id: "face-views", component: Views, durationInFrames: 120 },
   { id: "face-spin", component: Spin, durationInFrames: SPIN_FRAMES + 30 },
   { id: "face-feelings", component: Feelings, durationInFrames: 120 },
+  { id: "face-hair", component: HairDemo, durationInFrames: 360 },
+  { id: "face-people", component: PeopleDemo, durationInFrames: 150 },
+  { id: "face-feelings-15", component: Feelings15, durationInFrames: 120 },
+  { id: "face-crowd", component: CrowdDemo, durationInFrames: 120 },
 ];
 void hold;

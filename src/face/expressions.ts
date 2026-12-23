@@ -109,28 +109,56 @@ const MOUTH_THINK: MouthParams = { w: 29, cl: 3, up: -1.5, lo: 2, tu: 10, tl: 11
 /** The feelings. What makes each one readable is written in REPORT.md. */
 const FEELINGS: Record<"sad" | "cry" | "fear" | "suspicious" | "disgust" | "laugh" | "think", Partial<ExprParams>> = {
   // Sad: inner brows pulled up and together, heavy lids, eyes down, corners down, chin pushed up.
-  sad: { bYL: 3, bYR: 2, bTilt: -15, bArch: 3, bIn: -2, eCover: 0.3, eLower: 0.04, eTilt: -4, gazeY: 0.45, ...fromMouth(MOUTH_SAD), m_open: 0.7, blush: 0.12, crGlab: 0.35, crBags: 0.55, crForehead: 0.3 },
+  sad: { bYL: 4, bYR: 3, bTilt: -19, bArch: 3, bIn: -2, eCover: 0.36, eLower: 0.04, eTilt: -4, gazeY: 0.45, ...fromMouth(MOUTH_SAD), m_open: 0.7, blush: 0.12, crGlab: 0.35, crBags: 0.55, crForehead: 0.3 },
   // Cry: sad pushed further, eyes narrowed and wet, a tear, mouth open and trembling.
   cry: { bYL: 4, bYR: 3, bTilt: -19, bArch: 2, bIn: -3, eCover: 0.4, eLower: 0.32, eTilt: -5, gazeY: 0.4, ...fromMouth(MOUTH_CRY), m_open: 0.9, blush: 0.55, crGlab: 0.7, crBags: 0.8, crNasal: 0.4, noseFlare: 0.3, wet: 1 },
   // Fear: brows high and together, eyes wide with small pupils, lips pulled back flat.
   fear: { bYL: -15, bYR: -14, bTilt: -17, bArch: 3, bIn: 4, eOpen: 1.34, eCover: 0, eLower: 0, ePupil: 0.62, eIris: 0.88, gazeY: -0.05, ...fromMouth(MOUTH_FEAR), m_open: 1.0, blush: 0, crForehead: 0.85, crGlab: 0.5, noseFlare: 0.3 },
   // Suspicious: one brow low and one high, narrowed eyes, glance to the side, mouth pressed.
-  suspicious: { bYL: 7, bYR: -10, bTilt: 5, bArch: 6, eCover: 0.34, eLower: 0.4, eTilt: 3, gazeX: 0.9, gazeY: 0.05, ...fromMouth(MOUTH_SUSPECT), m_open: 0.8, blush: 0.2, crGlab: 0.4, crNasal: 0.2 },
+  suspicious: { bYL: 11, bYR: -14, bTilt: 7, bArch: 8, eCover: 0.44, eLower: 0.45, eTilt: 4, gazeX: 1,  gazeY: 0.05, ...fromMouth(MOUTH_SUSPECT), m_open: 0.8, blush: 0.2, crGlab: 0.4, crNasal: 0.2 },
   // Disgust: nose wrinkled, upper lip lifted over the teeth, brows down, cheeks pushing the eyes narrow.
   disgust: { bYL: 6, bYR: 6, bTilt: 12, bArch: 2, bIn: -5, eCover: 0.3, eLower: 0.5, eTilt: 5, gazeX: 0.3, ...fromMouth(MOUTH_DISGUST), m_open: 0.9, blush: 0.2, crGlab: 0.8, crNasal: 1, noseFlare: 1 },
   // Laugh: eyes squeezed by the cheeks, mouth wide open, the whole face shakes.
   laugh: { bYL: -8, bYR: -8, bTilt: -3, bArch: 11, eOpen: 0.95, eCover: 0.48, eLower: 0.9, ...fromMouth(MOUTH_LAUGH), m_open: 1, blush: 1, crNasal: 1, crCrow: 1, crBags: 0.6, shake: 1 },
   // Think: one brow up, gaze up and to the side, small mouth pushed to one side.
-  think: { bYL: -12, bYR: 2, bTilt: 3, bArch: 8, eCover: 0.14, eLower: 0.1, gazeX: -0.55, gazeY: -0.7, ...fromMouth(MOUTH_THINK), m_open: 0.8, blush: 0.28, crForehead: 0.3 },
+  think: { bYL: -17, bYR: 4, bTilt: 4, bArch: 9, eCover: 0.2, eLower: 0.14, gazeX: -0.8, gazeY: -0.95, ...fromMouth(MOUTH_THINK), m_open: 0.8, blush: 0.28, crForehead: 0.3 },
 };
 
+/**
+ * An `ExpressionKey` with two extras (the manager can move them into shared/types.ts):
+ * `blend`: a second feeling mixed in, e.g. a smile with sad eyes; `speed`: "quick" or "slow" change.
+ */
+export type ExpressionKeyX = ExpressionKey & { blend?: { expression: Expression; amount: number; part?: "eyes" | "mouth" | "all" }; speed?: "quick" | "slow" };
+
 export const EXPRESSIONS: Record<Expression, Partial<ExprParams>> = { ...DRAWN, ...FEELINGS };
+
+const UNIT_KEYS = new Set<string>(["m_teeth", "m_teethLow", "m_tongue", "blush", "crGlab", "crForehead", "crCrow", "crNasal", "crBags", "noseFlare", "wet", "shake", "eCover", "eLower"]);
+/** At full intensity a feeling goes 25% further than the drawn values: clear at 150 px of head height. */
+const GAIN = 0.25;
 
 export const targetParams = (expression: Expression, intensity = 1): ExprParams => {
   const out = { ...NEUTRAL };
   const t = Math.max(0, Math.min(1, intensity));
+  const g = expression === "neutral" ? 1 : 1 + GAIN * t * t;
   for (const [key, value] of Object.entries(EXPRESSIONS[expression]) as [keyof ExprParams, number][]) {
-    out[key] = NEUTRAL[key] + (value - NEUTRAL[key]) * t;
+    let v = NEUTRAL[key] + (value - NEUTRAL[key]) * t * g;
+    if (UNIT_KEYS.has(key)) v = Math.max(0, Math.min(1, v));
+    out[key] = v;
+  }
+  return out;
+};
+
+const targetOf = (key: ExpressionKeyX): ExprParams => {
+  const main = targetParams(key.expression, key.intensity ?? 1);
+  if (!key.blend) return main;
+  const other = targetParams(key.blend.expression, key.blend.amount);
+  const part = key.blend.part ?? "all";
+  const out = { ...main };
+  for (const k of Object.keys(main) as (keyof ExprParams)[]) {
+    const g = groupOf(k);
+    const use = part === "all" || (part === "eyes" && (g === "brow" || g === "lid" || k === "wet")) || (part === "mouth" && g === "mouth");
+    // Mixed: the second feeling takes over its part, the rest stays.
+    if (use) out[k] = main[k] + (other[k] - main[k]) * (part === "all" ? 0.5 : 1);
   }
   return out;
 };
@@ -141,10 +169,14 @@ export const lerpParams = (a: ExprParams, b: ExprParams, t: (key: keyof ExprPara
   return out;
 };
 
-// Timing: the mouth moves first, brows and lids settle a little later (SPEC: 8-12 frames).
-const TIMING = { mouth: { delay: 0, length: 7 }, gaze: { delay: 0, length: 9 }, face: { delay: 2, length: 11 } };
+// Timing: the mouth moves first, then the brows, then the lids (SPEC: 8-12 frames). A fade out is uneven: brows and lids let go late.
+type Group = "mouth" | "gaze" | "brow" | "lid" | "face";
+const TIMING_IN: Record<Group, { delay: number; length: number }> = { mouth: { delay: 0, length: 7 }, gaze: { delay: 0, length: 9 }, brow: { delay: 2, length: 11 }, lid: { delay: 4, length: 9 }, face: { delay: 2, length: 11 } };
+const TIMING_OUT: Record<Group, { delay: number; length: number }> = { mouth: { delay: 1, length: 10 }, gaze: { delay: 3, length: 10 }, brow: { delay: 5, length: 17 }, lid: { delay: 8, length: 13 }, face: { delay: 6, length: 16 } };
 
-const groupOf = (key: string) => (key.startsWith("m_") ? "mouth" : key.startsWith("gaze") ? "gaze" : "face");
+const BROW = new Set(["bYL", "bYR", "bTilt", "bArch", "bIn"]);
+const LID = new Set(["eOpen", "eCover", "eLower", "eTilt", "ePupil", "eIris"]);
+function groupOf(key: string): Group { return key.startsWith("m_") ? "mouth" : key.startsWith("gaze") ? "gaze" : BROW.has(key) ? "brow" : LID.has(key) ? "lid" : "face"; }
 
 /** Gentle start, long settle, no overshoot. */
 const settle = (x: number) => {
@@ -152,9 +184,9 @@ const settle = (x: number) => {
   return 0.35 * t * t * (3 - 2 * t) + 0.65 * (1 - Math.pow(1 - t, 2.6));
 };
 
-const progress = (key: string, since: number) => {
-  const g = TIMING[groupOf(key)];
-  return settle((since - g.delay) / g.length);
+const progress = (key: string, since: number, out: boolean, speed: number) => {
+  const g = (out ? TIMING_OUT : TIMING_IN)[groupOf(key)];
+  return settle((since - g.delay * speed) / (g.length * speed));
 };
 
 const sorted = (keys: ExpressionKey[]) => [...keys].sort((a, b) => a.frame - b.frame);
@@ -163,17 +195,55 @@ const sorted = (keys: ExpressionKey[]) => [...keys].sort((a, b) => a.frame - b.f
  * Face numbers at `frame`. Each key starts a move from wherever the face was at that moment,
  * so a change that is interrupted never jumps.
  */
-export const expressionAt = (keys: ExpressionKey[] | undefined, frame: number): ExprParams => {
-  const list = sorted(keys && keys.length ? keys : []);
+const STRONG = new Set<Expression>(["surprise", "fear", "shout", "anger", "delight", "laugh", "cry", "disgust"]);
+
+export const expressionAt = (keys: ExpressionKeyX[] | undefined, frame: number): ExprParams => {
+  const list = sorted(keys && keys.length ? keys : []) as ExpressionKeyX[];
   const stateAt = (i: number, at: number): ExprParams => {
     if (i < 0) return NEUTRAL;
     const key = list[i];
     const from = stateAt(i - 1, key.frame);
-    const to = targetParams(key.expression, key.intensity ?? 1);
+    const to = targetOf(key);
     const since = at - key.frame;
-    return lerpParams(from, to, (k) => progress(k, since));
+    const speed = key.speed === "quick" ? 0.55 : key.speed === "slow" ? 1.9 : 1;
+    const out = key.expression === "neutral" || (key.intensity ?? 1) < (list[i - 1]?.intensity ?? 1) * 0.6;
+    return lerpParams(from, to, (k) => progress(k, since, out, speed));
   };
   let last = -1;
   for (let i = 0; i < list.length; i++) if (list[i].frame <= frame) last = i;
-  return stateAt(last, frame);
+  const base = stateAt(last, frame);
+  if (last < 0) return base;
+  const key = list[last];
+  const since = frame - key.frame;
+  const strength = key.expression === "neutral" ? 0 : Math.min(1, key.intensity ?? 1);
+  if (strength <= 0.05) return base;
+  const e = { ...base };
+  const speed = key.speed === "quick" ? 0.55 : key.speed === "slow" ? 1.9 : 1;
+  const s = since / speed;
+
+  // Before the move: a small counter-move (lids close a little, as before a blink or a breath).
+  if (STRONG.has(key.expression) && strength > 0.45 && s < 8) e.eCover = Math.min(1, e.eCover + 0.3 * strength * Math.sin((Math.PI * s) / 8));
+  // A shock has a take: brows and eyes go down for a moment, then up past the goal, then hold.
+  if ((key.expression === "surprise" || key.expression === "fear") && s < 30) {
+    const down = s < 6 ? Math.sin((Math.PI * s) / 6) : 0;
+    const up = s >= 6 && s < 22 ? Math.sin((Math.PI * (s - 6)) / 16) : 0;
+    e.bYL += (5 * down - 7 * up) * strength; e.bYR += (5 * down - 7 * up) * strength;
+    e.eOpen += (-0.1 * down + 0.12 * up) * strength;
+  }
+  // Life inside the hold: breathing brows, lids and mouth corners; a tremble when crying.
+  if (s > 12) {
+    const hold = Math.min(1, (s - 12) / 14) * strength;
+    e.bYL += Math.sin(frame / 17 + 1) * 1.3 * hold; e.bYR += Math.sin(frame / 19 + 2.4) * 1.3 * hold;
+    e.eCover = Math.max(0, e.eCover + Math.sin(frame / 23) * 0.02 * hold);
+    e.m_cl += Math.sin(frame / 29) * 0.8 * hold;
+    if (key.expression === "cry" || key.expression === "sad") e.wet = Math.min(1, e.wet + Math.sin(frame / 11) * 0.08 * hold);
+  }
+  // Laughing: the eyes close, the jaw follows a rhythm.
+  if (key.expression === "laugh") {
+    const w = Math.min(1, s / 10) * strength;
+    const beat = Math.sin(frame * 0.62);
+    e.m_lo += beat * 7 * w; e.m_up -= beat * 1.5 * w;
+    e.eCover = Math.min(1, e.eCover + 0.14 * w); e.eLower = Math.min(1, e.eLower + 0.05 * w);
+  }
+  return e;
 };
