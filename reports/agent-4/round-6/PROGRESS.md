@@ -5,13 +5,13 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 2b: run `npm run reel -- reports/agent-4/round-6`, check size <5 MB, save, submit (bash scripts/submit.sh 4 "..."). Then step 3 (speed: add profile flags, see bench.mjs) and step 4 (weak shots). New engine flag: prop `front: true`.
+Step 3: speed. Profile flags exist (src/film/profile.ts, Profile in Stage.tsx). Run bench.mjs with {"profile":{...}} for each flag on thursday 600-719 and a night range; record table in REPORT.md; then optimise. Then step 4 (weak shots), then reel + submit again.
 
 ## Steps
 - [x] 0. npm ci, read GUIDE, robot.ts, look at film-robot/film-thursday sheets
 - [x] 1. SKILL.md (137 lines) + docs/skill/parts.md + examples/README.md; also src/film/director.ts (warnings = step 5 done in code), src/film/check-film.ts, src/film/scripts/index.ts (registry), src/film/scripts.test.ts
 - [x] 2. Self-test done: src/film/scripts/vacuum-first-half.ts, SELFTEST.md, clips/film-vacuum-first-half.mp4
-- [ ] 2b. showreel.mp4 (npm run reel) + submit #1 (REPORT.md first version written)
+- [x] 2b. showreel.mp4 rendered (34 s, 2.7 MB); submit #1 done
 - [ ] 3. Speed: measure 120 frames before/after, table of layer costs, halve the time
 - [ ] 4. Weak shots in film-robot / film-thursday, before/after pictures
 - [x] 5. (director.ts, not validate.ts) validate.ts warnings (cut head, overlap, shot >6 s, nothing new for 4 s)
