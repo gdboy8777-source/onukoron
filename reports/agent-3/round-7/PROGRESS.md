@@ -1,6 +1,6 @@
 # Progress: agent 3, round 7
 
-State: IN PROGRESS
+State: SUBMITTED
 
 ## Next step
 Item 3: use the helpers of `src/scene/draw.tsx` (WoodGrain, Tufted, Curtain, Tiles, Weave, ContactShadow, Steam) in `livingRoom.tsx` and `kitchen.tsx`. Before-clips are in work/ only (lost with the session): re-make "before" from `git stash` or main with `npm run video -- places-livingroom` / `places-kitchen`. Then update showreel.json, REPORT.md, `npm run reel`, save, submit.
