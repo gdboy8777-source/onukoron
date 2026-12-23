@@ -1,27 +1,48 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import {
-  FONT, HEIGHT, LEO, NORA, ROSA, WIDTH, PlaceholderHead, sec,
-  type CharacterDesign, type Demo, type Expression, type ExpressionKey, type RhubarbCue,
+  FONT, HEIGHT, JESS, LEO, NECK_EDGES, NORA, PEOPLE, ROSA, SAM, TYLER, WIDTH, sec,
+  type CharacterDesign, type Demo, type Expression, type ExpressionKey, type FaceProps, type RhubarbCue,
 } from "../shared";
 import cueData from "../../public/audio/test-line-en.cues.json";
-import { Face } from "./Face";
+import { Head } from "./Head";
 import { mix } from "./color";
 
+void TYLER; void SAM; void JESS;
 const CUES = cueData as RhubarbCue[];
 const PAPER = "#f3ead9";
 const INK = "#6b5a45";
 
-/** A head with a plain torso, so the face is seen the way a viewer will see it. */
-const Person = ({ design, x, y, scale, children }: { design: CharacterDesign; x: number; y: number; scale: number; children: ReactNode }) => (
-  <g transform={`translate(${x} ${y}) scale(${scale})`}>
-    <path
-      d="M -235 380 C -235 320 -130 238 0 238 C 130 238 235 320 235 380 Z"
-      fill={design.top} stroke={mix(design.top, "#000000", 0.35)} strokeWidth={3}
-    />
-    <PlaceholderHead design={design}>{children}</PlaceholderHead>
-  </g>
-);
+/** x of the two edges of the neck for a head turned by `turn`, as the body will draw them. */
+const neckEdges = (turn: number) => {
+  const t = Math.min(4, Math.abs(turn));
+  const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+  const F = NECK_EDGES.front, Q = NECK_EDGES.quarter, S = NECK_EDGES.side;
+  let back: number, front: number;
+  if (t <= 1) { back = lerp(F.back, Q.back, t); front = lerp(F.front, Q.front, t); }
+  else if (t <= 2) { back = lerp(Q.back, S.back, t - 1); front = lerp(Q.front, S.front, t - 1); }
+  else { back = lerp(S.back, F.back, (t - 2) / 2); front = lerp(S.front, F.front, (t - 2) / 2); }
+  return turn >= 0 ? { l: back, r: front } : { l: -front, r: -back };
+};
+
+type HeadProps = Omit<FaceProps, "design" | "frame" | "turn">;
+
+/** A head with a plain neck and shoulders, so the head is seen the way a viewer will see it. */
+const Person = ({ design, x, y, scale, frame, turn = 0, ...rest }: { design: CharacterDesign; x: number; y: number; scale: number; frame: number; turn?: number } & HeadProps) => {
+  const n = neckEdges(turn);
+  const slot = { design, frame, turn, hairAngle: 0, outline: 3 };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <Head layer="back" {...slot} {...rest} />
+      <path d={`M ${n.l} 120 L ${n.l} 262 L ${n.r} 262 L ${n.r} 120 Z`} fill={mix(design.skin, design.skinShade, 0.55)} stroke={design.line} strokeWidth={3} />
+      <path
+        d="M -250 400 C -250 330 -140 262 0 262 C 140 262 250 330 250 400 Z"
+        fill={design.top} stroke={mix(design.top, "#000000", 0.35)} strokeWidth={3}
+      />
+      <Head layer="front" {...slot} {...rest} />
+    </g>
+  );
+};
 
 const Backdrop = ({ children }: { children: ReactNode }) => (
   <AbsoluteFill style={{ background: `linear-gradient(180deg, ${PAPER}, #e8dcc4)` }}>
@@ -36,15 +57,15 @@ const Label = ({ x, y, text, size = 30, fill = INK, weight = 500 }: { x: number;
 const hold = (expression: Expression, intensity = 1): ExpressionKey[] => [{ frame: -60, expression, intensity }];
 
 // ---- face-expressions -------------------------------------------------------------------------
-const ORDER: { expression: Expression; design: CharacterDesign; seed: string }[] = [
-  { expression: "neutral", design: NORA, seed: "a" },
-  { expression: "surprise", design: LEO, seed: "b" },
-  { expression: "smile", design: ROSA, seed: "c" },
-  { expression: "delight", design: LEO, seed: "d" },
-  { expression: "worry", design: NORA, seed: "e" },
-  { expression: "anger", design: ROSA, seed: "f" },
-  { expression: "shout", design: NORA, seed: "g" },
-  { expression: "sideEye", design: LEO, seed: "h" },
+const ORDER: { expression: Expression; design: CharacterDesign; seed: string; turn: number }[] = [
+  { expression: "neutral", design: NORA, seed: "a", turn: 0.3 },
+  { expression: "surprise", design: LEO, seed: "b", turn: 0 },
+  { expression: "smile", design: ROSA, seed: "c", turn: 0.3 },
+  { expression: "delight", design: LEO, seed: "d", turn: 0 },
+  { expression: "worry", design: NORA, seed: "e", turn: 0 },
+  { expression: "anger", design: ROSA, seed: "f", turn: -0.3 },
+  { expression: "shout", design: NORA, seed: "g", turn: 0 },
+  { expression: "sideEye", design: LEO, seed: "h", turn: 0.3 },
 ];
 
 const Expressions = ({ labels }: { labels: boolean }) => {
@@ -54,14 +75,11 @@ const Expressions = ({ labels }: { labels: boolean }) => {
       {ORDER.map((item, i) => {
         const cx = 240 + (i % 4) * 480;
         const top = i < 4 ? 0 : 540;
-        // Each face starts neutral and moves to its expression at frame 30.
         const keys: ExpressionKey[] = [{ frame: 0, expression: "neutral" }, { frame: 30, expression: item.expression }];
         return (
           <g key={item.expression}>
-            <Person design={item.design} x={cx} y={top + 215} scale={0.78}>
-              <Face design={item.design} frame={frame} expressions={keys} seed={item.seed} />
-            </Person>
-            {labels && <Label x={cx} y={top + 505} text={item.expression} fill="#fffaf0" weight={800} />}
+            <Person design={item.design} x={cx} y={top + 235} scale={0.74} frame={frame} turn={item.turn} expressions={keys} seed={item.seed} />
+            {labels && <Label x={cx} y={top + 512} text={item.expression} fill="#fffaf0" weight={800} />}
           </g>
         );
       })}
@@ -102,24 +120,14 @@ const Talk = () => {
   const noraSpeaks = frame < 435;
   return (
     <Backdrop>
-      <Person design={ROSA} x={960} y={400} scale={0.95}>
-        <Face design={ROSA} frame={frame} seed="rosa" listening turn={0} gaze={{ x: frame < 330 ? -0.5 : 0.5, y: 0 }} expressions={ROSA_KEYS} />
-      </Person>
-      <Person design={NORA} x={380} y={330} scale={1.3}>
-        <Face
-          design={NORA} frame={frame} seed="nora" turn={0.22} gaze={{ x: frame > 330 ? 0.55 : 0, y: 0 }}
-          expressions={NORA_KEYS} cues={NORA_LINE} cuesStartFrame={0} listening={!noraSpeaks}
-        />
-      </Person>
-      <Person design={LEO} x={1540} y={380} scale={1.2}>
-        <Face
-          design={LEO} frame={frame} seed="leo" turn={-0.22} gaze={{ x: -0.6, y: 0 }}
-          expressions={LEO_KEYS} cues={LEO_LINE} cuesStartFrame={0} listening={noraSpeaks}
-        />
-      </Person>
-      <Label x={380} y={1010} text="Nora" size={34} />
+      <Person design={ROSA} x={960} y={400} scale={0.95} frame={frame} seed="rosa" listening turn={0} gaze={{ x: frame < 330 ? -0.5 : 0.5, y: 0 }} expressions={ROSA_KEYS} />
+      <Person design={NORA} x={400} y={330} scale={1.3} frame={frame} seed="nora" turn={1} gaze={{ x: frame > 330 ? 0.55 : 0, y: 0 }}
+        expressions={NORA_KEYS} cues={NORA_LINE} cuesStartFrame={0} listening={!noraSpeaks} />
+      <Person design={LEO} x={1520} y={380} scale={1.2} frame={frame} seed="leo" turn={-1} gaze={{ x: -0.6, y: 0 }}
+        expressions={LEO_KEYS} cues={LEO_LINE} cuesStartFrame={0} listening={noraSpeaks} />
+      <Label x={400} y={1010} text="Nora" size={34} />
       <Label x={960} y={1010} text="Rosa" size={34} />
-      <Label x={1540} y={1010} text="Leo" size={34} />
+      <Label x={1520} y={1010} text="Leo" size={34} />
       <Audio src={staticFile("audio/test-line-en.wav")} />
     </Backdrop>
   );
@@ -129,17 +137,15 @@ const Talk = () => {
 const Listen = () => {
   const frame = useCurrentFrame();
   const cast: { design: CharacterDesign; x: number; seed: string; keys: ExpressionKey[]; turn: number }[] = [
-    { design: NORA, x: 330, seed: "listen-nora", turn: 0.2, keys: [{ frame: 0, expression: "worry", intensity: 0.35 }, { frame: 220, expression: "surprise", intensity: 0.5 }] },
+    { design: NORA, x: 330, seed: "listen-nora", turn: 1, keys: [{ frame: 0, expression: "worry", intensity: 0.35 }, { frame: 220, expression: "surprise", intensity: 0.5 }] },
     { design: ROSA, x: 960, seed: "listen-rosa", turn: 0, keys: [{ frame: 0, expression: "neutral" }, { frame: 200, expression: "smile", intensity: 0.6 }] },
-    { design: LEO, x: 1590, seed: "listen-leo", turn: -0.2, keys: [{ frame: 0, expression: "neutral" }, { frame: 120, expression: "surprise", intensity: 0.5 }, { frame: 240, expression: "worry", intensity: 0.5 }] },
+    { design: LEO, x: 1590, seed: "listen-leo", turn: -1, keys: [{ frame: 0, expression: "neutral" }, { frame: 120, expression: "surprise", intensity: 0.5 }, { frame: 240, expression: "worry", intensity: 0.5 }] },
   ];
   return (
     <Backdrop>
       {cast.map((c) => (
         <g key={c.seed}>
-          <Person design={c.design} x={c.x} y={330} scale={1.15}>
-            <Face design={c.design} frame={frame} seed={c.seed} listening turn={c.turn} gaze={{ x: -c.turn * 1.5, y: 0 }} expressions={c.keys} />
-          </Person>
+          <Person design={c.design} x={c.x} y={330} scale={1.15} frame={frame} seed={c.seed} listening turn={c.turn} gaze={{ x: -c.turn * 0.8, y: 0 }} expressions={c.keys} />
           <Label x={c.x} y={1010} text={c.design.id} size={34} />
         </g>
       ))}
@@ -159,13 +165,11 @@ const Turn = () => {
   return (
     <Backdrop>
       {cast.map((c) => {
-        // Sweeps from one side to the other and reaches -1 and 1 exactly.
-        const turn = Math.max(-1, Math.min(1, Math.sin(((frame / 240) + c.phase) * Math.PI * 2) * 1.0));
+        // Sweeps from the left profile to the right profile and back.
+        const turn = Math.sin(((frame / 240) + c.phase) * Math.PI * 2) * 2;
         return (
           <g key={c.design.id}>
-            <Person design={c.design} x={c.x} y={330} scale={1.15}>
-              <Face design={c.design} frame={frame} seed={`turn-${c.design.id}`} turn={turn} expressions={hold(c.expression, c.expression === "surprise" ? 0.6 : 0.8)} />
-            </Person>
+            <Person design={c.design} x={c.x} y={330} scale={1.15} frame={frame} seed={`turn-${c.design.id}`} turn={turn} expressions={hold(c.expression, c.expression === "surprise" ? 0.6 : 0.8)} />
             <Label x={c.x} y={1010} text={`turn ${turn.toFixed(2)}`} size={34} />
           </g>
         );
@@ -174,55 +178,76 @@ const Turn = () => {
   );
 };
 
-// ---- face-people ------------------------------------------------------------------------------
-/** Same shapes, but every colour is one grey: skin, hair, eyes, lips. Only the drawing is left. */
-const grey = (design: CharacterDesign): CharacterDesign => ({
-  ...design,
-  skin: "#cfcfcf", skinShade: "#b4b4b4", line: "#4f4f4f", blush: "#bdbdbd",
-  hair: "#6a6a6a", hairShade: "#555555", iris: "#7c7c7c", lip: "#8a8a8a",
-  top: "#9a9a9a", topShade: "#808080",
-});
-
-const PEOPLE_KEYS: ExpressionKey[] = [
-  { frame: 0, expression: "neutral" },
-  { frame: 100, expression: "smile", intensity: 0.9 },
-  { frame: 200, expression: "surprise", intensity: 0.85 },
-  { frame: 300, expression: "anger", intensity: 0.8 },
-  { frame: 400, expression: "sideEye", intensity: 0.9 },
-];
-const PEOPLE_NAMES = ["at rest", "smile", "surprise", "anger", "side-eye"];
-
-const People = () => {
+// ---- face-views: six people, every direction ------------------------------------------------------
+const VIEW_SETS = [[0, 1, 2], [3, 4, -1], [-2, -0.5, 0.5], [1.5, 2.5, -3]];
+const Views = () => {
   const frame = useCurrentFrame();
-  const step = Math.min(4, Math.floor(frame / 100));
+  const turns = VIEW_SETS[Math.min(3, Math.floor(frame / 30))];
   return (
     <Backdrop>
-      {[NORA, LEO, ROSA].map((design, i) => {
-        const x = 330 + i * 630;
+      <defs>{[0, 1, 2].map((r) => <clipPath key={r} id={`views-row${r}`}><rect x={0} y={r * 355 + 8} width={WIDTH} height={345} /></clipPath>)}</defs>
+      {turns.map((turn, row) => (
+        <g key={row} clipPath={`url(#views-row${row})`}>
+          {PEOPLE.map((design, col) => (
+            <Person key={design.id} design={design} x={160 + col * 320} y={row * 355 + 168} scale={0.66} frame={frame} turn={turn} seed={`views-${design.id}`} expressions={hold("neutral")} />
+          ))}
+          <text x={14} y={row * 355 + 40} fontFamily={FONT} fontSize={30} fontWeight={800} fill={INK}>{`turn ${turn}`}</text>
+        </g>
+      ))}
+      {PEOPLE.map((design, col) => <Label key={design.id} x={160 + col * 320} y={1068} text={design.id} size={24} />)}
+    </Backdrop>
+  );
+};
+
+// ---- face-spin: one head turns slowly from the left profile to the right profile, talking ----------
+const SPIN_KEYS: ExpressionKey[] = [
+  { frame: 0, expression: "neutral" }, { frame: 120, expression: "smile", intensity: 0.5 },
+  { frame: 300, expression: "surprise", intensity: 0.5 }, { frame: 400, expression: "worry", intensity: 0.6 },
+];
+const SPIN_FRAMES = 480;
+const Spin = () => {
+  const frame = useCurrentFrame();
+  const u = Math.min(1, frame / SPIN_FRAMES);
+  const turn = -2 + 4 * (0.5 - 0.5 * Math.cos(Math.PI * u));
+  return (
+    <Backdrop>
+      <Person design={NORA} x={960} y={420} scale={1.7} frame={frame} turn={turn} seed="spin" cues={CUES} cuesStartFrame={0} expressions={SPIN_KEYS} />
+      <Label x={960} y={1040} text={`turn ${turn.toFixed(2)}`} size={36} />
+      <Audio src={staticFile("audio/test-line-en.wav")} />
+    </Backdrop>
+  );
+};
+
+// ---- face-feelings: front and quarter ---------------------------------------------------------
+const FEELINGS: Expression[] = ["sad", "cry", "fear", "suspicious", "disgust", "laugh", "think"];
+const Feelings = () => {
+  const frame = useCurrentFrame();
+  const who = [NORA, LEO, ROSA, SAM, JESS, TYLER, NORA];
+  return (
+    <Backdrop>
+      {FEELINGS.map((expression, i) => {
+        const cx = 140 + i * 273;
+        const keys: ExpressionKey[] = [{ frame: 0, expression: "neutral" }, { frame: 30, expression }];
         return (
-          <g key={design.id}>
-            {[design, grey(design)].map((d, row) => (
-              <g key={row} transform={`translate(${x} ${row === 0 ? 300 : 770}) scale(0.92)`}>
-                <PlaceholderHead design={d}>
-                  <Face design={d} frame={frame} seed={`people-${design.id}`} expressions={PEOPLE_KEYS} gaze={{ x: 0, y: 0 }} />
-                </PlaceholderHead>
-              </g>
-            ))}
-            <Label x={x} y={540} text={design.id[0].toUpperCase() + design.id.slice(1)} size={34} weight={800} />
-            <Label x={x} y={1040} text="same faces, one grey" size={26} />
+          <g key={expression}>
+            <Person design={who[i]} x={cx} y={210} scale={0.52} frame={frame} turn={0} expressions={keys} seed={`f${i}`} />
+            <Person design={who[(i + 3) % 7]} x={cx} y={640} scale={0.52} frame={frame} turn={i % 2 ? -1 : 1} expressions={keys} seed={`g${i}`} />
+            <Label x={cx} y={830} text={expression} size={32} weight={800} />
           </g>
         );
       })}
-      <Label x={960} y={62} text={PEOPLE_NAMES[step]} size={40} weight={800} />
     </Backdrop>
   );
 };
 
 export const demos: Demo[] = [
-  { id: "face-people", component: People, durationInFrames: 500 },
   { id: "face-expressions", component: () => <Expressions labels />, durationInFrames: 150 },
   { id: "face-expressions-plain", component: () => <Expressions labels={false} />, durationInFrames: 150 },
   { id: "face-talk", component: Talk, durationInFrames: 600 },
   { id: "face-listen", component: Listen, durationInFrames: sec(6) },
   { id: "face-turn", component: Turn, durationInFrames: 240 },
+  { id: "face-views", component: Views, durationInFrames: 120 },
+  { id: "face-spin", component: Spin, durationInFrames: SPIN_FRAMES + 30 },
+  { id: "face-feelings", component: Feelings, durationInFrames: 120 },
 ];
+void hold;
