@@ -1,6 +1,7 @@
 import { seeded } from "../../shared";
 import { dark, ink, light, mix, times } from "../draw";
 import { Beam, Glow } from "../light";
+import { DoorLeaf } from "./door";
 import type { SetBuilder } from "./types";
 
 /**
@@ -23,10 +24,11 @@ const deck = (x: number, v: number): [number, number] => {
   return [VP.x + (x - VP.x) * k, y];
 };
 
+const KICK_TOP = 790;
 const DOOR = { x0: 1640, x1: 1900, y0: 295 };
 const WIN = { x0: 1210, x1: 1480, y0: 250, y1: 640 };
 
-export const houseNight: SetBuilder = ({ mood, uid, state }) => {
+export const houseNight: SetBuilder = ({ frame, mood, uid, state }) => {
   const dayish = mood === "day";
   const open = Math.max(0, Math.min(1, state?.doorOpen ?? 0));
   const g = (k: string) => `${uid}${k}`;
@@ -114,6 +116,15 @@ export const houseNight: SetBuilder = ({ mood, uid, state }) => {
       <rect x={-1200} y={FLOOR_Y} width={2060} height={12} fill="#a39fb0" />
       {times(14, (i) => { const x = -420 + i * 150; return <path key={i} d={`M ${x} ${FLOOR_Y} L ${x - 40 - i * 4 + 24} 1090`} stroke="#5f5a70" strokeWidth={3} opacity={0.6} />; })}
       <path d={`M -1200 990 H 860`} stroke="#5f5a70" strokeWidth={3} opacity={0.4} />
+      {/* bushes along the porch, with lighter leaf tops */}
+      {[[640, 905, 1], [560, 912, 0.8], [1000, 1040, 0.0]].filter((b) => b[2] > 0).map(([x, y, k], i) => (
+        <g key={`bush${i}`} transform={`translate(${x} ${y}) scale(${k})`}>
+          <ellipse cx={0} cy={0} rx={110} ry={62} fill="#1d3d2f" stroke="#10241c" strokeWidth={3} />
+          <ellipse cx={-40} cy={-30} rx={70} ry={44} fill="#27503a" />
+          <ellipse cx={46} cy={-26} rx={64} ry={40} fill="#2d5c42" />
+          {[[-60, -44], [-14, -58], [36, -50], [70, -30], [-30, -22]].map(([a, b], n) => <ellipse key={n} cx={a} cy={b} rx={16} ry={9} fill="#4a8a5c" opacity={0.7} />)}
+        </g>
+      ))}
       {/* steps up to the porch */}
       {[0, 1, 2].map((i) => (
         <g key={i}>
@@ -145,6 +156,16 @@ export const houseNight: SetBuilder = ({ mood, uid, state }) => {
     <g>
       <rect x={880} y={-120} width={1560} height={FLOOR_Y + 120} fill={WALL} />
       {sidingLines}
+      <defs>
+        <linearGradient id={g("wallShade")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#10142e" stopOpacity={0.55} /><stop offset="0.3" stopColor="#10142e" stopOpacity={0.12} /><stop offset="1" stopColor="#10142e" stopOpacity={0.3} />
+        </linearGradient>
+        <linearGradient id={g("wallSide")} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#10142e" stopOpacity={0.35} /><stop offset="0.25" stopColor="#10142e" stopOpacity={0} /><stop offset="0.8" stopColor="#10142e" stopOpacity={0} /><stop offset="1" stopColor="#10142e" stopOpacity={0.25} />
+        </linearGradient>
+      </defs>
+      <rect x={880} y={-120} width={1560} height={FLOOR_Y + 120} fill={url("wallShade")} />
+      <rect x={880} y={-120} width={1560} height={FLOOR_Y + 120} fill={url("wallSide")} />
       {/* corner board, window and door frames, base */}
       {trim(WIN.x0 - 26, WIN.y0 - 26, WIN.x1 - WIN.x0 + 52, 30)}
       {trim(WIN.x0 - 26, WIN.y1 - 4, WIN.x1 - WIN.x0 + 52, 28)}
@@ -166,17 +187,44 @@ export const houseNight: SetBuilder = ({ mood, uid, state }) => {
       {/* wind chime and mailbox-like details */}
       <line x1={1040} x2={1040} y1={162} y2={236} stroke="#9a96a8" strokeWidth={3} />
       {[0, 1, 2, 3].map((i) => <rect key={i} x={1026 + i * 9} y={236} width={6} height={50 + (i % 2) * 24} fill="#bcc0cc" stroke="#6a6e7c" strokeWidth={1.5} />)}
-      {/* plants and a rocking chair on the deck, right of the door, on the facade plane */}
-      <g transform="translate(1520 905)">
-        <path d="M 0 0 q -6 -70 -30 -78" stroke="#2a2830" strokeWidth={8} fill="none" />
-        <path d="M 120 0 q 4 -150 -40 -190 M 20 0 q -10 -150 40 -196" stroke="#2f2a32" strokeWidth={9} fill="none" />
-        <path d="M 20 -150 H 130" stroke="#2f2a32" strokeWidth={9} />
-        <path d="M -18 -18 Q 70 14 160 -18" stroke="#2a2830" strokeWidth={8} fill="none" />
-        <path d="M 30 -160 L 120 -130 L 110 -60 L 30 -80 Z" fill="#7a5a4a" stroke="#3a2a26" strokeWidth={3} opacity={0.9} />
+      {/* the rocking chair under the window, with a plaid blanket: clear of the door */}
+      <g transform="translate(1075 905)">
+        <path d="M -70 8 Q 0 34 78 8" stroke="#3a2a22" strokeWidth={9} fill="none" strokeLinecap="round" />
+        <path d="M -52 -2 L -60 -150 Q -62 -250 -34 -262 H 20 Q 40 -250 38 -150 L 44 -4" fill="none" stroke="#4a3022" strokeWidth={10} strokeLinejoin="round" />
+        {[-40, -18, 4, 24].map((x, i) => <line key={i} x1={x} y1={-240 + Math.abs(x) * 0.1} x2={x + 2} y2={-150} stroke="#4a3022" strokeWidth={6} />)}
+        <path d="M -60 -100 L 58 -104 L 66 -90 L -62 -86 Z" {...ink("#6b4630", 3)} />
+        <path d="M -52 -98 Q -90 -60 -80 20 L -30 14 Q -36 -40 -20 -90 Z" fill="#a8825e" stroke="#4a3022" strokeWidth={3} />
+        {[0, 1, 2, 3].map((i) => <line key={`b${i}`} x1={-76 + i * 12} y1={-60 + i * 4} x2={-56 + i * 10} y2={10} stroke="#6f2f2f" strokeWidth={5} opacity={0.7} />)}
+        <path d="M -76 -86 H -26 M -80 -60 H -30 M -82 -34 H -32 M -82 -8 H -34" stroke="#6f2f2f" strokeWidth={5} opacity={0.7} />
+        <path d="M -58 -120 Q -10 -150 40 -126 L 44 -80 Q -10 -60 -60 -84 Z" fill="#c9a24a" stroke="#6b5420" strokeWidth={3} opacity={0.95} />
+        {[0, 1, 2, 3, 4].map((i) => <path key={`p${i}`} d={`M ${-50 + i * 20} -128 L ${-52 + i * 20} -84`} stroke="#7a3a2e" strokeWidth={6} opacity={0.6} />)}
       </g>
-      <g transform="translate(1340 905)">
-        <path d="M -42 0 L -34 -88 H 34 L 42 0 Z" {...ink("#b5654a", 3)} />
-        <path d="M -34 -88 C -50 -140 -20 -150 -14 -176 C 0 -150 40 -150 28 -108 C 50 -130 62 -100 34 -88 Z" fill="#2d5a3d" stroke="#16301f" strokeWidth={3} />
+      {/* a big terracotta pot with a trailing plant by the door, and a fern in a teal pot */}
+      <g transform="translate(1540 905)">
+        <path d="M -52 0 L -64 -150 H 64 L 52 0 Z" {...ink("#b5654a", 3.5)} />
+        <rect x={-72} y={-170} width={144} height={30} rx={8} {...ink("#c97558", 3.5)} />
+        {[[-80, -230, -44], [-40, -300, -22], [0, -330, -2], [40, -300, 20], [80, -236, 42], [-110, -190, -66], [110, -196, 62], [-20, -250, -12], [30, -260, 14]].map(([x, y, r], i) => (
+          <g key={i} transform={`translate(${x * 0.35} -165) rotate(${r})`}>
+            <path d={`M 0 0 Q -34 ${(y + 165) * 0.5} 0 ${y + 165} Q 34 ${(y + 165) * 0.5} 0 0 Z`} fill={i % 2 ? "#2f6a3f" : "#3b7a48"} stroke="#173a22" strokeWidth={3} />
+            <path d={`M 0 -4 Q 2 ${(y + 165) * 0.5} 0 ${y + 156}`} stroke="#8fc58a" strokeWidth={2.5} fill="none" opacity={0.6} />
+          </g>
+        ))}
+        <path d="M 60 -150 Q 90 -100 76 -40" stroke="#2f6a3f" strokeWidth={6} fill="none" />
+        {[[-1, -60], [1, -90], [-1, -110]].map(([d, y], i) => <ellipse key={i} cx={74 + d * 6} cy={y} rx={14} ry={8} fill="#3b7a48" stroke="#173a22" strokeWidth={2} transform={`rotate(${d * 30} ${74 + d * 6} ${y})`} />)}
+      </g>
+      <g transform="translate(1250 905)">
+        <path d="M -40 0 L -46 -70 H 46 L 40 0 Z" {...ink("#3e7f84", 3.5)} />
+        {[-70, -48, -26, -4, 18, 40, 62].map((a, i) => (
+          <path key={i} d={`M 0 -66 Q ${a * 0.9} ${-130 - (i % 3) * 22} ${a * 1.6} ${-100 - (i % 2) * 40}`} stroke={i % 2 ? "#3b7a48" : "#2f6a3f"} strokeWidth={9} fill="none" strokeLinecap="round" />
+        ))}
+      </g>
+      {/* a short railing on the left end of the porch, in front of the column */}
+      <g>
+        <rect x={776} y={KICK_TOP} width={18} height={FLOOR_Y - KICK_TOP + 12} {...ink(TRIM, 3)} />
+        <rect x={888} y={KICK_TOP} width={18} height={FLOOR_Y - KICK_TOP + 12} {...ink(TRIM, 3)} />
+        <rect x={770} y={KICK_TOP - 6} width={142} height={18} rx={5} {...ink(TRIM, 3)} />
+        <rect x={776} y={FLOOR_Y - 38} width={130} height={12} {...ink(TRIM, 3)} />
+        {times(6, (i) => <rect key={i} x={806 + i * 14} y={KICK_TOP + 12} width={7} height={FLOOR_Y - KICK_TOP - 50} fill="#ece9e0" stroke="#8a877f" strokeWidth={1.5} />)}
       </g>
     </g>
   );
@@ -194,12 +242,7 @@ export const houseNight: SetBuilder = ({ mood, uid, state }) => {
   const pane = (x0: number, y0: number, x1: number, y1: number) => `M ${x0} ${y0} H ${x1} V ${y1} H ${x0} Z`;
   const winW = (WIN.x1 - WIN.x0) / 2;
   const winH = (WIN.y1 - WIN.y0) / 3;
-  const theta = (open * 76 * Math.PI) / 180;
   const doorW = DOOR.x1 - DOOR.x0;
-  const free = DOOR.x1 - doorW * Math.cos(theta);
-  const grow = Math.sin(theta);
-  const leafTop = DOOR.y0 - 70 * grow;
-  const leafBot = FLOOR_Y + 55 * grow;
   const leafFill = mix("#d8d6d2", "#7f7d88", open * 0.35);
   const lights = (
     <g>
@@ -231,22 +274,7 @@ export const houseNight: SetBuilder = ({ mood, uid, state }) => {
         <path d={`M ${DOOR.x0 + 40} ${DOOR.y0 + 250} q 10 -20 20 0 v 120 h -20 Z`} fill="#8a5a3a" stroke="#4a2c1c" strokeWidth={3} />
         <rect x={DOOR.x0} y={FLOOR_Y - 40} width={doorW} height={40} fill="#c98f52" />
       </g>
-      {open > 0.02 ? (
-        <g>
-          <polygon points={`${DOOR.x1},${DOOR.y0} ${free},${leafTop} ${free},${leafBot} ${DOOR.x1},${FLOOR_Y}`} fill={leafFill} stroke="#6e6c76" strokeWidth={4} strokeLinejoin="round" />
-          <polygon points={`${DOOR.x1 - 6},${DOOR.y0 + 40} ${free + (DOOR.x1 - free) * 0.1},${leafTop + 40} ${free + (DOOR.x1 - free) * 0.1},${leafTop + 40 + (leafBot - leafTop) * 0.4} ${DOOR.x1 - 6},${DOOR.y0 + 40 + (FLOOR_Y - DOOR.y0) * 0.4}`} fill="none" stroke="#8d8b95" strokeWidth={3} />
-          <polygon points={`${DOOR.x1 - 6},${DOOR.y0 + 330} ${free + (DOOR.x1 - free) * 0.1},${leafTop + 330} ${free + (DOOR.x1 - free) * 0.1},${leafBot - 50} ${DOOR.x1 - 6},${FLOOR_Y - 50}`} fill="none" stroke="#8d8b95" strokeWidth={3} />
-          <circle cx={free + 8} cy={(leafTop + leafBot) / 2 + 30} r={9} fill="#c9a24a" stroke="#6b5420" strokeWidth={2} />
-        </g>
-      ) : (
-        <g>
-          <rect x={DOOR.x0} y={DOOR.y0} width={doorW} height={FLOOR_Y - DOOR.y0} fill={leafFill} stroke="#6e6c76" strokeWidth={4} />
-          <rect x={DOOR.x0 + 26} y={DOOR.y0 + 30} width={doorW - 52} height={230} fill="none" stroke="#9a98a2" strokeWidth={4} />
-          <rect x={DOOR.x0 + 26} y={DOOR.y0 + 300} width={doorW - 52} height={250} fill="none" stroke="#9a98a2" strokeWidth={4} />
-          <circle cx={DOOR.x0 + 30} cy={DOOR.y0 + 330} r={10} fill="#c9a24a" stroke="#6b5420" strokeWidth={2} />
-          <rect x={DOOR.x0 + 20} y={DOOR.y0 + 290} width={24} height={8} fill="#8d7330" />
-        </g>
-      )}
+      <DoorLeaf x0={DOOR.x0} x1={DOOR.x1} top={DOOR.y0} floor={FLOOR_Y} open={open} color={leafFill} />
       {/* the lamp on the wall */}
       <g>
         <rect x={1548} y={296} width={14} height={22} fill="#2c2a34" />
@@ -265,6 +293,19 @@ export const houseNight: SetBuilder = ({ mood, uid, state }) => {
       </g>
       <Glow uid={uid} k="lamp" x={469} y={430} rx={300} ry={260} color="#ffd48a" opacity={0.55} />
       <Glow uid={uid} k="lampFloor" x={469} y={FLOOR_Y + 40} rx={360} ry={70} color="#ffd48a" opacity={0.3} />
+      {/* a police car out of sight on the left: red and blue light that flash on the house */}
+      {(state?.police ?? 0) > 0.01 && (() => {
+        const k = Math.min(1, state?.police ?? 0);
+        const phase = Math.floor(frame / 14) % 2 === 0;
+        return (
+          <g>
+            <Glow uid={uid} k="polR" x={420} y={640} rx={1000} ry={560} color="#ff2a3a" opacity={k * (phase ? 0.7 : 0.06)} />
+            <Glow uid={uid} k="polB" x={420} y={640} rx={1000} ry={560} color="#2f62ff" opacity={k * (phase ? 0.06 : 0.7)} />
+          </g>
+        );
+      })()}
+      <Glow uid={uid} k="deckLamp" x={1555} y={FLOOR_Y + 70} rx={360} ry={60} color="#ffcf80" opacity={0.4} />
+      <Glow uid={uid} k="deckWin" x={1345} y={FLOOR_Y + 90} rx={330} ry={56} color="#ffbf6a" opacity={0.42} />
       <Glow uid={uid} k="doorFloor" x={1770} y={FLOOR_Y + 70} rx={300} ry={60} color="#ffc070" opacity={open > 0.05 ? 0.5 : 0} />
     </g>
   );
@@ -280,7 +321,7 @@ export const houseNight: SetBuilder = ({ mood, uid, state }) => {
             <ellipse cx={120} cy={-40} rx={150} ry={110} fill="#1d3228" />
           </g>
           <g transform="translate(2140 1090)">
-            {[-60, -20, 20, 60].map((d, i) => <path key={i} d={`M 0 0 q ${d * 2} -${150 + i * 20} ${d * 1.4} -${260 - i * 10} q ${40 + i * 10} 90 -${d * 0.1} 190 Z`} fill={i % 2 ? "#1d3d2a" : "#14301f"} />)}
+            {[-60, -20, 20, 60].map((d, i) => <path key={i} d={`M 0 0 q ${d * 2} -${150 + i * 20} ${d * 1.4} -${260 - i * 10} q ${40 + i * 10} 90 ${-d * 0.1} 190 Z`} fill={i % 2 ? "#1d3d2a" : "#14301f"} />)}
           </g>
           {/* low railing seen through the gap in the foreground */}
           <rect x={780} y={1050} width={400} height={14} fill="#c8c5bd" stroke="#6f6c66" strokeWidth={3} />

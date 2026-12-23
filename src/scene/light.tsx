@@ -59,10 +59,18 @@ const SET_LIGHT: Record<SetName, { dir: 1 | -1; rim: string }> = {
   diningRoom: { dir: -1, rim: "#ffc070" },
   houseNight: { dir: -1, rim: "#ffbf6a" },
   bedroom: { dir: 1, rim: "#ffc27a" },
-  hallway: { dir: 1, rim: "#ffc27a" },
+  hallway: { dir: -1, rim: "#ffc27a" },
 };
-export const lightOf = (set: SetName, mood: Mood, override?: 1 | -1): MainLight => {
+export const lightOf = (set: SetName, mood: Mood, override?: 1 | -1, state?: Record<string, number>): MainLight => {
   const l = SET_LIGHT[set];
-  const strength = mood === "night" ? 0.85 : mood === "dusk" ? 0.55 : mood === "memory" ? 0 : set === "diningRoom" ? 0.35 : 0;
-  return { dir: override ?? l.dir, rim: strength > 0 ? { color: l.rim, opacity: strength, width: 3 } : null };
+  let strength = mood === "night" ? 0.85 : mood === "dusk" ? 0.55 : mood === "memory" ? 0 : set === "diningRoom" ? 0.35 : 0;
+  let width = 3;
+  // A person in an open door with the lit hall behind: a strong warm edge, never a grey cut-out.
+  const door = Math.min(1, Math.max(0, (state?.doorOpen ?? 0) * 2));
+  if ((set === "houseNight" || set === "hallway") && mood !== "memory" && door > 0) {
+    strength = Math.max(strength, 0.5) + 0.5 * door;
+    strength = Math.min(1, strength);
+    width = 3 + 3 * door;
+  }
+  return { dir: override ?? l.dir, rim: strength > 0 ? { color: l.rim, opacity: strength, width } : null };
 };

@@ -12,10 +12,10 @@ export class FilmError extends Error {
 }
 
 export const KNOWN_SETS = ["livingRoom", "kitchen", "street", "diningRoom", "houseNight", "bedroom", "hallway"] as const;
-export const KNOWN_PROPS = ["cake", "plate", "key"] as const;
-export const KNOWN_ACTIONS = ["stand", "talk", "point", "hold", "walk", "sit", "knock", "reach"] as const;
+export const KNOWN_PROPS = ["cake", "plate", "key", "robot", "robotSweater", "slipper", "phone", "leaves", "armchair", "slipperUp"] as const;
+export const KNOWN_ACTIONS = ["stand", "talk", "point", "hold", "walk", "sit", "knock", "reach", "lie", "phone", "crossArms", "coverFace", "laugh", "shrug"] as const;
 export const KNOWN_VIEWS = ["front", "quarter", "side", "back"] as const;
-export const KNOWN_STATE = ["doorOpen", "window"] as const;
+export const KNOWN_STATE = ["doorOpen", "window", "lampOn", "phone", "police"] as const;
 
 /** Length of a line in frames: from `audioFrom` to `audioTo`, or to the end of the last cue. */
 export const lineFrames = (line: FilmLine) => {

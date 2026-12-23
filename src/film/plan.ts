@@ -251,12 +251,35 @@ export const heldAt = (c: FilmCharacter, frame: number): PropName | undefined =>
 // ---------- camera ----------
 const AT = { face: 0.74, body: 0.5, hands: 0.5, feet: 0.06 } as const;
 
-/** Stage point and zoom of a shot that follows a person. */
+/** Stage point and zoom of a shot that follows a person. `with` frames two people, `look` leaves space to look into. */
 const focusView = (scene: FilmScene, shot: NonNullable<FilmShot["focus"]>, frame: number, zoom: number): CameraView => {
   const c = scene.characters.find((o) => o.who === shot.who);
   if (!c) throw new Error(`Shot focuses on "${shot.who}", who is not in the scene.`);
   const h = BODY_HEIGHT[designOf(c.who).age] * (c.scale ?? 1);
-  return { x: placeAt(scene, c, frame).x + (shot.dx ?? 0), y: (c.y ?? GROUND_Y) - h * AT[shot.at ?? "face"] + (shot.dy ?? 0), zoom };
+  const mine = placeAt(scene, c, frame);
+  let x = mine.x;
+  let y = (c.y ?? GROUND_Y) - h * AT[shot.at ?? "face"];
+  const other = shot.with ? scene.characters.find((o) => o.who === shot.with) : undefined;
+  if (shot.with && !other) throw new Error(`Shot frames "${shot.with}" together with "${shot.who}", but "${shot.with}" is not in the scene.`);
+  if (other) {
+    const k = shot.mix ?? 0.5;
+    const oh = BODY_HEIGHT[designOf(other.who).age] * (other.scale ?? 1);
+    x = mixN(x, placeAt(scene, other, frame).x, k);
+    y = mixN(y, (other.y ?? GROUND_Y) - oh * AT[shot.at ?? "face"], k);
+  }
+  if (shot.look) x += (mine.facing === "right" ? 1 : -1) * (SCREEN_HALF_W / zoom) * clamp(shot.look, 0, 0.5);
+  return { x: x + (shot.dx ?? 0), y: y + (shot.dy ?? 0), zoom };
+};
+const SCREEN_HALF_W = 960;
+
+/** Index of the shot that is on screen at scene `frame`. */
+export const shotIndexAt = (scene: FilmScene, frame: number) => {
+  let start = 0;
+  for (let i = 0; i < scene.shots.length; i++) {
+    start += scene.shots[i].durationInFrames;
+    if (frame < start) return i;
+  }
+  return scene.shots.length - 1;
 };
 
 /** Script shots to camera shots: a `focus` becomes a view on the person. */
@@ -266,12 +289,12 @@ export const resolveShots = (scene: FilmScene): Shot[] => {
     const first = start;
     const last = start + s.durationInFrames;
     start = last;
-    if (!s.focus) return { durationInFrames: s.durationInFrames, from: s.from as CameraView, to: s.to };
+    if (!s.focus) return { durationInFrames: s.durationInFrames, from: s.from as CameraView, to: s.to, shake: s.shake };
     const f = s.focus;
     const from = focusView(scene, f, first, f.zoom);
     const moves = f.zoomTo !== undefined || f.follow;
     const to = moves ? focusView(scene, f, f.follow ? last : first, f.zoomTo ?? f.zoom) : undefined;
-    return { durationInFrames: s.durationInFrames, from, to };
+    return { durationInFrames: s.durationInFrames, from, to, shake: s.shake };
   });
 };
 

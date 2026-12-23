@@ -7,7 +7,7 @@ import type { ActionKey, BodyView, CameraView, CharacterDesign, ExpressionKey, M
  */
 
 /** Things the film can draw. Held in a hand (`held`) or placed on a set (`props`). */
-export type PropName = "cake" | "plate" | "key";
+export type PropName = "cake" | "plate" | "key" | "robot" | "robotSweater" | "slipper" | "phone" | "leaves" | "armchair" | "slipperUp";
 
 /** A value that changes over time: `value` from `frame` on, eased over a few frames. */
 export type Key<T> = { frame: number } & T;
@@ -21,7 +21,17 @@ export type FilmShot = {
   durationInFrames: number;
   from?: CameraView;
   to?: CameraView;
-  focus?: { who: string; zoom: number; zoomTo?: number; at?: "face" | "body" | "hands" | "feet"; dx?: number; dy?: number; follow?: boolean };
+  focus?: {
+    who: string; zoom: number; zoomTo?: number; at?: "face" | "body" | "hands" | "feet"; dx?: number; dy?: number; follow?: boolean;
+    /** Also frame this person: the camera moves `mix` (0..1, default 0.5) of the way from `who` to `with`. A two-shot. */
+    with?: string; mix?: number;
+    /** Space to look into: the camera moves this fraction (0..0.5) of half a screen towards the way `who` faces, so `who` stands off centre. */
+    look?: number;
+  };
+  /** Small hand-held camera shake, in stage px (try 2 to 6). */
+  shake?: number;
+  /** People drawn out of focus (soft) in this shot: the near shoulder of an over-the-shoulder shot. */
+  soft?: string[];
 };
 
 /** One person in a scene. `who` is a cast id: "nora", "leo", "rosa".... */
@@ -88,6 +98,8 @@ export type FilmScene = {
   /** Title on its own top layer. `start` is a scene frame. */
   caption?: { text: string; sub?: string; start: number; durationInFrames: number };
   characters: FilmCharacter[];
+  /** Soft things close to the lens, in front of everybody (leaves, a lamp). `(x, y)` is in stage px; they move a bit faster than the floor when the camera moves. */
+  foreground?: { prop: PropName; x: number; y: number; scale?: number; blur?: number; from?: number; to?: number; rotate?: number }[];
   /** Things standing on the set, in stage px; `(x, y)` is the base of the object. */
   props?: { prop: PropName; x: number; y: number; scale?: number; from?: number; to?: number; rotate?: number; keys?: PropKey[] }[];
   lines?: FilmLine[];
@@ -156,7 +168,8 @@ export type NarratedShot = Omit<FilmShot, "durationInFrames"> & { at?: When; dur
 /** `who` speaks the narration from the word `from` to the end of the word `to`: the lips follow the voice. */
 export type Quote = { who: string; from: WordRef; to: WordRef };
 
-export type NarratedScene = Omit<FilmScene, "durationInFrames" | "shots" | "characters" | "props" | "caption" | "lines" | "state"> & {
+export type NarratedScene = Omit<FilmScene, "durationInFrames" | "shots" | "characters" | "props" | "caption" | "lines" | "state" | "foreground"> & {
+  foreground?: (Omit<NonNullable<FilmScene["foreground"]>[number], "from" | "to"> & { from?: When; to?: When })[];
   /** FILM time: a frame, or the word at which the scene starts. Default for the first scene: 0. The scene lasts until the next one starts. */
   start?: When;
   shots: NarratedShot[];
