@@ -79,7 +79,7 @@ const Person = ({ scene, c, frame }: { scene: FilmScene; c: FilmCharacter; frame
   const expressions = expressionsOf(c);
   const listening = listeningAt(scene, c, frame);
   const props: RigProps = {
-    design, frame, x: body.x, y: c.y ?? GROUND_Y, scale: c.scale, facing: body.facing, turn,
+    design, frame, x: body.x, y: c.y ?? GROUND_Y, scale: c.scale, facing: body.startFacing, turn,
     // The whole performance and the START x: the character knows where each walk stops.
     actions: body.actions,
     action: body.action, actionStartFrame: body.actionStartFrame, fromAction: body.fromAction, speed: body.speed,

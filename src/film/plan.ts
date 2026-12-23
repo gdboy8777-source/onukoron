@@ -121,8 +121,12 @@ export type BodyState = {
   actionStartFrame: number;
   fromAction?: Action;
   speed: number;
+  /** The START x of the whole list. */
   x: number;
+  /** Which way the person faces NOW. */
   facing: "left" | "right";
+  /** Which way the person faces at frame 0: what the character component needs. */
+  startFacing: "left" | "right";
 };
 
 /**
@@ -142,7 +146,8 @@ export const bodyAt = (scene: FilmScene, c: FilmCharacter, frame: number): BodyS
     fromAction: k > 0 ? keys[k - 1].action : undefined,
     speed: now.speed ?? 360,
     x: c.x,
-    facing: facingOf(scene, c),
+    facing: placeAt(scene, c, frame).facing,
+    startFacing: facingOf(scene, c),
   };
 };
 

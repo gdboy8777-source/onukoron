@@ -54,7 +54,7 @@ export const thursdayScript: NarratedScript = {
       ],
       shots: [
         { from: { x: 960, y: 540, zoom: 1 }, to: { x: 960, y: 530, zoom: 1.08 } },
-        { at: W("works", -8), focus: { who: "sam", zoom: 2.1, zoomTo: 2.25 } },
+        { at: W("works", -6), focus: { who: "sam", zoom: 2.1, zoomTo: 2.25 } },
         { at: W("every", -6), focus: { who: "nora", zoom: 2.3, zoomTo: 2.5 } },
       ],
     },
@@ -81,7 +81,7 @@ export const thursdayScript: NarratedScript = {
     },
     // 3. The house. Close on the key on the word "key"; the door opens and closes.
     {
-      id: "house", set: "houseNight", mood: "dusk", start: W("parked", -8),
+      id: "house", set: "houseNight", mood: "dusk", start: W("parked", -6),
       state: { doorOpen: [{ frame: 0, value: 0 }, { frame: W("and", -4), value: 1 }, { frame: W("in.", 12), value: 0 }] },
       characters: [
         {
@@ -95,10 +95,10 @@ export const thursdayScript: NarratedScript = {
       shots: [
         { from: { x: 640, y: 560, zoom: 1 }, to: { x: 720, y: 560, zoom: 1.04 } },
         { at: W("small", -6), from: { x: 1420, y: 520, zoom: 0.95 }, to: { x: 1470, y: 520, zoom: 1.02 } },
-        { at: W("took", -10), focus: { who: "sam", zoom: 1.9, at: "body", follow: true } },
-        { at: W("key", -10), focus: { who: "sam", zoom: 3.8, at: "hands", follow: true } },
+        { at: W("took", -6), focus: { who: "sam", zoom: 1.9, at: "body", follow: true } },
+        { at: W("key", -6), focus: { who: "sam", zoom: 3.8, at: "hands", follow: true } },
         { at: W("and", -6), from: { x: 1700, y: 560, zoom: 1.25 } },
-        { at: W("in.", 4), from: { x: 1770, y: 640, zoom: 2.0 } },
+        { at: W("in.", 3), from: { x: 1770, y: 640, zoom: 2.0 } },
       ],
     },
     // 4. Nora's back in front of the lit window.
@@ -137,14 +137,14 @@ export const thursdayScript: NarratedScript = {
         { from: { x: 960, y: 760, zoom: 1.7 }, to: { x: 980, y: 770, zoom: 2.0 } },
         { at: W("three.", -2), from: { x: 960, y: 560, zoom: 1.12 } },
         { at: W("woman", -6), focus: { who: "jess", zoom: 2.6, zoomTo: 2.8 } },
-        { at: W("little", -8), focus: { who: "boy", zoom: 3.0, zoomTo: 3.2 } },
+        { at: W("little", -6), focus: { who: "boy", zoom: 3.0, zoomTo: 3.2 } },
         { at: W("And", -6, 2), from: { x: 960, y: 580, zoom: 1.2 } },
-        { at: W("laughing", -8), focus: { who: "sam", zoom: 2.6, zoomTo: 2.8 } },
+        { at: W("laughing", -6), focus: { who: "sam", zoom: 2.6, zoomTo: 2.8 } },
       ],
     },
     // 6. Nora's face, in the cold light, away from the window.
     {
-      id: "cold", set: "houseNight", mood: "night", start: W("me.", -10),
+      id: "cold", set: "houseNight", mood: "night", start: W("me.", -6),
       characters: [
         {
           who: "nora", x: 1040, scale: S, facing: "right", turn: -0.5,
@@ -188,23 +188,23 @@ export const thursdayScript: NarratedScript = {
         { at: W("knocked", -4), focus: { who: "nora", zoom: 2.1, at: "body", dy: -20 } },
         { at: W("opened", -4), from: { x: 1690, y: 560, zoom: 1.35 } },
         { at: W("she", -4), focus: { who: "jess", zoom: 2.7, zoomTo: 2.85 } },
-        { at: W("me.", 8, 2), focus: { who: "nora", zoom: 2.2 } },
+        { at: W("me.", 3, 2), focus: { who: "nora", zoom: 2.2 } },
         { at: W("You", -6), focus: { who: "jess", zoom: 2.6 } },
         { at: W("said.", 2), focus: { who: "nora", zoom: 2.3, zoomTo: 2.4 } },
-        { at: W("He", -8, 5), from: { x: 1650, y: 520, zoom: 1.7 }, to: { x: 1610, y: 520, zoom: 2.3 } },
+        { at: W("He", -6, 5), from: { x: 1650, y: 520, zoom: 1.7 }, to: { x: 1610, y: 520, zoom: 2.3 } },
       ],
     },
   ],
   sounds: [
     { sound: "sfx/room.wav", start: 0, volume: 0.2, loop: true, durationInFrames: 210 },
-    { sound: "sfx/night.wav", start: W("parked", -8), volume: 0.2, loop: true, durationInFrames: 1700 },
+    { sound: "sfx/night.wav", start: W("parked", -6), volume: 0.2, loop: true, durationInFrames: 1700 },
     { sound: "sfx/car-door.wav", start: W("parked", -2), volume: 0.28 },
     { sound: "sfx/key.wav", start: W("took", 6), volume: 0.3 },
-    { sound: "sfx/door-open.wav", start: W("and", -10), volume: 0.3 },
+    { sound: "sfx/door-open.wav", start: W("and", -6), volume: 0.3 },
     { sound: "sfx/door-close.wav", start: W("in.", 14), volume: 0.35 },
     { sound: "sfx/room.wav", start: W("table", -6), volume: 0.16, loop: true, durationInFrames: 450 },
     { sound: "sfx/knock.wav", start: W("knocked", -3), volume: 0.4 },
-    { sound: "sfx/door-open.wav", start: W("opened", -14), volume: 0.3 },
-    { sound: "sfx/dread.wav", start: W("He", -10, 5), volume: 0.3 },
+    { sound: "sfx/door-open.wav", start: W("opened", -6), volume: 0.3 },
+    { sound: "sfx/dread.wav", start: W("He", -6, 5), volume: 0.3 },
   ],
 };
