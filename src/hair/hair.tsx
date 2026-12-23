@@ -1,6 +1,7 @@
 import { useId, type ReactElement } from "react";
 import type { CharacterDesign } from "../shared/types";
 import { mix, n2 } from "../face/color";
+import { DrawnBack, DrawnFront, DRAWN } from "./drawn";
 import { clamp, monotone, outlinePath, shapeFrom, silhouettePoints, skullOf, smooth, surface, type Key, type Shape } from "../face/geometry";
 
 /**
@@ -345,6 +346,8 @@ const ponyDepth = (design: CharacterDesign, turn: number) => {
 /** Hair that is behind the head and neck. Head space. */
 export const HairBack = ({ design, ow, turn, sway: swayPx = 0 }: Props) => {
   if (design.hairStyle === "bald") return null;
+  const drawn = DRAWN[design.hairStyle];
+  if (drawn) return <DrawnBack design={design} ow={ow} turn={turn} sway={swayPx} style={drawn} />;
   const st = STYLES[design.hairStyle];
   const sway = swayOf(st, swayPx);
   const line = darker(design.hair);
@@ -391,6 +394,8 @@ export const HairBack = ({ design, ow, turn, sway: swayPx = 0 }: Props) => {
 export const HairFront = ({ design, ow, turn, sway: swayPx = 0 }: Props) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   if (design.hairStyle === "bald") return null;
+  const drawn = DRAWN[design.hairStyle];
+  if (drawn) return <DrawnFront design={design} ow={ow} turn={turn} sway={swayPx} style={drawn} />;
   const st = STYLES[design.hairStyle];
   const sway = swayOf(st, swayPx);
   const line = darker(design.hair);
