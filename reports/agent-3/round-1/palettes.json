@@ -1,873 +1,803 @@
 [
  {
   "sceneId": 1,
-  "set": "street_us",
+  "set": "living_ng",
   "midFrame": 48,
   "midS": 0.8,
   "palette": [
    {
-    "hex": "#5b92a0",
-    "share": 0.234
+    "hex": "#7b999b",
+    "share": 0.322
    },
    {
-    "hex": "#472a31",
-    "share": 0.218
+    "hex": "#363b3e",
+    "share": 0.195
    },
    {
-    "hex": "#766259",
-    "share": 0.193
+    "hex": "#f2e9db",
+    "share": 0.159
    },
    {
-    "hex": "#f1e8da",
-    "share": 0.162
+    "hex": "#7c3e48",
+    "share": 0.126
    },
    {
-    "hex": "#999e92",
-    "share": 0.12
+    "hex": "#926450",
+    "share": 0.107
    },
    {
-    "hex": "#afcad8",
-    "share": 0.073
+    "hex": "#afccd9",
+    "share": 0.091
    }
   ],
   "meanHex": "#828080",
-  "meanLuma": 0.506,
-  "meanSaturation": 0.401
+  "meanLuma": 0.505,
+  "meanSaturation": 0.406
  },
  {
   "sceneId": 2,
-  "set": "kitchen_us",
-  "midFrame": 227,
-  "midS": 3.78,
+  "set": "hallway_ng",
+  "midFrame": 151,
+  "midS": 2.52,
   "palette": [
    {
+    "hex": "#7a3b2b",
+    "share": 0.261
+   },
+   {
+    "hex": "#85aca9",
+    "share": 0.181
+   },
+   {
+    "hex": "#f0ecec",
+    "share": 0.168
+   },
+   {
+    "hex": "#fcfafa",
+    "share": 0.164
+   },
+   {
+    "hex": "#bb7858",
+    "share": 0.128
+   },
+   {
+    "hex": "#72645e",
+    "share": 0.097
+   }
+  ],
+  "meanHex": "#a5948b",
+  "meanLuma": 0.595,
+  "meanSaturation": 0.367
+ },
+ {
+  "sceneId": 3,
+  "set": "living_ng_corridor",
+  "midFrame": 230,
+  "midS": 3.83,
+  "palette": [
+   {
+    "hex": "#9e4b39",
+    "share": 0.276
+   },
+   {
     "hex": "#3d2823",
-    "share": 0.23
+    "share": 0.234
    },
    {
     "hex": "#759386",
     "share": 0.208
    },
    {
-    "hex": "#a6513d",
-    "share": 0.164
-   },
-   {
-    "hex": "#8e3d31",
-    "share": 0.148
-   },
-   {
-    "hex": "#737d6a",
-    "share": 0.138
-   },
-   {
-    "hex": "#899e8d",
-    "share": 0.113
-   }
-  ],
-  "meanHex": "#736254",
-  "meanLuma": 0.396,
-  "meanSaturation": 0.432
- },
- {
-  "sceneId": 3,
-  "set": "emma_bedroom",
-  "midFrame": 444,
-  "midS": 7.4,
-  "palette": [
-   {
-    "hex": "#b04e47",
-    "share": 0.297
-   },
-   {
-    "hex": "#44302b",
-    "share": 0.225
-   },
-   {
-    "hex": "#e3e0df",
-    "share": 0.16
-   },
-   {
-    "hex": "#5a7e79",
-    "share": 0.153
-   },
-   {
-    "hex": "#a1b1a8",
-    "share": 0.103
-   },
-   {
-    "hex": "#948974",
-    "share": 0.062
-   }
-  ],
-  "meanHex": "#8c736c",
-  "meanLuma": 0.47,
-  "meanSaturation": 0.405
- },
- {
-  "sceneId": 4,
-  "set": "kitchen_us",
-  "midFrame": 618,
-  "midS": 10.3,
-  "palette": [
-   {
-    "hex": "#204451",
-    "share": 0.278
-   },
-   {
-    "hex": "#74a0a1",
-    "share": 0.245
-   },
-   {
-    "hex": "#955638",
-    "share": 0.183
-   },
-   {
-    "hex": "#698270",
-    "share": 0.112
-   },
-   {
-    "hex": "#b7a974",
-    "share": 0.104
-   },
-   {
-    "hex": "#674142",
-    "share": 0.078
-   }
-  ],
-  "meanHex": "#686e62",
-  "meanLuma": 0.424,
-  "meanSaturation": 0.544
- },
- {
-  "sceneId": 5,
-  "set": "kitchen_us",
-  "midFrame": 830,
-  "midS": 13.83,
-  "palette": [
-   {
-    "hex": "#383446",
-    "share": 0.231
-   },
-   {
-    "hex": "#b84d49",
-    "share": 0.216
-   },
-   {
-    "hex": "#827a73",
-    "share": 0.143
-   },
-   {
-    "hex": "#79436b",
-    "share": 0.139
-   },
-   {
-    "hex": "#e0e5e9",
-    "share": 0.138
-   },
-   {
-    "hex": "#94acac",
-    "share": 0.132
-   }
-  ],
-  "meanHex": "#847077",
-  "meanLuma": 0.459,
-  "meanSaturation": 0.439
- },
- {
-  "sceneId": 6,
-  "set": "kitchen_us",
-  "midFrame": 998,
-  "midS": 16.63,
-  "palette": [
-   {
-    "hex": "#343342",
-    "share": 0.236
-   },
-   {
-    "hex": "#59777a",
-    "share": 0.193
-   },
-   {
-    "hex": "#95475b",
-    "share": 0.172
-   },
-   {
-    "hex": "#8ea8aa",
-    "share": 0.135
-   },
-   {
-    "hex": "#dde1e5",
-    "share": 0.132
-   },
-   {
-    "hex": "#ae7062",
-    "share": 0.131
-   }
-  ],
-  "meanHex": "#816d75",
-  "meanLuma": 0.447,
-  "meanSaturation": 0.443
- },
- {
-  "sceneId": 7,
-  "set": "kitchen_us",
-  "midFrame": 1106,
-  "midS": 18.43,
-  "palette": [
-   {
-    "hex": "#778c7e",
-    "share": 0.27
-   },
-   {
-    "hex": "#3e2e2b",
-    "share": 0.236
-   },
-   {
-    "hex": "#e7e6e3",
-    "share": 0.187
-   },
-   {
-    "hex": "#a75a41",
-    "share": 0.186
-   },
-   {
-    "hex": "#ad4446",
-    "share": 0.08
-   },
-   {
-    "hex": "#b8c0c2",
-    "share": 0.041
-   }
-  ],
-  "meanHex": "#8c7871",
-  "meanLuma": 0.488,
-  "meanSaturation": 0.386
- },
- {
-  "sceneId": 8,
-  "set": "emma_bedroom",
-  "midFrame": 1306,
-  "midS": 21.77,
-  "palette": [
-   {
-    "hex": "#974c4e",
-    "share": 0.222
-   },
-   {
-    "hex": "#423648",
-    "share": 0.213
-   },
-   {
-    "hex": "#558892",
-    "share": 0.209
-   },
-   {
-    "hex": "#e3e2e2",
-    "share": 0.149
-   },
-   {
-    "hex": "#9cb4b6",
+    "hex": "#56796e",
     "share": 0.137
    },
    {
-    "hex": "#9f8f7c",
-    "share": 0.069
+    "hex": "#889e8e",
+    "share": 0.111
+   },
+   {
+    "hex": "#947f64",
+    "share": 0.034
    }
   ],
-  "meanHex": "#85777b",
-  "meanLuma": 0.48,
-  "meanSaturation": 0.432
+  "meanHex": "#746254",
+  "meanLuma": 0.396,
+  "meanSaturation": 0.437
  },
  {
-  "sceneId": 9,
-  "set": "emma_bedroom",
-  "midFrame": 1501,
-  "midS": 25.02,
+  "sceneId": 4,
+  "set": "living_ng",
+  "midFrame": 713,
+  "midS": 11.88,
   "palette": [
    {
-    "hex": "#a15948",
-    "share": 0.209
+    "hex": "#3e2822",
+    "share": 0.237
    },
    {
-    "hex": "#423445",
-    "share": 0.195
+    "hex": "#798779",
+    "share": 0.236
    },
    {
-    "hex": "#7e8985",
-    "share": 0.187
+    "hex": "#a3593c",
+    "share": 0.169
    },
    {
-    "hex": "#8db4bb",
-    "share": 0.153
+    "hex": "#e6ebee",
+    "share": 0.138
    },
    {
-    "hex": "#e6dcd5",
-    "share": 0.146
+    "hex": "#a1443b",
+    "share": 0.113
    },
    {
-    "hex": "#8a3f5a",
-    "share": 0.109
+    "hex": "#c5c8ca",
+    "share": 0.106
+   }
+  ],
+  "meanHex": "#8d776e",
+  "meanLuma": 0.485,
+  "meanSaturation": 0.391
+ },
+ {
+  "sceneId": 5,
+  "set": "endcard_subscribe",
+  "midFrame": 1215,
+  "midS": 20.25,
+  "palette": [
+   {
+    "hex": "#081e36",
+    "share": 0.312
+   },
+   {
+    "hex": "#122c40",
+    "share": 0.217
+   },
+   {
+    "hex": "#17394b",
+    "share": 0.201
+   },
+   {
+    "hex": "#1c1928",
+    "share": 0.134
+   },
+   {
+    "hex": "#829285",
+    "share": 0.085
+   },
+   {
+    "hex": "#04182e",
+    "share": 0.051
+   }
+  ],
+  "meanHex": "#213342",
+  "meanLuma": 0.191,
+  "meanSaturation": 0.684
+ },
+ {
+  "sceneId": 6,
+  "set": "living_ng",
+  "midFrame": 1542,
+  "midS": 25.7,
+  "palette": [
+   {
+    "hex": "#413345",
+    "share": 0.2
+   },
+   {
+    "hex": "#a35948",
+    "share": 0.198
+   },
+   {
+    "hex": "#7d8b86",
+    "share": 0.197
+   },
+   {
+    "hex": "#90b6bd",
+    "share": 0.149
+   },
+   {
+    "hex": "#e8ded6",
+    "share": 0.145
+   },
+   {
+    "hex": "#8a3e58",
+    "share": 0.111
    }
   ],
   "meanHex": "#857579",
   "meanLuma": 0.476,
-  "meanSaturation": 0.437
+  "meanSaturation": 0.439
  },
  {
-  "sceneId": 10,
-  "set": "emma_hall_door",
-  "midFrame": 1651,
-  "midS": 27.52,
+  "sceneId": 7,
+  "set": "street_us",
+  "midFrame": 1867,
+  "midS": 31.12,
   "palette": [
    {
-    "hex": "#77867a",
-    "share": 0.263
+    "hex": "#5c764d",
+    "share": 0.286
    },
    {
-    "hex": "#432e29",
-    "share": 0.226
+    "hex": "#6b4244",
+    "share": 0.216
    },
    {
-    "hex": "#a6583f",
-    "share": 0.222
+    "hex": "#e5c49b",
+    "share": 0.208
    },
    {
-    "hex": "#e6e6e3",
-    "share": 0.176
+    "hex": "#e5e4d8",
+    "share": 0.128
    },
    {
-    "hex": "#ae4447",
-    "share": 0.074
+    "hex": "#769470",
+    "share": 0.1
    },
    {
-    "hex": "#b7c0c0",
-    "share": 0.039
+    "hex": "#d3b693",
+    "share": 0.063
    }
   ],
-  "meanHex": "#8d756e",
-  "meanLuma": 0.479,
-  "meanSaturation": 0.393
+  "meanHex": "#968e74",
+  "meanLuma": 0.558,
+  "meanSaturation": 0.385
  },
  {
-  "sceneId": 11,
-  "set": "living_ng",
-  "midFrame": 1770,
-  "midS": 29.5,
+  "sceneId": 8,
+  "set": "kitchen_us",
+  "midFrame": 2047,
+  "midS": 34.12,
   "palette": [
    {
-    "hex": "#7a7e72",
-    "share": 0.238
+    "hex": "#2c8b8b",
+    "share": 0.243
    },
    {
-    "hex": "#89472e",
-    "share": 0.223
+    "hex": "#e6efe6",
+    "share": 0.189
    },
    {
-    "hex": "#3f2824",
-    "share": 0.192
-   },
-   {
-    "hex": "#e1dfe3",
-    "share": 0.172
-   },
-   {
-    "hex": "#c04f4f",
-    "share": 0.114
-   },
-   {
-    "hex": "#9eb0a9",
-    "share": 0.061
-   }
-  ],
-  "meanHex": "#887068",
-  "meanLuma": 0.458,
-  "meanSaturation": 0.396
- },
- {
-  "sceneId": 12,
-  "set": "living_ng",
-  "midFrame": 1854,
-  "midS": 30.9,
-  "palette": [
-   {
-    "hex": "#465a4c",
-    "share": 0.302
-   },
-   {
-    "hex": "#6a894c",
-    "share": 0.187
-   },
-   {
-    "hex": "#d1bfa6",
-    "share": 0.154
-   },
-   {
-    "hex": "#9aa292",
-    "share": 0.146
-   },
-   {
-    "hex": "#725f48",
-    "share": 0.106
-   },
-   {
-    "hex": "#e2ddcd",
-    "share": 0.105
-   }
-  ],
-  "meanHex": "#888a71",
-  "meanLuma": 0.533,
-  "meanSaturation": 0.377
- },
- {
-  "sceneId": 13,
-  "set": "hallway_ng",
-  "midFrame": 1963,
-  "midS": 32.72,
-  "palette": [
-   {
-    "hex": "#e9ecd8",
-    "share": 0.261
-   },
-   {
-    "hex": "#088c86",
-    "share": 0.224
-   },
-   {
-    "hex": "#e9ac78",
-    "share": 0.168
-   },
-   {
-    "hex": "#768a6e",
+    "hex": "#b3cec6",
     "share": 0.165
    },
    {
-    "hex": "#696754",
-    "share": 0.136
+    "hex": "#ad9475",
+    "share": 0.149
    },
    {
-    "hex": "#96be97",
-    "share": 0.047
+    "hex": "#e7b992",
+    "share": 0.139
+   },
+   {
+    "hex": "#5f6a5d",
+    "share": 0.115
    }
   ],
-  "meanHex": "#8ea387",
-  "meanLuma": 0.616,
-  "meanSaturation": 0.459
+  "meanHex": "#9aa898",
+  "meanLuma": 0.644,
+  "meanSaturation": 0.377
  },
  {
-  "sceneId": 14,
-  "set": "living_ng_corridor",
-  "midFrame": 2018,
-  "midS": 33.63,
+  "sceneId": 9,
+  "set": "emma_bedroom",
+  "midFrame": 2249,
+  "midS": 37.48,
   "palette": [
    {
-    "hex": "#e3b38b",
-    "share": 0.241
+    "hex": "#4d3e4d",
+    "share": 0.198
    },
    {
-    "hex": "#0f908b",
+    "hex": "#738089",
+    "share": 0.178
+   },
+   {
+    "hex": "#a5c5cf",
+    "share": 0.174
+   },
+   {
+    "hex": "#b9826c",
+    "share": 0.169
+   },
+   {
+    "hex": "#f3e0cb",
+    "share": 0.155
+   },
+   {
+    "hex": "#a3a8a1",
+    "share": 0.126
+   }
+  ],
+  "meanHex": "#958f8e",
+  "meanLuma": 0.567,
+  "meanSaturation": 0.375
+ },
+ {
+  "sceneId": 10,
+  "set": "kitchen_us",
+  "midFrame": 2415,
+  "midS": 40.25,
+  "palette": [
+   {
+    "hex": "#65907e",
+    "share": 0.284
+   },
+   {
+    "hex": "#bdddd8",
+    "share": 0.19
+   },
+   {
+    "hex": "#725d45",
+    "share": 0.185
+   },
+   {
+    "hex": "#e6cba5",
+    "share": 0.144
+   },
+   {
+    "hex": "#e6f6e8",
+    "share": 0.144
+   },
+   {
+    "hex": "#9abb96",
+    "share": 0.054
+   }
+  ],
+  "meanHex": "#9aa791",
+  "meanLuma": 0.641,
+  "meanSaturation": 0.397
+ },
+ {
+  "sceneId": 11,
+  "set": "kitchen_us",
+  "midFrame": 2620,
+  "midS": 43.67,
+  "palette": [
+   {
+    "hex": "#9b9b9d",
+    "share": 0.312
+   },
+   {
+    "hex": "#3a575f",
+    "share": 0.246
+   },
+   {
+    "hex": "#bbafa4",
+    "share": 0.127
+   },
+   {
+    "hex": "#f1f3eb",
+    "share": 0.119
+   },
+   {
+    "hex": "#5f7c7f",
+    "share": 0.101
+   },
+   {
+    "hex": "#92847c",
+    "share": 0.094
+   }
+  ],
+  "meanHex": "#899190",
+  "meanLuma": 0.563,
+  "meanSaturation": 0.309
+ },
+ {
+  "sceneId": 12,
+  "set": "kitchen_us",
+  "midFrame": 2794,
+  "midS": 46.57,
+  "palette": [
+   {
+    "hex": "#2e8c8b",
+    "share": 0.222
+   },
+   {
+    "hex": "#e6f0e7",
+    "share": 0.179
+   },
+   {
+    "hex": "#b6cfc4",
+    "share": 0.169
+   },
+   {
+    "hex": "#c59a74",
+    "share": 0.165
+   },
+   {
+    "hex": "#e7b890",
+    "share": 0.139
+   },
+   {
+    "hex": "#616a5a",
+    "share": 0.125
+   }
+  ],
+  "meanHex": "#9fa997",
+  "meanLuma": 0.651,
+  "meanSaturation": 0.378
+ },
+ {
+  "sceneId": 13,
+  "set": "kitchen_us",
+  "midFrame": 2924,
+  "midS": 48.73,
+  "palette": [
+   {
+    "hex": "#cdc6b0",
+    "share": 0.229
+   },
+   {
+    "hex": "#5d6156",
     "share": 0.206
    },
    {
-    "hex": "#e4ede3",
-    "share": 0.203
+    "hex": "#e3a46d",
+    "share": 0.201
    },
    {
-    "hex": "#b2cec6",
-    "share": 0.16
+    "hex": "#eaf1e3",
+    "share": 0.158
    },
    {
-    "hex": "#676e5d",
-    "share": 0.123
+    "hex": "#c4e7e2",
+    "share": 0.152
    },
    {
-    "hex": "#788e7e",
-    "share": 0.067
+    "hex": "#82907b",
+    "share": 0.054
    }
   ],
-  "meanHex": "#9ba898",
-  "meanLuma": 0.645,
-  "meanSaturation": 0.378
+  "meanHex": "#b1ae99",
+  "meanLuma": 0.682,
+  "meanSaturation": 0.349
+ },
+ {
+  "sceneId": 14,
+  "set": "emma_bedroom",
+  "midFrame": 3257,
+  "midS": 54.28,
+  "palette": [
+   {
+    "hex": "#46384a",
+    "share": 0.218
+   },
+   {
+    "hex": "#757e8d",
+    "share": 0.171
+   },
+   {
+    "hex": "#f5dabe",
+    "share": 0.169
+   },
+   {
+    "hex": "#c47f63",
+    "share": 0.156
+   },
+   {
+    "hex": "#bacfd4",
+    "share": 0.154
+   },
+   {
+    "hex": "#a9aa9d",
+    "share": 0.131
+   }
+  ],
+  "meanHex": "#998d8a",
+  "meanLuma": 0.565,
+  "meanSaturation": 0.395
  },
  {
   "sceneId": 15,
   "set": "living_ng",
-  "midFrame": 2500,
-  "midS": 41.67,
+  "midFrame": 3564,
+  "midS": 59.4,
   "palette": [
    {
-    "hex": "#e5f5e7",
-    "share": 0.242
+    "hex": "#84453e",
+    "share": 0.26
    },
    {
-    "hex": "#725f46",
-    "share": 0.188
+    "hex": "#30333c",
+    "share": 0.208
    },
    {
-    "hex": "#12928d",
-    "share": 0.175
-   },
-   {
-    "hex": "#e8c89f",
-    "share": 0.15
-   },
-   {
-    "hex": "#accdb7",
-    "share": 0.123
-   },
-   {
-    "hex": "#6d907d",
-    "share": 0.121
-   }
-  ],
-  "meanHex": "#9ba790",
-  "meanLuma": 0.641,
-  "meanSaturation": 0.396
- },
- {
-  "sceneId": 16,
-  "set": "endcard_subscribe",
-  "midFrame": 3047,
-  "midS": 50.78,
-  "palette": [
-   {
-    "hex": "#4f3f4e",
-    "share": 0.194
-   },
-   {
-    "hex": "#bb836d",
-    "share": 0.179
-   },
-   {
-    "hex": "#a5c5cf",
-    "share": 0.178
-   },
-   {
-    "hex": "#748089",
-    "share": 0.173
-   },
-   {
-    "hex": "#f2e0cb",
-    "share": 0.149
-   },
-   {
-    "hex": "#a4a9a2",
-    "share": 0.129
-   }
-  ],
-  "meanHex": "#968f8e",
-  "meanLuma": 0.568,
-  "meanSaturation": 0.373
- },
- {
-  "sceneId": 17,
-  "set": "living_ng",
-  "midFrame": 3354,
-  "midS": 55.9,
-  "palette": [
-   {
-    "hex": "#4d3c4c",
-    "share": 0.204
-   },
-   {
-    "hex": "#76808c",
-    "share": 0.174
-   },
-   {
-    "hex": "#f5ddc8",
-    "share": 0.169
-   },
-   {
-    "hex": "#a9aca5",
+    "hex": "#4f6c7c",
     "share": 0.164
    },
    {
-    "hex": "#bc8978",
-    "share": 0.161
+    "hex": "#94a0ae",
+    "share": 0.145
    },
    {
-    "hex": "#b4cdd2",
-    "share": 0.128
+    "hex": "#f6debf",
+    "share": 0.119
+   },
+   {
+    "hex": "#a07464",
+    "share": 0.104
    }
   ],
-  "meanHex": "#999090",
-  "meanLuma": 0.575,
-  "meanSaturation": 0.369
+  "meanHex": "#7d6b69",
+  "meanLuma": 0.436,
+  "meanSaturation": 0.405
  },
  {
-  "sceneId": 18,
+  "sceneId": 16,
   "set": "kitchen_us",
   "midFrame": 3629,
   "midS": 60.48,
   "palette": [
    {
-    "hex": "#8a9296",
-    "share": 0.257
+    "hex": "#8b9296",
+    "share": 0.255
    },
    {
-    "hex": "#33636c",
-    "share": 0.207
+    "hex": "#33636b",
+    "share": 0.21
    },
    {
-    "hex": "#977166",
-    "share": 0.148
+    "hex": "#987065",
+    "share": 0.15
    },
    {
-    "hex": "#6c464a",
-    "share": 0.141
+    "hex": "#fadcb9",
+    "share": 0.145
    },
    {
-    "hex": "#fbdebd",
-    "share": 0.137
+    "hex": "#6b454a",
+    "share": 0.134
    },
    {
-    "hex": "#a5a9a4",
-    "share": 0.11
+    "hex": "#a3aba9",
+    "share": 0.106
    }
   ],
   "meanHex": "#8b827f",
   "meanLuma": 0.517,
-  "meanSaturation": 0.382
+  "meanSaturation": 0.384
  },
  {
-  "sceneId": 19,
+  "sceneId": 17,
   "set": "map_atlantic",
   "midFrame": 3744,
   "midS": 62.4,
   "palette": [
    {
-    "hex": "#083f63",
-    "share": 0.338
+    "hex": "#063f64",
+    "share": 0.329
    },
    {
     "hex": "#ead9b8",
-    "share": 0.171
+    "share": 0.175
    },
    {
-    "hex": "#023659",
-    "share": 0.169
+    "hex": "#023356",
+    "share": 0.164
    },
    {
-    "hex": "#f9e7bf",
-    "share": 0.138
+    "hex": "#fae8bf",
+    "share": 0.137
    },
    {
-    "hex": "#5f7e82",
-    "share": 0.107
+    "hex": "#587a80",
+    "share": 0.109
    },
    {
-    "hex": "#123f5e",
-    "share": 0.075
+    "hex": "#103f60",
+    "share": 0.086
    }
   ],
   "meanHex": "#59767e",
-  "meanLuma": 0.442,
-  "meanSaturation": 0.645
+  "meanLuma": 0.443,
+  "meanSaturation": 0.648
  },
  {
-  "sceneId": 20,
+  "sceneId": 18,
   "set": "kitchen_us",
   "midFrame": 3867,
   "midS": 64.45,
   "palette": [
    {
-    "hex": "#e1e6d8",
-    "share": 0.185
+    "hex": "#e5b08a",
+    "share": 0.243
    },
    {
-    "hex": "#308b84",
-    "share": 0.179
+    "hex": "#6a6067",
+    "share": 0.229
    },
    {
-    "hex": "#be916d",
+    "hex": "#7b8e78",
+    "share": 0.187
+   },
+   {
+    "hex": "#c1d8d5",
     "share": 0.178
    },
    {
-    "hex": "#6c6067",
-    "share": 0.169
+    "hex": "#e0e7da",
+    "share": 0.124
    },
    {
-    "hex": "#afcabc",
-    "share": 0.151
-   },
-   {
-    "hex": "#e4af89",
-    "share": 0.138
+    "hex": "#9cbaa1",
+    "share": 0.04
    }
   ],
   "meanHex": "#9ea194",
   "meanLuma": 0.628,
-  "meanSaturation": 0.388
+  "meanSaturation": 0.39
  },
  {
-  "sceneId": 21,
+  "sceneId": 19,
   "set": "kitchen_ng",
   "midFrame": 3950,
   "midS": 65.83,
   "palette": [
    {
-    "hex": "#953d2b",
-    "share": 0.235
+    "hex": "#933c2b",
+    "share": 0.236
    },
    {
-    "hex": "#b69675",
-    "share": 0.196
+    "hex": "#b79675",
+    "share": 0.213
    },
    {
     "hex": "#5a343e",
-    "share": 0.173
+    "share": 0.174
    },
    {
-    "hex": "#c3ccc4",
-    "share": 0.147
+    "hex": "#f1efe7",
+    "share": 0.143
    },
    {
-    "hex": "#edf6f7",
-    "share": 0.137
+    "hex": "#bed4d4",
+    "share": 0.125
    },
    {
-    "hex": "#af5343",
-    "share": 0.112
+    "hex": "#b15242",
+    "share": 0.109
    }
   ],
   "meanHex": "#a37d72",
   "meanLuma": 0.52,
-  "meanSaturation": 0.455
+  "meanSaturation": 0.456
  },
  {
-  "sceneId": 22,
+  "sceneId": 20,
   "set": "title_graphic",
   "midFrame": 4095,
   "midS": 68.25,
   "palette": [
    {
-    "hex": "#281e26",
-    "share": 0.273
+    "hex": "#271d26",
+    "share": 0.274
    },
    {
-    "hex": "#76343d",
-    "share": 0.181
+    "hex": "#74333c",
+    "share": 0.187
    },
    {
-    "hex": "#5e5c60",
-    "share": 0.174
+    "hex": "#5e5c61",
+    "share": 0.169
    },
    {
     "hex": "#ebf2f4",
-    "share": 0.131
+    "share": 0.129
    },
    {
-    "hex": "#baac9e",
-    "share": 0.124
+    "hex": "#bbad9f",
+    "share": 0.128
    },
    {
-    "hex": "#975c49",
-    "share": 0.116
+    "hex": "#985c49",
+    "share": 0.113
    }
   ],
-  "meanHex": "#7b6061",
-  "meanLuma": 0.401,
-  "meanSaturation": 0.43
+  "meanHex": "#7b6060",
+  "meanLuma": 0.4,
+  "meanSaturation": 0.433
  },
  {
-  "sceneId": 23,
+  "sceneId": 21,
   "set": "kitchen_us",
   "midFrame": 4359,
   "midS": 72.65,
   "palette": [
    {
-    "hex": "#6a6268",
-    "share": 0.188
+    "hex": "#e8b48f",
+    "share": 0.224
    },
    {
-    "hex": "#e6eee2",
-    "share": 0.183
+    "hex": "#72907c",
+    "share": 0.223
    },
    {
-    "hex": "#298b87",
-    "share": 0.18
+    "hex": "#696168",
+    "share": 0.214
    },
    {
-    "hex": "#b0cab9",
-    "share": 0.152
+    "hex": "#c6d5cd",
+    "share": 0.167
    },
    {
-    "hex": "#ba9571",
-    "share": 0.152
+    "hex": "#e7eee2",
+    "share": 0.133
    },
    {
-    "hex": "#e7b38e",
-    "share": 0.144
+    "hex": "#98bca2",
+    "share": 0.04
    }
   ],
   "meanHex": "#9da395",
   "meanLuma": 0.632,
-  "meanSaturation": 0.386
+  "meanSaturation": 0.388
  },
  {
-  "sceneId": 24,
+  "sceneId": 22,
   "set": "kitchen_us",
   "midFrame": 4624,
   "midS": 77.07,
   "palette": [
    {
-    "hex": "#568c80",
-    "share": 0.33
+    "hex": "#dff1e2",
+    "share": 0.228
    },
    {
-    "hex": "#dcefe1",
-    "share": 0.255
+    "hex": "#258c8b",
+    "share": 0.212
    },
    {
-    "hex": "#706048",
+    "hex": "#6e614a",
     "share": 0.181
    },
    {
-    "hex": "#e1bd96",
-    "share": 0.124
+    "hex": "#578d7f",
+    "share": 0.141
    },
    {
-    "hex": "#9bbfa3",
-    "share": 0.083
+    "hex": "#e1bc93",
+    "share": 0.126
    },
    {
-    "hex": "#10908b",
-    "share": 0.026
+    "hex": "#9ec3a7",
+    "share": 0.112
    }
   ],
   "meanHex": "#91a38c",
-  "meanLuma": 0.619,
-  "meanSaturation": 0.417
+  "meanLuma": 0.618,
+  "meanSaturation": 0.418
  },
  {
-  "sceneId": 25,
+  "sceneId": 23,
   "set": "globe_map",
   "midFrame": 4795,
   "midS": 79.92,
   "palette": [
    {
-    "hex": "#052448",
-    "share": 0.277
-   },
-   {
     "hex": "#031535",
-    "share": 0.239
+    "share": 0.242
    },
    {
-    "hex": "#bec8ab",
+    "hex": "#07264a",
+    "share": 0.2
+   },
+   {
+    "hex": "#1e4f71",
+    "share": 0.157
+   },
+   {
+    "hex": "#4c9bad",
+    "share": 0.141
+   },
+   {
+    "hex": "#d0c5a0",
+    "share": 0.131
+   },
+   {
+    "hex": "#032248",
     "share": 0.13
-   },
-   {
-    "hex": "#2b5f7c",
-    "share": 0.128
-   },
-   {
-    "hex": "#5995a0",
-    "share": 0.122
-   },
-   {
-    "hex": "#0b3a61",
-    "share": 0.103
    }
   ],
   "meanHex": "#2d4e65",
@@ -875,524 +805,524 @@
   "meanSaturation": 0.751
  },
  {
-  "sceneId": 26,
+  "sceneId": 24,
   "set": "living_ng",
   "midFrame": 4982,
   "midS": 83.03,
   "palette": [
    {
-    "hex": "#7c8b7c",
-    "share": 0.232
+    "hex": "#7d8c7c",
+    "share": 0.229
    },
    {
-    "hex": "#3b3936",
-    "share": 0.227
+    "hex": "#3a3936",
+    "share": 0.225
    },
    {
-    "hex": "#a3624b",
-    "share": 0.189
+    "hex": "#a46149",
+    "share": 0.197
    },
    {
-    "hex": "#9ba88a",
-    "share": 0.121
+    "hex": "#9ba98b",
+    "share": 0.125
    },
    {
-    "hex": "#a54542",
-    "share": 0.116
+    "hex": "#e6dcd4",
+    "share": 0.114
    },
    {
-    "hex": "#e5dbd3",
-    "share": 0.115
+    "hex": "#a44441",
+    "share": 0.11
    }
   ],
   "meanHex": "#87766a",
   "meanLuma": 0.476,
-  "meanSaturation": 0.425
+  "meanSaturation": 0.427
  },
  {
-  "sceneId": 27,
+  "sceneId": 25,
   "set": "insert_fan",
   "midFrame": 5141,
   "midS": 85.68,
   "palette": [
    {
-    "hex": "#fbfcfd",
-    "share": 0.191
+    "hex": "#d1deee",
+    "share": 0.23
    },
    {
-    "hex": "#cfdded",
-    "share": 0.189
+    "hex": "#fcfdfd",
+    "share": 0.176
    },
    {
-    "hex": "#e4ebf7",
-    "share": 0.179
+    "hex": "#e6edf8",
+    "share": 0.174
    },
    {
-    "hex": "#d8e1ef",
-    "share": 0.17
+    "hex": "#dae3f0",
+    "share": 0.163
    },
    {
-    "hex": "#a0877e",
-    "share": 0.137
+    "hex": "#a58f8a",
+    "share": 0.138
    },
    {
-    "hex": "#f2f7fe",
-    "share": 0.133
+    "hex": "#f5f9fe",
+    "share": 0.119
    }
   ],
   "meanHex": "#d7d7dd",
   "meanLuma": 0.847,
-  "meanSaturation": 0.124
+  "meanSaturation": 0.125
  },
  {
-  "sceneId": 28,
+  "sceneId": 26,
   "set": "insert_bird",
   "midFrame": 5205,
   "midS": 86.75,
   "palette": [
    {
     "hex": "#77cbe0",
-    "share": 0.258
+    "share": 0.239
    },
    {
-    "hex": "#979e4d",
-    "share": 0.207
+    "hex": "#548b5d",
+    "share": 0.187
    },
    {
-    "hex": "#548b5c",
-    "share": 0.19
+    "hex": "#574732",
+    "share": 0.187
    },
    {
-    "hex": "#564732",
-    "share": 0.184
+    "hex": "#a6dfe5",
+    "share": 0.165
    },
    {
-    "hex": "#95cecc",
-    "share": 0.148
+    "hex": "#969e4e",
+    "share": 0.155
    },
    {
-    "hex": "#c9d7a3",
-    "share": 0.013
+    "hex": "#bdc47a",
+    "share": 0.067
    }
   ],
   "meanHex": "#7d9e87",
   "meanLuma": 0.589,
-  "meanSaturation": 0.487
+  "meanSaturation": 0.49
  },
  {
-  "sceneId": 29,
+  "sceneId": 27,
   "set": "curtain_peek",
   "midFrame": 5273,
   "midS": 87.88,
   "palette": [
    {
-    "hex": "#ac4039",
-    "share": 0.204
+    "hex": "#ab3f3a",
+    "share": 0.203
    },
    {
-    "hex": "#70342c",
-    "share": 0.193
+    "hex": "#70332c",
+    "share": 0.189
    },
    {
-    "hex": "#ce9378",
-    "share": 0.18
+    "hex": "#ce9478",
+    "share": 0.177
    },
    {
-    "hex": "#b55041",
-    "share": 0.157
+    "hex": "#b75041",
+    "share": 0.164
    },
    {
-    "hex": "#ba6e59",
-    "share": 0.149
+    "hex": "#ba6e5a",
+    "share": 0.15
    },
    {
-    "hex": "#e6b290",
-    "share": 0.117
+    "hex": "#e7b391",
+    "share": 0.116
    }
   ],
   "meanHex": "#ae6352",
   "meanLuma": 0.448,
-  "meanSaturation": 0.556
+  "meanSaturation": 0.557
  },
  {
-  "sceneId": 30,
+  "sceneId": 28,
   "set": "living_ng",
   "midFrame": 5348,
   "midS": 89.13,
   "palette": [
    {
-    "hex": "#241916",
-    "share": 0.225
+    "hex": "#231815",
+    "share": 0.224
    },
    {
-    "hex": "#7d8985",
-    "share": 0.212
+    "hex": "#7c8b87",
+    "share": 0.218
    },
    {
-    "hex": "#864f2e",
-    "share": 0.19
+    "hex": "#875030",
+    "share": 0.192
    },
    {
-    "hex": "#f0e9e1",
-    "share": 0.154
+    "hex": "#f0eae2",
+    "share": 0.153
    },
    {
-    "hex": "#693820",
-    "share": 0.131
+    "hex": "#6c381f",
+    "share": 0.129
    },
    {
-    "hex": "#9ec5d1",
-    "share": 0.087
+    "hex": "#a0c7d4",
+    "share": 0.083
    }
   ],
   "meanHex": "#797068",
   "meanLuma": 0.446,
-  "meanSaturation": 0.429
+  "meanSaturation": 0.432
  },
  {
-  "sceneId": 31,
+  "sceneId": 29,
   "set": "living_ng_corridor",
   "midFrame": 5506,
   "midS": 91.77,
   "palette": [
    {
-    "hex": "#352b28",
-    "share": 0.215
+    "hex": "#342b29",
+    "share": 0.217
    },
    {
-    "hex": "#74897c",
-    "share": 0.191
-   },
-   {
-    "hex": "#8ea696",
+    "hex": "#75897a",
     "share": 0.188
    },
    {
-    "hex": "#945b3c",
-    "share": 0.147
+    "hex": "#8aa599",
+    "share": 0.187
    },
    {
-    "hex": "#894231",
-    "share": 0.141
+    "hex": "#955a3b",
+    "share": 0.153
    },
    {
-    "hex": "#c1cacc",
-    "share": 0.118
+    "hex": "#884130",
+    "share": 0.139
+   },
+   {
+    "hex": "#c1cacb",
+    "share": 0.117
    }
   ],
-  "meanHex": "#7a7065",
-  "meanLuma": 0.446,
-  "meanSaturation": 0.404
+  "meanHex": "#797065",
+  "meanLuma": 0.445,
+  "meanSaturation": 0.408
  },
  {
-  "sceneId": 32,
+  "sceneId": 30,
   "set": "living_ng",
   "midFrame": 6074,
   "midS": 101.23,
   "palette": [
    {
     "hex": "#a2584e",
-    "share": 0.267
+    "share": 0.253
    },
    {
-    "hex": "#3f3337",
-    "share": 0.21
+    "hex": "#858576",
+    "share": 0.219
    },
    {
-    "hex": "#868676",
-    "share": 0.204
+    "hex": "#3f3237",
+    "share": 0.209
    },
    {
-    "hex": "#e7e7ea",
-    "share": 0.139
+    "hex": "#e8e8eb",
+    "share": 0.14
    },
    {
     "hex": "#b1ae92",
     "share": 0.11
    },
    {
-    "hex": "#954063",
+    "hex": "#984060",
     "share": 0.069
    }
   ],
   "meanHex": "#8c7471",
   "meanLuma": 0.476,
-  "meanSaturation": 0.429
+  "meanSaturation": 0.43
  },
  {
-  "sceneId": 33,
+  "sceneId": 31,
   "set": "emma_bedroom",
   "midFrame": 6625,
   "midS": 110.42,
   "palette": [
    {
-    "hex": "#322948",
-    "share": 0.209
+    "hex": "#312948",
+    "share": 0.21
    },
    {
-    "hex": "#ae8366",
-    "share": 0.193
+    "hex": "#ae8368",
+    "share": 0.19
    },
    {
-    "hex": "#a16649",
-    "share": 0.178
+    "hex": "#a36647",
+    "share": 0.174
    },
    {
-    "hex": "#a7ada7",
-    "share": 0.154
+    "hex": "#a7ada4",
+    "share": 0.157
    },
    {
-    "hex": "#83434e",
-    "share": 0.149
+    "hex": "#84444e",
+    "share": 0.151
    },
    {
-    "hex": "#d7d6ce",
-    "share": 0.117
+    "hex": "#d6d6cd",
+    "share": 0.118
    }
   ],
   "meanHex": "#8c716d",
   "meanLuma": 0.466,
-  "meanSaturation": 0.449
+  "meanSaturation": 0.452
  },
  {
-  "sceneId": 34,
+  "sceneId": 32,
   "set": "kitchen_us",
   "midFrame": 6844,
   "midS": 114.07,
   "palette": [
    {
-    "hex": "#7a5266",
-    "share": 0.192
+    "hex": "#208a88",
+    "share": 0.198
    },
    {
-    "hex": "#e7eddf",
-    "share": 0.183
+    "hex": "#785366",
+    "share": 0.18
    },
    {
-    "hex": "#0d8a85",
-    "share": 0.173
+    "hex": "#e5ede1",
+    "share": 0.179
    },
    {
-    "hex": "#e8b38c",
-    "share": 0.166
+    "hex": "#e8b48e",
+    "share": 0.163
    },
    {
-    "hex": "#acc8b8",
-    "share": 0.146
+    "hex": "#abc7b7",
+    "share": 0.143
    },
    {
-    "hex": "#688b79",
-    "share": 0.141
+    "hex": "#848c71",
+    "share": 0.137
    }
   ],
   "meanHex": "#979d94",
   "meanLuma": 0.612,
-  "meanSaturation": 0.409
+  "meanSaturation": 0.41
  },
  {
-  "sceneId": 35,
+  "sceneId": 33,
   "set": "street_us",
   "midFrame": 7124,
   "midS": 118.73,
   "palette": [
    {
-    "hex": "#7baad2",
-    "share": 0.243
+    "hex": "#647d4f",
+    "share": 0.238
    },
    {
-    "hex": "#617855",
-    "share": 0.239
+    "hex": "#7faed4",
+    "share": 0.237
    },
    {
-    "hex": "#644540",
-    "share": 0.197
+    "hex": "#634943",
+    "share": 0.21
    },
    {
-    "hex": "#c3a48c",
-    "share": 0.156
+    "hex": "#cca386",
+    "share": 0.146
    },
    {
-    "hex": "#528c65",
-    "share": 0.102
+    "hex": "#559694",
+    "share": 0.106
    },
    {
-    "hex": "#c5cac7",
+    "hex": "#cbccc7",
     "share": 0.063
    }
   ],
   "meanHex": "#7f897c",
-  "meanLuma": 0.526,
-  "meanSaturation": 0.452
+  "meanLuma": 0.527,
+  "meanSaturation": 0.455
  },
  {
-  "sceneId": 36,
+  "sceneId": 34,
   "set": "street_us",
   "midFrame": 7366,
   "midS": 122.77,
   "palette": [
    {
-    "hex": "#8fadb3",
-    "share": 0.233
+    "hex": "#555150",
+    "share": 0.27
    },
    {
-    "hex": "#565350",
-    "share": 0.195
+    "hex": "#7fa9bd",
+    "share": 0.207
    },
    {
-    "hex": "#5b7c56",
-    "share": 0.167
+    "hex": "#718660",
+    "share": 0.2
    },
    {
-    "hex": "#87936a",
-    "share": 0.154
-   },
-   {
-    "hex": "#b8bbb3",
+    "hex": "#b6bcb6",
     "share": 0.132
    },
    {
-    "hex": "#d9cfbb",
+    "hex": "#d8d1be",
     "share": 0.119
+   },
+   {
+    "hex": "#a0ae9e",
+    "share": 0.072
    }
   ],
   "meanHex": "#899487",
   "meanLuma": 0.568,
-  "meanSaturation": 0.33
+  "meanSaturation": 0.333
  },
  {
-  "sceneId": 37,
+  "sceneId": 35,
   "set": "living_ng",
   "midFrame": 7542,
   "midS": 125.7,
   "palette": [
    {
-    "hex": "#834c52",
-    "share": 0.204
+    "hex": "#834b50",
+    "share": 0.202
    },
    {
-    "hex": "#453445",
-    "share": 0.192
+    "hex": "#878075",
+    "share": 0.2
    },
    {
-    "hex": "#868075",
-    "share": 0.179
+    "hex": "#443345",
+    "share": 0.189
    },
    {
-    "hex": "#c95050",
+    "hex": "#ca504f",
     "share": 0.167
    },
    {
-    "hex": "#e8e9ea",
-    "share": 0.145
+    "hex": "#eee6dc",
+    "share": 0.148
    },
    {
-    "hex": "#a4b2ac",
-    "share": 0.112
+    "hex": "#a1b9be",
+    "share": 0.093
    }
   ],
-  "meanHex": "#8f7476",
+  "meanHex": "#8e7476",
   "meanLuma": 0.479,
-  "meanSaturation": 0.436
+  "meanSaturation": 0.439
  },
  {
-  "sceneId": 38,
+  "sceneId": 36,
   "set": "insert_bill",
   "midFrame": 7698,
   "midS": 128.3,
   "palette": [
    {
-    "hex": "#8d4b2f",
-    "share": 0.307
+    "hex": "#904d30",
+    "share": 0.322
    },
    {
-    "hex": "#995433",
-    "share": 0.233
+    "hex": "#78432c",
+    "share": 0.207
    },
    {
-    "hex": "#7b432c",
-    "share": 0.186
+    "hex": "#8b482e",
+    "share": 0.2
    },
    {
-    "hex": "#fcf7f1",
-    "share": 0.176
+    "hex": "#fcfaf7",
+    "share": 0.166
    },
    {
-    "hex": "#af9d8e",
-    "share": 0.05
+    "hex": "#beae9f",
+    "share": 0.058
    },
    {
-    "hex": "#66543e",
-    "share": 0.048
+    "hex": "#855438",
+    "share": 0.046
    }
   ],
   "meanHex": "#9a6e58",
   "meanLuma": 0.463,
-  "meanSaturation": 0.539
+  "meanSaturation": 0.54
  },
  {
-  "sceneId": 39,
+  "sceneId": 37,
   "set": "living_ng",
   "midFrame": 7918,
   "midS": 131.97,
   "palette": [
    {
-    "hex": "#8a8879",
-    "share": 0.234
+    "hex": "#898778",
+    "share": 0.235
    },
    {
-    "hex": "#a05e4d",
-    "share": 0.21
+    "hex": "#a05d4e",
+    "share": 0.202
    },
    {
-    "hex": "#413b42",
-    "share": 0.196
+    "hex": "#403942",
+    "share": 0.191
    },
    {
-    "hex": "#efe8e0",
-    "share": 0.161
+    "hex": "#f0e9df",
+    "share": 0.162
    },
    {
-    "hex": "#853f56",
-    "share": 0.134
+    "hex": "#843f53",
+    "share": 0.143
    },
    {
-    "hex": "#aec0c5",
-    "share": 0.065
+    "hex": "#aec1c6",
+    "share": 0.068
    }
   ],
-  "meanHex": "#8b7978",
+  "meanHex": "#8b7977",
   "meanLuma": 0.492,
-  "meanSaturation": 0.408
+  "meanSaturation": 0.409
  },
  {
-  "sceneId": 40,
+  "sceneId": 38,
   "set": "kitchen_ng",
   "midFrame": 8184,
   "midS": 136.4,
   "palette": [
    {
-    "hex": "#9b3d2d",
-    "share": 0.259
+    "hex": "#9e3d2f",
+    "share": 0.247
    },
    {
-    "hex": "#f5fafc",
-    "share": 0.208
+    "hex": "#c35045",
+    "share": 0.186
    },
    {
-    "hex": "#c25048",
-    "share": 0.179
+    "hex": "#f6fbfd",
+    "share": 0.175
    },
    {
-    "hex": "#4b2e23",
-    "share": 0.129
+    "hex": "#e6f2f6",
+    "share": 0.138
    },
    {
-    "hex": "#e5f1f6",
-    "share": 0.114
+    "hex": "#4c2e22",
+    "share": 0.134
    },
    {
-    "hex": "#ad9e90",
-    "share": 0.112
+    "hex": "#aca195",
+    "share": 0.119
    }
   ],
   "meanHex": "#ae857d",
@@ -1400,34 +1330,34 @@
   "meanSaturation": 0.415
  },
  {
-  "sceneId": 41,
+  "sceneId": 39,
   "set": "living_ng",
   "midFrame": 8461,
   "midS": 141.02,
   "palette": [
    {
-    "hex": "#973f25",
-    "share": 0.216
+    "hex": "#974026",
+    "share": 0.222
    },
    {
-    "hex": "#fdfcf7",
-    "share": 0.192
+    "hex": "#fefdf7",
+    "share": 0.188
    },
    {
-    "hex": "#474b48",
-    "share": 0.181
+    "hex": "#474b47",
+    "share": 0.18
    },
    {
-    "hex": "#f0fafd",
-    "share": 0.168
+    "hex": "#f2fbfd",
+    "share": 0.162
+   },
+   {
+    "hex": "#c0cecd",
+    "share": 0.13
    },
    {
     "hex": "#aa5338",
-    "share": 0.124
-   },
-   {
-    "hex": "#beccca",
-    "share": 0.12
+    "share": 0.118
    }
   ],
   "meanHex": "#ac988f",
@@ -1435,532 +1365,532 @@
   "meanSaturation": 0.349
  },
  {
-  "sceneId": 42,
+  "sceneId": 40,
   "set": "living_ng",
   "midFrame": 8804,
   "midS": 146.73,
   "palette": [
    {
-    "hex": "#818d7e",
-    "share": 0.281
+    "hex": "#808d7c",
+    "share": 0.268
    },
    {
-    "hex": "#3e3b38",
+    "hex": "#3e3b37",
     "share": 0.22
    },
    {
-    "hex": "#a45e44",
-    "share": 0.183
+    "hex": "#a45f45",
+    "share": 0.174
    },
    {
-    "hex": "#e6e4e6",
-    "share": 0.14
+    "hex": "#e6e4e7",
+    "share": 0.139
    },
    {
-    "hex": "#a24341",
-    "share": 0.112
+    "hex": "#a3443f",
+    "share": 0.122
    },
    {
-    "hex": "#b0b08e",
-    "share": 0.065
+    "hex": "#adaf8f",
+    "share": 0.077
    }
   ],
   "meanHex": "#8b796d",
-  "meanLuma": 0.489,
-  "meanSaturation": 0.41
+  "meanLuma": 0.488,
+  "meanSaturation": 0.415
  },
  {
-  "sceneId": 43,
+  "sceneId": 41,
   "set": "living_ng",
   "midFrame": 9377,
   "midS": 156.28,
   "palette": [
    {
-    "hex": "#7f8f87",
-    "share": 0.251
+    "hex": "#7d8f89",
+    "share": 0.268
    },
    {
-    "hex": "#3e323a",
-    "share": 0.22
+    "hex": "#3d303a",
+    "share": 0.211
    },
    {
-    "hex": "#a65b55",
-    "share": 0.191
+    "hex": "#a55b54",
+    "share": 0.189
    },
    {
-    "hex": "#e6e5e5",
+    "hex": "#f2dfc5",
     "share": 0.15
    },
    {
-    "hex": "#8a3f63",
-    "share": 0.115
+    "hex": "#8b3f60",
+    "share": 0.122
    },
    {
-    "hex": "#b0b7a8",
-    "share": 0.073
+    "hex": "#aac2ca",
+    "share": 0.06
    }
   ],
   "meanHex": "#897779",
   "meanLuma": 0.485,
-  "meanSaturation": 0.44
+  "meanSaturation": 0.444
  },
  {
-  "sceneId": 44,
+  "sceneId": 42,
   "set": "kitchen_ng",
   "midFrame": 9833,
   "midS": 163.88,
   "palette": [
    {
-    "hex": "#5d2c1d",
-    "share": 0.257
+    "hex": "#5c2c1d",
+    "share": 0.244
    },
    {
-    "hex": "#f3f8f3",
-    "share": 0.176
+    "hex": "#806948",
+    "share": 0.179
    },
    {
-    "hex": "#7f6a49",
+    "hex": "#f4faf3",
     "share": 0.167
    },
    {
-    "hex": "#3b7054",
-    "share": 0.153
+    "hex": "#3b7155",
+    "share": 0.154
    },
    {
-    "hex": "#a6bd9b",
-    "share": 0.125
+    "hex": "#e1eee8",
+    "share": 0.136
    },
    {
-    "hex": "#e1edea",
-    "share": 0.123
+    "hex": "#a7bd9c",
+    "share": 0.119
    }
   ],
   "meanHex": "#93937e",
-  "meanLuma": 0.572,
+  "meanLuma": 0.571,
   "meanSaturation": 0.371
  },
  {
-  "sceneId": 45,
+  "sceneId": 43,
   "set": "hallway_ng",
   "midFrame": 10041,
   "midS": 167.35,
   "palette": [
    {
-    "hex": "#99462d",
-    "share": 0.252
+    "hex": "#99462c",
+    "share": 0.251
    },
    {
     "hex": "#515745",
-    "share": 0.18
+    "share": 0.179
    },
    {
-    "hex": "#d6e5e0",
-    "share": 0.16
+    "hex": "#d5e3de",
+    "share": 0.161
    },
    {
-    "hex": "#f2f8f2",
-    "share": 0.15
+    "hex": "#f4faf4",
+    "share": 0.152
    },
    {
-    "hex": "#80a080",
-    "share": 0.145
+    "hex": "#81a181",
+    "share": 0.14
    },
    {
-    "hex": "#4a261b",
-    "share": 0.113
+    "hex": "#4a271b",
+    "share": 0.118
    }
   ],
   "meanHex": "#908674",
   "meanLuma": 0.531,
-  "meanSaturation": 0.397
+  "meanSaturation": 0.398
  },
  {
-  "sceneId": 46,
+  "sceneId": 44,
   "set": "living_ng",
   "midFrame": 10321,
   "midS": 172.02,
   "palette": [
    {
-    "hex": "#372d2f",
-    "share": 0.232
+    "hex": "#372c2f",
+    "share": 0.236
    },
    {
-    "hex": "#697c6d",
-    "share": 0.213
+    "hex": "#697c6e",
+    "share": 0.214
    },
    {
-    "hex": "#a2524d",
-    "share": 0.177
+    "hex": "#a0524a",
+    "share": 0.195
    },
    {
-    "hex": "#ebecf2",
+    "hex": "#ecedf3",
     "share": 0.158
    },
    {
-    "hex": "#883c5a",
-    "share": 0.125
+    "hex": "#b8b7a7",
+    "share": 0.1
    },
    {
-    "hex": "#b9b7a5",
-    "share": 0.096
+    "hex": "#8b3c5a",
+    "share": 0.097
    }
   ],
   "meanHex": "#82716f",
-  "meanLuma": 0.458,
-  "meanSaturation": 0.445
+  "meanLuma": 0.457,
+  "meanSaturation": 0.449
  },
  {
-  "sceneId": 47,
+  "sceneId": 45,
   "set": "supermarket_us",
   "midFrame": 10788,
   "midS": 179.8,
   "palette": [
    {
-    "hex": "#606186",
-    "share": 0.262
+    "hex": "#e1e4c0",
+    "share": 0.209
    },
    {
-    "hex": "#d1e3d3",
-    "share": 0.22
+    "hex": "#884875",
+    "share": 0.197
    },
    {
-    "hex": "#e5bb7a",
-    "share": 0.148
+    "hex": "#9f7681",
+    "share": 0.175
    },
    {
-    "hex": "#a64a5c",
-    "share": 0.133
+    "hex": "#597a80",
+    "share": 0.161
    },
    {
-    "hex": "#9e7581",
-    "share": 0.13
+    "hex": "#e6b26d",
+    "share": 0.151
    },
    {
-    "hex": "#99ad8d",
-    "share": 0.107
+    "hex": "#a8bea7",
+    "share": 0.106
    }
   ],
   "meanHex": "#a4928d",
   "meanLuma": 0.589,
-  "meanSaturation": 0.402
+  "meanSaturation": 0.404
  },
  {
-  "sceneId": 48,
+  "sceneId": 46,
   "set": "bus_ng",
   "midFrame": 11508,
   "midS": 191.8,
   "palette": [
    {
-    "hex": "#365764",
-    "share": 0.26
+    "hex": "#355764",
+    "share": 0.275
    },
    {
-    "hex": "#222f3c",
-    "share": 0.207
+    "hex": "#222e3a",
+    "share": 0.198
    },
    {
     "hex": "#abcbd9",
-    "share": 0.15
+    "share": 0.149
    },
    {
-    "hex": "#9e5a5a",
-    "share": 0.141
+    "hex": "#995a59",
+    "share": 0.144
    },
    {
-    "hex": "#783b4d",
-    "share": 0.133
+    "hex": "#7b3b4f",
+    "share": 0.129
    },
    {
-    "hex": "#869192",
-    "share": 0.108
+    "hex": "#879192",
+    "share": 0.106
    }
   ],
   "meanHex": "#685d68",
   "meanLuma": 0.378,
-  "meanSaturation": 0.493
+  "meanSaturation": 0.497
  },
  {
-  "sceneId": 49,
+  "sceneId": 47,
   "set": "kitchen_ng",
   "midFrame": 11970,
   "midS": 199.5,
   "palette": [
    {
-    "hex": "#9f3f2e",
-    "share": 0.218
+    "hex": "#613a2d",
+    "share": 0.251
    },
    {
-    "hex": "#bfab93",
-    "share": 0.201
+    "hex": "#bfab94",
+    "share": 0.199
    },
    {
-    "hex": "#f4f7f0",
-    "share": 0.18
+    "hex": "#f5f8f1",
+    "share": 0.164
    },
    {
-    "hex": "#b15746",
-    "share": 0.161
+    "hex": "#b1483d",
+    "share": 0.15
    },
    {
-    "hex": "#523a30",
-    "share": 0.139
+    "hex": "#b65d49",
+    "share": 0.118
    },
    {
-    "hex": "#e1eeee",
-    "share": 0.1
+    "hex": "#e1eeed",
+    "share": 0.117
    }
   ],
   "meanHex": "#b08b7c",
   "meanLuma": 0.573,
-  "meanSaturation": 0.392
+  "meanSaturation": 0.393
  },
  {
-  "sceneId": 50,
+  "sceneId": 48,
   "set": "emma_bedroom",
   "midFrame": 12318,
   "midS": 205.3,
   "palette": [
    {
-    "hex": "#4c3850",
+    "hex": "#4c384f",
     "share": 0.192
    },
    {
-    "hex": "#bdb097",
-    "share": 0.186
+    "hex": "#beb198",
+    "share": 0.185
    },
    {
-    "hex": "#767573",
-    "share": 0.169
+    "hex": "#767572",
+    "share": 0.171
    },
    {
-    "hex": "#cd7b57",
-    "share": 0.164
+    "hex": "#ce7c58",
+    "share": 0.165
    },
    {
-    "hex": "#d5dde4",
-    "share": 0.15
+    "hex": "#d4dfeb",
+    "share": 0.143
    },
    {
-    "hex": "#fafaf9",
-    "share": 0.138
+    "hex": "#fcf9f3",
+    "share": 0.143
    }
   ],
   "meanHex": "#a5938f",
   "meanLuma": 0.593,
-  "meanSaturation": 0.395
+  "meanSaturation": 0.398
  },
  {
-  "sceneId": 51,
+  "sceneId": 49,
   "set": "emma_bedroom",
   "midFrame": 12748,
   "midS": 212.47,
   "palette": [
    {
-    "hex": "#cf8458",
-    "share": 0.283
+    "hex": "#d08559",
+    "share": 0.284
    },
    {
-    "hex": "#433646",
-    "share": 0.194
+    "hex": "#443646",
+    "share": 0.193
    },
    {
-    "hex": "#b16d45",
-    "share": 0.176
+    "hex": "#b36e45",
+    "share": 0.177
    },
    {
     "hex": "#709e9f",
-    "share": 0.139
+    "share": 0.146
    },
    {
-    "hex": "#eac2a3",
-    "share": 0.132
+    "hex": "#ebc3a5",
+    "share": 0.127
    },
    {
-    "hex": "#696661",
-    "share": 0.076
+    "hex": "#6a665f",
+    "share": 0.073
    }
   ],
   "meanHex": "#937d6e",
   "meanLuma": 0.507,
-  "meanSaturation": 0.532
+  "meanSaturation": 0.535
  },
  {
-  "sceneId": 52,
+  "sceneId": 50,
   "set": "ada_bedroom",
   "midFrame": 13448,
   "midS": 224.13,
   "palette": [
    {
-    "hex": "#adc0b1",
-    "share": 0.255
+    "hex": "#adc0b2",
+    "share": 0.265
    },
    {
-    "hex": "#b5704a",
-    "share": 0.194
-   },
-   {
-    "hex": "#4a272d",
+    "hex": "#4a272c",
     "share": 0.192
    },
    {
-    "hex": "#8a6150",
+    "hex": "#b7704b",
+    "share": 0.191
+   },
+   {
+    "hex": "#8b614f",
     "share": 0.148
    },
    {
-    "hex": "#aaa78e",
-    "share": 0.113
+    "hex": "#aaa78d",
+    "share": 0.108
    },
    {
-    "hex": "#e0e8e3",
-    "share": 0.098
+    "hex": "#e1e8e2",
+    "share": 0.097
    }
   ],
   "meanHex": "#978374",
-  "meanLuma": 0.529,
-  "meanSaturation": 0.39
+  "meanLuma": 0.528,
+  "meanSaturation": 0.392
  },
  {
-  "sceneId": 53,
+  "sceneId": 51,
   "set": "living_ng",
   "midFrame": 14046,
   "midS": 234.1,
   "palette": [
    {
     "hex": "#323d3f",
-    "share": 0.234
+    "share": 0.235
    },
    {
-    "hex": "#8e917a",
+    "hex": "#8e917b",
     "share": 0.217
    },
    {
-    "hex": "#a6624e",
-    "share": 0.196
+    "hex": "#a7634d",
+    "share": 0.19
    },
    {
     "hex": "#efeef4",
-    "share": 0.179
+    "share": 0.18
    },
    {
-    "hex": "#a84345",
-    "share": 0.115
+    "hex": "#a94244",
+    "share": 0.118
    },
    {
-    "hex": "#d7c6aa",
-    "share": 0.059
+    "hex": "#d7c5a7",
+    "share": 0.06
    }
   ],
   "meanHex": "#937f74",
-  "meanLuma": 0.513,
-  "meanSaturation": 0.418
+  "meanLuma": 0.512,
+  "meanSaturation": 0.423
  },
  {
-  "sceneId": 54,
+  "sceneId": 52,
   "set": "insert_paper_phone",
   "midFrame": 14172,
   "midS": 236.2,
   "palette": [
    {
-    "hex": "#9b4935",
-    "share": 0.344
+    "hex": "#9b4834",
+    "share": 0.349
    },
    {
     "hex": "#fdfdfd",
-    "share": 0.329
+    "share": 0.217
    },
    {
-    "hex": "#422c33",
-    "share": 0.183
+    "hex": "#402b33",
+    "share": 0.179
    },
    {
-    "hex": "#d0cccb",
-    "share": 0.081
+    "hex": "#fafefe",
+    "share": 0.09
    },
    {
-    "hex": "#fbfeff",
-    "share": 0.057
+    "hex": "#d3d0cf",
+    "share": 0.085
    },
    {
-    "hex": "#fffefd",
-    "share": 0.006
+    "hex": "#feffff",
+    "share": 0.08
    }
   ],
-  "meanHex": "#ad928e",
+  "meanHex": "#ac918e",
   "meanLuma": 0.594,
-  "meanSaturation": 0.349
+  "meanSaturation": 0.356
  },
  {
-  "sceneId": 55,
+  "sceneId": 53,
   "set": "ada_bedroom",
   "midFrame": 14344,
   "midS": 239.07,
   "palette": [
    {
-    "hex": "#668087",
-    "share": 0.278
+    "hex": "#668187",
+    "share": 0.277
    },
    {
-    "hex": "#2e3d46",
-    "share": 0.196
+    "hex": "#2e3c45",
+    "share": 0.194
    },
    {
-    "hex": "#6e878f",
+    "hex": "#6e878e",
     "share": 0.158
    },
    {
-    "hex": "#73463b",
-    "share": 0.14
+    "hex": "#75463a",
+    "share": 0.151
    },
    {
-    "hex": "#a5b7c1",
-    "share": 0.116
+    "hex": "#a6b7c1",
+    "share": 0.117
    },
    {
-    "hex": "#78675b",
-    "share": 0.112
+    "hex": "#76675d",
+    "share": 0.103
    }
   ],
   "meanHex": "#666e71",
   "meanLuma": 0.427,
-  "meanSaturation": 0.344
+  "meanSaturation": 0.346
  },
  {
-  "sceneId": 56,
+  "sceneId": 54,
   "set": "kitchen_ng",
   "midFrame": 14647,
   "midS": 244.12,
   "palette": [
    {
-    "hex": "#833c28",
-    "share": 0.277
+    "hex": "#8e3d24",
+    "share": 0.272
    },
    {
-    "hex": "#b9ad96",
-    "share": 0.221
+    "hex": "#baae97",
+    "share": 0.227
    },
    {
-    "hex": "#f4f6f4",
-    "share": 0.158
+    "hex": "#f5f8f6",
+    "share": 0.153
    },
    {
-    "hex": "#b96444",
-    "share": 0.129
+    "hex": "#ddeae8",
+    "share": 0.127
    },
    {
-    "hex": "#deebea",
-    "share": 0.115
+    "hex": "#b56143",
+    "share": 0.125
    },
    {
-    "hex": "#725f4f",
-    "share": 0.1
+    "hex": "#645044",
+    "share": 0.096
    }
   ],
-  "meanHex": "#b1907e",
+  "meanHex": "#b18f7e",
   "meanLuma": 0.587,
-  "meanSaturation": 0.394
+  "meanSaturation": 0.395
  },
  {
-  "sceneId": 57,
+  "sceneId": 55,
   "set": "ada_bedroom",
   "midFrame": 15097,
   "midS": 251.62,
@@ -1970,129 +1900,129 @@
     "share": 0.336
    },
    {
-    "hex": "#855d43",
-    "share": 0.205
+    "hex": "#875e43",
+    "share": 0.206
    },
    {
-    "hex": "#522a20",
-    "share": 0.18
+    "hex": "#522b20",
+    "share": 0.184
    },
    {
     "hex": "#fdfdfd",
-    "share": 0.168
+    "share": 0.167
    },
    {
-    "hex": "#b47948",
-    "share": 0.099
+    "hex": "#b67b49",
+    "share": 0.092
    },
    {
     "hex": "#b6c4b9",
-    "share": 0.012
+    "share": 0.013
    }
   ],
-  "meanHex": "#9d8d7c",
-  "meanLuma": 0.563,
-  "meanSaturation": 0.335
+  "meanHex": "#9c8d7c",
+  "meanLuma": 0.562,
+  "meanSaturation": 0.336
  },
  {
-  "sceneId": 58,
+  "sceneId": 56,
   "set": "ada_bedroom_night",
   "midFrame": 15750,
   "midS": 262.5,
   "palette": [
    {
-    "hex": "#485b77",
-    "share": 0.345
+    "hex": "#365b7d",
+    "share": 0.34
    },
    {
-    "hex": "#232b48",
-    "share": 0.186
+    "hex": "#222b47",
+    "share": 0.184
    },
    {
-    "hex": "#644c5b",
-    "share": 0.152
+    "hex": "#624062",
+    "share": 0.167
    },
    {
-    "hex": "#4c6f8b",
+    "hex": "#527089",
     "share": 0.151
    },
    {
-    "hex": "#a1a094",
-    "share": 0.097
+    "hex": "#a1a297",
+    "share": 0.099
    },
    {
-    "hex": "#61336b",
-    "share": 0.068
+    "hex": "#585b72",
+    "share": 0.058
    }
   ],
   "meanHex": "#53556e",
   "meanLuma": 0.342,
-  "meanSaturation": 0.528
+  "meanSaturation": 0.532
  },
  {
-  "sceneId": 59,
+  "sceneId": 57,
   "set": "kitchen_ng",
   "midFrame": 16350,
   "midS": 272.5,
   "palette": [
    {
-    "hex": "#8a3f27",
-    "share": 0.27
+    "hex": "#8a4028",
+    "share": 0.269
    },
    {
-    "hex": "#f3faf8",
-    "share": 0.159
+    "hex": "#b38878",
+    "share": 0.16
    },
    {
-    "hex": "#553237",
+    "hex": "#543135",
+    "share": 0.16
+   },
+   {
+    "hex": "#f4fbf7",
     "share": 0.158
    },
    {
-    "hex": "#b48977",
-    "share": 0.157
-   },
-   {
-    "hex": "#c04946",
+    "hex": "#dbddd3",
     "share": 0.129
    },
    {
-    "hex": "#ddded2",
-    "share": 0.127
+    "hex": "#c24944",
+    "share": 0.125
    }
   ],
   "meanHex": "#a57b72",
   "meanLuma": 0.516,
-  "meanSaturation": 0.453
+  "meanSaturation": 0.454
  },
  {
-  "sceneId": 60,
+  "sceneId": 58,
   "set": "insert_floor",
   "midFrame": 16603,
   "midS": 276.72,
   "palette": [
    {
-    "hex": "#893e25",
-    "share": 0.26
+    "hex": "#893f25",
+    "share": 0.262
    },
    {
-    "hex": "#442b20",
-    "share": 0.185
+    "hex": "#422a1f",
+    "share": 0.186
    },
    {
-    "hex": "#f2f9f4",
-    "share": 0.158
+    "hex": "#f4f9f1",
+    "share": 0.157
    },
    {
-    "hex": "#bb483c",
-    "share": 0.151
+    "hex": "#bc493c",
+    "share": 0.152
    },
    {
-    "hex": "#c4d7d6",
-    "share": 0.132
+    "hex": "#c4d9d9",
+    "share": 0.13
    },
    {
-    "hex": "#a57a61",
-    "share": 0.114
+    "hex": "#a67b62",
+    "share": 0.113
    }
   ],
   "meanHex": "#9a7465",
@@ -2100,104 +2030,104 @@
   "meanSaturation": 0.458
  },
  {
-  "sceneId": 61,
+  "sceneId": 59,
   "set": "kitchen_us",
   "midFrame": 16797,
   "midS": 279.95,
   "palette": [
    {
-    "hex": "#0e908b",
-    "share": 0.209
+    "hex": "#148f8b",
+    "share": 0.211
    },
    {
-    "hex": "#e4f3e7",
-    "share": 0.208
+    "hex": "#e6f5e8",
+    "share": 0.202
    },
    {
-    "hex": "#67634e",
-    "share": 0.161
+    "hex": "#636552",
+    "share": 0.16
    },
    {
-    "hex": "#5e8e7e",
-    "share": 0.156
+    "hex": "#648f7c",
+    "share": 0.157
    },
    {
-    "hex": "#e6c69b",
-    "share": 0.134
+    "hex": "#e5c89f",
+    "share": 0.142
    },
    {
-    "hex": "#a7c9ae",
-    "share": 0.133
+    "hex": "#a6c8ad",
+    "share": 0.128
    }
   ],
   "meanHex": "#90a790",
   "meanLuma": 0.63,
-  "meanSaturation": 0.416
+  "meanSaturation": 0.418
  },
  {
-  "sceneId": 62,
+  "sceneId": 60,
   "set": "insert_floor",
   "midFrame": 16948,
   "midS": 282.47,
   "palette": [
    {
     "hex": "#b27249",
-    "share": 0.242
+    "share": 0.232
    },
    {
-    "hex": "#aa6944",
-    "share": 0.205
+    "hex": "#aa6844",
+    "share": 0.223
    },
    {
-    "hex": "#cf8d5d",
-    "share": 0.195
+    "hex": "#ce8c5b",
+    "share": 0.177
    },
    {
-    "hex": "#935f42",
-    "share": 0.17
+    "hex": "#935f43",
+    "share": 0.155
    },
    {
-    "hex": "#dd9b64",
-    "share": 0.134
+    "hex": "#dc9a64",
+    "share": 0.155
    },
    {
-    "hex": "#a68261",
-    "share": 0.054
+    "hex": "#a48161",
+    "share": 0.056
    }
   ],
   "meanHex": "#af7852",
   "meanLuma": 0.509,
-  "meanSaturation": 0.575
+  "meanSaturation": 0.576
  },
  {
-  "sceneId": 63,
+  "sceneId": 61,
   "set": "kitchen_us",
   "midFrame": 17329,
   "midS": 288.82,
   "palette": [
    {
-    "hex": "#719176",
-    "share": 0.231
+    "hex": "#719275",
+    "share": 0.292
    },
    {
-    "hex": "#d2e1d7",
-    "share": 0.168
+    "hex": "#d4e0d5",
+    "share": 0.186
    },
    {
-    "hex": "#d2c7b2",
-    "share": 0.165
+    "hex": "#835451",
+    "share": 0.164
    },
    {
-    "hex": "#865451",
-    "share": 0.159
+    "hex": "#d4c6af",
+    "share": 0.149
    },
    {
-    "hex": "#e8f3ea",
-    "share": 0.155
+    "hex": "#e5f3eb",
+    "share": 0.147
    },
    {
-    "hex": "#96b583",
-    "share": 0.122
+    "hex": "#99b78a",
+    "share": 0.062
    }
   ],
   "meanHex": "#a6a995",
@@ -2205,69 +2135,69 @@
   "meanSaturation": 0.335
  },
  {
-  "sceneId": 64,
+  "sceneId": 62,
   "set": "insert_floor",
   "midFrame": 17729,
   "midS": 295.48,
   "palette": [
    {
-    "hex": "#d49460",
-    "share": 0.255
+    "hex": "#9d5e3e",
+    "share": 0.264
    },
    {
-    "hex": "#9d5d3d",
-    "share": 0.218
+    "hex": "#b17048",
+    "share": 0.195
    },
    {
-    "hex": "#ab6b46",
-    "share": 0.171
+    "hex": "#d39562",
+    "share": 0.193
    },
    {
-    "hex": "#c58658",
-    "share": 0.157
+    "hex": "#cb8959",
+    "share": 0.145
    },
    {
-    "hex": "#b6754b",
-    "share": 0.139
+    "hex": "#bd8054",
+    "share": 0.143
    },
    {
-    "hex": "#e5c2a3",
-    "share": 0.061
+    "hex": "#e6c3a4",
+    "share": 0.06
    }
   ],
   "meanHex": "#bc8059",
-  "meanLuma": 0.544,
-  "meanSaturation": 0.546
+  "meanLuma": 0.543,
+  "meanSaturation": 0.547
  },
  {
-  "sceneId": 65,
+  "sceneId": 63,
   "set": "kitchen_ng",
   "midFrame": 17861,
   "midS": 297.68,
   "palette": [
    {
-    "hex": "#954033",
-    "share": 0.343
+    "hex": "#934033",
+    "share": 0.348
    },
    {
-    "hex": "#ebf4f3",
-    "share": 0.157
+    "hex": "#ebf4f4",
+    "share": 0.155
    },
    {
-    "hex": "#825f5a",
-    "share": 0.138
+    "hex": "#816059",
+    "share": 0.132
    },
    {
-    "hex": "#a6b7a8",
-    "share": 0.127
+    "hex": "#aabaa9",
+    "share": 0.128
    },
    {
-    "hex": "#53304a",
+    "hex": "#52304a",
     "share": 0.121
    },
    {
-    "hex": "#ac5546",
-    "share": 0.114
+    "hex": "#ae5648",
+    "share": 0.116
    }
   ],
   "meanHex": "#99706d",
@@ -2275,34 +2205,34 @@
   "meanSaturation": 0.485
  },
  {
-  "sceneId": 66,
+  "sceneId": 64,
   "set": "kitchen_ng",
   "midFrame": 18183,
   "midS": 303.05,
   "palette": [
    {
-    "hex": "#893d26",
-    "share": 0.315
+    "hex": "#964037",
+    "share": 0.327
    },
    {
-    "hex": "#9d6d64",
-    "share": 0.159
+    "hex": "#ecf5f3",
+    "share": 0.152
    },
    {
-    "hex": "#57324a",
-    "share": 0.15
+    "hex": "#7f645a",
+    "share": 0.149
    },
    {
-    "hex": "#eef7f6",
-    "share": 0.147
+    "hex": "#502e49",
+    "share": 0.131
    },
    {
-    "hex": "#b8cabe",
-    "share": 0.123
+    "hex": "#adbeaf",
+    "share": 0.129
    },
    {
-    "hex": "#ac493e",
-    "share": 0.106
+    "hex": "#b15a4d",
+    "share": 0.111
    }
   ],
   "meanHex": "#98716f",
@@ -2310,454 +2240,454 @@
   "meanSaturation": 0.479
  },
  {
-  "sceneId": 67,
+  "sceneId": 65,
   "set": "living_ng",
   "midFrame": 18459,
   "midS": 307.65,
   "palette": [
    {
-    "hex": "#333c3e",
-    "share": 0.25
+    "hex": "#b65a47",
+    "share": 0.248
    },
    {
-    "hex": "#b55a48",
+    "hex": "#333c3e",
     "share": 0.245
    },
    {
     "hex": "#888373",
-    "share": 0.176
+    "share": 0.181
    },
    {
-    "hex": "#ebeef2",
-    "share": 0.152
+    "hex": "#f0e2d0",
+    "share": 0.153
    },
    {
     "hex": "#af4345",
-    "share": 0.109
+    "share": 0.111
    },
    {
-    "hex": "#b8b9a6",
-    "share": 0.068
+    "hex": "#a7bfc7",
+    "share": 0.061
    }
   ],
   "meanHex": "#907870",
-  "meanLuma": 0.491,
-  "meanSaturation": 0.448
+  "meanLuma": 0.49,
+  "meanSaturation": 0.451
  },
  {
-  "sceneId": 68,
+  "sceneId": 66,
   "set": "curtain_peek",
   "midFrame": 18626,
   "midS": 310.43,
   "palette": [
    {
-    "hex": "#b0473e",
-    "share": 0.291
+    "hex": "#a93e3b",
+    "share": 0.196
    },
    {
-    "hex": "#6f332d",
-    "share": 0.204
+    "hex": "#6d322c",
+    "share": 0.185
+   },
+   {
+    "hex": "#bb6a56",
+    "share": 0.174
    },
    {
     "hex": "#cb9175",
-    "share": 0.166
+    "share": 0.17
    },
    {
-    "hex": "#cf6856",
-    "share": 0.142
+    "hex": "#b64f40",
+    "share": 0.153
    },
    {
-    "hex": "#e5b18d",
-    "share": 0.123
-   },
-   {
-    "hex": "#a56c55",
-    "share": 0.073
+    "hex": "#e6b28e",
+    "share": 0.122
    }
   ],
   "meanHex": "#ad6251",
   "meanLuma": 0.443,
-  "meanSaturation": 0.557
+  "meanSaturation": 0.558
  },
  {
-  "sceneId": 69,
+  "sceneId": 67,
   "set": "silhouette_curtain",
   "midFrame": 18814,
   "midS": 313.57,
   "palette": [
    {
-    "hex": "#402e3d",
-    "share": 0.261
+    "hex": "#3f2d3d",
+    "share": 0.257
    },
    {
-    "hex": "#f8ba83",
-    "share": 0.204
+    "hex": "#f9bb83",
+    "share": 0.201
    },
    {
-    "hex": "#623841",
+    "hex": "#603843",
     "share": 0.192
    },
    {
-    "hex": "#fdd79b",
+    "hex": "#b27e5f",
     "share": 0.12
    },
    {
-    "hex": "#a0433a",
+    "hex": "#fdd89c",
     "share": 0.118
    },
    {
-    "hex": "#b37e5f",
-    "share": 0.105
+    "hex": "#9f4138",
+    "share": 0.113
    }
   ],
   "meanHex": "#9c6d5a",
-  "meanLuma": 0.462,
-  "meanSaturation": 0.513
+  "meanLuma": 0.461,
+  "meanSaturation": 0.515
  },
  {
-  "sceneId": 70,
+  "sceneId": 68,
   "set": "hallway_ng",
   "midFrame": 18957,
   "midS": 315.95,
   "palette": [
    {
-    "hex": "#904025",
-    "share": 0.383
+    "hex": "#a24234",
+    "share": 0.328
    },
    {
-    "hex": "#aa5644",
-    "share": 0.156
+    "hex": "#92887a",
+    "share": 0.171
    },
    {
-    "hex": "#928474",
-    "share": 0.151
+    "hex": "#8f5738",
+    "share": 0.159
    },
    {
     "hex": "#612f22",
-    "share": 0.132
+    "share": 0.145
    },
    {
-    "hex": "#b24542",
-    "share": 0.093
+    "hex": "#bf594e",
+    "share": 0.14
    },
    {
-    "hex": "#a4aaa6",
-    "share": 0.085
+    "hex": "#a5aba6",
+    "share": 0.057
    }
   ],
   "meanHex": "#925a4c",
   "meanLuma": 0.398,
-  "meanSaturation": 0.547
+  "meanSaturation": 0.546
  },
  {
-  "sceneId": 71,
+  "sceneId": 69,
   "set": "ada_bedroom",
   "midFrame": 19282,
   "midS": 321.37,
   "palette": [
    {
-    "hex": "#879b96",
-    "share": 0.251
+    "hex": "#889b97",
+    "share": 0.238
    },
    {
-    "hex": "#874b54",
-    "share": 0.222
+    "hex": "#393c43",
+    "share": 0.221
    },
    {
-    "hex": "#383c42",
-    "share": 0.178
+    "hex": "#925d4f",
+    "share": 0.154
    },
    {
-    "hex": "#5f8686",
-    "share": 0.175
+    "hex": "#778986",
+    "share": 0.153
    },
    {
-    "hex": "#d6c9b4",
-    "share": 0.123
+    "hex": "#d0c6b3",
+    "share": 0.126
    },
    {
-    "hex": "#92877c",
-    "share": 0.051
+    "hex": "#803e55",
+    "share": 0.11
    }
   ],
   "meanHex": "#7c7271",
   "meanLuma": 0.457,
-  "meanSaturation": 0.404
+  "meanSaturation": 0.405
  },
  {
-  "sceneId": 72,
+  "sceneId": 70,
   "set": "street_us",
   "midFrame": 19865,
   "midS": 331.08,
   "palette": [
    {
-    "hex": "#344e5f",
-    "share": 0.308
+    "hex": "#334d5e",
+    "share": 0.302
    },
    {
-    "hex": "#efa836",
-    "share": 0.235
+    "hex": "#f1aa38",
+    "share": 0.224
    },
    {
-    "hex": "#dfc56d",
-    "share": 0.13
+    "hex": "#e0c86f",
+    "share": 0.131
    },
    {
-    "hex": "#9a874c",
-    "share": 0.115
+    "hex": "#9f8747",
+    "share": 0.124
    },
    {
-    "hex": "#8d5a5c",
-    "share": 0.111
+    "hex": "#8d5a5f",
+    "share": 0.113
    },
    {
-    "hex": "#803b4e",
-    "share": 0.1
+    "hex": "#7f3a4e",
+    "share": 0.108
    }
   ],
   "meanHex": "#937854",
-  "meanLuma": 0.485,
-  "meanSaturation": 0.598
+  "meanLuma": 0.484,
+  "meanSaturation": 0.608
  },
  {
-  "sceneId": 73,
+  "sceneId": 71,
   "set": "school_street_ng",
   "midFrame": 20409,
   "midS": 340.15,
   "palette": [
    {
-    "hex": "#8d705f",
-    "share": 0.214
+    "hex": "#765b5e",
+    "share": 0.3
    },
    {
-    "hex": "#a0cbdd",
-    "share": 0.197
+    "hex": "#413e46",
+    "share": 0.195
    },
    {
-    "hex": "#3b3f3f",
-    "share": 0.194
+    "hex": "#a5cee1",
+    "share": 0.17
    },
    {
-    "hex": "#b79b7c",
-    "share": 0.173
+    "hex": "#9b7e68",
+    "share": 0.162
    },
    {
-    "hex": "#924c65",
-    "share": 0.159
+    "hex": "#a5aea6",
+    "share": 0.088
    },
    {
-    "hex": "#5a746c",
-    "share": 0.063
+    "hex": "#a3515d",
+    "share": 0.085
    }
   ],
   "meanHex": "#847575",
   "meanLuma": 0.473,
-  "meanSaturation": 0.443
+  "meanSaturation": 0.445
  },
  {
-  "sceneId": 74,
+  "sceneId": 72,
   "set": "kitchen_us",
   "midFrame": 21017,
   "midS": 350.28,
   "palette": [
    {
-    "hex": "#098782",
-    "share": 0.2
+    "hex": "#148785",
+    "share": 0.21
    },
    {
-    "hex": "#6b5570",
-    "share": 0.182
+    "hex": "#69556f",
+    "share": 0.181
    },
    {
-    "hex": "#e9f0e4",
-    "share": 0.178
+    "hex": "#e8f1e6",
+    "share": 0.18
    },
    {
-    "hex": "#60887c",
-    "share": 0.157
+    "hex": "#65887a",
+    "share": 0.146
    },
    {
-    "hex": "#9dbfaa",
-    "share": 0.144
+    "hex": "#9cbfaa",
+    "share": 0.146
    },
    {
-    "hex": "#dfb995",
-    "share": 0.139
+    "hex": "#e1bb95",
+    "share": 0.136
    }
   ],
   "meanHex": "#8d9c95",
   "meanLuma": 0.6,
-  "meanSaturation": 0.423
+  "meanSaturation": 0.425
  },
  {
-  "sceneId": 75,
+  "sceneId": 73,
   "set": "living_ng",
   "midFrame": 21773,
   "midS": 362.88,
   "palette": [
    {
-    "hex": "#5f8687",
-    "share": 0.237
+    "hex": "#ab5b53",
+    "share": 0.23
    },
    {
-    "hex": "#423546",
-    "share": 0.21
+    "hex": "#423547",
+    "share": 0.225
    },
    {
-    "hex": "#a64f5b",
-    "share": 0.203
+    "hex": "#88867d",
+    "share": 0.219
    },
    {
-    "hex": "#efedea",
-    "share": 0.159
+    "hex": "#f0eeeb",
+    "share": 0.157
    },
    {
-    "hex": "#ac846f",
-    "share": 0.108
+    "hex": "#a9c0c5",
+    "share": 0.091
    },
    {
-    "hex": "#a8bfc4",
-    "share": 0.083
+    "hex": "#a0435f",
+    "share": 0.077
    }
   ],
   "meanHex": "#8f787d",
-  "meanLuma": 0.494,
-  "meanSaturation": 0.415
+  "meanLuma": 0.493,
+  "meanSaturation": 0.42
  },
  {
-  "sceneId": 76,
+  "sceneId": 74,
   "set": "infographic_grid",
   "midFrame": 22281,
   "midS": 371.35,
   "palette": [
    {
-    "hex": "#17495c",
-    "share": 0.26
+    "hex": "#174a5c",
+    "share": 0.263
    },
    {
-    "hex": "#0d2e4e",
+    "hex": "#0d2f4e",
     "share": 0.228
    },
    {
-    "hex": "#0b354f",
-    "share": 0.164
+    "hex": "#1b5a67",
+    "share": 0.165
    },
    {
-    "hex": "#1c5a66",
-    "share": 0.161
+    "hex": "#0b344f",
+    "share": 0.163
    },
    {
-    "hex": "#69837a",
-    "share": 0.119
+    "hex": "#6c847a",
+    "share": 0.112
    },
    {
-    "hex": "#1f2e42",
-    "share": 0.069
+    "hex": "#1f2d41",
+    "share": 0.07
    }
   ],
   "meanHex": "#204657",
   "meanLuma": 0.249,
-  "meanSaturation": 0.783
+  "meanSaturation": 0.784
  },
  {
-  "sceneId": 77,
+  "sceneId": 75,
   "set": "insert_paper_desk",
   "midFrame": 22605,
   "midS": 376.75,
   "palette": [
    {
-    "hex": "#86482f",
-    "share": 0.302
+    "hex": "#8b4b2f",
+    "share": 0.233
    },
    {
-    "hex": "#fdfdfd",
-    "share": 0.247
+    "hex": "#fefefe",
+    "share": 0.224
    },
    {
-    "hex": "#713c2c",
-    "share": 0.184
+    "hex": "#82472f",
+    "share": 0.214
    },
    {
-    "hex": "#915236",
-    "share": 0.132
+    "hex": "#703b2b",
+    "share": 0.159
    },
    {
-    "hex": "#b5b9b4",
-    "share": 0.071
+    "hex": "#f8fdfe",
+    "share": 0.096
    },
    {
-    "hex": "#f3fafd",
-    "share": 0.064
+    "hex": "#ac9587",
+    "share": 0.074
    }
   ],
   "meanHex": "#a88678",
-  "meanLuma": 0.552,
-  "meanSaturation": 0.4
+  "meanLuma": 0.551,
+  "meanSaturation": 0.404
  },
  {
-  "sceneId": 78,
+  "sceneId": 76,
   "set": "living_ng",
   "midFrame": 22866,
   "midS": 381.1,
   "palette": [
    {
-    "hex": "#9d513e",
-    "share": 0.248
+    "hex": "#9e513e",
+    "share": 0.26
    },
    {
-    "hex": "#39332d",
-    "share": 0.219
+    "hex": "#628a87",
+    "share": 0.212
    },
    {
-    "hex": "#638a87",
-    "share": 0.214
+    "hex": "#39322d",
+    "share": 0.209
    },
    {
-    "hex": "#f0f3f6",
-    "share": 0.173
+    "hex": "#f4efe9",
+    "share": 0.174
    },
    {
-    "hex": "#9c9177",
-    "share": 0.092
+    "hex": "#9b9279",
+    "share": 0.096
    },
    {
-    "hex": "#cdccc3",
-    "share": 0.053
+    "hex": "#c9d0cf",
+    "share": 0.049
    }
   ],
-  "meanHex": "#8e7c72",
+  "meanHex": "#8d7c72",
   "meanLuma": 0.501,
-  "meanSaturation": 0.387
+  "meanSaturation": 0.39
  },
  {
-  "sceneId": 79,
+  "sceneId": 77,
   "set": "insert_paper_desk",
   "midFrame": 22998,
   "midS": 383.3,
   "palette": [
    {
-    "hex": "#8f4d30",
-    "share": 0.207
+    "hex": "#8f4e30",
+    "share": 0.21
    },
    {
-    "hex": "#723d2c",
-    "share": 0.178
+    "hex": "#713c2c",
+    "share": 0.171
    },
    {
     "hex": "#88492e",
-    "share": 0.174
+    "share": 0.169
    },
    {
-    "hex": "#975433",
-    "share": 0.155
+    "hex": "#81452d",
+    "share": 0.159
    },
    {
-    "hex": "#82462d",
-    "share": 0.144
+    "hex": "#975533",
+    "share": 0.151
    },
    {
-    "hex": "#e5ded7",
-    "share": 0.141
+    "hex": "#e7e2db",
+    "share": 0.14
    }
   ],
   "meanHex": "#945f48",
@@ -2765,7 +2695,7 @@
   "meanSaturation": 0.561
  },
  {
-  "sceneId": 80,
+  "sceneId": 78,
   "set": "insert_trash",
   "midFrame": 23142,
   "midS": 385.7,
@@ -2775,24 +2705,24 @@
     "share": 0.19
    },
    {
-    "hex": "#3f4f62",
-    "share": 0.189
+    "hex": "#3f4e61",
+    "share": 0.186
    },
    {
-    "hex": "#4c6c80",
-    "share": 0.183
+    "hex": "#4b6c80",
+    "share": 0.181
    },
    {
-    "hex": "#7c95ae",
-    "share": 0.165
+    "hex": "#7c95ad",
+    "share": 0.163
    },
    {
     "hex": "#667186",
-    "share": 0.141
+    "share": 0.145
    },
    {
     "hex": "#8da3bf",
-    "share": 0.132
+    "share": 0.136
    }
   ],
   "meanHex": "#63788e",
@@ -2800,104 +2730,104 @@
   "meanSaturation": 0.319
  },
  {
-  "sceneId": 81,
+  "sceneId": 79,
   "set": "kitchen_us",
   "midFrame": 23552,
   "midS": 392.53,
   "palette": [
    {
     "hex": "#638879",
-    "share": 0.247
+    "share": 0.275
    },
    {
     "hex": "#815149",
     "share": 0.196
    },
    {
-    "hex": "#cdd9d3",
-    "share": 0.192
+    "hex": "#cedad5",
+    "share": 0.195
    },
    {
-    "hex": "#edb486",
-    "share": 0.174
+    "hex": "#edb386",
+    "share": 0.176
    },
    {
-    "hex": "#ecf3ee",
-    "share": 0.124
+    "hex": "#ecf3ed",
+    "share": 0.119
    },
    {
-    "hex": "#8cb293",
-    "share": 0.067
+    "hex": "#91b79a",
+    "share": 0.039
    }
   ],
   "meanHex": "#a19e8e",
   "meanLuma": 0.619,
-  "meanSaturation": 0.418
+  "meanSaturation": 0.42
  },
  {
-  "sceneId": 82,
+  "sceneId": 80,
   "set": "living_ng",
   "midFrame": 23933,
   "midS": 398.88,
   "palette": [
    {
-    "hex": "#78908c",
+    "hex": "#788f8a",
     "share": 0.279
    },
    {
-    "hex": "#333435",
-    "share": 0.218
+    "hex": "#323334",
+    "share": 0.216
    },
    {
-    "hex": "#efeae6",
-    "share": 0.154
+    "hex": "#f0eae4",
+    "share": 0.156
    },
    {
-    "hex": "#9b5a4a",
-    "share": 0.133
+    "hex": "#9b5849",
+    "share": 0.135
    },
    {
-    "hex": "#814045",
+    "hex": "#803e44",
     "share": 0.132
    },
    {
-    "hex": "#b5c8d2",
-    "share": 0.084
+    "hex": "#b4c8d2",
+    "share": 0.083
    }
   ],
   "meanHex": "#837b79",
   "meanLuma": 0.49,
-  "meanSaturation": 0.405
+  "meanSaturation": 0.409
  },
  {
-  "sceneId": 83,
+  "sceneId": 81,
   "set": "kitchen_ng",
   "midFrame": 24050,
   "midS": 400.83,
   "palette": [
    {
-    "hex": "#7e3927",
-    "share": 0.279
+    "hex": "#7c3a28",
+    "share": 0.271
    },
    {
     "hex": "#c1a48b",
-    "share": 0.237
+    "share": 0.231
    },
    {
-    "hex": "#f3f7f5",
-    "share": 0.17
+    "hex": "#f4f7f4",
+    "share": 0.163
    },
    {
-    "hex": "#bf5944",
-    "share": 0.126
+    "hex": "#795543",
+    "share": 0.118
    },
    {
-    "hex": "#6d5547",
-    "share": 0.095
+    "hex": "#c55b48",
+    "share": 0.118
    },
    {
-    "hex": "#cfddde",
-    "share": 0.093
+    "hex": "#cedcdd",
+    "share": 0.099
    }
   ],
   "meanHex": "#af8878",
@@ -2905,629 +2835,629 @@
   "meanSaturation": 0.417
  },
  {
-  "sceneId": 84,
+  "sceneId": 82,
   "set": "living_ng",
   "midFrame": 24168,
   "midS": 402.8,
   "palette": [
    {
-    "hex": "#a15c3d",
-    "share": 0.275
+    "hex": "#a25d3e",
+    "share": 0.268
    },
    {
-    "hex": "#858b7e",
-    "share": 0.203
+    "hex": "#848b7e",
+    "share": 0.215
    },
    {
-    "hex": "#514746",
-    "share": 0.189
+    "hex": "#504745",
+    "share": 0.183
    },
    {
-    "hex": "#eceff4",
-    "share": 0.166
+    "hex": "#f2e6d7",
+    "share": 0.159
    },
    {
-    "hex": "#c84d4f",
-    "share": 0.102
+    "hex": "#bf4f49",
+    "share": 0.109
    },
    {
-    "hex": "#c4c5b9",
-    "share": 0.066
+    "hex": "#bed0d9",
+    "share": 0.065
    }
   ],
   "meanHex": "#968177",
   "meanLuma": 0.522,
-  "meanSaturation": 0.417
+  "meanSaturation": 0.419
  },
  {
-  "sceneId": 85,
+  "sceneId": 83,
   "set": "living_ng",
   "midFrame": 24858,
   "midS": 414.3,
   "palette": [
    {
-    "hex": "#58382d",
-    "share": 0.216
+    "hex": "#b44f40",
+    "share": 0.288
    },
    {
-    "hex": "#8a958b",
-    "share": 0.213
+    "hex": "#57382d",
+    "share": 0.201
    },
    {
-    "hex": "#af5945",
-    "share": 0.204
+    "hex": "#639399",
+    "share": 0.178
    },
    {
     "hex": "#f5eadd",
-    "share": 0.158
+    "share": 0.155
    },
    {
-    "hex": "#ba443c",
-    "share": 0.12
+    "hex": "#b0987f",
+    "share": 0.096
    },
    {
-    "hex": "#d5d5db",
-    "share": 0.089
+    "hex": "#d4d5dc",
+    "share": 0.083
    }
   ],
   "meanHex": "#9f7f75",
   "meanLuma": 0.524,
-  "meanSaturation": 0.436
+  "meanSaturation": 0.438
  },
  {
-  "sceneId": 86,
+  "sceneId": 84,
   "set": "insert_money",
   "midFrame": 25584,
   "midS": 426.4,
   "palette": [
    {
-    "hex": "#5d3f3c",
-    "share": 0.232
+    "hex": "#d74558",
+    "share": 0.244
    },
    {
-    "hex": "#c24044",
-    "share": 0.203
+    "hex": "#346d76",
+    "share": 0.195
    },
    {
-    "hex": "#6a9b9d",
-    "share": 0.184
+    "hex": "#b56457",
+    "share": 0.173
    },
    {
-    "hex": "#e94a6a",
-    "share": 0.18
+    "hex": "#5e3f3c",
+    "share": 0.163
    },
    {
-    "hex": "#c5b38a",
-    "share": 0.11
+    "hex": "#809892",
+    "share": 0.135
    },
    {
-    "hex": "#776765",
-    "share": 0.091
+    "hex": "#b9b994",
+    "share": 0.09
    }
   ],
   "meanHex": "#926563",
   "meanLuma": 0.434,
-  "meanSaturation": 0.567
+  "meanSaturation": 0.57
  },
  {
-  "sceneId": 87,
+  "sceneId": 85,
   "set": "living_ng",
   "midFrame": 25779,
   "midS": 429.65,
   "palette": [
    {
-    "hex": "#a74946",
-    "share": 0.242
+    "hex": "#894842",
+    "share": 0.204
    },
    {
-    "hex": "#4c3042",
-    "share": 0.198
+    "hex": "#8c766f",
+    "share": 0.195
    },
    {
-    "hex": "#5d777a",
-    "share": 0.183
+    "hex": "#4b3041",
+    "share": 0.185
    },
    {
-    "hex": "#eaeaed",
-    "share": 0.143
+    "hex": "#c34849",
+    "share": 0.176
    },
    {
-    "hex": "#b67160",
-    "share": 0.132
+    "hex": "#f0e0cf",
+    "share": 0.155
    },
    {
-    "hex": "#b0b1a1",
-    "share": 0.102
+    "hex": "#a4bbc1",
+    "share": 0.086
    }
   ],
   "meanHex": "#936f6f",
-  "meanLuma": 0.468,
-  "meanSaturation": 0.466
+  "meanLuma": 0.467,
+  "meanSaturation": 0.471
  },
  {
-  "sceneId": 88,
+  "sceneId": 86,
   "set": "emma_bedroom",
   "midFrame": 26051,
   "midS": 434.18,
   "palette": [
    {
-    "hex": "#c2bfbf",
-    "share": 0.288
-   },
-   {
     "hex": "#3f2c44",
-    "share": 0.263
+    "share": 0.267
    },
    {
-    "hex": "#88858c",
-    "share": 0.201
+    "hex": "#bab0b6",
+    "share": 0.197
    },
    {
-    "hex": "#7e4551",
-    "share": 0.108
+    "hex": "#89868d",
+    "share": 0.194
    },
    {
-    "hex": "#26365c",
-    "share": 0.073
+    "hex": "#7d4350",
+    "share": 0.17
    },
    {
-    "hex": "#5f2433",
+    "hex": "#cacec9",
+    "share": 0.103
+   },
+   {
+    "hex": "#293356",
     "share": 0.068
    }
   ],
   "meanHex": "#7c6c79",
   "meanLuma": 0.443,
-  "meanSaturation": 0.388
+  "meanSaturation": 0.391
  },
  {
-  "sceneId": 89,
+  "sceneId": 87,
   "set": "emma_hall_door",
   "midFrame": 26386,
   "midS": 439.77,
   "palette": [
    {
-    "hex": "#9bc0be",
-    "share": 0.206
+    "hex": "#9ac0be",
+    "share": 0.204
    },
    {
-    "hex": "#bf7d51",
-    "share": 0.202
+    "hex": "#c07e53",
+    "share": 0.204
    },
    {
-    "hex": "#674940",
-    "share": 0.175
+    "hex": "#4e8281",
+    "share": 0.198
    },
    {
-    "hex": "#d0ded9",
-    "share": 0.155
+    "hex": "#d2dfda",
+    "share": 0.157
    },
    {
-    "hex": "#52827f",
-    "share": 0.154
+    "hex": "#68493f",
+    "share": 0.135
    },
    {
-    "hex": "#e2a775",
-    "share": 0.107
+    "hex": "#e3a775",
+    "share": 0.102
    }
   ],
   "meanHex": "#9a9484",
-  "meanLuma": 0.583,
-  "meanSaturation": 0.41
+  "meanLuma": 0.582,
+  "meanSaturation": 0.411
  },
  {
-  "sceneId": 90,
+  "sceneId": 88,
   "set": "emma_bedroom",
   "midFrame": 26744,
   "midS": 445.73,
   "palette": [
    {
-    "hex": "#f4f0f1",
-    "share": 0.27
+    "hex": "#f5f0f1",
+    "share": 0.254
    },
    {
     "hex": "#683d56",
-    "share": 0.198
+    "share": 0.199
    },
    {
-    "hex": "#919195",
-    "share": 0.183
+    "hex": "#8e9193",
+    "share": 0.175
    },
    {
-    "hex": "#ce8e69",
-    "share": 0.163
+    "hex": "#cf8e6a",
+    "share": 0.162
    },
    {
-    "hex": "#d7c1ae",
-    "share": 0.151
+    "hex": "#d6c2af",
+    "share": 0.158
    },
    {
-    "hex": "#e5f4f7",
-    "share": 0.035
+    "hex": "#e6f3f1",
+    "share": 0.052
    }
   ],
   "meanHex": "#b9a09d",
   "meanLuma": 0.649,
-  "meanSaturation": 0.338
+  "meanSaturation": 0.341
  },
  {
-  "sceneId": 91,
+  "sceneId": 89,
   "set": "emma_hall_door",
   "midFrame": 27003,
   "midS": 450.05,
   "palette": [
    {
-    "hex": "#bad2ce",
-    "share": 0.367
+    "hex": "#bad2cf",
+    "share": 0.359
    },
    {
-    "hex": "#694436",
-    "share": 0.215
+    "hex": "#694335",
+    "share": 0.216
    },
    {
-    "hex": "#db9667",
-    "share": 0.183
+    "hex": "#da9567",
+    "share": 0.184
    },
    {
-    "hex": "#a87150",
-    "share": 0.161
+    "hex": "#a67150",
+    "share": 0.159
    },
    {
-    "hex": "#d2deda",
-    "share": 0.057
+    "hex": "#d4e1dc",
+    "share": 0.063
    },
    {
-    "hex": "#c3c2b0",
+    "hex": "#c5c2af",
     "share": 0.018
    }
   ],
   "meanHex": "#ae9986",
   "meanLuma": 0.613,
-  "meanSaturation": 0.368
+  "meanSaturation": 0.37
  },
  {
-  "sceneId": 92,
+  "sceneId": 90,
   "set": "kitchen_us",
   "midFrame": 27195,
   "midS": 453.25,
   "palette": [
    {
-    "hex": "#288988",
+    "hex": "#288887",
     "share": 0.199
    },
    {
     "hex": "#e6ecda",
-    "share": 0.174
+    "share": 0.18
    },
    {
-    "hex": "#6d5761",
-    "share": 0.162
+    "hex": "#978a65",
+    "share": 0.166
    },
    {
-    "hex": "#adc7b4",
-    "share": 0.162
+    "hex": "#6c5660",
+    "share": 0.157
    },
    {
-    "hex": "#978c64",
-    "share": 0.161
+    "hex": "#abc7b4",
+    "share": 0.151
    },
    {
-    "hex": "#e7b385",
-    "share": 0.143
+    "hex": "#e9b384",
+    "share": 0.148
    }
   ],
   "meanHex": "#989e8e",
   "meanLuma": 0.611,
-  "meanSaturation": 0.408
+  "meanSaturation": 0.41
  },
  {
-  "sceneId": 93,
+  "sceneId": 91,
   "set": "street_us",
   "midFrame": 27375,
   "midS": 456.25,
   "palette": [
    {
-    "hex": "#5e514e",
-    "share": 0.257
+    "hex": "#5e514d",
+    "share": 0.259
    },
    {
     "hex": "#9cb4ae",
-    "share": 0.181
+    "share": 0.183
    },
    {
-    "hex": "#fcfbec",
-    "share": 0.176
+    "hex": "#fcfced",
+    "share": 0.174
    },
    {
-    "hex": "#9a8c6a",
-    "share": 0.172
+    "hex": "#9c8d6a",
+    "share": 0.169
    },
    {
-    "hex": "#f0cba7",
-    "share": 0.114
+    "hex": "#f1cda9",
+    "share": 0.113
    },
    {
-    "hex": "#34836c",
-    "share": 0.1
+    "hex": "#36836e",
+    "share": 0.102
    }
   ],
   "meanHex": "#969c8c",
   "meanLuma": 0.605,
-  "meanSaturation": 0.369
+  "meanSaturation": 0.372
  },
  {
-  "sceneId": 94,
+  "sceneId": 92,
   "set": "hallway_ng_door",
   "midFrame": 27752,
   "midS": 462.53,
   "palette": [
    {
-    "hex": "#ecebec",
-    "share": 0.238
+    "hex": "#edebec",
+    "share": 0.224
    },
    {
-    "hex": "#8b493f",
-    "share": 0.229
+    "hex": "#9e5349",
+    "share": 0.215
    },
    {
-    "hex": "#4e2b2c",
-    "share": 0.194
+    "hex": "#4f2d2e",
+    "share": 0.207
    },
    {
-    "hex": "#5ca29d",
+    "hex": "#74837c",
+    "share": 0.173
+   },
+   {
+    "hex": "#9c4448",
     "share": 0.151
    },
    {
-    "hex": "#ae4e51",
-    "share": 0.126
-   },
-   {
-    "hex": "#926f66",
-    "share": 0.061
+    "hex": "#bec7c3",
+    "share": 0.03
    }
   ],
   "meanHex": "#917876",
   "meanLuma": 0.493,
-  "meanSaturation": 0.422
+  "meanSaturation": 0.42
  },
  {
-  "sceneId": 95,
+  "sceneId": 93,
   "set": "insert_hinge",
   "midFrame": 28138,
   "midS": 468.97,
   "palette": [
    {
     "hex": "#ececee",
-    "share": 0.375
+    "share": 0.376
    },
    {
-    "hex": "#a5603e",
-    "share": 0.257
+    "hex": "#a4603e",
+    "share": 0.265
    },
    {
     "hex": "#703024",
-    "share": 0.228
+    "share": 0.221
    },
    {
-    "hex": "#64a39b",
-    "share": 0.1
+    "hex": "#6fa7a0",
+    "share": 0.105
    },
    {
-    "hex": "#f6e0bb",
-    "share": 0.026
+    "hex": "#f8deac",
+    "share": 0.018
    },
    {
-    "hex": "#fef3d2",
+    "hex": "#fef5cd",
     "share": 0.014
    }
   ],
-  "meanHex": "#ae9286",
+  "meanHex": "#ae9285",
   "meanLuma": 0.595,
   "meanSaturation": 0.386
  },
  {
-  "sceneId": 96,
+  "sceneId": 94,
   "set": "hallway_ng_door",
   "midFrame": 28303,
   "midS": 471.72,
   "palette": [
    {
-    "hex": "#edeceb",
-    "share": 0.236
+    "hex": "#65332a",
+    "share": 0.235
    },
    {
-    "hex": "#65342a",
-    "share": 0.232
+    "hex": "#eeedeb",
+    "share": 0.229
    },
    {
-    "hex": "#4b9e99",
-    "share": 0.206
+    "hex": "#49a09a",
+    "share": 0.188
    },
    {
-    "hex": "#766f5b",
-    "share": 0.156
+    "hex": "#74705d",
+    "share": 0.154
    },
    {
-    "hex": "#9fb5a3",
-    "share": 0.106
+    "hex": "#cbd6cc",
+    "share": 0.114
    },
    {
-    "hex": "#c4d2c8",
-    "share": 0.063
+    "hex": "#73a99e",
+    "share": 0.081
    }
   ],
   "meanHex": "#91978d",
   "meanLuma": 0.586,
-  "meanSaturation": 0.347
+  "meanSaturation": 0.351
  },
  {
-  "sceneId": 97,
+  "sceneId": 95,
   "set": "hallway_ng_door",
   "midFrame": 28569,
   "midS": 476.15,
   "palette": [
    {
     "hex": "#663835",
-    "share": 0.236
+    "share": 0.239
    },
    {
-    "hex": "#ececee",
-    "share": 0.221
+    "hex": "#eeecea",
+    "share": 0.219
    },
    {
-    "hex": "#857867",
-    "share": 0.177
+    "hex": "#837969",
+    "share": 0.179
    },
    {
-    "hex": "#b1c0b6",
-    "share": 0.152
+    "hex": "#bcbeb1",
+    "share": 0.155
    },
    {
-    "hex": "#61a296",
-    "share": 0.151
+    "hex": "#62a69c",
+    "share": 0.144
    },
    {
-    "hex": "#e6dbca",
-    "share": 0.063
+    "hex": "#d7dfda",
+    "share": 0.064
    }
   ],
   "meanHex": "#9b978e",
   "meanLuma": 0.594,
-  "meanSaturation": 0.316
+  "meanSaturation": 0.317
  },
  {
-  "sceneId": 98,
+  "sceneId": 96,
   "set": "hall_us",
   "midFrame": 28770,
   "midS": 479.5,
   "palette": [
    {
-    "hex": "#2b565d",
-    "share": 0.368
+    "hex": "#2b565c",
+    "share": 0.376
    },
    {
-    "hex": "#202c3a",
-    "share": 0.175
+    "hex": "#202b3a",
+    "share": 0.165
    },
    {
-    "hex": "#bbcdc4",
-    "share": 0.162
+    "hex": "#bacdc4",
+    "share": 0.155
    },
    {
-    "hex": "#e4dfcc",
-    "share": 0.143
+    "hex": "#e3e0ce",
+    "share": 0.148
    },
    {
-    "hex": "#47716f",
-    "share": 0.115
+    "hex": "#49726f",
+    "share": 0.117
    },
    {
-    "hex": "#097b7a",
-    "share": 0.037
+    "hex": "#097c7a",
+    "share": 0.039
    }
   ],
   "meanHex": "#5c7878",
-  "meanLuma": 0.45,
+  "meanLuma": 0.449,
   "meanSaturation": 0.496
  },
  {
-  "sceneId": 99,
+  "sceneId": 97,
   "set": "hall_us",
   "midFrame": 29011,
   "midS": 483.52,
   "palette": [
    {
-    "hex": "#22717b",
-    "share": 0.219
+    "hex": "#1e7179",
+    "share": 0.215
    },
    {
-    "hex": "#e0e7d9",
-    "share": 0.173
+    "hex": "#e1e8da",
+    "share": 0.172
    },
    {
-    "hex": "#5d4859",
-    "share": 0.17
+    "hex": "#5e4959",
+    "share": 0.169
    },
    {
-    "hex": "#85aeb0",
+    "hex": "#85756c",
     "share": 0.157
    },
    {
-    "hex": "#85726a",
-    "share": 0.148
+    "hex": "#86afb0",
+    "share": 0.156
    },
    {
-    "hex": "#deaa81",
-    "share": 0.134
+    "hex": "#e0ab81",
+    "share": 0.13
    }
   ],
   "meanHex": "#858d8a",
   "meanLuma": 0.546,
-  "meanSaturation": 0.422
+  "meanSaturation": 0.425
  },
  {
-  "sceneId": 100,
+  "sceneId": 98,
   "set": "insert_photo",
   "midFrame": 29414,
   "midS": 490.23,
   "palette": [
    {
-    "hex": "#85472e",
-    "share": 0.389
+    "hex": "#87482e",
+    "share": 0.317
    },
    {
-    "hex": "#955030",
-    "share": 0.231
+    "hex": "#81432c",
+    "share": 0.22
    },
    {
-    "hex": "#365c5c",
-    "share": 0.221
+    "hex": "#3e5a58",
+    "share": 0.22
    },
    {
-    "hex": "#643d31",
-    "share": 0.095
+    "hex": "#854e34",
+    "share": 0.109
    },
    {
-    "hex": "#689089",
-    "share": 0.059
+    "hex": "#633c31",
+    "share": 0.073
    },
    {
-    "hex": "#6e4d3c",
-    "share": 0.004
+    "hex": "#638d88",
+    "share": 0.062
    }
   ],
   "meanHex": "#6e5242",
   "meanLuma": 0.344,
-  "meanSaturation": 0.661
+  "meanSaturation": 0.662
  },
  {
-  "sceneId": 101,
+  "sceneId": 99,
   "set": "insert_phone",
   "midFrame": 29667,
   "midS": 494.45,
   "palette": [
    {
-    "hex": "#523d42",
-    "share": 0.382
+    "hex": "#533d42",
+    "share": 0.386
    },
    {
-    "hex": "#375469",
-    "share": 0.199
+    "hex": "#3c5774",
+    "share": 0.204
    },
    {
-    "hex": "#5e4443",
-    "share": 0.179
+    "hex": "#5d4443",
+    "share": 0.176
    },
    {
-    "hex": "#272f40",
-    "share": 0.132
+    "hex": "#262f40",
+    "share": 0.139
    },
    {
-    "hex": "#617485",
-    "share": 0.094
+    "hex": "#7d8c92",
+    "share": 0.076
    },
    {
-    "hex": "#404550",
-    "share": 0.013
+    "hex": "#404551",
+    "share": 0.018
    }
   ],
   "meanHex": "#4a4954",
@@ -3535,707 +3465,707 @@
   "meanSaturation": 0.387
  },
  {
-  "sceneId": 102,
+  "sceneId": 100,
   "set": "study_boy",
   "midFrame": 29776,
   "midS": 496.27,
   "palette": [
    {
-    "hex": "#afc4bb",
-    "share": 0.213
+    "hex": "#aec5bc",
+    "share": 0.202
    },
    {
-    "hex": "#4d2b2d",
-    "share": 0.204
+    "hex": "#4b2b2f",
+    "share": 0.2
    },
    {
-    "hex": "#305276",
-    "share": 0.166
+    "hex": "#325377",
+    "share": 0.168
    },
    {
-    "hex": "#78584d",
-    "share": 0.162
+    "hex": "#7a594d",
+    "share": 0.164
    },
    {
-    "hex": "#90a293",
-    "share": 0.16
+    "hex": "#90a192",
+    "share": 0.159
    },
    {
     "hex": "#cfdbc7",
-    "share": 0.096
+    "share": 0.107
    }
   ],
   "meanHex": "#7c7d7a",
   "meanLuma": 0.492,
-  "meanSaturation": 0.384
+  "meanSaturation": 0.387
  },
  {
-  "sceneId": 103,
+  "sceneId": 101,
   "set": "living_ng",
   "midFrame": 30217,
   "midS": 503.62,
   "palette": [
    {
-    "hex": "#8e503a",
-    "share": 0.216
+    "hex": "#8e4f39",
+    "share": 0.217
    },
    {
-    "hex": "#3c2224",
-    "share": 0.194
+    "hex": "#3c2123",
+    "share": 0.19
    },
    {
-    "hex": "#76857a",
-    "share": 0.187
+    "hex": "#75857b",
+    "share": 0.188
    },
    {
     "hex": "#f9faf6",
     "share": 0.153
    },
    {
-    "hex": "#4d4a49",
-    "share": 0.137
+    "hex": "#49494a",
+    "share": 0.136
    },
    {
-    "hex": "#dad4d1",
-    "share": 0.113
+    "hex": "#dad3cc",
+    "share": 0.116
    }
   ],
   "meanHex": "#827771",
   "meanLuma": 0.476,
-  "meanSaturation": 0.41
+  "meanSaturation": 0.412
  },
  {
-  "sceneId": 104,
+  "sceneId": 102,
   "set": "living_ng",
   "midFrame": 30724,
   "midS": 512.07,
   "palette": [
    {
-    "hex": "#9f4f45",
-    "share": 0.241
+    "hex": "#778778",
+    "share": 0.236
    },
    {
-    "hex": "#363331",
-    "share": 0.223
+    "hex": "#343331",
+    "share": 0.231
    },
    {
-    "hex": "#598280",
-    "share": 0.22
+    "hex": "#a15f4c",
+    "share": 0.164
    },
    {
-    "hex": "#96a48b",
-    "share": 0.134
+    "hex": "#e5e0db",
+    "share": 0.126
    },
    {
-    "hex": "#e5e0dc",
-    "share": 0.127
+    "hex": "#95a58c",
+    "share": 0.125
    },
    {
-    "hex": "#8f8b72",
-    "share": 0.054
+    "hex": "#9a4240",
+    "share": 0.119
    }
   ],
   "meanHex": "#837469",
   "meanLuma": 0.466,
-  "meanSaturation": 0.411
+  "meanSaturation": 0.414
  },
  {
-  "sceneId": 105,
+  "sceneId": 103,
   "set": "study_boy",
   "midFrame": 30897,
   "midS": 514.95,
   "palette": [
    {
-    "hex": "#45323c",
-    "share": 0.271
+    "hex": "#3c687a",
+    "share": 0.192
    },
    {
-    "hex": "#676762",
-    "share": 0.225
+    "hex": "#46313b",
+    "share": 0.191
    },
    {
-    "hex": "#bfd7d5",
-    "share": 0.143
+    "hex": "#f6ebcb",
+    "share": 0.163
    },
    {
-    "hex": "#f6eccc",
-    "share": 0.143
+    "hex": "#8a654e",
+    "share": 0.158
    },
    {
-    "hex": "#7ea5a7",
-    "share": 0.113
+    "hex": "#bdd7d6",
+    "share": 0.156
    },
    {
-    "hex": "#b3b9a9",
-    "share": 0.105
+    "hex": "#9bafa7",
+    "share": 0.14
    }
   ],
   "meanHex": "#878a85",
   "meanLuma": 0.54,
-  "meanSaturation": 0.375
+  "meanSaturation": 0.378
  },
  {
-  "sceneId": 106,
+  "sceneId": 104,
   "set": "emma_bedroom",
   "midFrame": 31137,
   "midS": 518.95,
   "palette": [
    {
-    "hex": "#ab6849",
+    "hex": "#ac6949",
     "share": 0.253
    },
    {
-    "hex": "#556a94",
-    "share": 0.232
+    "hex": "#556b95",
+    "share": 0.234
    },
    {
-    "hex": "#5d3c72",
-    "share": 0.172
+    "hex": "#5c3c72",
+    "share": 0.173
    },
    {
-    "hex": "#d0cfc4",
-    "share": 0.133
+    "hex": "#b1adb0",
+    "share": 0.13
    },
    {
-    "hex": "#b0acaf",
-    "share": 0.128
+    "hex": "#d2cfc5",
+    "share": 0.129
    },
    {
-    "hex": "#a88871",
-    "share": 0.081
+    "hex": "#a88a71",
+    "share": 0.082
    }
   ],
   "meanHex": "#917b83",
   "meanLuma": 0.506,
-  "meanSaturation": 0.46
+  "meanSaturation": 0.462
  },
  {
-  "sceneId": 107,
+  "sceneId": 105,
   "set": "ada_bedroom",
   "midFrame": 31315,
   "midS": 521.92,
   "palette": [
    {
-    "hex": "#1f5470",
-    "share": 0.294
+    "hex": "#216c84",
+    "share": 0.216
    },
    {
-    "hex": "#a1bcc3",
-    "share": 0.208
+    "hex": "#a2bdc3",
+    "share": 0.202
    },
    {
-    "hex": "#669eaf",
-    "share": 0.169
+    "hex": "#3d4056",
+    "share": 0.175
    },
    {
-    "hex": "#d3a381",
-    "share": 0.118
+    "hex": "#689fb2",
+    "share": 0.168
    },
    {
-    "hex": "#634450",
-    "share": 0.114
+    "hex": "#777165",
+    "share": 0.13
    },
    {
-    "hex": "#727067",
-    "share": 0.097
+    "hex": "#d6a37e",
+    "share": 0.108
    }
   ],
   "meanHex": "#6a818a",
   "meanLuma": 0.491,
-  "meanSaturation": 0.493
+  "meanSaturation": 0.496
  },
  {
-  "sceneId": 108,
+  "sceneId": 106,
   "set": "car_us",
   "midFrame": 31542,
   "midS": 525.7,
   "palette": [
    {
-    "hex": "#9fbcc4",
-    "share": 0.237
+    "hex": "#a1bcc3",
+    "share": 0.238
    },
    {
-    "hex": "#1c6c82",
+    "hex": "#1d6d83",
     "share": 0.23
    },
    {
-    "hex": "#53404b",
-    "share": 0.188
+    "hex": "#51414d",
+    "share": 0.184
    },
    {
-    "hex": "#d8a47e",
-    "share": 0.154
+    "hex": "#daa37c",
+    "share": 0.151
    },
    {
-    "hex": "#4c98a7",
-    "share": 0.103
+    "hex": "#4e9aa8",
+    "share": 0.102
    },
    {
-    "hex": "#726f73",
-    "share": 0.089
+    "hex": "#766f72",
+    "share": 0.096
    }
   ],
   "meanHex": "#708187",
   "meanLuma": 0.495,
-  "meanSaturation": 0.504
+  "meanSaturation": 0.507
  },
  {
-  "sceneId": 109,
+  "sceneId": 107,
   "set": "ada_bedroom",
   "midFrame": 32135,
   "midS": 535.58,
   "palette": [
    {
-    "hex": "#487f82",
-    "share": 0.228
+    "hex": "#4a7d81",
+    "share": 0.229
    },
    {
-    "hex": "#8c4e4a",
-    "share": 0.214
+    "hex": "#8c4e49",
+    "share": 0.217
    },
    {
-    "hex": "#9ab19f",
-    "share": 0.173
+    "hex": "#343641",
+    "share": 0.168
    },
    {
-    "hex": "#353843",
-    "share": 0.169
+    "hex": "#94b1a0",
+    "share": 0.162
    },
    {
-    "hex": "#b18257",
-    "share": 0.158
+    "hex": "#b28158",
+    "share": 0.154
    },
    {
-    "hex": "#c3bca0",
-    "share": 0.058
+    "hex": "#c3bda1",
+    "share": 0.07
    }
   ],
   "meanHex": "#7b6f66",
   "meanLuma": 0.446,
-  "meanSaturation": 0.481
+  "meanSaturation": 0.485
  },
  {
-  "sceneId": 110,
+  "sceneId": 108,
   "set": "living_ng",
   "midFrame": 32642,
   "midS": 544.03,
   "palette": [
    {
-    "hex": "#583428",
-    "share": 0.224
+    "hex": "#563428",
+    "share": 0.221
    },
    {
-    "hex": "#f9f7ee",
-    "share": 0.176
+    "hex": "#c3c9cc",
+    "share": 0.163
    },
    {
-    "hex": "#c2c9cc",
+    "hex": "#f1eded",
     "share": 0.161
    },
    {
-    "hex": "#978673",
-    "share": 0.159
+    "hex": "#537b7c",
+    "share": 0.157
    },
    {
-    "hex": "#517a7b",
-    "share": 0.142
+    "hex": "#998673",
+    "share": 0.149
    },
    {
-    "hex": "#f2eeee",
-    "share": 0.137
+    "hex": "#fbf9f1",
+    "share": 0.149
    }
   ],
   "meanHex": "#a19c96",
   "meanLuma": 0.617,
-  "meanSaturation": 0.268
+  "meanSaturation": 0.269
  },
  {
-  "sceneId": 111,
+  "sceneId": 109,
   "set": "yam_market",
   "midFrame": 32917,
   "midS": 548.62,
   "palette": [
    {
-    "hex": "#3a393d",
-    "share": 0.235
+    "hex": "#393a3e",
+    "share": 0.257
    },
    {
-    "hex": "#9e4e41",
-    "share": 0.226
+    "hex": "#9e5943",
+    "share": 0.253
    },
    {
-    "hex": "#b27b4d",
-    "share": 0.195
+    "hex": "#7ebfda",
+    "share": 0.15
    },
    {
-    "hex": "#7fbfda",
-    "share": 0.148
+    "hex": "#9d423d",
+    "share": 0.131
    },
    {
-    "hex": "#467576",
-    "share": 0.143
+    "hex": "#7f7961",
+    "share": 0.116
    },
    {
-    "hex": "#c9b89f",
-    "share": 0.053
+    "hex": "#c8baa3",
+    "share": 0.094
    }
   ],
   "meanHex": "#7e6f67",
   "meanLuma": 0.447,
-  "meanSaturation": 0.514
+  "meanSaturation": 0.518
  },
  {
-  "sceneId": 112,
+  "sceneId": 110,
   "set": "kitchen_ng",
   "midFrame": 33155,
   "midS": 552.58,
   "palette": [
    {
-    "hex": "#e2e9e6",
-    "share": 0.243
+    "hex": "#893c23",
+    "share": 0.24
    },
    {
-    "hex": "#b69985",
-    "share": 0.239
+    "hex": "#b59a86",
+    "share": 0.214
    },
    {
-    "hex": "#893c24",
-    "share": 0.237
+    "hex": "#f5f5ed",
+    "share": 0.163
    },
    {
-    "hex": "#5d3844",
-    "share": 0.151
+    "hex": "#5f3742",
+    "share": 0.152
    },
    {
-    "hex": "#ab5034",
-    "share": 0.129
+    "hex": "#aa4f35",
+    "share": 0.125
    },
    {
-    "hex": "#903920",
-    "share": 0.0
+    "hex": "#d2dfe0",
+    "share": 0.105
    }
   ],
   "meanHex": "#a58076",
   "meanLuma": 0.533,
-  "meanSaturation": 0.429
+  "meanSaturation": 0.43
  },
  {
-  "sceneId": 113,
+  "sceneId": 111,
   "set": "insert_sweater",
   "midFrame": 33351,
   "midS": 555.85,
   "palette": [
    {
-    "hex": "#b04136",
-    "share": 0.306
+    "hex": "#a04f33",
+    "share": 0.273
    },
    {
-    "hex": "#4d3e42",
-    "share": 0.16
+    "hex": "#466a97",
+    "share": 0.24
    },
    {
-    "hex": "#5071a0",
-    "share": 0.151
+    "hex": "#473e45",
+    "share": 0.163
    },
    {
-    "hex": "#c6b9b2",
-    "share": 0.151
+    "hex": "#c8b9b3",
+    "share": 0.155
    },
    {
-    "hex": "#365f8a",
-    "share": 0.135
+    "hex": "#c2715a",
+    "share": 0.098
    },
    {
-    "hex": "#c1715c",
-    "share": 0.097
+    "hex": "#bd3336",
+    "share": 0.071
    }
   ],
   "meanHex": "#806066",
   "meanLuma": 0.406,
-  "meanSaturation": 0.547
+  "meanSaturation": 0.551
  },
  {
-  "sceneId": 114,
+  "sceneId": 112,
   "set": "living_ng_night",
   "midFrame": 33568,
   "midS": 559.47,
   "palette": [
    {
-    "hex": "#562f36",
-    "share": 0.279
+    "hex": "#552f36",
+    "share": 0.283
    },
    {
-    "hex": "#2e4962",
-    "share": 0.197
+    "hex": "#2f4b63",
+    "share": 0.233
    },
    {
-    "hex": "#21213a",
-    "share": 0.192
+    "hex": "#20213a",
+    "share": 0.187
    },
    {
-    "hex": "#555c68",
-    "share": 0.14
+    "hex": "#585e6b",
+    "share": 0.105
    },
    {
-    "hex": "#a2b0c1",
-    "share": 0.106
+    "hex": "#a7b5c5",
+    "share": 0.103
    },
    {
-    "hex": "#62464e",
-    "share": 0.086
+    "hex": "#62474e",
+    "share": 0.09
    }
   ],
   "meanHex": "#504959",
   "meanLuma": 0.299,
-  "meanSaturation": 0.465
+  "meanSaturation": 0.467
  },
  {
-  "sceneId": 115,
+  "sceneId": 113,
   "set": "living_ng",
   "midFrame": 33951,
   "midS": 565.85,
   "palette": [
    {
-    "hex": "#5c372f",
-    "share": 0.238
+    "hex": "#5c372e",
+    "share": 0.234
    },
    {
-    "hex": "#618f8b",
-    "share": 0.226
+    "hex": "#5f8e8b",
+    "share": 0.191
    },
    {
-    "hex": "#ae8b65",
-    "share": 0.193
+    "hex": "#aa8d69",
+    "share": 0.184
    },
    {
-    "hex": "#736b58",
-    "share": 0.153
+    "hex": "#83a7a2",
+    "share": 0.152
    },
    {
-    "hex": "#9ba485",
-    "share": 0.101
+    "hex": "#766a57",
+    "share": 0.146
    },
    {
-    "hex": "#ccc9ba",
-    "share": 0.088
+    "hex": "#ebcca5",
+    "share": 0.093
    }
   ],
-  "meanHex": "#847a69",
-  "meanLuma": 0.484,
-  "meanSaturation": 0.414
+  "meanHex": "#837a69",
+  "meanLuma": 0.483,
+  "meanSaturation": 0.417
  },
  {
-  "sceneId": 116,
+  "sceneId": 114,
   "set": "insert_phone",
   "midFrame": 34280,
   "midS": 571.33,
   "palette": [
    {
-    "hex": "#6e3c2e",
-    "share": 0.327
+    "hex": "#6f3c2d",
+    "share": 0.326
    },
    {
-    "hex": "#132037",
-    "share": 0.263
+    "hex": "#131f37",
+    "share": 0.261
    },
    {
-    "hex": "#fdfaeb",
-    "share": 0.196
+    "hex": "#fdfaec",
+    "share": 0.193
    },
    {
-    "hex": "#ebebe3",
-    "share": 0.082
+    "hex": "#eceee4",
+    "share": 0.083
    },
    {
-    "hex": "#5d6364",
-    "share": 0.067
+    "hex": "#5b6466",
+    "share": 0.068
    },
    {
-    "hex": "#a87a65",
-    "share": 0.066
+    "hex": "#a87b65",
+    "share": 0.068
    }
   ],
   "meanHex": "#80716d",
   "meanLuma": 0.455,
-  "meanSaturation": 0.446
+  "meanSaturation": 0.45
  },
  {
-  "sceneId": 117,
+  "sceneId": 115,
   "set": "kitchen_us",
   "midFrame": 34592,
   "midS": 576.53,
   "palette": [
    {
-    "hex": "#a1705a",
-    "share": 0.195
+    "hex": "#c3b3b4",
+    "share": 0.228
    },
    {
-    "hex": "#a1a298",
-    "share": 0.188
+    "hex": "#9e705c",
+    "share": 0.184
    },
    {
-    "hex": "#68446a",
+    "hex": "#c38051",
     "share": 0.182
    },
    {
-    "hex": "#c7b2b3",
-    "share": 0.174
+    "hex": "#694369",
+    "share": 0.176
    },
    {
-    "hex": "#c48152",
-    "share": 0.168
+    "hex": "#a2a197",
+    "share": 0.137
    },
    {
-    "hex": "#d9dad2",
-    "share": 0.093
+    "hex": "#dad9d1",
+    "share": 0.092
    }
   ],
   "meanHex": "#a48a87",
   "meanLuma": 0.564,
-  "meanSaturation": 0.421
+  "meanSaturation": 0.423
  },
  {
-  "sceneId": 118,
+  "sceneId": 116,
   "set": "living_ng",
   "midFrame": 34935,
   "midS": 582.25,
   "palette": [
    {
-    "hex": "#333438",
-    "share": 0.219
+    "hex": "#798b85",
+    "share": 0.248
    },
    {
-    "hex": "#588689",
-    "share": 0.215
+    "hex": "#323438",
+    "share": 0.227
    },
    {
-    "hex": "#884b4b",
-    "share": 0.215
+    "hex": "#9d533d",
+    "share": 0.187
    },
    {
-    "hex": "#ebeff5",
-    "share": 0.146
+    "hex": "#f0eae3",
+    "share": 0.158
    },
    {
-    "hex": "#998f80",
-    "share": 0.114
+    "hex": "#724259",
+    "share": 0.099
    },
    {
-    "hex": "#bfc5c2",
-    "share": 0.091
+    "hex": "#b7c9d4",
+    "share": 0.082
    }
   ],
   "meanHex": "#837979",
   "meanLuma": 0.486,
-  "meanSaturation": 0.403
+  "meanSaturation": 0.407
  },
  {
-  "sceneId": 119,
+  "sceneId": 117,
   "set": "ada_bedroom",
   "midFrame": 35222,
   "midS": 587.03,
   "palette": [
    {
-    "hex": "#6c817b",
-    "share": 0.212
+    "hex": "#905035",
+    "share": 0.215
    },
    {
-    "hex": "#915137",
-    "share": 0.208
+    "hex": "#6e837c",
+    "share": 0.206
    },
    {
-    "hex": "#392020",
-    "share": 0.2
+    "hex": "#381f1f",
+    "share": 0.201
    },
    {
-    "hex": "#f0f0f5",
-    "share": 0.146
+    "hex": "#f1f1f6",
+    "share": 0.137
    },
    {
-    "hex": "#5d4b45",
-    "share": 0.119
+    "hex": "#cec7be",
+    "share": 0.121
    },
    {
-    "hex": "#c6c3ba",
-    "share": 0.115
+    "hex": "#5b4b47",
+    "share": 0.121
    }
   ],
   "meanHex": "#7f736d",
   "meanLuma": 0.462,
-  "meanSaturation": 0.419
+  "meanSaturation": 0.42
  },
  {
-  "sceneId": 120,
+  "sceneId": 118,
   "set": "insert_sweater",
   "midFrame": 35492,
   "midS": 591.53,
   "palette": [
    {
-    "hex": "#88482e",
-    "share": 0.371
+    "hex": "#80442d",
+    "share": 0.267
    },
    {
-    "hex": "#2e5b84",
-    "share": 0.174
+    "hex": "#49668c",
+    "share": 0.226
    },
    {
-    "hex": "#b3acaa",
-    "share": 0.128
+    "hex": "#8e4a2f",
+    "share": 0.167
    },
    {
-    "hex": "#aa5938",
-    "share": 0.125
+    "hex": "#b8a8a1",
+    "share": 0.137
    },
    {
-    "hex": "#583c3a",
-    "share": 0.111
+    "hex": "#ab5a39",
+    "share": 0.108
    },
    {
-    "hex": "#646f8d",
-    "share": 0.09
+    "hex": "#513d3c",
+    "share": 0.095
    }
   ],
   "meanHex": "#765b59",
   "meanLuma": 0.381,
-  "meanSaturation": 0.555
+  "meanSaturation": 0.557
  },
  {
-  "sceneId": 121,
+  "sceneId": 119,
   "set": "street_us_snow",
   "midFrame": 35670,
   "midS": 594.5,
   "palette": [
    {
-    "hex": "#81a5c7",
+    "hex": "#83a5c7",
     "share": 0.246
    },
    {
-    "hex": "#4a727f",
-    "share": 0.228
+    "hex": "#4b7380",
+    "share": 0.227
    },
    {
-    "hex": "#c4dcf4",
-    "share": 0.173
+    "hex": "#c6d6e6",
+    "share": 0.181
    },
    {
-    "hex": "#6d4958",
-    "share": 0.163
+    "hex": "#6c4958",
+    "share": 0.162
    },
    {
-    "hex": "#b7c1c9",
-    "share": 0.107
+    "hex": "#81858b",
+    "share": 0.093
    },
    {
-    "hex": "#7f8589",
-    "share": 0.083
+    "hex": "#aac5dd",
+    "share": 0.091
    }
   ],
   "meanHex": "#858fa2",
   "meanLuma": 0.559,
-  "meanSaturation": 0.358
+  "meanSaturation": 0.36
  },
  {
-  "sceneId": 122,
+  "sceneId": 120,
   "set": "kitchen_us",
   "midFrame": 35801,
   "midS": 596.68,
@@ -4245,59 +4175,59 @@
     "share": 0.207
    },
    {
-    "hex": "#756c61",
-    "share": 0.189
+    "hex": "#746e62",
+    "share": 0.198
    },
    {
-    "hex": "#398b8a",
-    "share": 0.178
+    "hex": "#3d8b87",
+    "share": 0.181
    },
    {
-    "hex": "#b2a185",
-    "share": 0.15
+    "hex": "#bdcbc4",
+    "share": 0.144
    },
    {
-    "hex": "#d9eae0",
+    "hex": "#baa489",
     "share": 0.139
    },
    {
-    "hex": "#bcc8bf",
-    "share": 0.137
+    "hex": "#daece1",
+    "share": 0.132
    }
   ],
   "meanHex": "#818684",
   "meanLuma": 0.523,
-  "meanSaturation": 0.405
+  "meanSaturation": 0.407
  },
  {
-  "sceneId": 123,
+  "sceneId": 121,
   "set": "living_ng",
   "midFrame": 35914,
   "midS": 598.57,
   "palette": [
    {
     "hex": "#b34f47",
-    "share": 0.223
+    "share": 0.225
    },
    {
-    "hex": "#4c8989",
-    "share": 0.206
+    "hex": "#4b8a89",
+    "share": 0.202
    },
    {
-    "hex": "#46413f",
-    "share": 0.197
+    "hex": "#464240",
+    "share": 0.199
    },
    {
     "hex": "#ede9e8",
     "share": 0.165
    },
    {
-    "hex": "#ac866a",
-    "share": 0.143
+    "hex": "#ac876b",
+    "share": 0.145
    },
    {
-    "hex": "#9cbcc2",
-    "share": 0.067
+    "hex": "#9cbec4",
+    "share": 0.064
    }
   ],
   "meanHex": "#8f7c76",
@@ -4305,174 +4235,209 @@
   "meanSaturation": 0.427
  },
  {
-  "sceneId": 124,
+  "sceneId": 122,
   "set": "kitchen_us",
   "midFrame": 36078,
   "midS": 601.3,
   "palette": [
    {
-    "hex": "#557e79",
-    "share": 0.27
+    "hex": "#8c4764",
+    "share": 0.214
    },
    {
-    "hex": "#8c4864",
-    "share": 0.222
+    "hex": "#318183",
+    "share": 0.198
    },
    {
-    "hex": "#c4d4c9",
+    "hex": "#c6d5cb",
     "share": 0.182
    },
    {
-    "hex": "#deb08d",
-    "share": 0.123
+    "hex": "#b4af8c",
+    "share": 0.148
    },
    {
-    "hex": "#deede3",
-    "share": 0.116
+    "hex": "#787b6f",
+    "share": 0.133
    },
    {
-    "hex": "#8cad8c",
-    "share": 0.088
+    "hex": "#dfeee3",
+    "share": 0.125
    }
   ],
   "meanHex": "#9a9590",
   "meanLuma": 0.589,
-  "meanSaturation": 0.409
+  "meanSaturation": 0.412
  },
  {
-  "sceneId": 125,
+  "sceneId": 123,
   "set": "kitchen_us_memory",
   "midFrame": 36286,
   "midS": 604.77,
   "palette": [
    {
-    "hex": "#b7b8a8",
-    "share": 0.217
+    "hex": "#7b9a99",
+    "share": 0.276
    },
    {
-    "hex": "#61999c",
-    "share": 0.193
+    "hex": "#717177",
+    "share": 0.177
    },
    {
-    "hex": "#717077",
-    "share": 0.16
+    "hex": "#a2b4a3",
+    "share": 0.159
    },
    {
-    "hex": "#cdd7da",
-    "share": 0.152
+    "hex": "#ced7d9",
+    "share": 0.153
    },
    {
-    "hex": "#879b98",
-    "share": 0.148
+    "hex": "#e4ecec",
+    "share": 0.127
    },
    {
-    "hex": "#e4eceb",
-    "share": 0.13
+    "hex": "#cdbcaf",
+    "share": 0.108
    }
   ],
   "meanHex": "#9fa9a7",
   "meanLuma": 0.657,
-  "meanSaturation": 0.206
+  "meanSaturation": 0.207
  },
  {
-  "sceneId": 126,
-  "set": "living_ng_memory",
-  "midFrame": 36641,
-  "midS": 610.68,
+  "sceneId": 124,
+  "set": "living_ng",
+  "midFrame": 36495,
+  "midS": 608.25,
   "palette": [
    {
-    "hex": "#939797",
-    "share": 0.199
+    "hex": "#9e5b33",
+    "share": 0.234
    },
    {
-    "hex": "#a2afb3",
-    "share": 0.195
+    "hex": "#73a8a4",
+    "share": 0.193
    },
    {
-    "hex": "#4c434b",
+    "hex": "#452925",
+    "share": 0.186
+   },
+   {
+    "hex": "#739082",
+    "share": 0.17
+   },
+   {
+    "hex": "#565d51",
+    "share": 0.126
+   },
+   {
+    "hex": "#d5cab8",
+    "share": 0.09
+   }
+  ],
+  "meanHex": "#767466",
+  "meanLuma": 0.454,
+  "meanSaturation": 0.432
+ },
+ {
+  "sceneId": 125,
+  "set": "living_ng_memory",
+  "midFrame": 36735,
+  "midS": 612.25,
+  "palette": [
+   {
+    "hex": "#929697",
     "share": 0.19
    },
    {
-    "hex": "#6b6d77",
-    "share": 0.162
+    "hex": "#a1afb3",
+    "share": 0.19
    },
    {
-    "hex": "#987169",
-    "share": 0.156
+    "hex": "#4b4149",
+    "share": 0.186
    },
    {
-    "hex": "#d0d4db",
-    "share": 0.099
+    "hex": "#987168",
+    "share": 0.174
+   },
+   {
+    "hex": "#6e6c74",
+    "share": 0.154
+   },
+   {
+    "hex": "#cfd3d9",
+    "share": 0.106
    }
   ],
-  "meanHex": "#878387",
+  "meanHex": "#878386",
   "meanLuma": 0.52,
-  "meanSaturation": 0.2
+  "meanSaturation": 0.203
  },
  {
-  "sceneId": 127,
+  "sceneId": 126,
   "set": "kitchen_us",
   "midFrame": 37100,
   "midS": 618.33,
   "palette": [
    {
     "hex": "#c5cfc6",
-    "share": 0.191
+    "share": 0.203
    },
    {
-    "hex": "#d6e8e5",
-    "share": 0.187
+    "hex": "#5b916e",
+    "share": 0.197
    },
    {
-    "hex": "#568c6e",
-    "share": 0.175
+    "hex": "#d7e8e5",
+    "share": 0.18
    },
    {
-    "hex": "#9f5643",
-    "share": 0.169
+    "hex": "#9c5744",
+    "share": 0.17
    },
    {
-    "hex": "#aca977",
-    "share": 0.159
+    "hex": "#b3a877",
+    "share": 0.132
    },
    {
-    "hex": "#f9f9ef",
-    "share": 0.119
+    "hex": "#f9faf1",
+    "share": 0.118
    }
   ],
   "meanHex": "#b4ae9a",
   "meanLuma": 0.682,
-  "meanSaturation": 0.3
+  "meanSaturation": 0.301
  },
  {
-  "sceneId": 128,
+  "sceneId": 127,
   "set": "kitchen_us_memory",
   "midFrame": 37559,
   "midS": 625.98,
   "palette": [
    {
     "hex": "#edf6f9",
-    "share": 0.225
+    "share": 0.229
    },
    {
-    "hex": "#c7ccc6",
-    "share": 0.216
-   },
-   {
-    "hex": "#a1c5c5",
+    "hex": "#c4cac4",
     "share": 0.215
    },
    {
-    "hex": "#a7adae",
-    "share": 0.144
+    "hex": "#9ec5c7",
+    "share": 0.208
    },
    {
-    "hex": "#e7e3dd",
-    "share": 0.106
+    "hex": "#a7abac",
+    "share": 0.142
+   },
+   {
+    "hex": "#e7e3dc",
+    "share": 0.104
    },
    {
     "hex": "#d2e0dc",
-    "share": 0.094
+    "share": 0.102
    }
   ],
   "meanHex": "#c6d0ce",
@@ -4480,423 +4445,493 @@
   "meanSaturation": 0.119
  },
  {
-  "sceneId": 129,
+  "sceneId": 128,
   "set": "kitchen_us",
   "midFrame": 37830,
   "midS": 630.5,
   "palette": [
    {
-    "hex": "#c69776",
-    "share": 0.23
+    "hex": "#c69675",
+    "share": 0.225
    },
    {
-    "hex": "#c9dedb",
+    "hex": "#c6dcd9",
     "share": 0.199
    },
    {
-    "hex": "#378a89",
-    "share": 0.176
+    "hex": "#388a8a",
+    "share": 0.178
    },
    {
-    "hex": "#855f62",
-    "share": 0.152
+    "hex": "#845e61",
+    "share": 0.148
    },
    {
-    "hex": "#eef1e8",
-    "share": 0.128
+    "hex": "#ecf0e8",
+    "share": 0.132
    },
    {
-    "hex": "#c3bba5",
-    "share": 0.114
+    "hex": "#c4baa2",
+    "share": 0.118
    }
   ],
   "meanHex": "#a9a49a",
-  "meanLuma": 0.648,
-  "meanSaturation": 0.362
+  "meanLuma": 0.647,
+  "meanSaturation": 0.365
  },
  {
-  "sceneId": 130,
+  "sceneId": 129,
   "set": "living_ng",
-  "midFrame": 38190,
-  "midS": 636.5,
+  "midFrame": 38172,
+  "midS": 636.2,
   "palette": [
    {
-    "hex": "#9d4b43",
-    "share": 0.233
+    "hex": "#8d5144",
+    "share": 0.224
    },
    {
-    "hex": "#452d39",
-    "share": 0.213
+    "hex": "#452d3c",
+    "share": 0.207
    },
    {
-    "hex": "#687d77",
-    "share": 0.199
+    "hex": "#687e77",
+    "share": 0.205
    },
    {
-    "hex": "#f5e6d5",
-    "share": 0.162
+    "hex": "#f5e6d6",
+    "share": 0.161
    },
    {
-    "hex": "#763f6d",
-    "share": 0.119
+    "hex": "#8a3968",
+    "share": 0.127
    },
    {
-    "hex": "#91b6b4",
+    "hex": "#93b7b6",
     "share": 0.076
    }
   ],
-  "meanHex": "#7f7074",
-  "meanLuma": 0.455,
-  "meanSaturation": 0.462
+  "meanHex": "#7f7073",
+  "meanLuma": 0.454,
+  "meanSaturation": 0.467
+ },
+ {
+  "sceneId": 130,
+  "set": "bedroom_dim",
+  "midFrame": 38638,
+  "midS": 643.97,
+  "palette": [
+   {
+    "hex": "#857874",
+    "share": 0.294
+   },
+   {
+    "hex": "#6c2f43",
+    "share": 0.178
+   },
+   {
+    "hex": "#9d908c",
+    "share": 0.146
+   },
+   {
+    "hex": "#915145",
+    "share": 0.14
+   },
+   {
+    "hex": "#654f56",
+    "share": 0.129
+   },
+   {
+    "hex": "#ddbca7",
+    "share": 0.113
+   }
+  ],
+  "meanHex": "#8b6767",
+  "meanLuma": 0.437,
+  "meanSaturation": 0.356
  },
  {
   "sceneId": 131,
-  "set": "living_ng_memory",
-  "midFrame": 38760,
-  "midS": 646.0,
+  "set": "insert_paper_desk",
+  "midFrame": 38839,
+  "midS": 647.32,
   "palette": [
    {
-    "hex": "#87817f",
-    "share": 0.324
+    "hex": "#fdfbf3",
+    "share": 0.424
    },
    {
-    "hex": "#6e3651",
-    "share": 0.203
+    "hex": "#85472f",
+    "share": 0.348
    },
    {
-    "hex": "#fcfbf2",
-    "share": 0.173
+    "hex": "#f6f8f4",
+    "share": 0.091
    },
    {
-    "hex": "#67686c",
-    "share": 0.151
+    "hex": "#faf8e9",
+    "share": 0.055
    },
    {
-    "hex": "#876662",
-    "share": 0.109
+    "hex": "#aea08b",
+    "share": 0.052
    },
    {
-    "hex": "#cfc7be",
-    "share": 0.041
+    "hex": "#fefaf3",
+    "share": 0.031
    }
   ],
-  "meanHex": "#948083",
-  "meanLuma": 0.521,
-  "meanSaturation": 0.254
+  "meanHex": "#cbb8a9",
+  "meanLuma": 0.736,
+  "meanSaturation": 0.26
  },
  {
   "sceneId": 132,
-  "set": "living_ng",
-  "midFrame": 39320,
-  "midS": 655.33,
+  "set": "living_ng_memory",
+  "midFrame": 38984,
+  "midS": 649.73,
   "palette": [
    {
-    "hex": "#64394a",
-    "share": 0.242
+    "hex": "#736b7a",
+    "share": 0.208
    },
    {
-    "hex": "#6099a6",
-    "share": 0.233
+    "hex": "#958c94",
+    "share": 0.183
    },
    {
-    "hex": "#7d6762",
-    "share": 0.176
+    "hex": "#584b5c",
+    "share": 0.173
    },
    {
-    "hex": "#f5efe5",
-    "share": 0.157
+    "hex": "#9a717a",
+    "share": 0.17
    },
    {
-    "hex": "#a7a38f",
-    "share": 0.11
+    "hex": "#f1f1f2",
+    "share": 0.145
    },
    {
-    "hex": "#cdd9e3",
-    "share": 0.081
+    "hex": "#b6bcc2",
+    "share": 0.12
    }
   ],
-  "meanHex": "#92898b",
-  "meanLuma": 0.547,
-  "meanSaturation": 0.376
+  "meanHex": "#928892",
+  "meanLuma": 0.546,
+  "meanSaturation": 0.208
  },
  {
   "sceneId": 133,
+  "set": "living_ng",
+  "midFrame": 39361,
+  "midS": 656.02,
+  "palette": [
+   {
+    "hex": "#623748",
+    "share": 0.213
+   },
+   {
+    "hex": "#859e9c",
+    "share": 0.213
+   },
+   {
+    "hex": "#566e76",
+    "share": 0.179
+   },
+   {
+    "hex": "#f6efe4",
+    "share": 0.162
+   },
+   {
+    "hex": "#a1614e",
+    "share": 0.142
+   },
+   {
+    "hex": "#ccd9e2",
+    "share": 0.09
+   }
+  ],
+  "meanHex": "#91888a",
+  "meanLuma": 0.545,
+  "meanSaturation": 0.382
+ },
+ {
+  "sceneId": 134,
   "set": "living_ng",
   "midFrame": 39752,
   "midS": 662.53,
   "palette": [
    {
-    "hex": "#878375",
-    "share": 0.231
+    "hex": "#888475",
+    "share": 0.23
    },
    {
-    "hex": "#4f3a4e",
-    "share": 0.22
+    "hex": "#4e394d",
+    "share": 0.221
    },
    {
-    "hex": "#9d5948",
-    "share": 0.197
+    "hex": "#9e5948",
+    "share": 0.191
    },
    {
-    "hex": "#e9eef5",
-    "share": 0.157
+    "hex": "#eaeef5",
+    "share": 0.154
    },
    {
-    "hex": "#9a4049",
-    "share": 0.121
+    "hex": "#993f48",
+    "share": 0.124
    },
    {
-    "hex": "#afb9ba",
-    "share": 0.075
+    "hex": "#aebbbc",
+    "share": 0.079
    }
   ],
   "meanHex": "#8f7778",
   "meanLuma": 0.49,
-  "meanSaturation": 0.418
+  "meanSaturation": 0.422
  },
  {
-  "sceneId": 134,
+  "sceneId": 135,
   "set": "kitchen_us",
   "midFrame": 39913,
   "midS": 665.22,
   "palette": [
    {
-    "hex": "#7f9484",
-    "share": 0.231
+    "hex": "#d6e2da",
+    "share": 0.206
    },
    {
-    "hex": "#835a65",
-    "share": 0.201
+    "hex": "#c39e7f",
+    "share": 0.2
    },
    {
-    "hex": "#e3bd9f",
-    "share": 0.194
+    "hex": "#825a64",
+    "share": 0.19
    },
    {
-    "hex": "#d5e2da",
-    "share": 0.18
+    "hex": "#3c8b86",
+    "share": 0.162
    },
    {
-    "hex": "#f2f8f2",
-    "share": 0.112
+    "hex": "#c6c1ab",
+    "share": 0.133
    },
    {
-    "hex": "#a6c3b3",
-    "share": 0.082
+    "hex": "#f1f8f2",
+    "share": 0.11
    }
   ],
-  "meanHex": "#aba79e",
+  "meanHex": "#aaa79e",
   "meanLuma": 0.657,
-  "meanSaturation": 0.347
+  "meanSaturation": 0.349
  },
  {
-  "sceneId": 135,
+  "sceneId": 136,
   "set": "ada_bedroom_night",
   "midFrame": 40141,
   "midS": 669.02,
   "palette": [
    {
-    "hex": "#924846",
-    "share": 0.246
+    "hex": "#915240",
+    "share": 0.247
    },
    {
-    "hex": "#4e3241",
-    "share": 0.205
+    "hex": "#4c3240",
+    "share": 0.228
    },
    {
-    "hex": "#507b7b",
-    "share": 0.196
+    "hex": "#7b796d",
+    "share": 0.22
    },
    {
-    "hex": "#eae9ed",
-    "share": 0.148
+    "hex": "#eaeaee",
+    "share": 0.147
    },
    {
-    "hex": "#a4aca6",
+    "hex": "#a5ada9",
     "share": 0.103
    },
    {
-    "hex": "#a3755f",
-    "share": 0.101
+    "hex": "#933d4d",
+    "share": 0.055
    }
   ],
   "meanHex": "#897070",
   "meanLuma": 0.461,
-  "meanSaturation": 0.434
+  "meanSaturation": 0.437
  },
  {
-  "sceneId": 136,
+  "sceneId": 137,
   "set": "living_ng",
   "midFrame": 40516,
   "midS": 675.27,
   "palette": [
    {
-    "hex": "#753928",
-    "share": 0.286
+    "hex": "#763928",
+    "share": 0.294
    },
    {
-    "hex": "#f7f4f6",
-    "share": 0.216
+    "hex": "#b77550",
+    "share": 0.224
    },
    {
-    "hex": "#956a54",
+    "hex": "#f8f5f7",
     "share": 0.21
    },
    {
-    "hex": "#879b8f",
-    "share": 0.207
+    "hex": "#869d90",
+    "share": 0.168
+   },
+   {
+    "hex": "#6c615c",
+    "share": 0.061
    },
    {
     "hex": "#ebd9cb",
-    "share": 0.051
-   },
-   {
-    "hex": "#0e9a90",
-    "share": 0.029
+    "share": 0.044
    }
   ],
   "meanHex": "#9f8a7c",
   "meanLuma": 0.556,
-  "meanSaturation": 0.429
+  "meanSaturation": 0.43
  },
  {
-  "sceneId": 137,
+  "sceneId": 138,
   "set": "insert_bird",
   "midFrame": 40741,
   "midS": 679.02,
   "palette": [
    {
     "hex": "#1c3a49",
-    "share": 0.255
-   },
-   {
-    "hex": "#2c6974",
-    "share": 0.184
+    "share": 0.256
    },
    {
     "hex": "#703f2f",
-    "share": 0.183
+    "share": 0.182
    },
    {
-    "hex": "#5f9a9d",
-    "share": 0.161
+    "hex": "#306b73",
+    "share": 0.181
    },
    {
-    "hex": "#886948",
-    "share": 0.134
+    "hex": "#5c999d",
+    "share": 0.162
    },
    {
-    "hex": "#baa36a",
-    "share": 0.082
+    "hex": "#916843",
+    "share": 0.145
+   },
+   {
+    "hex": "#b3a370",
+    "share": 0.075
    }
   ],
   "meanHex": "#5e6055",
   "meanLuma": 0.374,
-  "meanSaturation": 0.555
+  "meanSaturation": 0.559
  },
  {
-  "sceneId": 138,
+  "sceneId": 139,
   "set": "living_ng",
   "midFrame": 41085,
   "midS": 684.75,
   "palette": [
    {
-    "hex": "#5f393a",
-    "share": 0.25
+    "hex": "#5d3839",
+    "share": 0.244
    },
    {
-    "hex": "#8dabb0",
-    "share": 0.2
+    "hex": "#8cacb1",
+    "share": 0.206
    },
    {
-    "hex": "#f5f1ed",
-    "share": 0.148
-   },
-   {
-    "hex": "#5b777d",
+    "hex": "#5a767c",
     "share": 0.146
    },
    {
-    "hex": "#d6e0ec",
-    "share": 0.135
+    "hex": "#d8e1ec",
+    "share": 0.142
    },
    {
-    "hex": "#926850",
-    "share": 0.121
+    "hex": "#f6f2ef",
+    "share": 0.139
+   },
+   {
+    "hex": "#97694f",
+    "share": 0.123
    }
   ],
-  "meanHex": "#939090",
+  "meanHex": "#93908f",
   "meanLuma": 0.568,
-  "meanSaturation": 0.338
+  "meanSaturation": 0.343
  },
  {
-  "sceneId": 139,
+  "sceneId": 140,
   "set": "insert_photo",
   "midFrame": 41620,
   "midS": 693.67,
   "palette": [
    {
-    "hex": "#884739",
-    "share": 0.296
+    "hex": "#884738",
+    "share": 0.306
    },
    {
-    "hex": "#553332",
-    "share": 0.202
+    "hex": "#543232",
+    "share": 0.191
    },
    {
-    "hex": "#f8fbf6",
-    "share": 0.172
+    "hex": "#f9fbf6",
+    "share": 0.169
    },
    {
-    "hex": "#4a7976",
-    "share": 0.133
+    "hex": "#4a7a76",
+    "share": 0.128
    },
    {
-    "hex": "#b58978",
-    "share": 0.1
+    "hex": "#b5897a",
+    "share": 0.107
    },
    {
-    "hex": "#c5dad7",
-    "share": 0.097
+    "hex": "#c6dad7",
+    "share": 0.099
    }
   ],
   "meanHex": "#907a73",
-  "meanLuma": 0.498,
-  "meanSaturation": 0.433
+  "meanLuma": 0.497,
+  "meanSaturation": 0.436
  },
  {
-  "sceneId": 140,
+  "sceneId": 141,
   "set": "endcard",
   "midFrame": 42115,
   "midS": 701.92,
   "palette": [
    {
-    "hex": "#74302d",
-    "share": 0.245
+    "hex": "#2d2030",
+    "share": 0.231
    },
    {
-    "hex": "#2c1f2f",
-    "share": 0.24
+    "hex": "#5a2a2d",
+    "share": 0.211
    },
    {
-    "hex": "#bd564f",
-    "share": 0.164
+    "hex": "#923830",
+    "share": 0.153
    },
    {
-    "hex": "#51545c",
-    "share": 0.146
+    "hex": "#895755",
+    "share": 0.149
    },
    {
-    "hex": "#e1e4e4",
-    "share": 0.127
+    "hex": "#a19380",
+    "share": 0.13
    },
    {
-    "hex": "#9f907e",
-    "share": 0.078
+    "hex": "#e2e5e5",
+    "share": 0.126
    }
   ],
   "meanHex": "#7b5959",
-  "meanLuma": 0.379,
+  "meanLuma": 0.378,
   "meanSaturation": 0.495
  }
 ]

@@ -9,3 +9,7 @@ dist/
 *.mkv
 *.mp3
 *.wav
+# Our own speech is part of the project. Never commit the reference video's audio.
+!public/audio/*.wav
+!public/audio/*.mp3
+google_drive/

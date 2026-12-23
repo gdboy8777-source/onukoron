@@ -6,6 +6,8 @@ We study a reference video, rebuild its techniques as reusable code, and finish 
 
 - Agents: start with [AGENTS.md](AGENTS.md).
 - Current state: [docs/STATUS.md](docs/STATUS.md)
+- Agreed values and code rules: [docs/SPEC.md](docs/SPEC.md)
 - Roadmap: [docs/PLAN.md](docs/PLAN.md)
 - Prompt to paste into an agent session: [docs/PROMPT.md](docs/PROMPT.md)
+- Try it: `npm ci && npm run studio`
 - বাংলা গাইড: [docs/GUIDE_BN.md](docs/GUIDE_BN.md)

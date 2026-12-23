@@ -1,14 +1,18 @@
 # Agent 3, round 1: colour, light, camera and transitions
 
+> **Corrected by the manager after review.** The scene labels for 0-60 s were in the wrong order; the
+> Nigerian half comes first (0-30.4 s), then the US half. `scenes.json`, `cuts.json` and `palettes.json`
+> were regenerated. Also fixed: a missed wipe at 30.4 s, memory ranges, and the share of the six main sets.
+
 ## Summary
-I downloaded the reference (verified by `scripts/get-reference.sh`), looked at all 707 s on 24 one-frame-per-second contact sheets, ran cut detection (**326 cuts**, as predicted) and a per-frame analysis of every frame at 128x72. I then studied 9 named shots plus 7 more at native 60 fps (montages every 6-24 frames, optical tracking with ORB + RANSAC for camera moves, white-pixel and frame-difference counts for fades). The look is: flat cel-shaded sets with dark-brown outlines, one saturated palette per place, and moods made with global grades (night = blue multiply, memory = desaturate + lavender vignette). Everything is hard cuts except a few short cross-dissolves; the camera is almost always still, and "camera moves" are punch-in cuts on the same set.
+I downloaded the reference (verified by `scripts/get-reference.sh`), looked at all 707 s on 24 one-frame-per-second contact sheets, ran cut detection (**326 cuts**; one wipe added in review, so 327) and a per-frame analysis of every frame at 128x72. I then studied 9 named shots plus 7 more at native 60 fps (montages every 6-24 frames, optical tracking with ORB + RANSAC for camera moves, white-pixel and frame-difference counts for fades). The look is: flat cel-shaded sets with dark-brown outlines, one saturated palette per place, and moods made with global grades (night = blue multiply, memory = desaturate + lavender vignette). Almost everything is a hard cut, apart from a few short cross-dissolves and at least one wipe; the camera is almost always still, and "camera moves" are punch-in cuts on the same set.
 Source: 1920x1080, **60 fps**, 42 391 frames. All timestamps below are of the full video (m:ss or seconds).
 
 ## What I delivered (all in `reports/agent-3/round-1/`)
 - `REPORT.md`: this report.
 - `look.json`: the same values as data (units in key names; source fps 60).
-- `scenes.json`: 140 scenes covering 0-706.5 s: `startS/endS`, frames, `set`, `characters`, on-screen `chapter`, note, `cutsInside`. Also the 14 chapter starts.
-- `cuts.json`: all 326 cuts with time, frame, peak frame difference, scene before/after, `sameScene`, chapter; summary with average shot length per chapter.
+- `scenes.json`: 141 scenes covering 0-706.5 s: `startS/endS`, frames, `set`, `characters`, on-screen `chapter`, note, `cutsInside`. Also the 14 chapter starts.
+- `cuts.json`: all 327 cuts with time, frame, peak frame difference, scene before/after, `sameScene`, chapter; summary with average shot length per chapter.
 - `palettes.json`: 6-colour palette, mean colour, luma and saturation of the middle frame of each scene.
 - Scripts that reproduce the numbers: `build_scenes.py`, `analyze_cuts.py`, `palettes.py`, `measure_cam.py`, `measure_timing.py`, `make_look.py`.
 
@@ -18,7 +22,7 @@ The file has 12 embedded YouTube-style chapters (0, 70, 173, 241, 309, 343, 431,
 ### Shot length per chapter (measured, from detected cuts)
 | Chapter | Shots | Avg shot (s) | Median (s) | Avg (frames) |
 |---|---|---|---|---|
-| Cold open | 33 | 1.85 | 1.47 | 111 |
+| Cold open | 34 | 1.80 | 1.47 | 108 |
 | Two worlds | 24 | 2.07 | 1.55 | 125 |
 | The sleepover | 35 | 1.85 | 1.52 | 111 |
 | Shopping | 15 | 1.84 | 1.48 | 111 |
@@ -33,7 +37,7 @@ The file has 12 embedded YouTube-style chapters (0, 70, 173, 241, 309, 343, 431,
 | The phone call | 11 | 2.48 | 2.13 | 149 |
 | Motherhood | 46 | 2.37 | 1.85 | 142 |
 
-Whole video: **327 shots, average 2.16 s (130 frames), median 1.73 s**, longest 13.75 s (at 473.3 s, door/hinge scene). **216 of 326 cuts (66 %) stay inside the same scene/set** (punch-in or reframe); 110 change place. Caveat: the detector (scene > 0.25) misses cuts between similar frames, so "School" (5 shots in 19 s) is probably under-counted; short shots are in "Accidents" and the opening.
+Whole video: **328 shots, average 2.15 s (129 frames), median 1.73 s**, longest 13.75 s (at 473.3 s, door/hinge scene). **213 of 327 cuts (65 %) stay inside the same scene** (punch-in or reframe); 114 change scene. Caveat: the detector (scene > 0.25) misses cuts between similar frames, so "School" (5 shots in 19 s) is probably under-counted; short shots are in "Accidents" and the opening.
 
 ## Findings (each with time and value)
 1. **Map, 61.2-64.2 s (measured).** Starts on a hard cut from the Emma birthday cake. Camera pushes in from scale 1.000 to 1.242 over 144 frames (2.4 s) with ease-in-out (0.2 s: 1.009, 1.0 s: 1.099, 2.0 s: 1.225, 2.4 s: 1.241) while panning -9.0 % of width and -13.9 % of height. Pins (circular face + flag label) pop in, a white plane flies a dotted arc. Palette: ocean #083f63 / #023659, land #ead9b8 / #f9e7bf, US highlighted teal. Then a hard cut to the kitchen at 64.2 s.
@@ -44,20 +48,20 @@ Whole video: **327 shots, average 2.16 s (130 frames), median 1.73 s**, longest 
 6. **Night in the living room, 557-562 s (measured luma).** Darkest shot of the video: mean luma 0.299 vs 0.508 day (-41 %); palette #562f36, #2e4962, #21213a. The only real light effect: when the phone rings (~561 s) a soft blue radial glow spreads over the table. A round white clock insert with red second hand sits at 11:55 on the wall.
 7. **Silhouettes, 312.0-315.0 s (est.).** Hard cut from the kitchen to a backlit curtain window: gradient from #fdd79b to #f8ba83 with vertical stripes, two flat plum shadows (#402e3d) with a faint fabric pattern, red-orange side curtains, teal wall and dark leaves in the corners. The shadows animate arm and belt (the threat is shown only as shadow). No camera move.
 8. **Snow, 593-596 s (measured).** Starts as a 21-frame (0.35 s) cross-dissolve from the sweater desk insert. Pale sky #81a5c7 / #c4dcf4, white snow caps on roofs, ground pale blue; about 30-40 small white dots fall slowly in 2-3 sizes (est.). Hold on a wide shot at scale 1.00 for ~1.5 s (drift -0.8 % in 1.5 s), then two jump-cut punch-ins to 1.23x and 1.36x of the wide (ORB tracking across the cuts).
-9. **Memory look, 603-612 s and 642-650 s (measured values).** Kitchen: saturation drops from 0.403 to 0.162 (-60 %), luma rises from 0.571 to 0.733; skin goes to grey-beige, a soft lavender/blue vignette blurs the frame edges, the window shows a pale moon with stars. At ~643 s (grandma with handbag) the **background is grey-blue (luma 0.52, saturation 0.23) while the character keeps her colours**; the shot comes in by cross-dissolve and then cuts to a full-colour desk insert (the 97 paper).
+9. **Memory look, 603-606.8 s, 610-615 s, 622-630 s and 648.4-651.4 s (measured values).** The first one ends in a white fade near 606.6 s. Kitchen: saturation drops from 0.403 to 0.162 (-60 %), luma rises from 0.571 to 0.733; skin goes to grey-beige, a soft lavender/blue vignette blurs the frame edges, the window shows a pale moon with stars. At ~643 s (grandma with handbag) the **background is grey while the character keeps her colours** (a separate look, `bedroom_dim`); the shot comes in by cross-dissolve and then cuts to a full-colour desk insert (the 97 paper).
 10. **Same-set camera holds (measured).** ORB tracking on four long shots (266.2, 374, 473.5, 688 s) gives drift of 0.1-0.65 % scale per second (0.998 -> 1.023 in 3.5 s at 473.5 s); the rest is character animation. So holds are essentially a locked camera.
-11. **Cuts are hard.** All 326 detected cuts change completely in one frame (peak frame difference 26-87 of 255, minimum 26). Cross-dissolves are rare (about 5-10 in the video: 198.2, 256, 384, 593, 641) and always 6-21 frames. Three "double cuts" within 7 frames (26.05, 247.25, 315.7 s) are quick flash frames, not transitions.
+11. **Cuts are mostly hard.** The 326 detected cuts change completely in one frame (peak frame difference 26-87 of 255, minimum 26). Cross-dissolves are rare (about 5-10 in the video: 198.2, 256, 268.6, 384, 593, 641) and always 6-21 frames. Three "double cuts" within 7 frames (26.05, 247.25, 315.7 s) are shots of 1-3 frames, probably editing leftovers. A slanted **wipe** of about 11 frames moves from Nigeria to the US at 30.4 s (measured).
 12. **Shot length by genre (measured).** Dialogue close-ups 1.4-1.9 s, wide shots 2-4 s, inserts 1-2 s, informational graphics 2-4 s, longest holds in emotional scenes (13.75 s at 473.3 s).
 13. **Light and colour by place (measured, mean luma / saturation):** kitchen_us 0.571 / 0.403 (teal cabinets, warm counter #a6513d); living_ng 0.508 / 0.408 (teal sofa, yellow-orange cushions, blue window of the bridge); kitchen_ng 0.537 / 0.429 (brown cabinets #953d2b, white tile); street_us 0.538 / 0.430. Warm (brown, orange) for Nigeria, cool teal/green for the US kitchen, so the two worlds can be told apart by colour alone.
 14. **Title cards "African Mom" / "American Mom", 67-70 s (est.).** Red italic script + white block letters with dark outline slide in beside the character over the kitchen, with a small "vs".
 15. **Depth and texture.** There is no film grain and no parallax: sets are flat plates; depth comes from overlapping layers, a soft drop shadow under objects (vase 276 s, plate 295 s), and a darker band at the bottom of the frame under captions. Character skin has a soft airbrushed cheek blush and hair has a fine line texture (est.).
 
 ## Sets and reuse (measured from `scenes.json`)
-Six sets give about 75 % of the runtime: **living_ng 211 s in 32 scenes** (30 %), kitchen_us 98 s / 21, ada_bedroom 58 s / 7, emma_bedroom 45 s / 9, kitchen_ng 39 s / 10, street_us 22 s / 5. Other sets: hallway_ng (goat, dancing), hallway_ng_door, emma_hall_door, bus_ng, supermarket_us, school_street_ng, car_us, yam_market, hall_us, study_boy, curtain_peek.
-One set gives many framings: wide (two characters), medium, close-up on one character (1.6-2.5x, est.), a corridor angle in living_ng (plant table), an insert on a prop (remote with "11 cm" ruler, plate, clock). Variants: **day**, **dusk/night** (kitchen_us 12-15 s, bedrooms 256-268 s, living_ng 557-562 s), **memory** (603-612, 642-650 s), **snow** exterior (593-596 s). Characters return with another hair, clothes or age.
+Six sets give about 67 % of the runtime: **living_ng 213 s in 33 scenes** (30 %), kitchen_us 99 s / 21, ada_bedroom 58 s / 7, emma_bedroom 47 s / 8, kitchen_ng 39 s / 10, street_us 22 s / 5. Other sets: hallway_ng (goat, dancing), hallway_ng_door, emma_hall_door, bus_ng, supermarket_us, school_street_ng, car_us, yam_market, hall_us, study_boy, curtain_peek.
+One set gives many framings: wide (two characters), medium, close-up on one character (1.6-2.5x, est.), a corridor angle in living_ng (plant table), an insert on a prop (remote with "11 cm" ruler, plate, clock). Variants: **day**, **dusk/night** (kitchen_us 42-45 s, bedrooms 256-268 s, living_ng 557-562 s), **memory** (603-606.8, 610-615, 622-630, 648.4-651.4 s), **snow** exterior (593-596 s). Characters return with another hair, clothes or age.
 
 ## Graphics
-Chapter captions (12); map (61-64 s) and globe (79-81 s); clock (12 s, 559 s); papers on a wood desk, top-down, hands entering from the sides (bill 127 s, test paper 235, 374, 641 s); phone UI (incoming call 570 s, "Ada calling" 493 s, weather 237 s); dot-grid infographic 97 vs 3 (369-374 s); "Security check" checklist (497 s); calendar flip (141 s); newspaper (542 s); sweaters with heart (554 s); polaroids and chat bubbles (690 s); YouTube-style end cards (50 s, 697 s).
+Chapter captions (12); map (61-64 s) and globe (79-81 s); clock (42 s, 559 s); papers on a wood desk, top-down, hands entering from the sides (bill 127 s, test paper 235, 374, 641 s); phone UI (incoming call 570 s, "Ada calling" 493 s, weather 237 s); dot-grid infographic 97 vs 3 (369-374 s); "Security check" checklist (497 s); calendar flip (141 s); newspaper (542 s); sweaters with heart (554 s); polaroids and chat bubbles (690 s); YouTube-style end cards (20 s, 697 s).
 
 ## Proposed Remotion method per technique
 | Technique | Method |
@@ -76,7 +80,7 @@ Chapter captions (12); map (61-64 s) and globe (79-81 s); clock (12 s, 559 s); p
 | Desk inserts | SVG wood plate (3 browns) + paper component; hands enter by `spring` x-offset |
 
 ## The five techniques that matter most for the look (ranked)
-1. **One set, many framings by hard-cut punch-ins**: 66 % of cuts; six sets give 75 % of runtime; the cheapest way to get variety.
+1. **One set, many framings by hard-cut punch-ins**: 65 % of cuts; six sets give 67 % of runtime; the cheapest way to get variety.
 2. **Global mood grade per scene** (day / dusk / night / memory): numbers above (-17 % to -41 % luma for night; -60 % saturation for memory): the only thing that turns a re-used set into another time or a memory.
 3. **Desk inserts and UI graphics**: carry the story data (bill, marks, phone) and break the rhythm every 8-10 s.
 4. **Cut rhythm**: 2.16 s average with long holds on dialogue; cuts land on beats.
@@ -97,7 +101,7 @@ Chapter captions (12); map (61-64 s) and globe (79-81 s); clock (12 s, 559 s); p
 - `scenes.json` was written by hand from 1 fps sheets and snapped to detected cuts within 1 s: boundaries are good to about 1 s; some character lists are approximate (e.g. extra relatives, the boyfriend's father). Scenes 369-374 and 617-690 are the least precise.
 - Fade lengths of captions and the night/memory dissolves are estimated from 12-frame steps (marked "est."); only the snow dissolve (21 frames) and the map push-in are fully measured. The "School" chapter has few detected cuts (probably missed ones).
 - The 12-frame-step montages cannot show the exact easing of title pop-ins (pepper soup).
-- Manager table corrections: the hallway/goat shot is at 0:32 (not 0:02) and the remote hand-over at 0:40-0:44 (not 0:14); all other listed times are right.
+- (Removed in review: the manager's times for the goat, 0:02, and the hand-over, 0:14, were right.)
 
 ## Requests to manager
 None. For the build round, a `src/scene/` Set component with `camera` and `mood` props is the first thing to build.

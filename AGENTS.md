@@ -20,7 +20,20 @@ The script finds your task and branch and tells you which case you are in:
   saved files match it, and continue from "Next step". Do not start over or redo ticked steps.
 - **STOP**: do no work. Pass the message on to the user.
 
-Then read `docs/tasks/agent-<N>.md`, `docs/STATUS.md` and `reference/README.md`.
+Then read `docs/tasks/agent-<N>.md`, `docs/STATUS.md` and `docs/SPEC.md`. For the reference video,
+see `reference/README.md`.
+
+For code tasks, install once per session with `npm ci`, then:
+
+| Command | What it does |
+|---|---|
+| `npm run check` | Checks types and test-renders the middle frame of every demo |
+| `npm run sheet -- <id> work/a.jpg [from] [to] [count]` | Many frames in one image. **Look at it** after each change |
+| `npm run still -- <id> <frame> work/a.png` | One full-size frame |
+| `npm run video -- <id> work/a.mp4 [scale]` | Video; scale 0.5 is faster |
+| `npm run cues -- public/audio/x.wav` | Mouth shapes from English speech |
+
+If the browser does not start, set `REMOTION_BROWSER` to a Chrome headless shell.
 
 ## 2. Save often
 
@@ -47,7 +60,8 @@ Before each save, update your `PROGRESS.md`: tick steps, name half-done files, a
 | Progress notes | `reports/agent-<N>/round-<R>/PROGRESS.md` |
 | Final report | `reports/agent-<N>/round-<R>/REPORT.md` (copy `reports/REPORT_TEMPLATE.md`) |
 | Data files | `reports/agent-<N>/round-<R>/` |
-| Code (from round 2) | your folder in `src/` |
+| Code | your folder in `src/` |
+| Preview images of your own demos | `reports/agent-<N>/round-<R>/`, JPG, under 500 KB each |
 | Downloads, frames, renders, experiments | `work/` (never uploaded, lost with the session) |
 
 `OWNERS` lists the folders each agent may write to. The manager owns everything else. If you
@@ -80,4 +94,5 @@ it. If it leaks, tell the user at once to revoke it on GitHub.
 - Mark each finding as **measured** (give the timestamp or frame) or **estimated**.
 - Learn techniques and style from the reference. Do not copy its characters, artwork,
   logo, music or voice.
-- Do not commit video, audio or reference frames.
+- Do not commit videos, or any audio or frames from the reference.
+- English is the main language: code, comments, reports, speech and on-screen text.

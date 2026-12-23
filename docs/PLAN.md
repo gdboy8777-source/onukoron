@@ -3,7 +3,7 @@
 | Round | Goal | Done when |
 |---|---|---|
 | 1. Study | Each agent analyses one part of the reference | Another agent could rebuild each technique from the report alone |
-| 2. Core | Manager adds the Remotion project and shared types; agents build their modules | Each module has a demo composition that renders |
+| 2. Core | Manager adds the Remotion project, shared types and [SPEC.md](SPEC.md); agents build their modules | Each module has a demo composition that renders |
 | 3. Combine | One short original scene uses all modules | Scene renders and is compared with the reference |
 | 4. Improve | Repeat: manager audits, writes tasks, agents fix | User is satisfied with the result |
 | 5. Skill | `SKILL.md`, templates, examples | A fresh agent makes a new video from `SKILL.md` alone |
