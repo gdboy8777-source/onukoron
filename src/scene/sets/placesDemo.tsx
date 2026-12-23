@@ -13,6 +13,7 @@ const PLACES: Place[] = [
   { id: "places-suburb-dusk", set: "suburb", mood: "dusk", cast: [{ who: "sam", x: 900, facing: "right" }, { who: "jess", x: 1250, facing: "left" }], look: { x: 1080, y: 560 } },
   { id: "places-bedroom", set: "bedroom", mood: "night", cast: [{ who: "rosa", x: 1100, facing: "right" }], look: { x: 1100, y: 560 } },
   { id: "places-hallway", set: "hallway", mood: "night", state: { doorOpen: 1 }, cast: [{ who: "rosa", x: 1440, facing: "right" }, { who: "nora", x: 1000, facing: "right" }], look: { x: 1200, y: 560 } },
+  { id: "places-hallway-dark", set: "hallway", mood: "night", state: { lampOn: 0 }, cast: [{ who: "rosa", x: 1000, facing: "right" }], look: { x: 1000, y: 700 } },
 ];
 
 const script = (p: Place): FilmScript => ({
