@@ -35,6 +35,8 @@ Build in this order, saving after each: standing figure, cast, idle, gestures, w
 - [ ] Hands read clearly as hands at zoom 2
 - [ ] One contact sheet per demo saved as `reports/agent-1/round-2/<demo>.jpg`
 - [ ] `REPORT.md` has a short usage example and an honest list of what still looks weak
+- [ ] `clips/` and `showreel.mp4` made for the user (AGENTS.md, section 5). If your session is
+      running out, submit without it and say so; the manager will make it
 - [ ] `scripts/submit.sh` succeeds
 
 ## Manager review

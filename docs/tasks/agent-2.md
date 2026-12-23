@@ -39,6 +39,8 @@ Test line, already in the repo: `public/audio/test-line-en.wav`, with `.txt`, `.
 - [ ] `face-talk` rendered as video with sound, and compared frame by frame around three closures
 - [ ] One contact sheet per demo saved as `reports/agent-2/round-2/<demo>.jpg`
 - [ ] `REPORT.md` has a short usage example and an honest list of what still looks weak
+- [ ] `clips/` and `showreel.mp4` made for the user (AGENTS.md, section 5). If your session is
+      running out, submit without it and say so; the manager will make it
 - [ ] `scripts/submit.sh` succeeds
 
 ## Manager review

@@ -32,6 +32,7 @@ For code tasks, install once per session with `npm ci`, then:
 | `npm run still -- <id> <frame> work/a.png` | One full-size frame |
 | `npm run video -- <id> work/a.mp4 [scale]` | Video; scale 0.5 is faster |
 | `npm run cues -- public/audio/x.wav` | Mouth shapes from English speech |
+| `npm run reel -- reports/agent-<N>/round-<R>` | Showreel for the user, see section 5 |
 
 If the browser does not start, set `REMOTION_BROWSER` to a Chrome headless shell.
 
@@ -61,13 +62,52 @@ Before each save, update your `PROGRESS.md`: tick steps, name half-done files, a
 | Final report | `reports/agent-<N>/round-<R>/REPORT.md` (copy `reports/REPORT_TEMPLATE.md`) |
 | Data files | `reports/agent-<N>/round-<R>/` |
 | Code | your folder in `src/` |
+| Showreel and its clips | `reports/agent-<N>/round-<R>/showreel.mp4`, `clips/` |
 | Preview images of your own demos | `reports/agent-<N>/round-<R>/`, JPG, under 500 KB each |
 | Downloads, frames, renders, experiments | `work/` (never uploaded, lost with the session) |
 
 `OWNERS` lists the folders each agent may write to. The manager owns everything else. If you
 need a change there, such as a dependency, ask under "Requests to manager" in your report.
 
-## 5. Deliver
+## 5. Show the user your work
+
+The user does not read code, so every round ends with a short video that shows what you did
+and what got better. It is required from round 3, and wanted in round 2.
+
+1. Render each thing worth showing as a clip into your round folder:
+   `npm run video -- <demo-id> reports/agent-<N>/round-<R>/clips/<demo-id>.mp4 0.67`.
+   Keep the demo id the same in every round, so the next round can compare with it.
+2. Write `showreel.json` in the same folder:
+
+```json
+{
+  "who": "এজেন্ট ১",
+  "title": "রাউন্ড ৩: হাঁটা এখন স্বাভাবিক",
+  "subtitle": "এই রাউন্ডে কী বদলেছে",
+  "items": [
+    { "title": "পা আর পিছলায় না", "note": "পায়ের দিকে তাকান।", "seconds": 6,
+      "before": "../round-2/clips/character-walk.mp4", "src": "clips/character-walk.mp4",
+      "steps": [{ "atS": 0, "text": "সাধারণ গতি" }] }
+  ],
+  "weak": ["হাতের আঙুল এখনও শক্ত দেখায়"],
+  "next": ["দৌড়ানো যোগ করা"]
+}
+```
+
+   All options are in `src/showreel/Showreel.tsx`: `rate` (slow motion), `startS`, `sound`, images.
+3. Run `npm run reel -- reports/agent-<N>/round-<R>`. It takes several minutes, so save first
+   and run it in the background if your commands time out. Then watch it, or look at frames of it.
+
+Rules:
+- 30 to 60 seconds, 4 to 8 items, under 5 MB; all clips together under 10 MB.
+- Text is short, simple **Bengali**, with no technical words. This is the only place for Bengali.
+- Use `before` whenever an earlier round has the same demo. For something new, leave it out.
+- Show real renders only, and be honest in `weak`. If something did not improve, say so.
+- Never use footage, images or sound from the reference: this repository is public.
+- With the pull request link, also give the user the `showreel.mp4` file itself in the chat,
+  and one or two simple sentences about it.
+
+## 6. Deliver
 
 When every acceptance item is done:
 
@@ -83,16 +123,16 @@ same prompt into a new session.
 Never push to `main`, force-push, merge a pull request, or touch another agent's branch.
 You do not need GitHub Actions, Releases, Issues or Pages.
 
-## 6. Token safety: this repository is PUBLIC
+## 7. Token safety: this repository is PUBLIC
 
 Never put the token in a file, commit, remote URL, report or pull request, and never print
 it. If it leaks, tell the user at once to revoke it on GitHub.
 
-## 7. Quality
+## 8. Quality
 
 - Do not claim something works unless you ran it. Say what you ran and what you saw.
 - Mark each finding as **measured** (give the timestamp or frame) or **estimated**.
 - Learn techniques and style from the reference. Do not copy its characters, artwork,
   logo, music or voice.
-- Do not commit videos, or any audio or frames from the reference.
+- Do not commit videos other than your clips and showreel, nor any audio or frames from the reference.
 - English is the main language: code, comments, reports, speech and on-screen text.
