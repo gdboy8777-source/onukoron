@@ -5,7 +5,7 @@ export type LightLevels = { lamp: number; window: number; windowColor: string; l
 export const LIGHT: Record<Mood, LightLevels> = {
   day: { lamp: 0, window: 0.34, windowColor: "#fff2c2", lampColor: "#ffd68a" },
   dusk: { lamp: 0.45, window: 0.5, windowColor: "#ffa65e", lampColor: "#ffc46b" },
-  night: { lamp: 1, window: 0.62, windowColor: "#9fbaff", lampColor: "#ffc766" },
+  night: { lamp: 1, window: 0.4, windowColor: "#7f9fff", lampColor: "#ffb347" },
   memory: { lamp: 0.25, window: 0.5, windowColor: "#ffffff", lampColor: "#ffe9c4" },
 };
 

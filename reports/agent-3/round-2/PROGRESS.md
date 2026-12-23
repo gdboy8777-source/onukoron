@@ -5,7 +5,7 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Step 7: make contact sheets for each demo (npm run sheet), look at them, fix empty edges / tune moods; then step 8 measurements (night luma, memory saturation, feet cross in scene-feet), then clips + showreel + REPORT.
+Step 9: render clips (npm run video -- <demo> reports/agent-3/round-2/clips/<demo>.mp4 0.67) for scene-sets, scene-camera, scene-moods, scene-transitions; write showreel.json (Bengali) and run npm run reel -- reports/agent-3/round-2. Then step 10: REPORT.md, save, submit.
 
 ## Steps
 - [x] 1. Core: `geometry.ts` (world bounds, camera maths, shot validation), `draw.tsx` helpers, one set (`livingRoom`), `Stage.tsx`, `index.ts`
@@ -14,8 +14,8 @@ Step 7: make contact sheets for each demo (npm run sheet), look at them, fix emp
 - [x] 4. `Caption.tsx` and `Transition.tsx` (dissolve, slanted wipe)
 - [x] 5. Sets `kitchen` and `street`
 - [x] 6. Demos: scene-sets, scene-camera, scene-moods, scene-transitions; `npm run check`
-- [ ] 7. Contact sheets (one per demo) saved to the round folder and looked at; fix empty edges
-- [ ] 8. Measurements: night brightness, memory saturation, feet on the same floor point
+- [x] 7. Contact sheets (one per demo) saved to the round folder and looked at; fix empty edges
+- [x] 8. Measurements: night brightness, memory saturation, feet on the same floor point
 - [ ] 9. Clips, `showreel.json`, `showreel.mp4` (Bengali text)
 - [ ] 10. `REPORT.md`, final save, `scripts/submit.sh`
 
@@ -31,3 +31,7 @@ None yet.
   so the camera can always be clamped symmetrically. Camera centre and zoom are CLAMPED so no edge is shown.
 - Layers: far background p=0.55, wall p=0.94, furniture/floor/children p=1 (feet stay on the floor), foreground p=1.18.
 - Mood order: scene layers -> grade (night multiply / memory desaturate) -> lights (additive glow, so they stay bright) -> vignette.
+
+- Contact sheets saved (scene-*.jpg incl. scene-edges-<set>.jpg: camera at every extreme corner, no empty edge). Measurements saved: mood-measurements.json, feet-measurements.json (scripts measure_moods.py, measure_feet.py, feet-predict.ts).
+- Added a 5th/6th demo: scene-edges and scene-feet (checks only).
+- Tuned: night = navy multiply 0.52 + lamps; memory saturate 0.66 + lavender vignette + edge blur.

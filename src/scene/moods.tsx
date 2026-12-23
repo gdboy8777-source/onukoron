@@ -6,7 +6,7 @@ export type Grade = { color: string; opacity: number } | null;
 export const GRADE: Record<Mood, Grade> = {
   day: null,
   dusk: { color: "#f2a07a", opacity: 0.3 },
-  night: { color: "#25397a", opacity: 0.6 },
+  night: { color: "#1c3a9c", opacity: 0.52 },
   memory: null,
 };
 
@@ -19,7 +19,7 @@ export const VIGNETTE: Record<Mood, { color: string; opacity: number }> = {
 };
 
 /** Memory look: about 60 % less colour, a little brighter and softer. */
-export const MEMORY = { saturate: 0.4, slope: 0.86, intercept: 0.15 } as const;
+export const MEMORY = { saturate: 0.66, slope: 0.86, intercept: 0.13 } as const;
 
 /** Defs for the grade of the whole picture. Returns the filter id to put on the scene group. */
 export const MemoryDefs = ({ id }: { id: string }) => (

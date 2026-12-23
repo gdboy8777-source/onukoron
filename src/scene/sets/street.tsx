@@ -211,7 +211,7 @@ export const street: SetBuilder = ({ frame, mood, uid }) => {
   const lights = (
     <g>
       <Beam uid={uid} k="sun" points={[[-240, 0], [300, 0], [1100, 1140], [200, 1140]]} from={[0, 0]} to={[700, 1140]} color={lv.windowColor} opacity={lv.window * 0.26} />
-      {SHOPS.map((s, i) => <Glow key={i} uid={uid} k={`shop${i}`} x={s.x0 + 70 + (s.x1 - s.x0) * 0.25} y={680} rx={300} ry={190} color={lv.lampColor} opacity={lv.lamp * 0.75} />)}
+      {SHOPS.map((s, i) => <Glow key={i} uid={uid} k={`shop${i}`} x={s.x0 + 70 + (s.x1 - s.x0) * 0.25} y={680} rx={300} ry={190} color={lv.lampColor} opacity={lv.lamp * 0.45} />)}
       <Glow uid={uid} k="lp" x={1250} y={110} rx={420} ry={420} color={lv.lampColor} opacity={lv.lamp * 0.95} />
       <Glow uid={uid} k="lpc" x={1250} y={100} rx={90} ry={90} color="#fff4d0" opacity={lv.lamp} />
       <Glow uid={uid} k="lpf" x={1250} y={800} rx={380} ry={80} color={lv.lampColor} opacity={lv.lamp * 0.8} />

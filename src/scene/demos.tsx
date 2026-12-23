@@ -25,7 +25,7 @@ const Full = ({ children }: { children: ReactNode }) => <AbsoluteFill style={{ b
 /** Wide, medium and close-up shots of the same set: the 65 % "punch-in" cuts of the reference. */
 const framing = (drift = 0.03): Shot[] => [
   { durationInFrames: 54, from: { x: 960, y: 540, zoom: 1 }, to: { x: 960, y: 540, zoom: 1 + drift } },
-  { durationInFrames: 48, from: { x: 960, y: 470, zoom: 1.6 } },
+  { durationInFrames: 48, from: { x: 960, y: 400, zoom: 1.6 } },
   { durationInFrames: 48, from: { x: NORA_X, y: 300, zoom: 2.2 }, to: { x: NORA_X + 20, y: 296, zoom: 2.28 } },
 ];
 
@@ -40,7 +40,7 @@ const SetsDemo = () => {
 /** Push-in 1.00 -> 1.24 over 144 frames, then two punch-in cuts. */
 const cameraShots: Shot[] = [
   { durationInFrames: 144, from: { x: 960, y: 540, zoom: 1 }, to: { x: 960, y: 540, zoom: 1.24 } },
-  { durationInFrames: 84, from: { x: 800, y: 440, zoom: 1.7 }, to: { x: 820, y: 436, zoom: 1.76 } },
+  { durationInFrames: 84, from: { x: 800, y: 340, zoom: 1.7 }, to: { x: 820, y: 336, zoom: 1.76 } },
   { durationInFrames: 84, from: { x: LEO_X, y: 450, zoom: 2.4 }, to: { x: LEO_X - 30, y: 450, zoom: 2.4 } },
 ];
 const CameraDemo = () => {
@@ -69,7 +69,7 @@ const MoodsDemo = () => {
 const TransitionsDemo = () => {
   const frame = useCurrentFrame();
   const a = (
-    <Stage set="livingRoom" frame={Math.max(0, frame)} mood="day" shots={[{ durationInFrames: 70, from: { x: 960, y: 540, zoom: 1 }, to: { x: 960, y: 540, zoom: 1.08 } }, { durationInFrames: 80, from: { x: 800, y: 440, zoom: 1.7 } }]}>
+    <Stage set="livingRoom" frame={Math.max(0, frame)} mood="day" shots={[{ durationInFrames: 70, from: { x: 960, y: 540, zoom: 1 }, to: { x: 960, y: 540, zoom: 1.08 } }, { durationInFrames: 80, from: { x: 800, y: 340, zoom: 1.7 } }]}>
       <Cast frame={frame} />
     </Stage>
   );
@@ -115,10 +115,24 @@ const FeetDemo = () => {
   );
 };
 
+/** Every extreme camera position of each set: the camera is asked for corners far outside the set. */
+const edgeViews = [{ x: 960, y: 540, zoom: 0.1 }].concat(
+  [1, 2, 3].flatMap((zoom) => [[-9e3, -9e3], [9e3, -9e3], [-9e3, 9e3], [9e3, 9e3]].map(([x, y]) => ({ x, y, zoom }))),
+);
+const EdgesDemo = () => {
+  const frame = useCurrentFrame();
+  const per = edgeViews.length * 12;
+  const setIndex = Math.min(2, Math.floor(frame / per));
+  const local = frame - setIndex * per;
+  const shots: Shot[] = edgeViews.map((from) => ({ durationInFrames: 12, from }));
+  return <Full><Stage key={setIndex} set={sets[setIndex]} frame={local} mood="day" shots={shots} /></Full>;
+};
+
 export const demos: Demo[] = [
   { id: "scene-sets", component: SetsDemo, durationInFrames: 450 },
   { id: "scene-camera", component: CameraDemo, durationInFrames: 312 },
   { id: "scene-moods", component: MoodsDemo, durationInFrames: 360 },
   { id: "scene-transitions", component: TransitionsDemo, durationInFrames: 420 },
+  { id: "scene-edges", component: EdgesDemo, durationInFrames: 13 * 12 * 3 },
   { id: "scene-feet", component: FeetDemo, durationInFrames: 120 },
 ];
