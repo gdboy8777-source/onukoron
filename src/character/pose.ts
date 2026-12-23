@@ -724,7 +724,7 @@ export function crossArmsParams(f: number, t: number, ctx: Ctx): Params {
 /** Both hands on the face; the head sinks, the shoulders shake a little (crying) or stay still (shame). */
 export function coverFaceParams(f: number, t: number, ctx: Ctx): Params {
   const b = standParams(f, ctx);
-  const e = env(t, 6, 22);
+  const e = env(t, 6, 32);
   const a = antic(t, 6) * (1 - e);
   const shake = e * Math.sin((t / 60) * TAU * 3.2) * clamp((t - 40) / 30, 0, 1);
   const g = (i: 0 | 1): ArmP => ({ tx: 0.22, ty: -0.36, bias: 0.4, wrist: i ? 8 : -8, ax: 50 + 4 * i, out: 0.8, hand: hand("cover", 165) });
@@ -733,7 +733,7 @@ export function coverFaceParams(f: number, t: number, ctx: Ctx): Params {
     lean: b.lean + 6 * e - 3 * a, hy: b.hy + 10 * e + 1.2 * shake, hx: b.hx + 7 * e, roll: b.roll + 3 * e,
     hipH: b.hipH - 3 * e, sh: b.sh + 0.3 * e + 0.06 * shake,
     breath: b.breath + 1.2 * shake,
-    arm: [toward(b.arm[0], g(0), e + 0.04 * over(t, 6, 22)), toward(b.arm[1], g(1), e)],
+    arm: [toward(b.arm[0], g(0), e + 0.04 * over(t, 6, 32)), toward(b.arm[1], g(1), e)],
     armsFront: e,
   };
 }

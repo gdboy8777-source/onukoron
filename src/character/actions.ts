@@ -257,7 +257,9 @@ export function buildTimeline(design: CharacterDesign, keys: ActionKeyX[], o: Pe
       const seat = seatPx === undefined ? undefined : seatPx / ssc;
       const now: "stand" | "sit" | "lie" = lie ? "lie" : seated ? "sit" : "stand";
       const changed = now !== before;
-      const blendIn = afterWalk ? BLEND_AFTER_WALK : !changed ? BLEND_IDLE : before === "lie" && now === "sit" ? 20 : now === "lie" || before === "lie" ? 56 : 46;
+      const big = (a: string) => a === "phone" || a === "crossArms" || a === "coverFace" || a === "laugh" || a === "shrug";
+      const prevAct = (segs[segs.length - 1] as IdleSeg).action;
+      const blendIn = afterWalk ? BLEND_AFTER_WALK : !changed ? (big(key.action) || big(prevAct) ? 34 : BLEND_IDLE) : before === "lie" && now === "sit" ? 26 : now === "lie" || before === "lie" ? 56 : 46;
       segs.push({
         kind: "idle", action: key.action, t0: t, blendIn, from: changed ? before : undefined,
         view: key.view ?? o.view ?? "quarter", xBase, anchor, dir,
