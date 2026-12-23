@@ -1,11 +1,11 @@
 # Progress: agent 1, round 5
 
-State: SUBMITTED
+State: IN PROGRESS
 
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Clips (scale 0.5) are being rendered; then `npm run reel -- reports/agent-1/round-5`, then `bash scripts/submit.sh 1 "Hands, posture, sit and lie, acting"`.
+Round 5 part 1 is submitted (pull request 17). Continue with step 9: pinch pose, hug, walking towards/away, folds, collars; then re-render clips and reel, save and submit again.
 Later: pinch pose, hug, walking towards/away, armpit/waist/knee folds, collars.
 
 ## Steps
