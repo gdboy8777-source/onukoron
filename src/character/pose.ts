@@ -155,7 +155,7 @@ export function holdParams(f: number, ctx: Ctx): Params {
   return {
     ...base,
     arm: [
-      { tx: 0.5, ty: 0.4 + 0.012 * base.breath, bias: 0.6, wrist: -18 + 2 * wave(f, 160, ctx.ph[1]), hand: HANDS.grip },
+      { tx: 0.36, ty: 0.5 + 0.012 * base.breath, bias: 0.6, wrist: -18 + 2 * wave(f, 160, ctx.ph[1]), hand: HANDS.grip },
       base.arm[1],
     ],
   };
@@ -276,7 +276,7 @@ export function solve(P: Params, d: Derived): Solved {
     const sh = torsoPt(sg * (p.shoulderHalf - 12) * lerp(1, 0.2, P.side), -p.torsoLen);
     const a = P.arm[i];
     const target = add(sh, v(sa * a.tx * d.armReach, a.ty * d.armReach));
-    const arm = ik2(sh, target, p.upper, p.fore, v(a.bias * sa, 0.35));
+    const arm = ik2(sh, target, p.upper, p.fore, v(a.bias * sa * 0.5, 1));
     const dir = sub(arm.end, arm.mid);
     shoulders.push(sh); elbows.push(arm.mid); wrists.push(arm.end);
     handAngle.push(Math.atan2(-dir.x, dir.y) / RAD + a.wrist * sa);

@@ -1,12 +1,11 @@
 import { useId } from "react";
 import type { ReactNode } from "react";
-import { BODY_HEIGHT, HEAD, HEAD_PATH, NECK_PIVOT } from "../shared";
+import { BODY_HEIGHT, HEAD_PATH, NECK_PIVOT } from "../shared";
 import type { Action, CharacterProps } from "../shared";
-import { Hand, GRIP } from "./hands";
+import { Hand } from "./hands";
 import { HairBack, HairFront } from "./hair";
 import { walkDistance } from "./gait";
 import { add, clamp, lerp, mix, rot, safeId, v } from "./math";
-import type { V } from "./math";
 import { makeCtx, poseAt, solve } from "./pose";
 import type { Solved } from "./pose";
 import { RIG_HEIGHT, derive } from "./proportions";
@@ -190,7 +189,6 @@ export const Character = (props: RigProps) => {
         {shoe(1, true)}
         <path d={pelvisPath} fill={bottom} />
         <path d={legPaths[0]} fill={bottom} />
-        <path d={legPaths[0]} fill="none" stroke={dark(bottom, 0.1)} strokeWidth={2} opacity={0} />
         {shoe(0, false)}
       </g>
 
@@ -225,7 +223,6 @@ export const Character = (props: RigProps) => {
           </g>
         )}
         <g transform={`scale(${dir} 1)`}>{face?.({ frame, turn: viewerTurn, design })}</g>
-        <g transform={`translate(${(hairAngle - headAngle) * 0} 0)`} />
       </g>
       <g transform={headTransform(hairAngle, S)}>
         <HairFront design={design} ow={owH} turn={turnLocal} />
@@ -237,6 +234,3 @@ export const Character = (props: RigProps) => {
   );
 };
 
-export type { HEAD };
-export { GRIP };
-export type { V };

@@ -21,12 +21,12 @@ const Room = ({ children, ticks = false }: { children: React.ReactNode; ticks?: 
   </AbsoluteFill>
 );
 
-const Shadow = ({ x, w }: { x: number; w: number }) => (
-  <ellipse cx={x} cy={GROUND_Y + 4} rx={w} ry={w * 0.09} fill="#3b2f1f" opacity={0.2} />
+const Shadow = ({ x, w, y = GROUND_Y }: { x: number; w: number; y?: number }) => (
+  <ellipse cx={x} cy={y + 4} rx={w} ry={w * 0.09} fill="#3b2f1f" opacity={0.2} />
 );
 
 const Mug = () => (
-  <g>
+  <g transform="scale(1.6)">
     <rect x={-22} y={-26} width={44} height={56} rx={8} fill="#e9eef2" stroke="#8d9aa6" strokeWidth={3} />
     <path d="M 22 -10 q 22 0 22 18 q 0 16 -22 14" fill="none" stroke="#8d9aa6" strokeWidth={6} strokeLinecap="round" />
     <rect x={-22} y={-8} width={44} height={14} fill="#d6604d" opacity={0.85} />
@@ -73,14 +73,14 @@ const Gestures = () => {
     : { action: "talk", from: "point", start: 300 };
   return (
     <Room>
-      <Shadow x={500} w={160} /><Shadow x={960} w={120} /><Shadow x={1420} w={160} />
-      <Character design={NORA} frame={frame} x={500} y={GROUND_Y} action="talk" actionStartFrame={0} face={face} />
+      <Shadow x={420} w={160} /><Shadow x={900} w={120} /><Shadow x={1520} w={160} />
+      <Character design={NORA} frame={frame} x={420} y={GROUND_Y} action="talk" actionStartFrame={0} face={face} />
       <Character
-        design={LEO} frame={frame} x={960} y={GROUND_Y} action="hold" actionStartFrame={20} face={face}
+        design={LEO} frame={frame} x={900} y={GROUND_Y} action="hold" actionStartFrame={20} face={face}
         facing="right" held={<Mug />}
       />
       <Character
-        design={ROSA} frame={frame} x={1420} y={GROUND_Y} facing="left" face={face}
+        design={ROSA} frame={frame} x={1520} y={GROUND_Y} facing="left" face={face}
         action={rosa.action} actionStartFrame={rosa.start} fromAction={rosa.from}
       />
     </Room>
@@ -90,19 +90,19 @@ const Gestures = () => {
 // ---------- 4. walk ----------
 const Walk = () => {
   const frame = useCurrentFrame();
+  // Rosa walks in the back lane (higher on the floor, smaller), so nobody hides anybody.
   const walkers = [
-    { design: NORA, x: 120, facing: "right" as const, speed: 330, scale: 1 },
-    { design: LEO, x: 1800, facing: "left" as const, speed: 240, scale: 1 },
-    { design: ROSA, x: 300, facing: "right" as const, speed: 170, scale: 0.8 },
+    { design: ROSA, x: 150, y: GROUND_Y - 70, facing: "right" as const, speed: 150, scale: 0.72 },
+    { design: LEO, x: 1800, y: GROUND_Y, facing: "left" as const, speed: 250, scale: 1 },
+    { design: NORA, x: 100, y: GROUND_Y, facing: "right" as const, speed: 330, scale: 1 },
   ];
+  const at = (w: (typeof walkers)[number]) => w.x + (w.facing === "left" ? -1 : 1) * walkDistance(frame - 10, w.speed);
   return (
     <Room ticks>
-      {walkers.map((w) => (
-        <Shadow key={w.design.id} x={w.x + (w.facing === "left" ? -1 : 1) * walkDistance(frame - 10, w.speed)} w={150 * w.scale} />
-      ))}
+      {walkers.map((w) => <Shadow key={w.design.id} x={at(w)} y={w.y} w={150 * w.scale} />)}
       {walkers.map((w) => (
         <Character
-          key={w.design.id} design={w.design} frame={frame} x={w.x} y={GROUND_Y} facing={w.facing}
+          key={w.design.id} design={w.design} frame={frame} x={w.x} y={w.y} facing={w.facing}
           scale={w.scale} action="walk" actionStartFrame={10} speed={w.speed} face={face}
         />
       ))}
@@ -114,5 +114,5 @@ export const demos: Demo[] = [
   { id: "character-cast", component: Cast, durationInFrames: 120 },
   { id: "character-idle", component: Idle, durationInFrames: 360 },
   { id: "character-gestures", component: Gestures, durationInFrames: 480 },
-  { id: "character-walk", component: Walk, durationInFrames: 420 },
+  { id: "character-walk", component: Walk, durationInFrames: 300 },
 ];
