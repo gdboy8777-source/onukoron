@@ -6,7 +6,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
 
 // ---- mouth in profile -------------------------------------------------------------------------
 /** The lips seen from the side. Origin: the face line at the middle of the mouth; +x points out of the face. */
-export const ProfileMouth = ({ uid, design, m }: { uid: string; design: CharacterDesign; m: MouthParams }) => {
+export const ProfileMouth = ({ uid, design, m, wide = 1 }: { uid: string; design: CharacterDesign; m: MouthParams; wide?: number }) => {
   const up = m.up, lo = Math.max(m.lo, m.up);
   const gap = lo - up;
   const pu = 7 * (0.7 + 0.3 * m.tu / 9), pl = 6 * (0.7 + 0.3 * m.tl / 12);
@@ -28,7 +28,7 @@ export const ProfileMouth = ({ uid, design, m }: { uid: string; design: Characte
         <>
           <path d={inside} fill={dark} />
           <g clipPath={`url(#${clip})`}>
-            {m.teeth > 0.2 && <rect x={-4} y={f(up - 1)} width={pu + 6} height={f(Math.min(gap, 15 * m.teeth) + 1)} rx={3} fill="#fbf8f0" />}
+            {m.teeth > 0.2 && <rect x={-4} y={f(up - 1)} width={pu + 6} height={f(Math.min(gap * (0.5 + 0.5 * wide), (7 + 8 * wide) * m.teeth) + 1)} rx={3} fill={mix(wide > 0.5 ? "#fbf8f0" : "#f1e4d4", design.lip, wide > 0.5 ? 0.04 : 0.22)} />}
             {m.tongue > 0.2 && <ellipse cx={-d * 0.35} cy={f(lo - 1)} rx={d * 0.5} ry={f(Math.min(gap * 0.45, 14) * m.tongue)} fill={mix(design.lip, "#e0807c", 0.6)} />}
           </g>
         </>

@@ -13,13 +13,14 @@ import { demos as combined } from "./check/demos";
 import { demos as match } from "./check/match";
 import { demos as heads } from "./check/heads";
 import { demos as study } from "./check/study";
+import { demos as guests } from "./check/guests";
 
 const reel: Reel = { who: "", title: "", subtitle: "", items: [], weak: [], next: [] };
 const sheet: SheetProps = { cells: [], columns: 4 };
 
 export const Root = () => (
   <>
-    {[...character, ...face, ...hair, ...hands, ...scene, ...film, ...combined, ...match, ...heads, ...study].map((demo) => (
+    {[...character, ...face, ...hair, ...hands, ...scene, ...film, ...combined, ...match, ...heads, ...study, ...guests].map((demo) => (
       <Composition key={demo.id} {...demo} fps={FPS} width={WIDTH} height={HEIGHT} />
     ))}
     <Composition

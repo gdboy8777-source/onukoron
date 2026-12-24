@@ -1,5 +1,5 @@
 import { seeded } from "../../shared";
-import { Chrome, ContactShadow, GradRect, SKY, Steam, Stitch, Tufted, Weave, dark, ink, light, mix, times } from "../draw";
+import { Bokeh, Chrome, ContactShadow, GlassDrops, GradRect, SKY, Steam, Stitch, Tufted, Weave, dark, ink, light, mix, times } from "../draw";
 import { Glow } from "../light";
 import type { SetBuilder } from "./types";
 
@@ -16,7 +16,10 @@ const REAR = [[590, 140], [1330, 140], [1420, 500], [500, 500]] as const;
 const LEFT = [[80, 150], [450, 140], [420, 560], [40, 590]] as const;
 const RIGHT = LEFT.map(([x, y]) => [1920 - x, y]) as unknown as readonly (readonly [number, number])[];
 const poly = (pts: readonly (readonly [number, number])[]) => pts.map((p) => p.join(",")).join(" ");
-const DASH_TOP = 715;
+const DASH_TOP = 810; // low: people are seen from the chest up at zoom 1.6
+const WIPER_X = [600, 1140]; // pivots on the dash edge
+const REST = -88; // blade lying along the dash
+const TOP = 14; // blade at its highest, nearly upright
 const SEAT = "#5b5560";
 const SEAT_INSERT = "#7a7380";
 
@@ -30,6 +33,32 @@ export const car: SetBuilder = ({ frame, mood, uid, state }) => {
   const sky = SKY[mood];
   const lit = night || dusk;
   const travelled = frame * speed; // road distance in frames at full speed
+
+  // ---------- wipers: one sweep out and back every WIPE_T frames; drops they pass are gone and form again later ----------
+  const WIPE_T = Math.round(250 - 120 * rain);
+  const WIPE_D = 46;
+  const WIPE_OFF = 70;
+  const sweepAngle = (f: number) => {
+    const t = (f + WIPE_OFF) % WIPE_T;
+    const u = t < WIPE_D ? t / WIPE_D : 0;
+    return REST + (TOP - REST) * (0.5 - 0.5 * Math.cos(2 * Math.PI * u));
+  };
+  const wiped = (px: number, py: number, f: number) => {
+    const piv = px < 870 ? WIPER_X[0] : WIPER_X[1];
+    const dx = px - piv;
+    const dy = py - DASH_TOP;
+    const rad = Math.hypot(dx, dy);
+    if (rad > 500 || dy > 0) return 1;
+    const phi = (Math.atan2(dx, -dy) * 180) / Math.PI;
+    if (phi < REST || phi > TOP) return 1;
+    // when, inside a sweep, the blade passes this angle on its way out
+    const sFrac = (phi - REST) / (TOP - REST);
+    const tp = (Math.acos(1 - 2 * sFrac) / (2 * Math.PI)) * WIPE_D;
+    const t = (f + WIPE_OFF) % WIPE_T;
+    const age = t >= tp ? t - tp : t + WIPE_T - tp;
+    const delay = seeded(`wd${Math.round(px)}${Math.round(py)}`, 0, 70);
+    return Math.max(0, Math.min(1, (age - delay) / 30));
+  };
 
   // ---------- the world behind the car ----------
   const K = 520; // perspective: screen size = K / z
@@ -118,17 +147,23 @@ export const car: SetBuilder = ({ frame, mood, uid, state }) => {
       <g clipPath={url("right")}>
         <rect x={900} y={100} width={1100} height={380} fill={url("sky")} />{sideScroll(-1, "R")}
       </g>
-      {/* rain on the side and rear glass: slanted streaks that slide */}
-      {rain > 0.01 && [REAR, LEFT, RIGHT].map((P, pi) => (
-        <g key={pi} clipPath={url(["rear", "left", "right"][pi])} stroke="#e8f2ff" strokeWidth={2.5} strokeLinecap="round" opacity={0.55 * rain}>
-          {times(Math.round(26 * rain), (i) => {
-            const x0 = 40 + seeded(`rn-x${pi}${i}`, 0, 1500);
-            const y0 = 120 + ((seeded(`rn-y${pi}${i}`, 0, 600) + frame * (3 + seeded(`rn-v${pi}${i}`, 0, 3))) % 520);
-            return <path key={i} d={`M ${x0} ${y0} l ${3 + speed * 6} ${20 + seeded(`rn-l${pi}${i}`, 0, 18)}`} />;
-          })}
-          {P.length === 0 ? null : null}
-        </g>
-      ))}
+      {/* rain on the side and rear glass: drops that sit and run, and a few long streaks blown back by the speed */}
+      {rain > 0.01 && [REAR, LEFT, RIGHT].map((P, pi) => {
+        const xs = P.map((q) => q[0]); const ys = P.map((q) => q[1]);
+        const x0 = Math.min(...xs); const y0 = Math.min(...ys);
+        return (
+          <g key={pi} clipPath={url(["rear", "left", "right"][pi])}>
+            <GlassDrops x={x0} y={y0} w={Math.max(...xs) - x0} h={Math.max(...ys) - y0 + 40} frame={frame} seed={`gl${pi}`} n={Math.round(20 * rain)} opacity={0.8} big={1.15} glint={night ? "#ffe6b0" : "#ffffff"} />
+            <g stroke="#e8f2ff" strokeWidth={2} strokeLinecap="round" opacity={0.3 * rain}>
+              {times(Math.round(10 * rain * (0.4 + speed)), (i) => {
+                const sx = x0 + seeded(`rs-x${pi}${i}`, 0, 1000);
+                const sy = y0 + ((seeded(`rs-y${pi}${i}`, 0, 600) + frame * (4 + seeded(`rs-v${pi}${i}`, 0, 4)) * (0.5 + speed)) % 560);
+                return <path key={i} d={`M ${sx} ${sy} l ${4 + speed * 10} ${22 + seeded(`rs-l${pi}${i}`, 0, 22)}`} />;
+              })}
+            </g>
+          </g>
+        );
+      })}
     </g>
   );
 
@@ -210,17 +245,39 @@ export const car: SetBuilder = ({ frame, mood, uid, state }) => {
       <rect x={942} y={790} width={36} height={110} rx={14} {...ink("#26232b", 3)} />
     </g>
   );
-  const stage = <g>{world}{inside}{rear}{console_}{frontSeat(700, "L")}{frontSeat(1250, "R")}</g>;
+  // seat belts: a narrow strap from the pillar over the outer shoulder and across the chest to the buckle by the console.
+  // Two parts: the upper one lies on the seat (behind the person), the lower one crosses the chest (drawn in front, but behind the wheel and dash).
+  const BELT = "#34323a";
+  const beltUpper = (cx: number, side: 1 | -1) => (
+    <path d={`M ${cx + side * 104} 470 L ${cx + side * 74} 640`} stroke={BELT} strokeWidth={15} fill="none" strokeLinecap="round" />
+  );
+  const beltChest = (cx: number, side: 1 | -1, k: string) => {
+    const x0 = cx + side * 74, y0 = 636, x1 = cx - side * 96, y1 = DASH_TOP + 70;
+    const d = `M ${x0} ${y0} Q ${(x0 + x1) / 2 + side * 6} ${(y0 + y1) / 2 - 6} ${x1} ${y1}`;
+    const nx = 0.8 * -side; // the light edge sits on the upper side of the strap
+    return (
+      <g key={k}>
+        <path d={d} stroke="#10101a" strokeWidth={22} fill="none" strokeLinecap="round" opacity={0.16} transform="translate(2 5)" />
+        <path d={d} stroke={BELT} strokeWidth={14} fill="none" strokeLinecap="round" />
+        <path d={d} stroke="#6b6874" strokeWidth={1.6} fill="none" opacity={0.55} transform={`translate(${nx * 5} -4)`} />
+        <path d={d} stroke="#1f1e25" strokeWidth={1.4} fill="none" opacity={0.5} strokeDasharray="1 5" />
+      </g>
+    );
+  };
+  const stage = <g>{world}{inside}{rear}{console_}{frontSeat(700, "L")}{frontSeat(1250, "R")}{beltUpper(700, -1)}{beltUpper(1250, 1)}</g>;
 
   // ---------- foreground: dashboard, wheel, belts, mirror, A-pillars, rain ----------
   const wheelX = 1250;
-  const wheelY = 915;
-  const wipe = (pivotX: number, offset: number) => {
-    const a = rain > 0.01 ? -78 + 66 * (0.5 - 0.5 * Math.cos(((frame * (0.9 + rain * 0.6)) / 60) * Math.PI * 2 * 0.9 + offset)) : -78;
+  const wheelY = DASH_TOP + 200;
+  const wipe = (pivotX: number, k: number) => {
+    const a = rain > 0.01 ? sweepAngle(frame) : REST;
     return (
-      <g transform={`translate(${pivotX} 800) rotate(${a})`} opacity={1}>
-        <rect x={-6} y={-470} width={12} height={470} fill="#1a1820" />
-        <rect x={-3} y={-470} width={5} height={470} fill="#4a4652" />
+      <g key={k} transform={`translate(${pivotX} ${DASH_TOP - 4}) rotate(${a})`}>
+        <rect x={-5} y={-300} width={9} height={300} rx={3} fill="#1a1820" />
+        <rect x={-2} y={-300} width={3} height={300} fill="#4a4652" opacity={0.7} />
+        <rect x={-6} y={-470} width={12} height={180} rx={5} fill="#0f0e13" />
+        <rect x={-6} y={-292} width={12} height={5} fill="#0f0e13" />
+        <path d="M -3 -466 V -296" stroke="#5a5662" strokeWidth={1.5} opacity={0.5} />
       </g>
     );
   };
@@ -233,6 +290,8 @@ export const car: SetBuilder = ({ frame, mood, uid, state }) => {
           <linearGradient id={g("dash")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4a4652" /><stop offset="0.12" stopColor="#35323c" /><stop offset="1" stopColor="#1d1b22" /></linearGradient>
           <linearGradient id={g("glare")} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="0.5" stopColor="#fff" stopOpacity={0.12} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
         </defs>
+        {/* belts across the chests (behind the wheel and the dash) */}
+        {beltChest(700, -1, "bl")}{beltChest(1250, 1, "br")}
         {/* instrument hood in front of the driver */}
         <path d={`M ${wheelX - 190} ${DASH_TOP + 6} Q ${wheelX - 170} ${DASH_TOP - 64} ${wheelX - 90} ${DASH_TOP - 66} H ${wheelX + 90} Q ${wheelX + 170} ${DASH_TOP - 64} ${wheelX + 190} ${DASH_TOP + 6} Z`} fill="#2a2730" stroke="#15131a" strokeWidth={4} />
         <path d={`M ${wheelX - 150} ${DASH_TOP - 30} Q ${wheelX} ${DASH_TOP - 78} ${wheelX + 150} ${DASH_TOP - 30}`} stroke="#fff" strokeWidth={3} fill="none" opacity={0.18} />
@@ -273,21 +332,13 @@ export const car: SetBuilder = ({ frame, mood, uid, state }) => {
           <ellipse cx={wheelX} cy={wheelY} rx={62} ry={54} fill="#2f2c35" stroke="#15131a" strokeWidth={5} />
           <ellipse cx={wheelX - 10} cy={wheelY - 14} rx={34} ry={18} fill="#fff" opacity={0.1} />
         </g>
-        {/* seat belts: grey webbing from the high anchor over the shoulder, with a bright edge */}
-        {[{ a: [590, 520], b: [790, 790] }, { a: [1370, 520], b: [1180, 790] }].map((b, i) => (
-          <g key={i}>
-            <path d={`M ${b.a[0]} ${b.a[1]} L ${b.b[0]} ${b.b[1]}`} stroke="#2a2830" strokeWidth={30} strokeLinecap="butt" />
-            <path d={`M ${b.a[0] - 11 * (i ? -1 : 1)} ${b.a[1]} L ${b.b[0] - 11 * (i ? -1 : 1)} ${b.b[1]}`} stroke="#6a6672" strokeWidth={3} opacity={0.7} />
-            <circle cx={b.a[0]} cy={b.a[1] - 8} r={14} fill="#8c8a94" stroke="#3a3842" strokeWidth={3} />
-          </g>
-        ))}
         {/* the rear-view mirror hangs from the glass: we see its back */}
         <rect x={952} y={100} width={16} height={60} fill="#1c1a22" />
         <rect x={880} y={148} width={160} height={58} rx={24} {...ink("#2a2730", 4)} />
         <path d="M 896 160 H 1024" stroke="#fff" strokeWidth={3} opacity={0.2} />
         {/* wipers and drops */}
-        {rain > 0.01 && <g>{wipe(640, 0)}{wipe(1100, 0.2)}</g>}
-        {rain > 0.01 && times(Math.round(70 * rain), (i) => <ellipse key={i} cx={seeded(`wd-x${i}`, -100, 2000)} cy={seeded(`wd-y${i}`, 80, 780)} rx={seeded(`wd-r${i}`, 2, 5)} ry={seeded(`wd-r${i}`, 3, 7)} fill="#dff0ff" opacity={0.3} stroke="#fff" strokeWidth={1} />)}
+        {WIPER_X.map((wx, k) => wipe(wx, k))}
+        {rain > 0.01 && <GlassDrops x={150} y={90} w={1650} h={DASH_TOP - 120} frame={frame} seed="ws" n={Math.round(64 * rain)} opacity={0.75} wiped={wiped} glint={night ? "#ffe2a8" : "#ffffff"} />}
         {/* A-pillars */}
         <path d="M -400 -300 L 140 -300 L -10 1100 L -400 1100 Z" fill="#1b1920" />
         <path d="M 2400 -300 L 1780 -300 L 1930 1100 L 2400 1100 Z" fill="#1b1920" />
@@ -304,11 +355,12 @@ export const car: SetBuilder = ({ frame, mood, uid, state }) => {
   // ---------- light that slides over the car at night and at dusk ----------
   const bands = (opacity: number, color: string, top = 420, bot = 980) => (
     <g style={{ mixBlendMode: "screen" }}>
+      <defs><linearGradient id={g(`bandg${top}`)} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity={0} /><stop offset="0.3" stopColor={color} stopOpacity={1} /><stop offset="0.7" stopColor={color} stopOpacity={1} /><stop offset="1" stopColor={color} stopOpacity={0} /></linearGradient></defs>
       {times(4, (i) => {
         const period = 760 - speed * 260;
         const x = ((frame * (2 + speed * 7) * (i % 2 ? -1 : 1) + i * 410) % 2600 + 2600) % 2600 - 500;
         const w = 70 + seeded(`bd-w${i}`, 0, 120);
-        return <path key={i} d={`M ${x} ${top} L ${x + w} ${top} L ${x + w - 60} ${bot} L ${x - 60} ${bot} Z`} fill={color} opacity={opacity * (0.55 + 0.45 * Math.sin(frame / 40 + i * 2) ** 2) * (period > 0 ? 1 : 1)} />;
+        return <path key={i} d={`M ${x} ${top} L ${x + w} ${top} L ${x + w - 60} ${bot} L ${x - 60} ${bot} Z`} fill={url(`bandg${top}`)} opacity={opacity * (0.55 + 0.45 * Math.sin(frame / 40 + i * 2) ** 2) * (period > 0 ? 1 : 1)} />;
       })}
     </g>
   );
@@ -326,7 +378,7 @@ export const car: SetBuilder = ({ frame, mood, uid, state }) => {
       {lit && <g clipPath={url("seats")}>{bands(night ? 0.3 : 0.2, night ? "#ffe9b0" : "#ffcf90", 420, 980)}</g>}
       {night && <Glow uid={uid} k="fol" x={fx - 0.62 * fs} y={fy - 0.4 * fs} rx={0.9 * fs + 20} ry={0.55 * fs + 10} color="#fff0b8" opacity={0.85} />}
       {night && <Glow uid={uid} k="fol2" x={fx + 0.62 * fs} y={fy - 0.4 * fs} rx={0.9 * fs + 20} ry={0.55 * fs + 10} color="#fff0b8" opacity={0.85} />}
-      {night && <Glow uid={uid} k="dsh" x={wheelX} y={DASH_TOP - 20} rx={240} ry={90} color="#ff9a4a" opacity={0.28} />}
+      {night && <Glow uid={uid} k="dsh" x={wheelX} y={DASH_TOP - 20} rx={220} ry={70} color="#7fc4e8" opacity={0.12} />}
       {night && <Glow uid={uid} k="scr" x={960} y={DASH_TOP - 24} rx={160} ry={70} color="#6ab6e8" opacity={0.3} />}
       {glowing && night && times(2, (i) => {
         const z = 3 + ((i * 20 + travelled * 0.32) % 40);
@@ -334,6 +386,9 @@ export const car: SetBuilder = ({ frame, mood, uid, state }) => {
         const side = i ? 1 : -1;
         return <Glow key={i} uid={uid} k={`lp${i}`} x={960 + side * 5.2 * s - side * 0.8 * s} y={HORIZON + 1.35 * s - 5.6 * s} rx={0.9 * s + 14} ry={0.9 * s + 14} color="#ffe9a0" opacity={Math.min(0.9, (z - 3) / 4)} />;
       })}
+      {rain > 0.01 && lit && <g clipPath={url("rear")}><Bokeh uid={uid} x={500} y={150} w={920} h={280} frame={frame} seed="bk" n={Math.round(6 * rain) + 2} colors={["#ffd890", "#fff2c8", "#ff7a6a", "#9fd0ff"]} drift={0.3 + speed * 1.6} opacity={night ? 0.3 : 0.18} /></g>}
+      {rain > 0.01 && lit && <g clipPath={url("left")}><Bokeh uid={uid} x={40} y={150} w={400} h={400} frame={frame} seed="bl" n={4} colors={["#ffd890", "#fff2c8", "#ff7a6a"]} drift={0.6 + speed * 2.4} opacity={night ? 0.22 : 0.12} rmin={30} rmax={70} /></g>}
+      {rain > 0.01 && lit && <g clipPath={url("right")}><Bokeh uid={uid} x={1480} y={150} w={400} h={400} frame={frame} seed="br" n={4} colors={["#fff2c8", "#ffd890", "#9fd0ff"]} drift={0.6 + speed * 2.4} opacity={night ? 0.22 : 0.12} rmin={30} rmax={70} /></g>}
       {mood === "day" && <path d="M 560 -100 L 1000 -100 L 640 1100 L 120 1100 Z" fill="#fff6d8" opacity={0.05} style={{ mixBlendMode: "screen" }} />}
     </g>
   );

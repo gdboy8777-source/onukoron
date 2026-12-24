@@ -1,5 +1,5 @@
 import { FONT, seeded } from "../../shared";
-import { ContactShadow, Chrome, GradRect, PerspectiveFloor, SKY, Steam, Stitch, Tiles, dark, ink, light, mix, times } from "../draw";
+import { ContactShadow, Chrome, GlassDrops, GradRect, PerspectiveFloor, SKY, Steam, Stitch, Tiles, dark, ink, light, mix, times } from "../draw";
 import { Beam, Glow, LIGHT } from "../light";
 import { CarSide } from "./carParts";
 import type { SetBuilder } from "./types";
@@ -11,14 +11,19 @@ import type { SetBuilder } from "./types";
  *  - the table top is y = 700 between x 790 and 1130, with a chrome edge and a pedestal;
  *  - the window (x 300-1620, y 150-660) shows a car park, a street and shops across it; at night the street lamps and the lit neon sign glow.
  * Counter with stools, pie case, menu board and a clock stand on the right, a jukebox on the left.
+ * Rain (`state.rain` 0..1): drops that run on the glass, a misty window (calm behind the heads), a wet street with reflections and ripples, rain in the lamp light.
+ * A person OUTSIDE, seen through the glass: feet at x 1040 (or 880, left of the post), y 650, scale 0.5 (see `OUTSIDE`); a haze and drops lie over that place.
+ * Seats: the booth is 40 px closer to the table; people sit best at x 740 (facing right) and x 1180 (facing left), so their hands reach the cups.
  * Slow life: a car passes on the street, steam from the cups, the clock hand, a blinking sign at night.
  */
 const TEAL = "#7fc7b9";
 const RED = "#b8352f";
 const CREAM = "#f1e4c4";
 const FLOOR_Y = 880;
+/** Where a person can stand outside and be seen through the glass, between the two heads: feet (x, y) and scale. Either x works; 880 and 1040 are clear of the post. */
+export const OUTSIDE = { x: [880, 1040], y: 650, scale: 0.5 } as const;
 
-export const diner: SetBuilder = ({ frame, mood, uid }) => {
+export const diner: SetBuilder = ({ frame, mood, uid, state }) => {
   const g = (k: string) => `${uid}${k}`;
   const url = (k: string) => `url(#${g(k)})`;
   const night = mood === "night";
@@ -27,6 +32,8 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
   const sky = SKY[mood];
   const lit = night || dusk;
   const WIN = { x: 300, y: 150, w: 1320, h: 510 };
+  const rain = Math.max(0, Math.min(1, state?.rain ?? 0));
+  const wet = rain > 0.01;
 
   // ---------- what is seen through the window ----------
   const lane = (frame * 2.4 + 700) % 3000 - 500; // a car on the far street, one every ~ 50 s
@@ -34,9 +41,11 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
     <g>
       <defs>
         <clipPath id={g("win")}><rect x={WIN.x} y={WIN.y} width={WIN.w} height={WIN.h} /></clipPath>
+        {wet && <filter id={g("fog")} filterUnits="userSpaceOnUse" x={WIN.x} y={WIN.y} width={WIN.w} height={WIN.h}><feGaussianBlur stdDeviation={2.2 * rain} /></filter>}
         <linearGradient id={g("sky")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={sky.top} /><stop offset="0.7" stopColor={sky.mid} /><stop offset="1" stopColor={sky.bottom} /></linearGradient>
       </defs>
       <g clipPath={`url(#${g("win")})`}>
+        <g filter={wet ? url("fog") : undefined}>
         <rect x={WIN.x} y={WIN.y} width={WIN.w} height={WIN.h} fill={url("sky")} />
         {night && times(26, (i) => <circle key={i} cx={WIN.x + seeded(`ds-x${i}`, 0, WIN.w)} cy={WIN.y + seeded(`ds-y${i}`, 0, 150)} r={seeded(`ds-r${i}`, 1, 2)} fill="#fff4d8" opacity={0.7} />)}
         {mood !== "night" && <ellipse cx={1180} cy={250} rx={110} ry={34} fill={sky.cloud} opacity={0.75} />}
@@ -65,6 +74,31 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
         <path d={`M ${WIN.x} 540 H ${WIN.x + WIN.w}`} stroke={night ? "#6b6a52" : "#e8d18a"} strokeWidth={4} strokeDasharray="60 40" opacity={0.8} />
         <rect x={WIN.x} y={566} width={WIN.w} height={110} fill={night ? "#23263a" : "#5d616c"} />
         <path d={times(12, (i) => `M ${330 + i * 120} 566 L ${300 + i * 120} 676`).join(" ")} stroke="#f2ecd8" strokeWidth={5} opacity={0.75} />
+        {wet && (
+          <g>
+            <defs>
+              <linearGradient id={g("refl")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="currentColor" stopOpacity={0.55} /><stop offset="1" stopColor="currentColor" stopOpacity={0} /></linearGradient>
+              <linearGradient id={g("sheen")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9fb4e8" stopOpacity={0.18} /><stop offset="1" stopColor="#9fb4e8" stopOpacity={0.04} /></linearGradient>
+            </defs>
+            <rect x={WIN.x} y={510} width={WIN.w} height={160} fill={url("sheen")} opacity={rain} />
+            {/* shop lights and the lamp, smeared down the wet road */}
+            {times(9, (i) => {
+              const x = 220 + i * 180 + seeded(`sh-x${i}`, -20, 20);
+              const w = seeded(`sh-w${i}`, 150, 200);
+              const c = ["#e0905a", "#7a8ee0", "#f0c060"][i % 3];
+              return <rect key={i} x={x + w * 0.2 + Math.sin(frame / 50 + i) * 4} y={524} width={w * 0.6} height={140} fill={url("refl")} style={{ color: c }} opacity={0.5 * rain} />;
+            })}
+            <rect x={1214 + Math.sin(frame / 40) * 3} y={524} width={36} height={144} fill={url("refl")} style={{ color: "#fff0b0" }} opacity={0.8 * rain} />
+            {lit && <rect x={lane + 150} y={540} width={90} height={120} fill={url("refl")} style={{ color: "#fff0b0" }} opacity={0.4 * rain} />}
+            {/* ripples of the drops that hit the puddles */}
+            {times(Math.round(14 * rain), (i) => {
+              const cyc = 46 + seeded(`rp-c${i}`, 0, 30);
+              const t = ((frame + seeded(`rp-o${i}`, 0, cyc)) % cyc) / cyc;
+              const rx = 5 + t * 24;
+              return <ellipse key={i} cx={WIN.x + 40 + seeded(`rp-x${i}`, 0, WIN.w - 80)} cy={572 + seeded(`rp-y${i}`, 0, 90)} rx={rx} ry={rx * 0.26} fill="none" stroke="#cfdcff" strokeWidth={1.6} opacity={(1 - t) * 0.5} />;
+            })}
+          </g>
+        )}
         {/* the car on the far street */}
         <CarSide x={lane} y={538} w={190} color="#d9a441" lit={lit} />
         {/* parked cars, close */}
@@ -74,6 +108,24 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
         <rect x={1228} y={290} width={8} height={230} fill={night ? "#10121e" : "#4c505c"} />
         <path d="M 1232 292 q 0 -26 -32 -26" stroke={night ? "#10121e" : "#4c505c"} strokeWidth={7} fill="none" />
         <rect x={1184} y={262} width={30} height={10} rx={4} fill={night ? "#fff0b0" : "#ccd0d6"} />
+        {wet && (
+          <g>
+            {/* mist on the glass: calm, soft colour behind the heads */}
+            <rect x={WIN.x} y={WIN.y} width={WIN.w} height={WIN.h} fill={night ? "#2b3358" : "#8e9aae"} opacity={0.36 * rain} />
+            <rect x={WIN.x} y={380} width={WIN.w} height={290} fill={night ? "#38426a" : "#a8b4c4"} opacity={0.22 * rain} />
+            {/* rain falling outside, brighter in the light of the lamp */}
+            <g stroke="#d6e4ff" strokeWidth={1.8} strokeLinecap="round">
+              {times(Math.round(70 * rain), (i) => {
+                const sp = 15 + seeded(`ra-v${i}`, 0, 8);
+                const x = WIN.x + ((seeded(`ra-x${i}`, 0, WIN.w + 300) - frame * 2.2 * (i % 3 + 1) * 0.4) % (WIN.w + 300));
+                const y = WIN.y - 40 + ((seeded(`ra-y${i}`, 0, 600) + frame * sp) % 600);
+                const nearLamp = Math.abs(x - 1210) < 170;
+                return <path key={i} d={`M ${x} ${y} l -5 24`} opacity={(nearLamp ? 0.6 : 0.22) * rain} />;
+              })}
+            </g>
+          </g>
+        )}
+        </g>
       </g>
     </g>
   );
@@ -87,10 +139,11 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
       <Chrome x={WIN.x - 22} y={WIN.y - 22} w={14} h={WIN.h + 44} />
       <Chrome x={WIN.x + WIN.w + 8} y={WIN.y - 22} w={14} h={WIN.h + 44} />
       <Chrome x={954} y={WIN.y} w={12} h={WIN.h} />
+      {wet && <GlassDrops x={WIN.x} y={WIN.y} w={WIN.w} h={WIN.h} frame={frame} seed="dw" n={Math.round(75 * rain)} opacity={0.85} glint={night ? "#ffe2a8" : "#ffffff"} big={1.2} />}
       {/* glass: a soft reflection and the lettering that reads from the street */}
       <path d={`M ${WIN.x} ${WIN.y + 290} L ${WIN.x + 330} ${WIN.y} H ${WIN.x + 470} L ${WIN.x} ${WIN.y + 420} Z`} fill="#fff" opacity={0.08} />
       <path d={`M ${WIN.x + 640} ${WIN.y + WIN.h} L ${WIN.x + 950} ${WIN.y} H ${WIN.x + 1010} L ${WIN.x + 730} ${WIN.y + WIN.h} Z`} fill="#fff" opacity={0.07} />
-      <g transform={`translate(${WIN.x + 150} ${WIN.y + 76}) scale(-1 1)`} fontFamily={FONT} fontWeight={800} fill="#f6f1e2" opacity={0.85} stroke="#b8352f" strokeWidth={2.5} paintOrder="stroke">
+      <g transform={`translate(${WIN.x + 350} ${WIN.y + 76}) scale(-1 1)`} fontFamily={FONT} fontWeight={800} fill="#f6f1e2" opacity={0.85} stroke="#b8352f" strokeWidth={2.5} paintOrder="stroke">
         <text fontSize={58} letterSpacing={6}>EAT</text>
         <text y={46} fontSize={26} fontWeight={500} letterSpacing={4}>COFFEE · PIE</text>
       </g>
@@ -214,8 +267,8 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
   // ---------- the booth ----------
   const bench = (side: "L" | "R") => {
     const L = side === "L";
-    const backX = L ? 490 : 1340;
-    const seatX = L ? 490 : 1120;
+    const backX = L ? 530 : 1300;
+    const seatX = L ? 530 : 1080;
     const seatW = 310;
     const innerX = L ? backX + 90 : backX; // the face of the back, towards the table
     return (
@@ -248,18 +301,18 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
       <Chrome x={952} y={736} w={16} h={220} />
       <ellipse cx={960} cy={958} rx={76} ry={12} fill="#cfd6dc" stroke="#6c7079" strokeWidth={3} />
       <ellipse cx={960} cy={954} rx={44} ry={6} fill="#ffffff" opacity={0.4} />
-      <path d="M 810 690 H 1110 L 1136 722 H 784 Z" fill="#ece4cf" stroke="#8a7f6a" strokeWidth={3} strokeLinejoin="round" />
+      <path d="M 770 690 H 1150 L 1176 722 H 744 Z" fill="#ece4cf" stroke="#8a7f6a" strokeWidth={3} strokeLinejoin="round" />
       {/* boomerang pattern of formica */}
-      {times(14, (i) => { const x = 830 + (i % 7) * 40 + (Math.floor(i / 7) ? 18 : 0); const y = 698 + Math.floor(i / 7) * 12; return <path key={i} d={`M ${x} ${y + 4} q 8 -8 16 0`} stroke={["#d9604a", "#4aa6c8", "#e2b93b"][i % 3]} strokeWidth={2.4} fill="none" opacity={0.65} strokeLinecap="round" />; })}
-      <path d="M 818 694 H 1100" stroke="#fff" strokeWidth={3} opacity={0.6} />
-      <Chrome x={784} y={722} w={352} h={12} />
-      <path d="M 790 726 H 1130" stroke="#fff" strokeWidth={2} opacity={0.5} />
+      {times(14, (i) => { const x = 790 + (i % 7) * 52 + (Math.floor(i / 7) ? 22 : 0); const y = 698 + Math.floor(i / 7) * 12; return <path key={i} d={`M ${x} ${y + 4} q 8 -8 16 0`} stroke={["#d9604a", "#4aa6c8", "#e2b93b"][i % 3]} strokeWidth={2.4} fill="none" opacity={0.65} strokeLinecap="round" />; })}
+      <path d="M 780 694 H 1140" stroke="#fff" strokeWidth={3} opacity={0.6} />
+      <Chrome x={744} y={722} w={432} h={12} />
+      <path d="M 750 726 H 1170" stroke="#fff" strokeWidth={2} opacity={0.5} />
     </g>
   );
   const tableTop = (
     <g>
       {/* two cups on saucers, a plate of pie between them, the sugar and the napkins at the back */}
-      {[868, 1054].map((x, i) => (
+      {[838, 1082].map((x, i) => (
         <g key={x}>
           <ContactShadow x={x} y={712} w={74} h={9} opacity={0.3} />
           <ellipse cx={x} cy={710} rx={34} ry={7} fill="#f7f1e0" stroke="#8a7f6a" strokeWidth={2.5} />
@@ -269,8 +322,8 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
           <path d={`M ${x - 14} 690 q 4 12 12 14`} stroke="#fff" strokeWidth={3} opacity={0.7} fill="none" strokeLinecap="round" />
         </g>
       ))}
-      <Steam x={868} y={672} frame={frame} seed="t1" n={3} h={64} opacity={0.5} />
-      <Steam x={1054} y={672} frame={frame} seed="t2" n={3} h={64} opacity={0.5} />
+      <Steam x={838} y={672} frame={frame} seed="t1" n={3} h={64} opacity={0.5} />
+      <Steam x={1082} y={672} frame={frame} seed="t2" n={3} h={64} opacity={0.5} />
       <ellipse cx={960} cy={712} rx={42} ry={8} fill="#f7f1e0" stroke="#8a7f6a" strokeWidth={2.5} />
       <path d="M 938 706 l 40 -4 l -8 -22 q -12 -6 -32 4 Z" fill="#e8b46a" stroke="#8a5a28" strokeWidth={2.5} strokeLinejoin="round" />
       <path d="M 944 696 q 14 -6 24 -2" stroke="#fff" strokeWidth={2.5} opacity={0.5} fill="none" />
@@ -313,6 +366,13 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
       {night && <Glow uid={uid} k="lampG" x={1170} y={560} rx={220} ry={50} color="#ffe9a0" opacity={0.35} />}
       {cars && <Glow uid={uid} k="hd" x={lane + 205} y={514} rx={78} ry={34} color="#fff0b0" opacity={0.8} />}
       {cars && <Glow uid={uid} k="tl" x={lane - 100} y={512} rx={34} ry={18} color="#ff6a5a" opacity={0.7} />}
+      {/* puddles in the car park where somebody can stand outside */}
+      {wet && OUTSIDE.x.map((ox) => (
+        <g key={ox}>
+          <ellipse cx={ox} cy={OUTSIDE.y + 4} rx={78} ry={11} fill={night ? "#8fa4e0" : "#b4c4dc"} opacity={0.22 * rain} />
+          <ellipse cx={ox} cy={OUTSIDE.y + 4} rx={46} ry={6} fill="#fff4d0" opacity={0.18 * rain} />
+        </g>
+      ))}
       {/* the jukebox glows */}
       {lit && <Glow uid={uid} k="jk" x={150} y={560} rx={160} ry={200} color="#ff9a6a" opacity={0.4 * (night ? 1 : 0.5)} />}
       {/* table highlight */}
@@ -322,5 +382,17 @@ export const diner: SetBuilder = ({ frame, mood, uid }) => {
     </g>
   );
 
-  return { far: [], wall: [], stage, foreground: [], lights };
+  // Glass in front of the person who stands outside (same layer as the people: it follows the camera with them).
+  const veil = wet ? (
+    <g>
+      <defs><linearGradient id={g("hz")} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="currentColor" stopOpacity={0} /><stop offset="0.35" stopColor="currentColor" stopOpacity={1} /><stop offset="0.65" stopColor="currentColor" stopOpacity={1} /><stop offset="1" stopColor="currentColor" stopOpacity={0} /></linearGradient>{OUTSIDE.x.map((ox) => <clipPath key={ox} id={g(`out${ox}`)}><rect x={ox - 62} y={WIN.y} width={124} height={WIN.h} /></clipPath>)}</defs>
+      {OUTSIDE.x.map((ox) => (
+        <g key={ox} clipPath={url(`out${ox}`)}>
+          <rect x={ox - 62} y={WIN.y} width={124} height={WIN.h} fill={url("hz")} style={{ color: night ? "#34406a" : "#9aa8bc" }} opacity={0.3 * rain} />
+          <GlassDrops x={ox - 62} y={WIN.y + 120} w={124} h={WIN.h - 150} frame={frame} seed={`do${ox}`} n={Math.round(16 * rain)} opacity={0.8} glint={night ? "#ffe2a8" : "#ffffff"} big={1.1} />
+        </g>
+      ))}
+    </g>
+  ) : undefined;
+  return { far: [], wall: [], stage, foreground: [], lights, veil };
 };

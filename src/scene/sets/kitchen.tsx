@@ -1,4 +1,5 @@
-import { Box, FloorShadow, dark, ink, light, mix, times } from "../draw";
+import { seeded } from "../../shared";
+import { Box, ContactShadow, FloorShadow, Tiles, WoodGrain, dark, ink, light, mix, times } from "../draw";
 import { Beam, Glow, LIGHT } from "../light";
 import { PARALLAX } from "../geometry";
 import { Sky } from "../sky";
@@ -21,7 +22,11 @@ export const kitchen: SetBuilder = ({ frame, mood, uid }) => {
       {times(40, (c) => times(8, (r) => <circle key={`${c}-${r}`} cx={-300 + c * 66 + (r % 2) * 33} cy={-200 + r * 64} r={5} fill="#fff2c4" opacity={0.7} />))}
       {/* subway tile backsplash */}
       <rect x={-320} y={420} width={2580} height={190} fill="#eaf0ee" />
-      {times(6, (r) => times(38, (c) => <rect key={`${r}-${c}`} x={-320 + c * 70 + (r % 2) * 35} y={424 + r * 31} width={68} height={29} rx={3} fill={(r + c) % 7 === 0 ? "#d6e6e8" : "#f4f8f5"} stroke="#9fb4b8" strokeWidth={2} />))}
+      <Tiles x={-320} y={424} w={2580} h={186} tw={70} th={31} fill="#f4f8f5" grout="#9fb4b8" shine={0.12} seed="kt" />
+      {/* a few tiles a shade cooler, a long soft reflection of the window, a dark band under the cabinets */}
+      {times(14, (i) => <rect key={`tt${i}`} x={-320 + Math.floor(seeded(`kt-x${i}`, 0, 36)) * 70 + 2} y={426 + Math.floor(seeded(`kt-y${i}`, 0, 6)) * 31} width={66} height={27} rx={3} fill="#d6e6e8" opacity={0.7} />)}
+      <path d="M 1010 610 L 1160 424 H 1240 L 1090 610 Z" fill="#ffffff" opacity={0.14} />
+      <rect x={-320} y={424} width={2580} height={26} fill="#2a1820" opacity={0.07} />
       <rect x={-320} y={414} width={2580} height={10} fill="#c9a86a" stroke={dark("#c9a86a", 0.45)} strokeWidth={3} />
       <rect x={-320} y={420} width={2580} height={80} fill="#2a1820" opacity={0.05} />
       {/* window */}
@@ -33,6 +38,7 @@ export const kitchen: SetBuilder = ({ frame, mood, uid }) => {
         <path d={`M ${WIN.x + 30} ${WIN.y + WIN.h} L ${WIN.x + 130} ${WIN.y} L ${WIN.x + 175} ${WIN.y} L ${WIN.x + 75} ${WIN.y + WIN.h} Z`} fill="#fff" opacity={0.1} />
         {/* café curtain */}
         <path d={`M ${WIN.x - 4} ${WIN.y + 20} H ${WIN.x + WIN.w + 4} V ${WIN.y + 90} ${times(10, (i) => `Q ${WIN.x + WIN.w - i * 40 - 20} ${WIN.y + 120} ${WIN.x + WIN.w - i * 40 - 40} ${WIN.y + 90}`).join(" ")} Z`} fill="#fff6e4" stroke={dark("#fff6e4", 0.4)} strokeWidth={3} />
+        {times(10, (i) => <rect key={`cf${i}`} x={WIN.x + i * 40 + 10} y={WIN.y + 20} width={14} height={80} fill={i % 2 ? "#fff" : "#c9b690"} opacity={0.2} />)}
         {times(10, (i) => <circle key={i} cx={WIN.x + 20 + i * 40} cy={WIN.y + 50} r={6} fill="#c8553d" />)}
       </g>
       {/* upper cabinets */}
@@ -101,6 +107,9 @@ export const kitchen: SetBuilder = ({ frame, mood, uid }) => {
       {/* soft shading toward the wall and a faint gloss; no outlines, so it reads as clean tile */}
       <rect x={-320} y={FLOOR_Y - 4} width={2580} height={90} fill="#2a1820" opacity={0.16} />
       <rect x={-320} y={FLOOR_Y - 4} width={2580} height={560} fill="#fff4e0" opacity={0.03} />
+      {/* the window shines in the glazed tiles: long soft streaks running towards us */}
+      <path d={`M 1090 ${FLOOR_Y} L 1330 ${FLOOR_Y} L 1500 1180 L 1160 1180 Z`} fill="#ffffff" opacity={0.1} />
+      <path d={`M 1400 ${FLOOR_Y} L 1450 ${FLOOR_Y} L 1620 1180 L 1560 1180 Z`} fill="#ffffff" opacity={0.08} />
     </g>
   );
 
@@ -116,6 +125,8 @@ export const kitchen: SetBuilder = ({ frame, mood, uid }) => {
           <g key={i}>
             <rect x={x} y={622} width={124} height={162} rx={4} fill={mix(CAB, "#ffffff", 0.07)} stroke={dark(CAB, 0.4)} strokeWidth={3} />
             <rect x={x + 14} y={636} width={96} height={134} rx={3} fill="none" stroke={dark(CAB, 0.25)} strokeWidth={2} />
+            <rect x={x + 6} y={624} width={112} height={5} rx={2} fill="#fff" opacity={0.2} />
+            <rect x={x + 6} y={776} width={112} height={6} rx={2} fill="#10142a" opacity={0.2} />
             <rect x={x + 54} y={640} width={16} height={8} rx={4} {...ink("#e2a93b", 2.5)} />
           </g>
         );
@@ -124,6 +135,9 @@ export const kitchen: SetBuilder = ({ frame, mood, uid }) => {
       {/* counter top, broken by the stove */}
       <Box x={168} y={584} w={528} h={30} r={5} fill={TOP} sw={4} shine />
       <Box x={934} y={584} w={660} h={30} r={5} fill={TOP} sw={4} shine />
+      <WoodGrain x={174} y={590} w={516} h={18} color={TOP} seed="ktop1" n={3} opacity={0.55} />
+      <WoodGrain x={940} y={590} w={648} h={18} color={TOP} seed="ktop2" n={3} opacity={0.55} />
+      {[300, 560, 1100, 1400].map((x) => <ContactShadow key={x} x={x} y={808} w={220} h={14} opacity={0.4} />)}
       {/* stove */}
       <g>
         <Box x={696} y={584} w={240} h={218} r={6} fill="#d5d9de" sw={4} />

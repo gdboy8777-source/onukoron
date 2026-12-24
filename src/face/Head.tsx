@@ -88,6 +88,15 @@ export const Head = ({ layer, hairAngle, outline, light, ...face }: HeadSlot & O
             </g>
           );
         })() : null}
+        {/* A warm undertone (blood under the skin): it keeps skin warm when the set is dark or blue; stronger when a lamp or window is near. */}
+        <defs>
+          <radialGradient id={`${uid}warm`} cx="0.5" cy="0.55" r="0.62">
+            <stop offset="0" stopColor={mix(design.skin, "#e0703f", 0.55)} stopOpacity="0.9" />
+            <stop offset="0.7" stopColor={mix(design.skin, "#e0703f", 0.55)} stopOpacity="0.55" />
+            <stop offset="1" stopColor={mix(design.skin, "#e0703f", 0.55)} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx={n2(edge0.l / 2 + edge0.r / 2)} cy={60} rx={n2((edge0.r - edge0.l) / 2 * 1.1)} ry={150} fill={`url(#${uid}warm)`} opacity={n2((0.34 + 0.3 * clamp(light?.strength ?? 0, 0, 1)) * V.vis)} />
         <Beard id={uid} M={M} V={V} fine={fine} />
       </g>
       <path d={V.path} fill="none" stroke={c.line} strokeWidth={sw} strokeLinejoin="round" />

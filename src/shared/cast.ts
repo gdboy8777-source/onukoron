@@ -87,7 +87,39 @@ export const TYLER: CharacterDesign = {
   wrinkles: 0, features: { eyes: 0.98, iris: 1, brows: 1.05, lashes: 0.2, nose: 1.05, lips: 1.1 },
 };
 
+/** The man of the seventh chair (film "chair"), about seventy-five. Neat, shy, dressed for a dinner. Stand-in: agents 1, 2 and 5 finish him. */
+export const WALTER: CharacterDesign = {
+  id: "walter", age: "elder", figure: "masculine",
+  skin: "#e6b995", skinShade: "#c4906b", line: "#74492f", blush: "#d9806a",
+  hair: "#e4e0d8", hairShade: "#b5afa4", hairStyle: "short", iris: "#5a7d8f", lip: "#b0705d",
+  top: "#dfe6ee", topShade: "#b3bfcc", topPattern: "plain", bottom: "#4b4a50", shoes: "#4a3227",
+  outfit: {
+    top: { kind: "blouse", color: "#dfe6ee", shade: "#b3bfcc" },
+    layer: { kind: "blazer", color: "#5b4a3d", shade: "#40332a" },
+    bottom: { kind: "chinos", color: "#4b4a50", shade: "#35343a" }, shoes: { kind: "flats", color: "#4a3227", shade: "#30201a" },
+  },
+  skull: { width: 0.94, jaw: 1.04, chin: 1.04 },
+  wrinkles: 0.6, features: { eyes: 0.82, iris: 0.95, brows: 1.3, lashes: 0, nose: 1.2, lips: 0.7 },
+  glasses: "#3a3432",
+};
+
+/** The waitress who never looks up (film "chair"), about fifty. */
+export const DOT: CharacterDesign = {
+  id: "dot", age: "adult", figure: "feminine",
+  skin: "#e9b894", skinShade: "#c98f69", line: "#7a4a32", blush: "#df7f6c",
+  hair: "#a8442f", hairShade: "#c9654a", hairStyle: "ponytail", iris: "#6b5a3a", lip: "#b8433f",
+  top: "#7fb8b0", topShade: "#5b938b", topPattern: "plain", bottom: "#33424a", shoes: "#efe9df",
+  outfit: {
+    top: { kind: "blouse", color: "#7fb8b0", shade: "#5b938b" },
+    bottom: { kind: "chinos", color: "#33424a", shade: "#232f35" }, shoes: { kind: "sneakers", color: "#efe9df", shade: "#bdb5a6" },
+  },
+  skull: { width: 1.02, jaw: 1.02, chin: 0.96 },
+  wrinkles: 0.25, features: { eyes: 0.92, iris: 1, brows: 0.9, lashes: 0.8, nose: 1.05, lips: 1 },
+};
+
 /** The first three. Demos depend on this list, so it stays three people long. */
 export const CAST = [NORA, LEO, ROSA];
 /** Everyone a film may use. */
 export const PEOPLE = [...CAST, SAM, JESS, TYLER];
+/** Known to films by name (`who: "walter"`), not in the family demos. */
+export const GUESTS = [WALTER, DOT];

@@ -92,7 +92,7 @@ export type Outline = { d: string; left: V[]; right: V[] };
  * Closed outline of stacked sections. `yawAt` gives the angle at a height (the chest turns against the
  * hips). The bottom edge curves down by `sag`; the top edge is flat.
  */
-export function outline(secs: Sec[], yawAt: (y: number) => number, g = 0, sag = 8): Outline {
+export function outline(secs: Sec[], yawAt: (y: number) => number, g = 0, sag = 8, ring?: V[]): Outline {
   const left: V[] = [];
   const right: V[] = [];
   for (const s of secs) {
@@ -104,7 +104,14 @@ export function outline(secs: Sec[], yawAt: (y: number) => number, g = 0, sag = 
   const mx = (left[last].x + right[last].x) / 2;
   const d =
     `M ${P(left[0])}${cr(left)} Q ${f1(mx)} ${f1(left[last].y + sag)} ${P(right[last])}` +
-    `${cr([...right].reverse())} Z`;
+    `${cr([...right].reverse())}` +
+    (ring && ring.length > 2
+      ? (() => {
+          // the top edge is the neckline: the neck shows through a real opening, no flat cut across it
+          const r = [...ring].sort((p, q) => p.x - q.x).reverse();
+          return ` L ${P(r[0])}${cr(r)} L ${P(left[0])} Z`;
+        })()
+      : " Z");
   return { d, left, right };
 }
 

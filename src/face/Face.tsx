@@ -4,7 +4,8 @@ import type { FaceProps } from "../shared/types";
 import { Brow, Eye } from "./eyes";
 import { clamp, eyeFit, lerp, modelOf, smooth, viewOf } from "./model";
 import { Defs, Fold, FrontMouth, Nose, noseY, op } from "./parts";
-import type { MouthParams } from "./mouth";
+import { mouthGap, type MouthParams } from "./mouth";
+import { restMouth } from "./expressions";
 import { ProfileMouth } from "./profileMouth";
 import { faceStateAt } from "./state";
 import { seeded, smallness, useLens } from "../shared";
@@ -40,11 +41,16 @@ export const Face = (props: FaceProps & { outline?: number }) => {
     lo: Math.min(st.mouth.lo + laughY * 0.9 + tremble * 0.6 + st.breath * 3.2 - st.life.swallow * 0.6, 60),
     w: st.mouth.w - st.life.swallow * 1.5,
   };
+  // Only a laugh, a shout or fear opens the mouth wide with a full row of teeth; talking is small (round 8).
+  const wide = clamp(Math.max(mouthGap(restMouth(e)) / 26, e.shake), 0, 1);
   const mouthY = M.mouthY + st.jaw + laughY * 0.5;
   const smile = clamp((-e.m_cl - 1) / 16, 0, 1.2);
   const worry = clamp(-(e.bTilt + 3) / 20, 0, 1.2);
-  const ageK = (M.child ? 0.28 : 1) * (Math.max(M.wrinkles, M.age === "elder" ? 0.4 : 0) < 0.3 ? 0.7 : 1);
+  // Round 8: a child has no folds at all; a young adult only shows them with a strong feeling; Rosa (old) always, a little.
   const age = clamp(Math.max(M.wrinkles, M.age === "elder" ? 0.4 : 0), 0, 1);
+  const young = M.age !== "elder" && M.wrinkles < 0.3;
+  const ageK = M.child ? 0 : young ? 0.7 : 1;
+  const strong = (x: number, from = 0.5) => (young ? smooth((x - from) / 0.45) : x);
 
   // ---- eyes and brows ----
   const cover = e.eCover + st.life.cover;
@@ -77,15 +83,15 @@ export const Face = (props: FaceProps & { outline?: number }) => {
   });
 
   // ---- folds: young faces only show them with a feeling; old faces always, a little ----
-  const folds = clamp(Math.max(e.crNasal * 0.9, age * 0.6), 0, 1) * ageK * (age < 0.3 ? 0.65 : 1);
+  const folds = clamp(Math.max(strong(e.crNasal * 0.9, 0.4), age * 0.6), 0, 1) * ageK;
   const foldFor = (sd: -1 | 1) => {
     const w = V.wide(sd * 50);
     if (w < 0.2) return null;
     const pts: P[] = [V.at([sd * 33, 72, 100]), V.at([sd * (50 + smile * 6), 94, 88]), V.at([sd * (54 + smile * 8), mouthY - 6, 80])];
-    return <Fold key={sd} M={M} d={curve(pts)} w={4 + age * 2} o={(0.06 + folds * 0.5 + worry * 0.12) * clamp(w, 0, 1)} />;
+    return <Fold key={sd} M={M} d={curve(pts)} w={4 + age * 2} o={((young ? 0 : 0.06) + folds * 0.5 + (young ? 0 : worry * 0.12)) * clamp(w, 0, 1)} />;
   };
-  const foreheadLines = clamp(Math.max(e.crForehead, age * 0.7), 0, 1) * ageK;
-  const glab = clamp(Math.max(e.crGlab, age * 0.2), 0, 1) * (M.child ? 0.5 : 1);
+  const foreheadLines = clamp(Math.max(strong(e.crForehead, 0.4), age * 0.7), 0, 1) * ageK;
+  const glab = clamp(Math.max(strong(e.crGlab, 0.3), age * 0.2), 0, 1) * (M.child ? 0.3 : 1);
   const cheekAlpha = clamp(e.blush / 0.38, 0, 2.3);
 
   // Crooked mouth: a little by nature, more when one brow is higher than the other (suspicion, doubt, thought).
@@ -120,8 +126,8 @@ export const Face = (props: FaceProps & { outline?: number }) => {
         {([-1, 1] as const).map((sd) => {
           const w = V.wide(sd * M.eyeX);
           if (w < 0.25) return null;
-          const bags = clamp(Math.max(e.crBags * 0.5, age * 0.65), 0, 1) * ageK;
-          const crow = clamp(Math.max(e.crCrow, age * 0.7), 0, 1) * ageK;
+          const bags = clamp(Math.max(strong(e.crBags, 0.45) * 0.5, age * 0.65), 0, 1) * ageK;
+          const crow = clamp(Math.max(strong(e.crCrow, 0.45), age * 0.7), 0, 1) * ageK;
           const [ex] = V.at([sd * M.eyeX, 0, 82]);
           return (
             <g key={sd}>
@@ -156,12 +162,12 @@ export const Face = (props: FaceProps & { outline?: number }) => {
 
       {frontMouth > 0.02 && V.vis > 0.02 && (
         <g opacity={op(frontMouth * V.vis)} transform={`translate(${n1(mx)} ${n1(mouthY)}) scale(${mw.toFixed(3)} 1)`}>
-          <FrontMouth id={id} M={M} m={m} fine={fine} open={st.speaking} skew={skew} />
+          <FrontMouth id={id} M={M} m={m} fine={fine} open={st.speaking} skew={skew} wide={wide} />
         </g>
       )}
       {profile > 0.02 && V.vis > 0.02 && (
         <g opacity={op(profile * V.vis)} transform={`translate(${n1(s > 0 ? edge.r - 1 : edge.l + 1)} ${n1(mouthY)}) scale(${s} 1)`}>
-          <ProfileMouth uid={id} design={design} m={m} />
+          <ProfileMouth uid={id} design={design} m={m} wide={wide} />
         </g>
       )}
       {noseY(M) < 0 ? null : null}

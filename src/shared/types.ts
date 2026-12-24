@@ -7,7 +7,7 @@ import type { ComponentType, ReactNode } from "react";
 export type Outfit = {
   top: { kind: "tee" | "longSleeve" | "hoodie" | "sweater" | "blouse" | "uniform" | "pajamas"; color: string; shade: string; pattern?: "plain" | "stripes" | "dots" | "plaid" };
   /** Worn open over the top. */
-  layer?: { kind: "flannel" | "denimJacket" | "cardigan"; color: string; shade: string; pattern?: "plain" | "plaid" };
+  layer?: { kind: "flannel" | "denimJacket" | "cardigan" | "blazer"; color: string; shade: string; pattern?: "plain" | "plaid" };
   bottom: { kind: "jeans" | "chinos" | "leggings" | "joggers" | "shorts" | "pajamas"; color: string; shade: string };
   shoes: { kind: "sneakers" | "boots" | "flats" | "slippers"; color: string; shade: string };
 };

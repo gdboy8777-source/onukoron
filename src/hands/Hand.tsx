@@ -152,9 +152,11 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
   // The thumb lies behind the hand when we see the back of it; in every other view it is in front.
   const thumbBehind = cr > 0.55;
 
-  const sh = (d: string, fill: string) => (
+  // Between fingers the outline is a soft tone of the skin, not the dark line of the figure: no thick black seams.
+  const soft = mix(skinShade, line, 0.5);
+  const sh = (d: string, fill: string, lc: string = line, w = 2) => (
     <>
-      <path d={d} fill={line} stroke={line} strokeWidth={2 * o} strokeLinejoin="round" />
+      <path d={d} fill={lc} stroke={lc} strokeWidth={w * o} strokeLinejoin="round" />
       <path d={d} fill={fill} />
     </>
   );
@@ -183,7 +185,7 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
         {/* bent parts of the fingers that go behind the palm (seen from the back) */}
         {fingers.map((f) => {
           const d = fingerD(f, (k) => hidden(f, k));
-          return d ? <g key={`h${f.i}`}>{sh(d, mix(skin, skinShade, 0.35))}</g> : null;
+          return d ? <g key={`h${f.i}`}>{sh(d, mix(skin, skinShade, 0.35), soft, 1.5)}</g> : null;
         })}
         {thumbBehind && sh(thumbD, mix(skin, skinShade, 0.15))}
         {/* palm */}
@@ -230,7 +232,7 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
           const ang = Math.atan2(tip.y - pre.y, tip.x - pre.x);
           return (
             <g key={f.i}>
-              {sh(d, skin)}
+              {sh(d, skin, soft, 1.5)}
               {volume(d, `f${f.i}`)}
               {/* joint creases where a finger is bent, nail when the back of the hand is seen */}
               {hand.c[f.i] > 0.18 && !back && (
@@ -249,7 +251,7 @@ export const Hand = ({ design, hand, thumbSide: ts, ow, size, skin, skinShade, l
         })}
         {!thumbBehind && (
           <g>
-            {sh(thumbD, skin)}
+            {sh(thumbD, skin, soft, 1.7)}
             {volume(thumbD, "t")}
             <ellipse cx={tj[3].x} cy={tj[3].y} rx={2.2} ry={1.8} fill={light} opacity={0.3} />
           </g>

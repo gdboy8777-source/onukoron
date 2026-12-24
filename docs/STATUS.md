@@ -1,15 +1,15 @@
 # Status
 
-Only the manager edits this file. **Round 8 is open. All five agents can work at once.**
+Only the manager edits this file. **Round 9 is open. All five agents can work at once.**
 The goal of the project is in [PLAN.md](PLAN.md).
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [Neck, shoulders, hands that have a reason](tasks/agent-1.md) | READY |
-| 2 | [Everyone their own face, a real profile](tasks/agent-2.md) | READY |
-| 3 | [Old rooms with new materials, a better car](tasks/agent-3.md) | READY |
-| 4 | [A new film from a new narration, speed, `SKILL.md`](tasks/agent-4.md) | READY |
-| 5 | [Hair for the other five, then hands](tasks/agent-5.md) | READY |
+| 1 | [Phone, five new actions, a blazer, eating](tasks/agent-1.md) | READY |
+| 2 | [Strong feelings, two new faces](tasks/agent-2.md) | READY |
+| 3 | [A table for seven, a closet, warm light](tasks/agent-3.md) | READY |
+| 4 | [Speed, then the two-minute film `film-chair`](tasks/agent-4.md) | READY |
+| 5 | [Hands that hold things, hats, two new hairstyles](tasks/agent-5.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -65,3 +65,6 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
   together. The faces, the cloth, the diner and the close framing changed the films completely. The manager put the bob of the study into
   `src/hair/bob.tsx`, made fine detail and outlines follow the camera (`src/shared/lens.ts`), and repaired the framing of a seated child.
 - 2026-12-23: round 8 opened with a new narration, `public/audio/basement.wav` (car, diner, rain).
+- 2026-12-24: round 8 reviewed and merged. Only Agent 5 submitted (pull request 33); the sessions of the others ended before that, their saved branches were merged. Third film: `film-basement`.
+  The manager kept the rain on the glass, gave Tyler his place outside, Nora pajamas and everybody a natural hairline.
+- 2026-12-24: round 9 opened: shorter tasks with an early submission, new people `walter` and `dot`, a layer `blazer`, and a two-minute narration, `public/audio/chair.wav`.

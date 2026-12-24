@@ -189,6 +189,113 @@ const Leaves = () => (
   </g>
 );
 
+
+/** A white diner cup on a saucer with coffee and steam. Origin = the middle of the saucer's underside; 84 px wide. `t` = frame (the steam curls). */
+const Cup = ({ t = 0 }: { t?: number }) => {
+  const steam = [-10, 6, 18].map((x, i) => {
+    const a = Math.sin((t + i * 23) * 0.06) * 5;
+    const rise = ((t * 0.5 + i * 17) % 40);
+    return <path key={i} d={`M ${x} -34 q ${a - 8} -14 ${a} -28 q ${a + 8} -14 ${a - 2} -28`} transform={`translate(0 ${-rise * 0.3})`} fill="none" stroke="#f4f1ea" strokeWidth={4} strokeLinecap="round" opacity={0.5 - rise * 0.008} />;
+  });
+  return (
+    <g>
+      <ellipse cx={0} cy={1} rx={46} ry={7} fill="#120a1c" opacity={0.3} />
+      <ellipse cx={0} cy={-5} rx={42} ry={8} {...ink("#f7f1e0", 2.5)} />
+      <path d="M -24 -34 h 48 v 14 q 0 20 -24 20 q -24 0 -24 -20 Z" {...ink("#f7f1e0", 3)} />
+      <path d="M 24 -28 q 18 0 16 12 q -2 11 -18 9" fill="none" stroke={darker("#f7f1e0")} strokeWidth={4} strokeLinecap="round" />
+      <ellipse cx={0} cy={-34} rx={24} ry={5} fill="#3a2418" stroke={darker("#f7f1e0")} strokeWidth={2} />
+      <path d="M -16 -26 q 3 12 11 15" stroke="#fff" strokeWidth={3} opacity={0.7} fill="none" strokeLinecap="round" />
+      {steam}
+    </g>
+  );
+};
+
+/** A brown hard suitcase, hanging from the hand by its handle. Origin = the grip (top of the handle). About 150 x 105 px. */
+const Suitcase = () => {
+  const BODY = "#9b5a3a";
+  return (
+    <g transform="scale(0.72)">
+      <path d="M -22 6 q 0 -22 22 -22 q 22 0 22 22" fill="none" stroke="#3a2a22" strokeWidth={6} strokeLinecap="round" />
+      <rect x={-75} y={6} width={150} height={104} rx={12} {...ink(BODY, 4)} />
+      <rect x={-75} y={46} width={150} height={7} fill={darker(BODY, 0.35)} opacity={0.6} />
+      <path d="M -62 12 H 62" stroke="#c98a64" strokeWidth={3} opacity={0.7} />
+      {[-58, 58].map((x) => <rect key={x} x={x - 6} y={6} width={12} height={104} fill={darker(BODY, 0.25)} opacity={0.55} />)}
+      {[[-75, 6], [75, 6], [-75, 110], [75, 110]].map(([x, y], i) => <circle key={i} cx={x + (x < 0 ? 9 : -9)} cy={y + (y < 50 ? 9 : -9)} r={5} {...ink("#c9b25a", 2)} />)}
+      <rect x={-30} y={44} width={22} height={14} rx={3} {...ink("#d8c46a", 2.5)} />
+      <rect x={8} y={44} width={22} height={14} rx={3} {...ink("#d8c46a", 2.5)} />
+      <g transform="translate(34 74) rotate(-8)"><rect x={-17} y={-13} width={34} height={26} rx={4} {...ink("#f1e6c8", 2)} /><path d="M -9 4 q 5 -14 10 -2 q 4 -8 8 -2" fill="none" stroke="#b4452f" strokeWidth={3} strokeLinecap="round" /></g>
+      <g transform="translate(-40 82) rotate(6)"><rect x={-14} y={-10} width={28} height={20} rx={4} {...ink("#6fa8c8", 2)} /><circle cx={0} cy={0} r={5} fill="#f4f1ea" /></g>
+    </g>
+  );
+};
+
+/** Old water pipes on a wall, with joints and a drip. They shake a little (`t` = frame) so that they seem to clank. Origin = the floor in the middle; 360 px wide, 420 high. */
+const Pipes = ({ t = 0 }: { t?: number }) => {
+  const PIPE = "#9aa3ab";
+  const rattle = (k: number) => Math.sin((t + k * 7) * 1.7) * (Math.sin(t * 0.09) > 0.2 ? 2.2 : 0.3);
+  const joint = (x: number, y: number, w = 30) => <rect x={x - w / 2} y={y - 9} width={w} height={18} rx={4} {...ink("#7b848c", 2.5)} />;
+  return (
+    <g>
+      <rect x={-210} y={-440} width={420} height={440} fill="#6d6f78" opacity={0.0} />
+      <g transform={`translate(${rattle(1)} ${rattle(2) * 0.5})`}>
+        <path d="M -150 0 V -300 Q -150 -340 -110 -340 H 120 Q 150 -340 150 -310 V -150" fill="none" stroke={darker(PIPE, 0.5)} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M -150 0 V -300 Q -150 -340 -110 -340 H 120 Q 150 -340 150 -310 V -150" fill="none" stroke={PIPE} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M -157 -20 V -300" stroke="#e4eaee" strokeWidth={4} opacity={0.7} />
+      </g>
+      <g transform={`translate(${rattle(3)} ${rattle(4) * 0.5})`}>
+        <path d="M -60 -340 V -60 H 60" fill="none" stroke={darker("#b88a5a", 0.4)} strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M -60 -340 V -60 H 60" fill="none" stroke="#b88a5a" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M -66 -330 V -70" stroke="#f0d2a8" strokeWidth={4} opacity={0.7} />
+      </g>
+      {joint(-150, -200)}{joint(-60, -200)}{joint(150, -240, 34)}{joint(0, -340, 34)}
+      <circle cx={150} cy={-150} r={9} fill="#4a8cc8" stroke="#1f3f66" strokeWidth={3} />
+      {/* a drip that falls and falls */}
+      {[0, 1].map((i) => { const f = ((t + i * 20) % 40) / 40; return <ellipse key={i} cx={150} cy={-135 + f * 130} rx={4} ry={6} fill="#9fd0f0" opacity={1 - f * 0.8} />; })}
+      {/* clank marks */}
+      {Math.sin(t * 0.09) > 0.2 && [[-190, -250, -30], [-196, -190, 0], [-190, -130, 30], [190, -320, 30], [198, -270, 0]].map(([x, y, r], i) => <line key={i} x1={x} y1={y} x2={x + (x < 0 ? -26 : 26)} y2={y + r * 0.4} stroke="#f4f1ea" strokeWidth={5} strokeLinecap="round" />)}
+    </g>
+  );
+};
+
+/** A wedge of yellow cheese with holes and a big bite taken out, crumbs and a knife, on a board. Origin = the middle of the board's underside; about 260 px wide. */
+const Cheese = () => {
+  const Y = "#f2c53d";
+  // The slope from the thin end (-80, -18) to the top (70, -78) has a bite: three round dents, each cut inwards.
+  const dx = 150 / 161.55, dy = -60 / 161.55;
+  const at = (s: number) => `${(-80 + dx * s).toFixed(1)} ${(-18 + dy * s).toFixed(1)}`;
+  const WEDGE = `M -80 -18 L 70 -18 L 70 -78 L ${at(120)} A 11 11 0 0 1 ${at(98)} A 11 11 0 0 1 ${at(76)} A 11 11 0 0 1 ${at(54)} Z`;
+  return (
+    <g>
+      <ellipse cx={0} cy={2} rx={130} ry={9} fill="#120a1c" opacity={0.3} />
+      <rect x={-124} y={-18} width={248} height={18} rx={6} {...ink("#b07a46", 3)} />
+      {/* a torn, empty wrapper: the cheese was here */}
+      <path d="M -112 -18 Q -118 -40 -92 -34 Q -84 -52 -62 -38 Q -40 -44 -44 -18 Z" {...ink("#f4e6b8", 3)} />
+      <path d="M -100 -30 q 10 -8 18 0 M -84 -24 q 8 -6 16 0" fill="none" stroke="#c9a24a" strokeWidth={3} strokeLinecap="round" />
+      <g transform="translate(78 0) scale(0.5)"><path d={WEDGE.replace(/^M -80 -18/, "M -80 -18")} transform="translate(0 0)" {...ink(Y, 5)} /></g>
+      {[[-30, -4], [-14, -2], [4, -6], [20, -3], [-6, -9], [90, -4], [60, -2], [34, -5]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={4} ry={3} fill={Y} stroke="#8f6212" strokeWidth={1.5} />)}
+      <g transform="translate(-30 -4) rotate(-6)"><rect x={60} y={-14} width={64} height={7} rx={3} {...ink("#d8dde2", 2)} /><rect x={118} y={-18} width={34} height={12} rx={5} {...ink("#6a4a36", 2.5)} /></g>
+    </g>
+  );
+};
+
+/** Rain running down a big window: slanted drops and streaks that slide. Origin = the top left of the window; 1320 x 520 px. */
+const RainGlass = ({ t = 0 }: { t?: number }) => {
+  const h = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+  return (
+    <g stroke="#dcecff" strokeLinecap="round" fill="none">
+      {Array.from({ length: 70 }, (_, i) => {
+        const x0 = h(i, 1) * 1340 - 10, len = 30 + h(i, 2) * 50, spd = 7 + h(i, 3) * 6;
+        const y = (((t * spd + h(i, 4) * 700) % 700) - 90);
+        return <path key={i} d={`M ${x0 + y * 0.12} ${y} l ${len * 0.12} ${len}`} strokeWidth={1.5 + h(i, 5) * 2} opacity={0.2 + h(i, 6) * 0.3} />;
+      })}
+      {Array.from({ length: 16 }, (_, i) => {
+        const x = h(i, 7) * 1300, y0 = h(i, 8) * 400, f = ((t * 0.7 + i * 31) % 90) / 90;
+        return <g key={`d${i}`}><ellipse cx={x} cy={y0 + f * 90} rx={5} ry={7} fill="#dcecff" opacity={0.45} /><path d={`M ${x} ${y0} V ${y0 + f * 90}`} strokeWidth={2} opacity={0.2} /></g>;
+      })}
+    </g>
+  );
+};
+
 /** What the film can draw. Origin: base of the object when placed on a set, the middle of the palm when held. `t` = scene frame, for things that blink. */
 export const PROPS: Record<PropName, (t?: number) => ReactNode> = {
   cake: () => <CakeSlice />,
@@ -201,4 +308,9 @@ export const PROPS: Record<PropName, (t?: number) => ReactNode> = {
   phone: () => <Phone />,
   leaves: () => <Leaves />,
   armchair: () => <Armchair />,
+  cup: (t = 0) => <Cup t={t} />,
+  suitcase: () => <Suitcase />,
+  pipes: (t = 0) => <Pipes t={t} />,
+  cheese: () => <Cheese />,
+  rainGlass: (t = 0) => <RainGlass t={t} />,
 };

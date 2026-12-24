@@ -119,10 +119,10 @@ export const focusAt = (scene: FilmScene, f: Focus, frame: number, xFrame: numbe
   if (f.at === "hands") y = a.y + a.u * 1.7;
   if (f.at === "feet") y = a.floor - a.u * 0.6;
   if (!b) {
-    // Space to look into: the head stands on a third, not in the middle.
+    // Space to look into: the head stands a little off the middle (0.18; it was 0.33, which left half of a close-up empty).
     const toward = f.toward ? sceneChar(scene, f.toward) : undefined;
     const dir = toward ? (placeAt(scene, toward, xFrame).x >= a.x ? 1 : -1) : a.dir;
-    const look = f.look ?? (f.size === "full" && !toward ? 0 : 0.33);
+    const look = f.look ?? (f.size === "full" && !toward ? 0 : 0.18);
     x += dir * (960 / zoom) * clamp(look, 0, 0.5);
   }
   return { x: x + (f.dx ?? 0), y: y + (f.dy ?? 0), zoom };

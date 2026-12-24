@@ -31,8 +31,8 @@ test("the eyes of a close-up are on the upper third, with room to look into", ()
     const e = eyesInPicture(s, who, view(s), 0);
     assert.ok(Math.abs(e.y - 1 / 3) < 0.02, `${who}: eyes at ${e.y.toFixed(3)} of the height`);
     const facing = s.characters.find((c) => c.who === who)!.facing;
-    // Looking right: the head is on the left third (x about 0.33).
-    assert.ok(Math.abs(e.x - (facing === "right" ? 0.335 : 0.665)) < 0.03, `${who}: eyes at ${e.x.toFixed(3)} of the width`);
+    // Looking right: a little room in front of the face (look 0.18), the head at x about 0.41, so that no close-up is half empty.
+    assert.ok(Math.abs(e.x - (facing === "right" ? 0.41 : 0.59)) < 0.03, `${who}: eyes at ${e.x.toFixed(3)} of the width`);
   }
 });
 

@@ -8,6 +8,7 @@ import { actionsX } from "./actions";
 import type { ActionKeyX } from "./actions";
 import type { RestName } from "./pose";
 import { Phone } from "../hands";
+import { waistUpDemos } from "./waistup";
 
 const head = (slot: HeadSlot) => <Head {...slot} />;
 
@@ -440,6 +441,7 @@ const Pockets = () => {
 };
 
 export const demos: Demo[] = [
+  ...waistUpDemos,
   { id: "cloth-pocket", component: Pockets, durationInFrames: 120 },
   { id: "cloth-close-front", component: () => <CloseUp view="front" turn={0} who={[NORA, SAM]} />, durationInFrames: 120 },
   { id: "cloth-close-quarter", component: () => <CloseUp view="quarter" turn={1} who={[NORA, SAM]} />, durationInFrames: 120 },
