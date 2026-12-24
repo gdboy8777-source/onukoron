@@ -62,15 +62,17 @@ export const modelOf = (d: CharacterDesign): Model => {
 
 const colours = (d: CharacterDesign): Palette => {
   const skin = d.skin;
-  const lip = d.lip;
+  // Round 8: a child's lips and a man's lips are skin tones (no lipstick); a woman's keep their colour.
+  const lip = d.age === "child" ? mix(d.lip, skin, 0.5) : d.figure === "masculine" ? mix(d.lip, skin, 0.38) : d.lip;
+  const plain = d.age === "child" || d.figure === "masculine";
   const brow = mix(d.hair, d.line, 0.38);
   return {
     skin,
-    light: mix(skin, "#ffe6c8", 0.45),
+    light: mix(skin, "#ffdcb8", 0.45),
     shade: mix(skin, "#5a2410", 0.55),
     deep: mix(skin, "#2a0f08", 0.7),
     line: d.line, blush: d.blush, lip,
-    lipDark: mix(lip, "#3a0c10", 0.45), lipLight: mix(lip, "#ffb8a8", 0.32),
+    lipDark: mix(lip, "#3a0c10", plain ? 0.36 : 0.45), lipLight: mix(lip, "#ffb8a8", plain ? 0.14 : 0.32),
     hair: d.hair, brow, browDark: mix(brow, "#000000", 0.4), browLight: mix(brow, skin, 0.38),
     iris: d.iris, irisDark: mix(d.iris, "#080806", 0.5), irisLight: mix(d.iris, "#ffffff", 0.35), irisRim: mix(d.iris, "#000000", 0.35),
     white: d.age === "elder" ? "#f3ebdf" : "#fbf5ee",
@@ -88,10 +90,10 @@ const build = (d: CharacterDesign): Model => {
   const rightAt = (y: number) => {
     let x = along(y, 1) * sk.width;
     x *= lerp(1, jawF, smooth((y + 10) / 150));
-    x *= lerp(1, 0.5 + sk.chin * 0.5, smooth((y - 120) / 70));
-    // square jaw of men, round cheeks of a child, soft jowls of the old.
-    if (masc && !child) x += 7 * smooth((y - 95) / 40) * (1 - smooth((y - 170) / 20));
-    if (child) x += 6 * Math.sin(Math.PI * clamp((y - 10) / 150, 0, 1)) - 4 * smooth((y - 150) / 40);
+    x *= lerp(1, (masc && !child ? 0.62 : 0.5) + sk.chin * (masc && !child ? 0.38 : 0.5), smooth((y - 120) / 70));
+    // angular jaw of men (corner at the gonion, then a flatter run to a squarer chin), full round cheeks of a child, soft jowls of the old.
+    if (masc && !child) x += 12 * smooth((y - 92) / 34) * (1 - smooth((y - 150) / 30));
+    if (child) x += 11 * Math.sin(Math.PI * clamp((y - 10) / 140, 0, 1)) + 7 * smooth((y - 135) / 45);
     if (elder) x += 5 * Math.sin(Math.PI * clamp((y - 60) / 110, 0, 1));
     if (masc && !child && sk.width < 0.95) x -= 3 * Math.sin(Math.PI * clamp((y - 40) / 80, 0, 1));
     return x;
@@ -102,6 +104,8 @@ const build = (d: CharacterDesign): Model => {
   [...YS].reverse().forEach((y) => ring.push([-rightAt(y), y, along(y, 2)]));
 
   const tip = 92 + 36 * f.nose;
+  // Side view: a short, straight nose (the tip is not the quarter-view tip; the quarter view stays as it was).
+  const ptip = 88 + 26 * Math.pow(f.nose, 0.8) * (child ? 0.8 : 1) + (masc && !child ? 3 : 0);
   const lipPush = (f.lips - 1) * 5;
   const frontAt = (y: number): number => {
     switch (y) {
@@ -110,9 +114,9 @@ const build = (d: CharacterDesign): Model => {
       case -85: return 89;
       case -40: return 93;
       case 5: return 86;
-      case 30: return lerp(86, tip, 0.45);
-      case 55: return tip;
-      case 75: return 106 + (tip - 128) * 0.2;
+      case 30: return lerp(86, ptip, 0.36);
+      case 55: return ptip;
+      case 75: return ptip - 11;
       case 108: return 109 + lipPush;
       case 135: return 104 + lipPush;
       case 160: return 94 + (sk.chin - 1) * 20;
@@ -130,12 +134,12 @@ const build = (d: CharacterDesign): Model => {
   return {
     ring, profile, back,
     eyeX: (child ? 58 : 56) * (0.92 + sk.width * 0.08), eyeY,
-    eyeW: 0.95 * Math.pow(f.eyes, 0.85), eyeH: Math.pow(f.eyes, 0.95) * (elder ? 0.94 : 1), irisK: f.iris * (child ? 1.08 : 1), lashK: f.lashes,
-    lidK: elder ? 0.16 + d.wrinkles * 0.12 : d.wrinkles * 0.3,
-    eyeZ: 82, browZ: 86, browY: eyeY - 50 - (child ? 4 : 0), browK: f.brows,
+    eyeW: 0.95 * Math.pow(f.eyes, 0.85), eyeH: Math.pow(f.eyes, 0.95) * (elder ? 0.94 : 1), irisK: f.iris * (child ? 1.08 : 1), lashK: child || masc ? 0 : f.lashes,
+    lidK: elder ? 0.16 + d.wrinkles * 0.12 : child ? 0 : d.wrinkles * 0.3,
+    eyeZ: 82, browZ: 86, browY: eyeY - 50 - (child ? 4 : 0) + (masc && !child ? 3 : 0), browK: f.brows * (masc && !child ? 1.18 : child ? 0.85 : 1),
     noseK: f.nose, noseBridge: 92, noseTip: tip,
-    mouthY: child ? 130 : 124, mouthW: 0.8 + f.lips * 0.2 + (masc ? 0.04 : 0), lipK: f.lips,
-    age: d.age, wrinkles: d.wrinkles, masc, child, beard: d.beard ?? 0, bald,
+    mouthY: child ? 130 : 124, mouthW: (0.8 + f.lips * 0.2 + (masc ? 0.04 : 0)) * (child ? 0.8 : 1), lipK: child ? Math.min(f.lips, 0.85) : masc ? Math.min(f.lips, 0.9) : f.lips,
+    age: d.age, wrinkles: d.wrinkles, masc, child, beard: Math.max(d.beard ?? 0, masc && !child ? 0.12 : 0), bald,
     earX: 118 * sk.width, earY: child ? 30 : 22, earK: child ? 0.82 : elder ? 1.08 : 1,
     c: colours(d),
   };
