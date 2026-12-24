@@ -1,6 +1,6 @@
 # Agent 1: actions, phone, a blazer, better hands at work
 
-Status: WAITING (the critic looks at the films first)
+Status: WAITING (Agent 7 repairs the films first)
 Round: 9
 
 ## Goal

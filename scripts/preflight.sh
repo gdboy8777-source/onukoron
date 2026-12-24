@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks committed work before a push. Usage: scripts/preflight.sh <1-6> [--draft]
+# Checks committed work before a push. Usage: scripts/preflight.sh <1-7> [--draft]
 # --draft skips the checks that only matter for a finished task.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -56,7 +56,7 @@ if [[ "$draft" != "--draft" ]]; then
     # The parts of others are joined only in src/film/, with three fixed exceptions: the head puts on the hair, the
     # body puts on the hands, and the hair may use the helpers of the head. Demos and tests may use everything.
     for folder in "${owned[@]}"; do
-      [[ "$folder" == src/* && -e "$folder" && "$folder" != src/film/ ]] || continue
+      [[ "$folder" == src/* && -e "$folder" && "$folder" != src/film/ && "$folder" != src/ ]] || continue
       area="$(cut -d/ -f2 <<<"$folder")"
       others="$(printf '%s\n' character face scene hair hands film | grep -vx "$area" | paste -sd'|')"
       case "$area" in

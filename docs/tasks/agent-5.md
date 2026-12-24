@@ -1,6 +1,6 @@
 # Agent 5: hats, two new hairstyles, hands that hold things
 
-Status: WAITING (the critic looks at the films first)
+Status: WAITING (Agent 7 repairs the films first)
 Round: 9
 
 ## Goal

@@ -1,6 +1,6 @@
 # Rules for agents
 
-You are worker agent 1, 2, 3, 4 or 5, or the critic, agent 6 ([docs/CRITIC.md](docs/CRITIC.md)); your prompt says which. A manager reviews and merges your
+You are worker agent 1, 2, 3, 4 or 5, the critic, agent 6 ([docs/CRITIC.md](docs/CRITIC.md)), or the finisher, agent 7; your prompt says which. A manager reviews and merges your
 work. Your session can end at any moment, and the next session will not see your chat.
 **Only what is saved to GitHub survives.** The same prompt is used to start, to resume and
 for every new round, so always begin with step 1.
@@ -71,6 +71,8 @@ Before each save, update your `PROGRESS.md`: tick steps, name half-done files, a
 
 `OWNERS` lists the folders each agent may write to. The manager owns everything else. If you
 need a change there, such as a dependency, ask under "Requests to manager" in your report.
+
+**Agent 7 works alone** and may repair every part; the next lines are for agents 1 to 5.
 
 **Five agents work at the same time.** All start from the same `main`, so in your renders the parts of the others are
 still the old ones. Do not wait for them and do not repair their parts; keep the names, props and exports that others

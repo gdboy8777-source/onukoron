@@ -1,6 +1,6 @@
 # Progress: agent 6, round 9
 
-State: IN PROGRESS
+State: DONE (finished by the manager)
 
 ## Next step
 1. Wait for work/robot-full.mp4 (npm run video -- film-robot, scale 0.67, started 04:09), shrink it with ffmpeg (crf 32, under 4 MB) into reports/agent-6/round-9/clips/film-robot.mp4.

@@ -1,6 +1,6 @@
 # Agent 2: strong feelings, two new faces, warm skin at night
 
-Status: WAITING (the critic looks at the films first)
+Status: WAITING (Agent 7 repairs the films first)
 Round: 9
 
 ## Goal

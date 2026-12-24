@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts OR resumes an agent's current task. Usage: scripts/start.sh <1-6>
+# Starts OR resumes an agent's current task. Usage: scripts/start.sh <1-7>
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 source scripts/lib.sh

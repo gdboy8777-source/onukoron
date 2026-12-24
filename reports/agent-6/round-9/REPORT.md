@@ -1,5 +1,11 @@
 # Agent 6, the critic, round 9: audit of "The Third Cup", "Thursday" and "Grandma and the robot"
 
+> **Note of the manager, 2026-12-24.** The session of the critic ended before the pictures, the reel and the second loop. I marked every finding, looked at each picture,
+> and rendered `clips/film-robot.mp4`. Removed, because the picture does not show it: C-014 (Nora does look at Jess), C-041 (the cushions lie on the sofa). Corrected in
+> time, box or text: C-011, C-012, C-025 to C-028, C-043 to C-045, C-048, C-049, C-060, C-061, C-063, C-067, C-068. Added: C-074, C-075.
+> C-044 and C-011 have a cause the report does not name: `Film.tsx` lets people **fade in** in full view. The numbers below are those of the critic;
+> `FINDINGS.md` has the corrected list. Decision: one agent repairs ([tasks/agent-7.md](../../../docs/tasks/agent-7.md)).
+
 All times are seconds in the film. Robot frame numbers are at 60 fps (3290 frames = 54.8 s).
 Finding ids (C-xxx) are explained in `FINDINGS.md`, the marked pictures are in `marked/`, every shot is in `SHOTS.md`.
 

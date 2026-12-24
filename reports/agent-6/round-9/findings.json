@@ -13,11 +13,14 @@
    "words": "public/audio/robot.words.json"
   }
  },
- "verdict": "First six findings by the manager, as an example of the form. The critic replaces this line.",
- "verdict_bn": "প্রথম ছয়টি নমুনা",
+ "verdict": "A stranger would not take any of the three films seriously: people appear out of nothing, things move by themselves, nobody really holds anything, and the pictures often do not show what the voice says. Rooms, light and faces at rest are the strong side.",
+ "verdict_bn": "মানুষ হাওয়া থেকে উদয় হয়, জিনিস নিজে নিজে চলে, আর গলায় যা বলে ছবিতে তা নেই",
  "next_bn": [
-  "যে কাজের কথা বলা হয়, সেটা ছবিতে দেখানো",
-  "হাত যেন জিনিস সত্যি ধরে"
+  "আগে সবচেয়ে বড় ভুলগুলো: ভাসমান শরীর, ভূতের মতো উদয় হওয়া",
+  "হাত যেন সত্যিই জিনিস ধরে",
+  "গলায় যা বলে, ছবিতে ঠিক তা দেখানো",
+  "মুখ, চুল আর থুতনি ঠিক করা",
+  "সব ঠিক হলে সমালোচক আবার দেখবে"
  ],
  "findings": [
   {
@@ -274,34 +277,38 @@
   {
    "id": "C-011",
    "film": "basement",
-   "atS": 7.9,
+   "atS": 8.127,
    "box": [
-    0.05,
-    0.55,
-    0.9,
-    0.4
+    0.28,
+    0.3,
+    0.16,
+    0.5
    ],
    "severity": "major",
    "area": "story",
    "seenBy": "director",
    "origin": "directing",
    "status": "new",
-   "what": "The voice says \"She got into the car, soaking wet\", but at 7.8 s the film cuts to a wide shot in which both women are already seated and belted. No door opens, nobody gets in, no water drips on the seat. Nora also goes from standing in her bedroom to the driver seat with no step in between (no door, no street, no engine).",
+   "what": "The voice says \"She got into the car, soaking wet\". The seat beside Nora is empty until 8.0 s, then Jess fades in on it within 3 frames, already seated and belted. No door opens, nobody gets in. Nora also goes from standing in her bedroom to the driver seat with no step in between.",
    "why": "The first big event, Jess getting in, is missing. The viewer is told it and never sees it; the car-door sound plays over a picture without a door.",
    "fix": "Add 2 seconds before the wide shot: the car outside the house in the rain, the passenger door opens, Jess drops in, shakes her wet sleeve, the door closes; Nora looks at her. Cut the bedroom to the street with the keys in the hand.",
    "cause": "src/film/scripts/basement.ts scenes \"keys\" and \"car-wet\": showFrom: W(\"got\") only makes Jess appear; the sfx car-door at W(\"into\") has no picture.",
    "done_when": "A strip from 6 to 10 s shows the door, Jess entering, then the belt.",
-   "title_bn": "গাড়িতে ওঠার দৃশ্যটাই নেই",
-   "note_bn": "জেস গাড়িতে উঠছে বলা হয়, কিন্তু দরজা খোলাই দেখা যায় না।"
+   "title_bn": "জেস সিটে হঠাৎ উদয় হয়",
+   "note_bn": "\"গাড়িতে উঠল\" বলা হয়, কিন্তু দরজা খোলে না। খালি সিটে জেস ভূতের মতো ফুটে ওঠে।",
+   "alsoAt": [
+    7.84,
+    8.4
+   ]
   },
   {
    "id": "C-012",
    "film": "basement",
    "atS": 9.2,
    "box": [
-    0.15,
-    0.03,
-    0.35,
+    0.27,
+    0.05,
+    0.3,
     0.8
    ],
    "severity": "major",
@@ -350,29 +357,6 @@
     15.9,
     26.0
    ]
-  },
-  {
-   "id": "C-014",
-   "film": "basement",
-   "atS": 12.0,
-   "box": [
-    0.46,
-    0.25,
-    0.22,
-    0.2
-   ],
-   "severity": "major",
-   "area": "staging",
-   "seenBy": "director",
-   "origin": "between-parts",
-   "status": "new",
-   "what": "When Nora asks \"Where's Tyler?\" her eyes look to the right of the picture, away from Jess, who sits on her left in the wide shot (7.8 s). The two never look at each other in the close-ups of 12.0 s and 16.0 s either.",
-   "why": "In the key question of the film she seems to ask the window. The viewer does not feel that these two women are talking to each other.",
-   "fix": "Nora's gaze on this shot must go to screen-left (toward Jess) by about 0.5 of the eye range and Jess's to screen-right; check with the wide shot. Keep the screen sides of a pair the same in all close-ups of the car.",
-   "cause": "src/film/scripts/basement.ts scene \"car-talk\": closeUp(\"nora\",{toward:\"jessWet\"}) and gaze {x:-0.5} with turn -0.5 where the camera sits in front; the sign of x is inverted in this set.",
-   "done_when": "In a strip of 12.0 s, Nora's pupils are on the Jess side of her eyes.",
-   "title_bn": "কথা বলার সময় একে অপরের দিকে তাকায় না",
-   "note_bn": "\"টাইলার কোথায়?\" প্রশ্নে নোরা উল্টো দিকে তাকিয়ে।"
   },
   {
    "id": "C-015",
@@ -495,7 +479,7 @@
    "seenBy": "senior-animator",
    "origin": "part",
    "status": "new",
-   "what": "Tyler stands outside in the rain from 34.0 to 36.7 s with one hand on his hip and does not change at all: the pose of 34.0 s is the pose of 35.4 s, no breath, no weight shift, no head movement; only one blink at 34.9 s. Raindrops are drawn on top of him, not between him and the glass.",
+   "what": "Tyler stands outside in the rain from 34.0 to 36.7 s with one hand on his hip and does not change at all: the pose of 34.0 s is the pose of 35.4 s, no breath, no weight shift, no head movement; only one blink at 34.9 s.",
    "why": "The big reveal (the man was outside the whole time) is carried by a cut-out that looks like a shop dummy, so the moment has no feeling and no menace.",
    "fix": "Eyes open, slow breathing, a shift of weight, drops of water coming from his hair, a look at the window at \"angry\", the chin down at \"suitcase\".",
    "cause": "src/film/scripts/basement.ts scene \"window\": tylerWet \"stand\" with sad 0.48; the eyes close when the blink hits at the cut.",
@@ -607,10 +591,10 @@
    "film": "basement",
    "atS": 57.55,
    "box": [
-    0.4,
-    0.4,
-    0.12,
-    0.1
+    0.35,
+    0.45,
+    0.13,
+    0.13
    ],
    "severity": "major",
    "area": "sync",
@@ -631,12 +615,12 @@
   {
    "id": "C-026",
    "film": "basement",
-   "atS": 13.25,
+   "atS": 9.86,
    "box": [
-    0.18,
-    0.45,
-    0.5,
-    0.4
+    0.44,
+    0.25,
+    0.56,
+    0.6
    ],
    "severity": "major",
    "area": "light",
@@ -660,12 +644,12 @@
   {
    "id": "C-027",
    "film": "basement",
-   "atS": 52.0,
+   "atS": 20.4,
    "box": [
-    0.43,
-    0.68,
-    0.15,
-    0.25
+    0.2,
+    0.52,
+    0.62,
+    0.28
    ],
    "severity": "major",
    "area": "hands",
@@ -690,10 +674,10 @@
    "film": "basement",
    "atS": 24.5,
    "box": [
-    0.0,
-    0.0,
-    1.0,
-    0.35
+    0,
+    0.1,
+    1,
+    0.88
    ],
    "severity": "minor",
    "area": "camera",
@@ -732,44 +716,21 @@
    "note_bn": "\"গাড়ি পার্ক করল\" বলা হয়, অথচ কোথাও গাড়িই নেই।"
   },
   {
-   "id": "C-041",
-   "film": "thursday",
-   "atS": 0.3,
-   "box": [
-    0.13,
-    0.44,
-    0.34,
-    0.17
-   ],
-   "severity": "major",
-   "area": "prop",
-   "seenBy": "2d-animator",
-   "origin": "part",
-   "status": "new",
-   "what": "Two cushions float in the air in front of the sofa in the first shot: a green one with lines and a pink one with dots, tilted and not touching the sofa seat, at the height of Nora's hands.",
-   "why": "In the first picture of the film something floats. It looks like a thrown object, or a mistake in the set, and takes the eye from the couple.",
-   "fix": "Sink the cushions in the seat and the corners of the sofa (the lower edge on the seat, a dent below), or remove them.",
-   "cause": "src/scene/sets/livingRoom.tsx the \"cushions\" group (line ~240) used by scene \"home\": the loose cushions sit above the seat.",
-   "done_when": "Each cushion rests on the sofa and has a contact shadow.",
-   "title_bn": "সোফার কুশন শূন্যে ভাসছে",
-   "note_bn": "প্রথম দৃশ্যেই দুটো কুশন সোফা ছেড়ে হাওয়ায়।"
-  },
-  {
    "id": "C-043",
    "film": "thursday",
-   "atS": 18.0,
+   "atS": 19.2,
    "box": [
-    0.25,
+    0.24,
     0.18,
-    0.18,
-    0.38
+    0.24,
+    0.45
    ],
    "severity": "major",
    "area": "acting",
    "seenBy": "senior-animator",
    "origin": "part",
    "status": "new",
-   "what": "\"Laughing the way he used to laugh with me\": the husband holds one wide-open mouth, with teeth and tongue, and half-closed eyes, and nothing moves for 1.5 s (18.0 and 19.5 s are the same picture). It reads as a shout, not a happy laugh.",
+   "what": "\"Laughing the way he used to laugh with me\": from 18.6 to 20.3 s the husband holds one wide-open mouth with half-closed eyes, and nothing moves: six frames in a row are the same picture. It reads as a shout, not a happy laugh.",
    "why": "The warm, painful memory of the story is shown as a frozen scream.",
    "fix": "A real laugh: the head goes back 3 degrees and forward again, shoulders bounce at 6 Hz, the mouth opens and closes with the beat, the eyes squeeze shut on each peak, the child looks up at him.",
    "cause": "src/film/scripts/thursday.ts scene \"dining\": sam expression \"laugh\" from W(\"laughing\",-4) to W(\"me.\",-6) with no motion keys, only the fixed laugh mouth.",
@@ -777,31 +738,32 @@
    "title_bn": "হাসি নয়, মনে হয় চিৎকার",
    "note_bn": "স্বামী ১.৫ সেকেন্ড হাঁ করে স্থির, হাসি জমে গেছে।",
    "alsoAt": [
-    19.5
+    18.7,
+    20.2
    ]
   },
   {
    "id": "C-044",
    "film": "thursday",
-   "atS": 22.5,
+   "atS": 22.986,
    "box": [
-    0.5,
-    0.2,
-    0.22,
-    0.78
+    0.44,
+    0.15,
+    0.28,
+    0.83
    ],
-   "severity": "major",
+   "severity": "blocker",
    "area": "story",
    "seenBy": "director",
    "origin": "directing",
    "status": "new",
-   "what": "\"The woman opened the door\": from 21.0 to 22.4 s Nora knocks (hand near the knob, door closed), then a hard cut at 22.5 s shows the woman already standing on the porch at Nora's elbow, door open behind her. The door is never seen to open, and the woman is on the same side as Nora instead of in the doorway facing her.",
+   "what": "\"The woman opened the door\": the door swings open at 22.76 s with nobody behind it, the doorway is empty at 22.87 s, and at 22.99 s the woman fades in, half transparent, in front of the open door. Nobody opened it.",
    "why": "The woman appears out of nowhere next to Nora. The tense moment of a stranger opening the door is cut away.",
-   "fix": "Keep one shot: door closed, Nora's knuckles on the wood (hand on the panel, not the knob), a pause, the door opens inward, the woman stands in the frame with the light behind her and the face in the dark, smiling; only then a reverse over Nora's shoulder.",
-   "cause": "src/film/scripts/thursday.ts scene \"door\": the camera cuts at the word \"opened\" to a wide shot with \"jess\" already beside Nora (x next to 1570); doorOpen runs 0 to 1 at W(\"opened\",-4) off-screen.",
-   "done_when": "A strip from 21 to 24 s shows the door moving and the woman stepping into the doorway.",
-   "title_bn": "দরজা খোলা দেখানো হয় না",
-   "note_bn": "মহিলা হঠাৎ নোরার পাশে দাঁড়িয়ে, দরজা খোলার মুহূর্ত কাটা।",
+   "fix": "She is behind the door from the start and her hand is on the inner knob: as the door swings, she is uncovered. She stays inside the frame, the light behind her; only then a reverse over Nora's shoulder.",
+   "cause": "src/film/scripts/thursday.ts scene \"door\": jess has showFrom W(\"opened\",12), and Film.tsx fades people in over 3 frames. The same trick is used in basement.ts (jessWet, tylerWet) and robot.ts (rosaPj).",
+   "done_when": "A strip of 22.3 to 23.1 s shows a hand on the door and a woman who is solid in every frame.",
+   "title_bn": "মহিলা ভূতের মতো ফুটে ওঠে",
+   "note_bn": "দরজা নিজে নিজে খোলে, পেছনে কেউ নেই। তারপর মহিলা হাওয়া থেকে উদয় হয়।",
    "alsoAt": [
     21.8
    ]
@@ -811,17 +773,17 @@
    "film": "thursday",
    "atS": 25.5,
    "box": [
-    0.25,
-    0.72,
-    0.14,
-    0.16
+    0.24,
+    0.18,
+    0.52,
+    0.4
    ],
    "severity": "major",
    "area": "sync",
    "seenBy": "viewer",
    "origin": "part",
    "status": "new",
-   "what": "While the woman says \"You must be Nora\", Nora's mouth is open too (24.0 s, an \"o\" while the woman is silent; 25.5 s, an open mouth with a half-closed eye while the woman speaks). Two mouths move for one voice. Measured on a strip: Nora's mouth is open from 24.4 to 26.4 s although the woman is the one who speaks (words from 25.35 s), and at 25.5 s Nora has one eye shut and one open, like a wink, in the most tense moment.",
+   "what": "The woman says \"You must be Nora\" (25.45 to 26.5 s). Nora, who only listens, has her mouth wide open from 24.4 to 26.2 s, while the woman's lips hardly move until the word \"Nora\". The viewer sees the wrong person speak.",
    "why": "The viewer cannot tell who speaks. It looks like both women are speaking at once; the reaction is read as a speech.",
    "fix": "A listener keeps the mouth closed: put Nora's surprise in the eyes and brows (eyes wide, brows up) and a small breath; no mouth shapes unless her own quote is on.",
    "cause": "src/film/scripts/thursday.ts scene \"door\": Nora has expression \"surprise\" from W(\"smiled\",8) and \"worry\" at W(\"Nora,\",10); the expression mouth is drawn while the woman speaks (listen is not set to false).",
@@ -884,19 +846,19 @@
   {
    "id": "C-048",
    "film": "thursday",
-   "atS": 9.0,
+   "atS": 10.0,
    "box": [
-    0.38,
-    0.88,
-    0.17,
-    0.12
+    0.3,
+    0.55,
+    0.35,
+    0.44
    ],
    "severity": "major",
    "area": "hands",
    "seenBy": "viewer",
    "origin": "directing",
    "status": "new",
-   "what": "\"Took out a key\": at 9.0 s the husband stands at the door in a tight profile shot and his hand is cut off at the bottom edge; only a blue blob is seen. The key is not shown, there is no moving of the hand to the lock, and at 10.5 s the door is open.",
+   "what": "\"Took out a key\": in the close shot (9.5 to 10.4 s) his hand hangs down and then leaves the picture; there is no key. At 10.5 s he suddenly holds a key as long as his forearm, away from the lock, and the door is already open.",
    "why": "The sentence asks for an object the viewer never sees; the same fault as the key of the basement film.",
    "fix": "Cut-in on the hand: the key between thumb and forefinger, turning in the lock, the lock clicking; frame it so the hand is in the middle of the picture.",
    "cause": "src/film/scripts/thursday.ts scene \"house\": the key is a held prop and the shot is a tight profile in which the hand is below the frame.",
@@ -909,10 +871,10 @@
    "film": "thursday",
    "atS": 16.5,
    "box": [
-    0.72,
+    0.5,
+    0.02,
     0.22,
-    0.14,
-    0.6
+    0.95
    ],
    "severity": "minor",
    "area": "body",
@@ -961,10 +923,10 @@
    "film": "robot",
    "atS": 0.5,
    "box": [
-    0.55,
-    0.2,
-    0.2,
-    0.75
+    0.72,
+    0.38,
+    0.18,
+    0.62
    ],
    "severity": "major",
    "area": "story",
@@ -984,10 +946,10 @@
    "film": "robot",
    "atS": 8.2,
    "box": [
-    0.2,
-    0.0,
-    0.3,
-    0.8
+    0.13,
+    0,
+    0.45,
+    0.75
    ],
    "severity": "major",
    "area": "staging",
@@ -1037,10 +999,10 @@
    "film": "robot",
    "atS": 13.5,
    "box": [
-    0.1,
-    0.5,
-    0.25,
-    0.35
+    0,
+    0.05,
+    1,
+    0.9
    ],
    "severity": "major",
    "area": "place",
@@ -1152,7 +1114,7 @@
    "seenBy": "viewer",
    "origin": "part",
    "status": "new",
-   "what": "The robot \"wearing a tiny knitted sweater\" is a flat gold saucer with a brown rim and blue eyes. It has no wool texture, no sleeves, no neck hole: it reads as a golden bowl or a toy flying saucer. It is also small, in the lower middle of the frame, far from the camera (44.3 to 54.8 s).",
+   "what": "The robot \"wearing a tiny knitted sweater\" looks like a golden saucer with two handles. The sleeves stick out stiffly like taps, no wool or knit can be seen, and it stays small and far from the camera for all of 44.3 to 54.8 s.",
    "why": "The joke of the whole film is an object that cannot be read.",
    "fix": "Close-up of the round robot with a real knit: rib at the bottom, a cable pattern, two sleeve holes that the wheels stick out of, a button; Grandma's hand straightens it.",
    "cause": "src/film/scripts/robot.ts scenes \"morning\" and \"why\" (hallway, day): the robot prop variant with a sweater is a flat ring in src/film/props.tsx; the shot is a wide.",
@@ -1169,17 +1131,17 @@
    "film": "robot",
    "atS": 54.0,
    "box": [
-    0.25,
-    0.55,
-    0.5,
-    0.3
+    0.35,
+    0.48,
+    0.32,
+    0.32
    ],
    "severity": "major",
    "area": "story",
    "seenBy": "director",
    "origin": "directing",
    "status": "new",
-   "what": "The last picture (53.7 to 54.8 s) is the robot far away on the rug, unchanged for about 2 seconds; the closing line \"And he works so hard\" has no picture of Grandma's face or the robot's eyes.",
+   "what": "The last picture (53.7 to 54.8 s) is the robot far away on the rug, unchanged; the closing line \"And he works so hard\" has no picture of Grandma's face or the robot's eyes.",
    "why": "The last image of a comedy should be the best joke; here the film ends with a still picture in which nothing happens.",
    "fix": "Cut to the robot with the sweater doing its work: it bumps the wall, turns, goes on; Grandma's soft look from the armchair; hold 1 s.",
    "cause": "src/film/scripts/robot.ts scene \"tender\": last shot is a wide of the rug.",
@@ -1319,6 +1281,57 @@
    "title_bn": "হাসিতে দাদীর থুতনি নেই",
    "note_bn": "হাসার সময় দাদীর মাথা গলা থেকে খুলে যাওয়ার মতো লাগে।",
    "status": "new"
+  },
+  {
+   "film": "robot",
+   "status": "new",
+   "id": "C-074",
+   "atS": 19.5,
+   "box": [
+    0.35,
+    0.05,
+    0.4,
+    0.9
+   ],
+   "severity": "major",
+   "area": "story",
+   "seenBy": "director",
+   "origin": "directing",
+   "what": "\"Picked up the phone\": the picture shows a lamp on a bedside table. There is no phone, no hand and no Grandma. In the next shot the phone is already at her ear.",
+   "why": "The voice names a thing and an action, and the picture shows neither.",
+   "fix": "The phone lies on the table, lit by the lamp. Grandma's hand comes in from the left, closes around it and lifts it out of the picture.",
+   "cause": "src/film/scripts/robot.ts: insert of the bedside table without the phone as a prop and without the hand action.",
+   "done_when": "A sheet of 19 to 20.5 s shows the phone, the hand on it, and the empty table.",
+   "title_bn": "ফোন তোলার কথা, ছবিতে শুধু বাতি",
+   "note_bn": "\"ফোন তুলল\" বলা হয়, কিন্তু ছবিতে ফোনও নেই, হাতও নেই।"
+  },
+  {
+   "film": "robot",
+   "status": "new",
+   "id": "C-075",
+   "atS": 28.5,
+   "box": [
+    0.08,
+    0.4,
+    0.3,
+    0.6
+   ],
+   "severity": "major",
+   "area": "prop",
+   "seenBy": "2d-animator",
+   "origin": "between-parts",
+   "alsoAt": [
+    18.4,
+    30.0,
+    37.4
+   ],
+   "what": "The slipper is as long as Grandma's whole upper body, and much larger than the slippers on her feet (31.5 s). It stands upright on an open palm; no finger holds it. \"Grandma pointed at the kitchen\", but she points at nothing.",
+   "why": "It looks like a surfboard. The joke of the small weapon is gone, and the viewer wonders what the pink thing is.",
+   "fix": "The same size as the slippers on her feet, about as long as her face. The fist closes around the heel, the toe points where she points: to the kitchen.",
+   "cause": "src/film/props.tsx slipper and slipperUp: drawn for the camera, not for the hand; no common scale with the shoes of src/character/.",
+   "done_when": "At 28.5 s the slipper is as long as her face and lies in a closed hand that points out of the picture.",
+   "title_bn": "চপ্পল দাদীর শরীরের সমান",
+   "note_bn": "পায়ের চপ্পল ছোট, হাতেরটা বিশাল। আঙুল দিয়ে ধরাও নেই।"
   }
  ]
 }
