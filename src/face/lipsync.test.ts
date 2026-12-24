@@ -85,14 +85,15 @@ check(JSON.stringify(a) === JSON.stringify(blinks("nora")), `blinks repeat exact
 check(a.some((f) => !b.includes(f)) && a.length > 5 && b.length > 5, `two seeds blink at different times (${a.slice(0, 4).join(",")} vs ${b.slice(0, 4).join(",")})`);
 console.log(`blink gaps in seconds: ${gaps.map((g) => g.toFixed(1)).join(" ")}`);
 
-// 5. Bigger speech (round 3). Before: open frames averaged 18.7 px and the largest was 38.4 px.
+// 5. Talking is small (round 8; round 3 wanted it 1.5 x bigger and Jess and Sam then showed a plate of teeth). Neutral speech now opens about half
+// as far as in round 7 (average 17.7 px, largest 39.6 px; now about 13 and 30); only laugh and fear open wide.
 const BEFORE_AVERAGE = 18.7;
 const opened = [];
 for (let f = 0; f <= last; f++) { const s = stateAt(f); if (s.speaking > 0.5 && mouthGap(s.mouth) > 2.5) opened.push(mouthGap(s.mouth)); }
 const average = opened.reduce((x, y) => x + y, 0) / opened.length;
 const largest = Math.max(...opened);
-check(average >= BEFORE_AVERAGE * 1.5, `mouth opening average ${average.toFixed(1)} px, at least 1.5 x the old ${BEFORE_AVERAGE} px`);
-check(largest >= 55 && largest <= 90, `largest opening ${largest.toFixed(1)} px (between 55 and 90, so the head still holds it)`);
+check(average >= 7 && average <= BEFORE_AVERAGE * 0.75, `mouth opening average ${average.toFixed(1)} px of talking (between 7 and ${(BEFORE_AVERAGE * 0.75).toFixed(1)}: small, but clearly open)`);
+check(largest >= 18 && largest <= 36, `largest opening ${largest.toFixed(1)} px (between 18 and 36 when talking calmly)`);
 
 // Rests rest: in the long pauses of the line (X cues) the mouth is closed at neutral.
 const pauses = cues.filter((c) => c.shape === "X" && c.endS - c.startS > 0.3);

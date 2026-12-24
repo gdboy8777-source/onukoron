@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { between, curve, seeded, type P, type P3 } from "../shared";
+import { mix } from "./color";
 import type { MouthParams } from "./mouth";
 import { clamp, lerp, smooth, type Model, type View } from "./model";
 
@@ -72,14 +73,15 @@ export const Nose = ({ id, M, V, flare, fine }: { id: string; M: Model; V: View;
 };
 
 // ---- mouth in the front and quarter view ------------------------------------------------------
-export const FrontMouth = ({ id, M, m, fine, open, skew = 0 }: { id: string; M: Model; m: MouthParams; fine: boolean; open: number; skew?: number }) => {
+export const FrontMouth = ({ id, M, m, fine, open, skew = 0, wide = 1 }: { id: string; M: Model; m: MouthParams; fine: boolean; open: number; skew?: number; wide?: number }) => {
   const c = M.c;
   const h = m.w * 0.86 * M.mouthW;
   const u = m.up;
   const l = Math.max(m.lo, m.up);
   const gap = l - u;
   const cy = clamp(m.cl * 0.8, -20, 12);
-  const tu = m.tu * (0.5 + M.lipK * 0.5), tl = m.tl * (0.5 + M.lipK * 0.5);
+  // Men: a thinner upper lip; children: small, soft lips.
+  const tu = m.tu * (0.5 + M.lipK * 0.5) * (M.masc && !M.child ? 0.72 : M.child ? 0.8 : 1), tl = m.tl * (0.5 + M.lipK * 0.5) * (M.masc && !M.child ? 0.88 : M.child ? 0.8 : 1);
   const xs = [-1, -0.39, 0, 0.39, 1];
   const xl = [-1, -0.5, 0, 0.5, 1];
   // The two sides are never the same: one corner is a little higher (`skew`, in px).
@@ -89,8 +91,11 @@ export const FrontMouth = ({ id, M, m, fine, open, skew = 0 }: { id: string; M: 
   const upperOut: P[] = tilt(xs.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? u - tu * 0.8 : u - 2.5 - tu * 1.1]), xs);
   const lowerOut: P[] = tilt(xl.map((f, i) => [f * h, i === 0 || i === 4 ? cy : i === 2 ? l + tl * 1.15 : l - 2 + tl]), xl);
   const mouth = between(upperIn, lowerIn);
-  const teethH = Math.min(gap, 15 * m.teeth);
-  const lowH = Math.min(gap * 0.7, 11 * m.teethLow);
+  // Talking: the teeth are a narrow band in the shade of the lip. A laugh or fear (`wide`) shows them whole.
+  const teethH = Math.min(gap * lerp(0.5, 1, wide), lerp(7, 15, wide) * m.teeth);
+  const lowH = Math.min(gap * lerp(0.2, 0.7, wide), lerp(3, 11, wide) * m.teethLow);
+  const tooth = mix(wide > 0.5 ? "#fbf3e8" : "#f3e6d6", c.lip, lerp(0.22, 0.04, wide));
+  const toothLow = mix(wide > 0.5 ? "#f4ece0" : "#e8d9c8", c.lip, lerp(0.3, 0.06, wide));
   const tongue = Math.min(gap * 0.5, 22) * m.tongue;
   return (
     <g>
@@ -100,18 +105,20 @@ export const FrontMouth = ({ id, M, m, fine, open, skew = 0 }: { id: string; M: 
           <clipPath id={`${id}mouth`}><path d={mouth} /></clipPath>
           <path d={mouth} fill="#3a1016" />
           <g clipPath={`url(#${id}mouth)`}>
-            {m.teeth > 0.05 && <path d={`M${-h - 4} ${u - 12}H${h + 4}V${n1(u + teethH)}Q0 ${n1(u + teethH + 5 * Math.min(1, teethH / 8))} ${-h - 4} ${n1(u + teethH)}Z`} fill="#fbf3e8" />}
+            {m.teeth > 0.05 && <path d={`M${-h - 4} ${u - 12}H${h + 4}V${n1(u + teethH)}Q0 ${n1(u + teethH + 5 * Math.min(1, teethH / 8))} ${-h - 4} ${n1(u + teethH)}Z`} fill={tooth} />}
             {!fine && m.teeth > 0.05 && teethH > 4 && [-0.55, -0.27, 0, 0.27, 0.55].map((f) => <path key={f} d={`M${n1(f * h)} ${u - 2}V${n1(u + teethH)}`} stroke="#cdbfb2" strokeWidth={1} />)}
-            {lowH > 0.5 && <path d={`M${-h - 4} ${n1(l - lowH)}Q0 ${n1(l - lowH - 4)} ${h + 4} ${n1(l - lowH)}V${l + 6}H${-h - 4}Z`} fill="#f4ece0" />}
+            {lowH > 0.5 && <path d={`M${-h - 4} ${n1(l - lowH)}Q0 ${n1(l - lowH - 4)} ${h + 4} ${n1(l - lowH)}V${l + 6}H${-h - 4}Z`} fill={toothLow} />}
             {tongue > 0.5 && <ellipse cx={0} cy={n1(l - tongue * 0.1 + 1)} rx={n1(Math.min(h * 0.62, 24))} ry={n1(tongue)} fill="#c25a58" />}
-            <path d={`M${-h} ${u - 4}H${h}V${u + 4}Q0 ${u + 8} ${-h} ${u + 4}Z`} fill="#2a0a10" opacity={0.28} />
+            <path d={`M${-h} ${u - 4}H${h}V${u + 4}Q0 ${u + 8} ${-h} ${u + 4}Z`} fill="#2a0a10" opacity={0.28 + 0.2 * (1 - wide)} />
+            {/* The corners of the mouth cavity stay in shadow: a soft dark at both ends. */}
+            {wide < 0.9 && [-1, 1].map((sd) => <ellipse key={sd} cx={n1(sd * h * 0.9)} cy={n1((u + l) / 2)} rx={n1(h * 0.22)} ry={n1(Math.max(3, gap * 0.6))} fill="#2a0a10" opacity={0.45 * (1 - wide)} />)}
           </g>
         </>
       )}
       <path d={between(lowerIn, lowerOut)} fill={`url(#${id}lipL)`} />
       <path d={between(upperOut, upperIn)} fill={`url(#${id}lipU)`} />
       {!fine && Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${n1(-h * 0.5 + i * h * 0.125)} ${n1(l + 3)}v${n1(seeded(`lp${i}`, 2, tl * 0.55))}`} stroke={c.lipDark} strokeWidth={0.9} opacity={0.35} />)}
-      <ellipse cx={n1(-h * 0.18)} cy={n1(l + tl * 0.6)} rx={n1(h * 0.28)} ry={n1(Math.max(1.4, tl * 0.2))} fill="#ffd9cc" opacity={0.45} />
+      <ellipse cx={n1(-h * 0.18)} cy={n1(l + tl * 0.6)} rx={n1(h * 0.28)} ry={n1(Math.max(1.4, tl * 0.2))} fill="#ffd9cc" opacity={M.child || M.masc ? 0.18 : 0.45} />
       <path d={curve(upperIn)} fill="none" stroke={c.lipDark} strokeWidth={gap > 0.4 ? 2.2 : 2.6} strokeLinecap="round" opacity={0.95} />
       <path d={curve(lowerIn)} fill="none" stroke={c.lipDark} strokeWidth={1.2} strokeLinecap="round" opacity={gap > 0.4 ? 0.5 : 0} />
       <circle cx={-h - 1.5} cy={cy + skew} r={1.8} fill={c.lipDark} opacity={0.5} />
@@ -155,7 +162,7 @@ export const Ear = ({ M, V, sd, over, outline, fine }: { M: Model; V: View; sd: 
 };
 
 // ---- beard --------------------------------------------------------------------------------------
-export const Beard = ({ id, M, V, fine }: { id: string; M: Model; V: View; fine: boolean }) => {
+const FullBeard = ({ id, M, V, fine }: { id: string; M: Model; V: View; fine: boolean }) => {
   const amount = M.beard;
   if (amount <= 0.02 || V.vis < 0.05) return null;
   const full = smooth((amount - 0.5) / 0.4);
@@ -181,6 +188,41 @@ export const Beard = ({ id, M, V, fine }: { id: string; M: Model; V: View; fine:
       {full <= 0.5 && <path d={dInner} fill={col} opacity={op(opacity * 0.7)} />}
       {full <= 0.5 && !fine && <path d={dInner} fill={`url(#${id}dots)`} opacity={clamp(0.25 + amount, 0, 0.8)} />}
       {full > 0.5 && !fine && <path d={d} fill="none" stroke={M.c.browDark} strokeWidth={2} />}
+    </g>
+  );
+};
+
+/**
+ * Stubble and beards (round 8). Light stubble is a soft shade over the lower face: a radial fade (no edge line), with a
+ * little grain on top; it follows the outline of the view, so in the side view it covers cheek and jaw up to the ear.
+ * A full beard (amount over 0.5) keeps its solid shape.
+ */
+export const Beard = ({ id, M, V, fine }: { id: string; M: Model; V: View; fine: boolean }) => {
+  const amount = M.beard;
+  if (amount <= 0.02 || V.vis < 0.05) return null;
+  if (amount > 0.78) return <FullBeard id={id} M={M} V={V} fine={fine} />;
+  const e = V.edge(110);
+  const cx = (e.l + e.r) / 2;
+  const rx = Math.max(40, (e.r - e.l) / 2 * 1.06);
+  const col = mix(M.c.hair, M.c.shade, 0.5);
+  const k = clamp(0.2 + amount * 0.75, 0, 0.75);
+  return (
+    <g opacity={op(V.vis)}>
+      <defs>
+        <radialGradient id={`${id}stub`}>
+          <stop offset="0" stopColor={col} stopOpacity={op(k)} />
+          <stop offset="0.55" stopColor={col} stopOpacity={op(k * 0.8)} />
+          <stop offset="1" stopColor={col} stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${id}stubm`}><stop offset="0" stopColor="#fff" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.85" /><stop offset="1" stopColor="#000" /></radialGradient>
+        <mask id={`${id}stubmask`} maskUnits="userSpaceOnUse" x={-300} y={-100} width={600} height={400}><ellipse cx={n1(cx)} cy={150} rx={n1(rx)} ry={118} fill={`url(#${id}stubm)`} /></mask>
+        <pattern id={`${id}grain`} patternUnits="userSpaceOnUse" width={9} height={8}>
+          <circle cx={1.4} cy={1.6} r={1.05} fill={col} /><circle cx={5.6} cy={3.1} r={0.9} fill={col} /><circle cx={3} cy={5.6} r={1} fill={col} />
+          <circle cx={7.4} cy={6.4} r={0.8} fill={col} /><circle cx={7.6} cy={0.6} r={0.7} fill={col} /><circle cx={0.6} cy={4.2} r={0.7} fill={col} />
+        </pattern>
+      </defs>
+      <ellipse cx={n1(cx)} cy={150} rx={n1(rx)} ry={118} fill={`url(#${id}stub)`} />
+      {!fine && <rect x={-300} y={-100} width={600} height={400} fill={`url(#${id}grain)`} mask={`url(#${id}stubmask)`} opacity={op(0.2 + amount * 0.6)} />}
     </g>
   );
 };

@@ -1,6 +1,7 @@
 import { between, curve, seeded, type P } from "../shared";
 import type { ExprParams } from "./expressions";
 import { clamp, lerp, type Model } from "./model";
+import { mix } from "./color";
 
 const n1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -43,6 +44,11 @@ export const Eye = ({ id, M, side, x, y, w, h, e, cover, blink, gaze, bias, fine
   const dir = lerp(1, -0.8, blink);
   const crease = curve([[-33, -10 + up * 0.3], [-18, up - 9], [4, up - 13 + blink * 6 - M.lidK * 4], [26, up * 0.7 - 11], [40, -11]]);
   const lashes = M.lashK > 0.12 && !fine ? 6 : 0;
+  // Round 8: no eyeliner look on children and men: a thinner, browner lid line, a soft lid. In the side view the eye is a wedge, so the line is finer still.
+  const prof = w < 0.75 ? 1 : 0;
+  const lidInk = M.child ? mix("#2a161a", c.shade, 0.45) : M.masc ? mix("#2a161a", c.shade, 0.2) : "#2a161a";
+  const lidW = (M.child ? 3.4 : M.masc ? 4.3 : 5.5 + (M.lashK > 0.5 ? 0.6 : 0)) * (1 - 0.18 * prof);
+  const young = M.age !== "elder" && M.wrinkles < 0.3;
   const lashLen = 0.8 + M.lashK * 0.45;
   return (
     <g transform={`translate(${n1(x)} ${n1(y)}) scale(${(w * side).toFixed(3)} ${h.toFixed(3)})`}>
@@ -61,13 +67,13 @@ export const Eye = ({ id, M, side, x, y, w, h, e, cover, blink, gaze, bias, fine
         <circle cx={n1(ix - 7 * side)} cy={n1(iy - 8)} r={5.2 + wet * 1.6} fill="#fff" />
         <circle cx={n1(ix + 7 * side)} cy={n1(iy + 8)} r={2.4 + wet} fill="#fff" opacity={0.7} />
         {/* The upper lid casts a soft shadow on the eye. */}
-        <path d={`${curve(lid)}L39 -46L-37 -46Z`} fill="none" stroke="#5c3a4a" strokeWidth={13} opacity={0.28} />
+        <path d={`${curve(lid)}L39 -46L-37 -46Z`} fill="none" stroke="#5c3a4a" strokeWidth={13} opacity={M.child ? 0.14 : 0.28} />
         <path d="M-38 7q3 -6 9 -4q3 5 -3 9z" fill="#d98a7c" opacity={0.9} />
         {wet > 0.05 && <path d={curve(bottom)} fill="none" stroke="#e8f4fa" strokeWidth={6} opacity={0.5 * wet} />}
       </g>
-      <path d={curve(bottom)} fill="none" stroke={c.line} strokeWidth={1.6} opacity={0.6} />
+      <path d={curve(bottom)} fill="none" stroke={c.line} strokeWidth={1.6} opacity={M.child ? 0.4 : 0.6} />
       {wet > 0.05 && <path d={curve([[-30, low * 0.8 + 3], [0, low + 3], [30, low * 0.62 + 2]])} fill="none" stroke="#dff0f8" strokeWidth={2} strokeLinecap="round" opacity={0.45 * wet} />}
-      <path d={curve(lid)} fill="none" stroke="#2a161a" strokeWidth={5.5 + (M.lashK > 0.5 ? 0.6 : 0)} strokeLinecap="round" />
+      <path d={curve(lid)} fill="none" stroke={lidInk} strokeWidth={lidW} strokeLinecap="round" />
       {Array.from({ length: lashes }, (_, i) => {
         const tt = 0.6 + (i / 5) * 0.4;
         const k = Math.min(3, Math.floor(tt * 4));
@@ -75,10 +81,10 @@ export const Eye = ({ id, M, side, x, y, w, h, e, cover, blink, gaze, bias, fine
         const bx = lerp(lid[k][0], lid[k + 1][0], f);
         const by = lerp(lid[k][1], lid[k + 1][1], f) - 1;
         const len = (3 + tt * 9) * lashLen;
-        return <path key={i} d={`M${n1(bx)} ${n1(by)}q${n1(len * 0.25 * tt)} ${n1(-len * 0.7 * dir)} ${n1(len * 0.9 * tt)} ${n1(-len * 0.75 * dir)}`} fill="none" stroke="#2a161a" strokeWidth={2.3} strokeLinecap="round" />;
+        return <path key={i} d={`M${n1(bx)} ${n1(by)}q${n1(len * 0.25 * tt)} ${n1(-len * 0.7 * dir)} ${n1(len * 0.9 * tt)} ${n1(-len * 0.75 * dir)}`} fill="none" stroke={lidInk} strokeWidth={2.3} strokeLinecap="round" />;
       })}
-      <path d={crease} fill="none" stroke={c.line} strokeWidth={2 + M.lidK * 2} opacity={0.65} strokeLinecap="round" />
-      <path d={curve([[-26, low + 7], [0, low + 13], [27, low + 5]])} fill="none" stroke={c.shade} strokeWidth={3} opacity={0.14 + Math.max(0, e.eLower - 0.1) * 0.3 + e.crBags * 0.25} strokeLinecap="round" />
+      <path d={crease} fill="none" stroke={c.line} strokeWidth={M.child ? 1.5 : 2 + M.lidK * 2} opacity={M.child ? 0.28 : 0.65} strokeLinecap="round" />
+      <path d={curve([[-26, low + 7], [0, low + 13], [27, low + 5]])} fill="none" stroke={c.shade} strokeWidth={3} opacity={(young ? 0.05 : 0.14) + Math.max(0, e.eLower - 0.1) * 0.3 + e.crBags * (young ? 0.2 : 0.25)} strokeLinecap="round" />
     </g>
   );
 };
@@ -92,7 +98,7 @@ export const Brow = ({ M, side, x, y, w, e, fine, lift }: BrowProps) => {
   const arch = (e.bArch - 7) * 0.8;
   const inX = -42 - e.bIn * 0.7;
   const mid: P[] = [[inX, 8 + inner], [-16, -5 + inner * 0.55 - arch], [14, -10 + inner * 0.1 + outer * 0.25 - arch], [46, 6 + outer]];
-  const k = Math.max(0.35, M.browK);
+  const k = clamp(M.browK, 0.35, 1.4);
   const thick = 6.5 * k;
   const count = fine ? 0 : Math.round(30 + 22 * k);
   return (

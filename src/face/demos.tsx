@@ -265,6 +265,30 @@ const PeopleDemo = () => {
   );
 };
 
+
+// ---- face-six: all six faces, no hair, one calm expression; front, quarter and side (round 8) ---------------------------
+const BOY8: CharacterDesign = { ...LEO, id: "boy", skin: "#efc7a0", skinShade: "#d4a47a", line: "#7f5237", blush: "#ea8f7b", iris: "#4d7a96", hair: "#c99f5f" };
+const SIX = [NORA, BOY8, ROSA, SAM, JESS, TYLER];
+const bare = (d: CharacterDesign): CharacterDesign => ({ ...d, hairStyle: "bald", hat: undefined });
+const SixHeads = ({ turns, expression = "neutral", talk = false, frame0 = 0, labels = true }: { turns: number[]; expression?: Expression; talk?: boolean; frame0?: number; labels?: boolean }) => {
+  const frame = useCurrentFrame() + frame0;
+  return (
+    <AbsoluteFill style={{ background: "#dad3ca" }}>
+      {turns.flatMap((turn, r) => SIX.map((d, i) => {
+        const slot = { design: bare(d), frame, turn: turn * (i % 2 ? -1 : 1), hairAngle: 0, outline: 3, expressions: [{ frame: -60, expression }], cues: talk ? CUES : undefined, cuesStartFrame: 0, listening: !talk };
+        const W = 1920 / 6, H = 1080 / turns.length;
+        return (
+          <svg key={`${r}${d.id}`} style={{ position: "absolute", left: i * W, top: r * H }} width={W} height={H} viewBox="-170 -215 340 450">
+            <Head layer="back" {...slot} />
+            <Head layer="front" {...slot} />
+            {labels && <text x={-160} y={-196} fontSize={20} fontFamily={FONT} fontWeight={800} fill="#1d2433">{d.id}</text>}
+          </svg>
+        );
+      }))}
+    </AbsoluteFill>
+  );
+};
+
 // ---- face-crowd: 12 people from makePerson -----------------------------------------------------------
 const CROWD_SPECS: PersonSpec[] = [
   { seed: 1, age: "adult", figure: "feminine" }, { seed: 2, age: "elder", figure: "masculine", role: "neighbor" }, { seed: 3, age: "adult", figure: "masculine", role: "police" },
@@ -333,13 +357,13 @@ const FeelingsPair = () => {
 };
 
 /** The six faces at a head height of about 60 px (a crowd, a wide shot) and about 700 px (a close-up), as in the acceptance list. */
-const SIX = [NORA, SAM, ROSA, JESS, TYLER, LEO];
+const SIXP = [NORA, SAM, ROSA, JESS, TYLER, LEO];
 const SizeSmall = () => {
   const frame = useCurrentFrame();
   return (
     <Backdrop>
-      {SIX.map((who, i) => <Person key={who.id} design={who} x={160 + i * 320} y={150} scale={0.2} frame={frame} turn={i % 2 ? 0.6 : 0} expressions={[{ frame: 0, expression: i % 3 === 0 ? "smile" : "neutral", intensity: 0.7 }]} seed={`sz${i}`} />)}
-      {SIX.map((who, i) => <Person key={who.id} design={who} x={160 + i * 320} y={470} scale={0.4} frame={frame} turn={i % 2 ? -0.6 : 0} expressions={[{ frame: 0, expression: i % 3 === 1 ? "worry" : "smile", intensity: 0.6 }]} seed={`sz2${i}`} />)}
+      {SIXP.map((who, i) => <Person key={who.id} design={who} x={160 + i * 320} y={150} scale={0.2} frame={frame} turn={i % 2 ? 0.6 : 0} expressions={[{ frame: 0, expression: i % 3 === 0 ? "smile" : "neutral", intensity: 0.7 }]} seed={`sz${i}`} />)}
+      {SIXP.map((who, i) => <Person key={who.id} design={who} x={160 + i * 320} y={470} scale={0.4} frame={frame} turn={i % 2 ? -0.6 : 0} expressions={[{ frame: 0, expression: i % 3 === 1 ? "worry" : "smile", intensity: 0.6 }]} seed={`sz2${i}`} />)}
     </Backdrop>
   );
 };
@@ -349,7 +373,7 @@ const SizeBig = () => {
   const feelings: Expression[] = ["worry", "smile", "sad", "surprise", "suspicious", "delight"];
   return (
     <Backdrop>
-      <Person design={SIX[i]} x={960} y={500} scale={2.3} frame={frame} turn={i % 2 ? -0.7 : 0.7} expressions={[{ frame: 0, expression: "neutral" }, { frame: i * 25 + 5, expression: feelings[i], intensity: 0.8 }]} seed={`big${i}`} />
+      <Person design={SIXP[i]} x={960} y={500} scale={2.3} frame={frame} turn={i % 2 ? -0.7 : 0.7} expressions={[{ frame: 0, expression: "neutral" }, { frame: i * 25 + 5, expression: feelings[i], intensity: 0.8 }]} seed={`big${i}`} />
     </Backdrop>
   );
 };
@@ -369,5 +393,8 @@ export const demos: Demo[] = [
   { id: "face-people", component: PeopleDemo, durationInFrames: 150 },
   { id: "face-feelings-15", component: Feelings15, durationInFrames: 120 },
   { id: "face-crowd", component: CrowdDemo, durationInFrames: 120 },
+  { id: "face-six", component: () => <SixHeads turns={[0, 1, 2]} />, durationInFrames: 60 },
+  { id: "face-six-talk", component: () => <SixHeads turns={[0, 1]} talk frame0={150} />, durationInFrames: 240 },
+  { id: "face-six-laugh", component: () => <SixHeads turns={[0, 1]} expression="laugh" talk frame0={150} />, durationInFrames: 120 },
 ];
 void hold;
