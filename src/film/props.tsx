@@ -296,8 +296,42 @@ const RainGlass = ({ t = 0 }: { t?: number }) => {
   );
 };
 
+
+/**
+ * The bed blanket drawn over a person who lies (or sits) in bed, in the colours of the bedroom's own blanket.
+ * Origin = on the mattress top under the pelvis (stage px: x of the pelvis, y = mattress top, 804 in the bedroom).
+ * It runs from the feet (x -540, where the bed's own blanket begins) to the chest (x +95) and hangs over the bed's near side. `k` 0 = pulled up to the chest,
+ * 1 = slid down to the lap (somebody who sat up). Drawn in front of the person (`front: true`).
+ */
+const Blanket = ({ k }: { k: number }) => {
+  const e = Math.min(1, Math.max(0, k));
+  const cx = 95 - 150 * e; // the cuff, towards the head
+  const top = -40 + 6 * e;
+  const hang = 128;
+  const body = `M -540 -22 C -480 -34 -420 -70 -350 -70 S -270 -58 -190 -52 S -70 -44 -10 ${top} S ${cx - 60} ${top - 4} ${cx - 8} ${top - 2} Q ${cx + 22} ${top} ${cx + 22} ${top + 30} V ${hang - 14} Q ${cx - 70} ${hang + 6} ${cx - 150} ${hang - 12} Q -120 ${hang + 8} -230 ${hang - 10} Q -400 ${hang + 8} -540 ${hang - 14} Z`;
+  const creases: [number, number][] = [[-470, 66], [-380, 74], [-330, 70], [-230, 84], [-120, 78], [-10, 86], [cx - 90, 72]];
+  return (
+    <g>
+      <path d={body} {...ink("#6e83b0", 4)} />
+      {/* the lit top: a hard band */}
+      <path d={`M -536 -20 C -480 -32 -420 -68 -350 -68 S -270 -56 -190 -48 S -70 -42 -10 ${top + 2} S ${cx - 60} ${top - 2} ${cx - 8} ${top} Q ${cx + 18} ${top + 2} ${cx + 19} ${top + 26} C ${cx - 40} ${top + 18} -100 8 -190 10 S -400 14 -536 6 Z`} fill="#8ea3cf" />
+      {/* the shade at the hem */}
+      <path d={`M -538 ${hang - 36} Q -400 ${hang - 20} -230 ${hang - 32} Q -120 ${hang - 22} ${cx - 150} ${hang - 32} Q ${cx - 70} ${hang - 20} ${cx + 21} ${hang - 38} V ${hang - 14} Q ${cx - 70} ${hang + 6} ${cx - 150} ${hang - 12} Q -120 ${hang + 8} -230 ${hang - 10} Q -400 ${hang + 8} -540 ${hang - 14} Z`} fill="#4f6290" />
+      {creases.map(([x, y1], i) => (
+        <g key={i}>
+          <path d={`M ${x} 14 Q ${x + 22} 52 ${x - 8} ${y1 + 14}`} stroke="#43557f" strokeWidth={5} fill="none" strokeLinecap="round" />
+          <path d={`M ${x + 9} 20 Q ${x + 32} 52 ${x + 3} ${y1 + 8}`} stroke="#a3b6dc" strokeWidth={3.5} fill="none" strokeLinecap="round" opacity={0.8} />
+        </g>
+      ))}
+      {/* the turned-down sheet at the cuff */}
+      <path d={`M ${cx - 26} ${top - 3} Q ${cx + 22} ${top - 2} ${cx + 22} ${top + 32} V ${top + 78} Q ${cx - 2} ${top + 84} ${cx - 26} ${top + 76} Z`} {...ink("#dfe6f4", 3)} />
+    </g>
+  );
+};
+
 /** What the film can draw. Origin: base of the object when placed on a set, the middle of the palm when held. `t` = scene frame, for things that blink. */
-export const PROPS: Record<PropName, (t?: number) => ReactNode> = {
+export const PROPS: Record<PropName, (t?: number, k?: number) => ReactNode> = {
+  blanket: (_t = 0, k = 0) => <Blanket k={k} />,
   cake: () => <CakeSlice />,
   plate: () => <Plate rx={86} crumbs />,
   key: () => <Key />,

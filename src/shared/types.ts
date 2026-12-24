@@ -51,7 +51,9 @@ export type CharacterDesign = {
 export type Expression =
   | "neutral" | "surprise" | "smile" | "delight"
   | "worry" | "anger" | "shout" | "sideEye"
-  | "sad" | "cry" | "fear" | "suspicious" | "disgust" | "laugh" | "think";
+  | "sad" | "cry" | "fear" | "suspicious" | "disgust" | "laugh" | "think"
+  /** Eyes shut, brows and mouth slack: a person who sleeps. */
+  | "asleep";
 
 /**
  * Direction of a head as the viewer sees it. One step is 45 degrees: 0 = front, 1 = three-quarter

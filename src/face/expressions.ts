@@ -91,6 +91,10 @@ const DRAWN: Record<Drawn, Partial<ExprParams>> = {
     bYL: 5, bYR: 5, bTilt: 17, bArch: 3, bIn: -7, eCover: 0.34, eLower: 0.14, eTilt: 7,
     ...fromMouth(MOUTH_SHAPES.shout), m_open: 1.2, blush: 0.35, crGlab: 1, crForehead: 0.3, crNasal: 0.9, noseFlare: 1,
   },
+  asleep: {
+    // Eyes shut, brows level and slack, mouth soft: a sleeper. Wake up by blending to another feeling (the lids open last).
+    bYL: 1, bYR: 1, bTilt: -1, bArch: 3, eOpen: 0.98, eCover: 1, eLower: 0.08, gazeY: 0.3, blush: 0.3, crBags: 0.15,
+  },
   sideEye: {
     // Awake, not sleepy: eyes stay open, one brow goes up, only the eyes move far to the side.
     bYL: -11, bYR: 1, bTilt: -1, bArch: 8, eOpen: 1.05, eCover: 0.1, eLower: 0.14, eTilt: 0, gazeX: 1, gazeY: 0.05,
@@ -202,6 +206,8 @@ export const expressionAt = (keys: ExpressionKeyX[] | undefined, frame: number):
   const stateAt = (i: number, at: number): ExprParams => {
     if (i < 0) return NEUTRAL;
     const key = list[i];
+    // A first key at frame 0 is the state the shot STARTS in (after a cut): no move from neutral.
+    if (i === 0 && key.frame <= 0) return targetOf(key);
     const from = stateAt(i - 1, key.frame);
     const to = targetOf(key);
     const since = at - key.frame;
@@ -219,7 +225,7 @@ export const expressionAt = (keys: ExpressionKeyX[] | undefined, frame: number):
   if (strength <= 0.05) return base;
   const e = { ...base };
   const speed = key.speed === "quick" ? 0.55 : key.speed === "slow" ? 1.9 : 1;
-  const s = since / speed;
+  const s = (last === 0 && key.frame <= 0 ? 1000 : since) / speed; // a starting state has no take and no counter-move
 
   // Before the move: a small counter-move (lids close a little, as before a blink or a breath).
   if (STRONG.has(key.expression) && strength > 0.45 && s < 8) e.eCover = Math.min(1, e.eCover + 0.3 * strength * Math.sin((Math.PI * s) / 8));

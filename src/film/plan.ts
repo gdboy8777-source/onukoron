@@ -296,17 +296,17 @@ export const shotIndexAt = (scene: FilmScene, frame: number) => {
 };
 
 // ---------- moving props and set state ----------
-export type PropNow = { x: number; y: number; rotate: number; scale: number };
+export type PropNow = { x: number; y: number; rotate: number; scale: number; k: number };
 
 /** Where a prop is at `frame`: it moves from waypoint to waypoint (`keys`), eased. Before the first key it sits still. */
 export const propAt = (p: NonNullable<FilmScene["props"]>[number], frame: number): PropNow => {
-  let cur: PropNow = { x: p.x, y: p.y, rotate: p.rotate ?? 0, scale: p.scale ?? 1 };
+  let cur: PropNow = { x: p.x, y: p.y, rotate: p.rotate ?? 0, scale: p.scale ?? 1, k: p.k ?? 0 };
   let at = p.from ?? 0;
   for (const k of [...(p.keys ?? [])].sort((a, b) => a.frame - b.frame)) {
-    const next: PropNow = { x: k.x ?? cur.x, y: k.y ?? cur.y, rotate: k.rotate ?? cur.rotate, scale: k.scale ?? cur.scale };
+    const next: PropNow = { x: k.x ?? cur.x, y: k.y ?? cur.y, rotate: k.rotate ?? cur.rotate, scale: k.scale ?? cur.scale, k: k.k ?? cur.k };
     if (frame >= k.frame) { cur = next; at = k.frame; continue; }
     const t = ease((frame - at) / Math.max(1, k.frame - at));
-    return { x: mixN(cur.x, next.x, t), y: mixN(cur.y, next.y, t), rotate: mixN(cur.rotate, next.rotate, t), scale: mixN(cur.scale, next.scale, t) };
+    return { x: mixN(cur.x, next.x, t), y: mixN(cur.y, next.y, t), rotate: mixN(cur.rotate, next.rotate, t), scale: mixN(cur.scale, next.scale, t), k: mixN(cur.k, next.k, t) };
   }
   return cur;
 };

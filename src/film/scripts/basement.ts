@@ -62,9 +62,11 @@ export const basementScript: NarratedScript = {
         { at: W("two"), ...pushIn(medium("noraBed", { look: 0 }), 1.06) },
       ],
       characters: [
-        { who: "noraBed", x: 1250, y: 992, scale: NS, facing: "left", actions: [{ frame: 0, action: "lie", seat: 150, view: "quarter" }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.3 }, { frame: W("rang"), expression: "worry", intensity: 0.64 }], gaze: [{ frame: 0, x: 0.2, y: 0.5 }, { frame: W("rang"), x: 0.7, y: -0.1 }], listen: false },
+        { who: "noraBed", x: 1250, scale: NS, facing: "left", actions: [{ frame: 0, action: "lie", seat: 150, view: "quarter" }],
+          expressions: [{ frame: 0, expression: "asleep" }, { frame: W("rang"), expression: "worry", intensity: 0.64 }], gaze: [{ frame: 0, x: 0.2, y: 0.5 }, { frame: W("rang"), x: 0.7, y: -0.1 }], listen: false },
       ],
+      // The blanket is drawn over her legs and belly (in front of her), up to the chest.
+      props: [{ prop: "blanket", x: 1250, y: 804, front: true }],
     },
     // 2. She is already up, in her jacket, with the keys in her hand.
     {

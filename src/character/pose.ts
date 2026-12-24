@@ -692,14 +692,18 @@ function posture(f: number, ctx: Ctx, vw: { side: number; back: number }, b: Par
   const lat = LAT[k];
   const br = b.breath;
   if (ctx.lie) {
+    // On the back: the pelvis sinks into the mattress, the legs lie almost straight (the near knee a little up, as a sleeper's does)
+    // and the shoulders lie on the pillow. The blanket (prop `blanket`) is drawn over legs and belly. The chest rises 1 px with `breath`.
     const seat = ctx.seat ?? 120;
-    const hipH = seat + 54;
+    const hipH = seat - 16; // for a person at the floor line of the set: the back is 1 to 2 px under the blanket line
+    const sleep = 0.5 + 0.5 * br;
     return {
-      ...b, rot: -90, hipH, px: 0, lean: 0, roll: -30 + 2 * br, hx: 0, hy: 2 * br, twist: 0, tilt: 0,
-      foot: [0, 1].map((i) => ({ x: LAT[i] * p.hipHalf * c, lift: hipH - d.hipStand + 16 + 4 * i, angle: (i ? 8 : -8) })) as Params["foot"],
+      ...b, rot: -90, hipH, px: 0, lean: 0, roll: -30 + 2 * br, hx: 0, hy: 2 * br + 2, twist: 0, tilt: 0,
+      foot: [0, 1].map((i) => ({ x: LAT[i] * p.hipHalf * c * 0.5, lift: hipH - d.hipStand + (i ? 3 : 11), angle: (i ? 12 : 16) })) as Params["foot"],
       arm: [
-        { tx: 0.9, ty: 0.08, bias: 0.3, wrist: 0, hand: hand("relaxed", 60) },
-        { tx: 0.62, ty: -0.02, bias: 0.3, wrist: 0, ax: 30, hand: hand("soft", 90) },
+        // both arms lie along the body, under the blanket
+        { tx: 0.9, ty: 0.08 + 0.01 * sleep, bias: 0.3, wrist: 0, hand: hand("relaxed", 60) },
+        { tx: 0.78, ty: 0.24 + 0.01 * sleep, bias: 0.3, wrist: 0, ax: 0, hand: hand("soft", 90) },
       ],
     };
   }

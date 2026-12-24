@@ -58,7 +58,7 @@ const SceneView = ({ scene, frame }: { scene: FilmScene; frame: number }) => {
   const drawProp = (p: NonNullable<FilmScene["props"]>[number], i: number) => {
     if (frame < (p.from ?? 0) || frame >= (p.to ?? Infinity)) return null;
     const now = propAt(p, frame);
-    return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop](frame)}</g>;
+    return <g key={`prop${i}`} transform={`translate(${now.x} ${now.y}) rotate(${now.rotate}) scale(${now.scale})`}>{PROPS[p.prop](frame, now.k)}</g>;
   };
   return (
     <Stage set={scene.set} mood={mood} frame={frame} shots={shots} state={stateAt(scene, frame)} lightDir={scene.lightDir} front={front} profile={prof}>

@@ -7,7 +7,7 @@ import type { ActionKey, BodyView, CameraView, CharacterDesign, ExpressionKey, M
  */
 
 /** Things the film can draw. Held in a hand (`held`) or placed on a set (`props`). */
-export type PropName = "cake" | "plate" | "key" | "robot" | "robotSweater" | "slipper" | "phone" | "leaves" | "armchair" | "slipperUp" | "cup" | "suitcase" | "pipes" | "cheese" | "rainGlass";
+export type PropName = "cake" | "plate" | "key" | "robot" | "robotSweater" | "slipper" | "phone" | "leaves" | "armchair" | "slipperUp" | "cup" | "suitcase" | "pipes" | "cheese" | "rainGlass" | "blanket";
 
 /** A value that changes over time: `value` from `frame` on, eased over a few frames. */
 export type Key<T> = { frame: number } & T;
@@ -113,7 +113,7 @@ export type FilmScene = {
   /** Soft things close to the lens, in front of everybody (leaves, a lamp). `(x, y)` is in stage px; they move a bit faster than the floor when the camera moves. */
   foreground?: { prop: PropName; x: number; y: number; scale?: number; blur?: number; from?: number; to?: number; rotate?: number }[];
   /** Things standing on the set, in stage px; `(x, y)` is the base of the object. */
-  props?: { prop: PropName; x: number; y: number; scale?: number; from?: number; to?: number; rotate?: number; keys?: PropKey[]; /** Draw in front of the people (default: behind them). */ front?: boolean }[];
+  props?: { prop: PropName; x: number; y: number; scale?: number; from?: number; to?: number; rotate?: number; k?: number; keys?: PropKey[]; /** Draw in front of the people (default: behind them). */ front?: boolean }[];
   lines?: FilmLine[];
   /**
    * Numbers a set understands: `doorOpen` (0 closed .. 1 wide), `window` (1 = the picture is seen
@@ -203,4 +203,5 @@ export type NarratedScript = {
   autoSteps?: boolean;
 };
 
-export type PropKey = { frame: number; x?: number; y?: number; rotate?: number; scale?: number };
+/** `k` is a free number 0..1 that a prop may use for its own shape (the blanket: 0 = pulled up to the chest, 1 = slid down to the lap). */
+export type PropKey = { frame: number; x?: number; y?: number; rotate?: number; scale?: number; k?: number };

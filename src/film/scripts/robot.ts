@@ -108,10 +108,12 @@ export const robotScript: NarratedScript = {
         { at: W("sat"), ...pushIn(medium("rosaPj"), 1.05) },
       ],
       characters: [
-        { who: "rosaPj", x: 1130, scale: S, facing: "left",
+        { who: "rosaPj", x: 1250, scale: S, facing: "left",
           actions: [{ frame: 0, action: "lie", seat: 150, view: "quarter" }, { frame: W("sat"), action: "sit", seat: 150, view: "quarter" }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.3 }, { frame: W("heard", 12), expression: "worry", intensity: 0.8 }], gaze: [{ frame: 0, x: 0, y: 0.6 }, { frame: W("heard", 14), x: -0.8, y: 0 }] },
+          expressions: [{ frame: 0, expression: "asleep" }, { frame: W("heard", 12), expression: "worry", intensity: 0.8 }], gaze: [{ frame: 0, x: 0, y: 0.6 }, { frame: W("heard", 14), x: -0.8, y: 0 }] },
       ],
+      // The blanket lies over her legs and belly; when she sits up it slides down to her lap.
+      props: [{ prop: "blanket", x: 1250, y: 804, front: true, keys: [{ frame: W("sat"), k: 0 }, { frame: W("sat", 18), k: 1 }] }],
     },
     // 6. One picture for each word: slipper, phone, whisper.
     {
