@@ -22,11 +22,10 @@
 | 20 | scene "dining" cut to shot 5 | laughing (#1) | 1114 | 1108 | -6 |
 | 21 | scene "cold" starts | me. (#1) | 1231 | 1225 | -6 |
 | 22 | scene "door" starts | So (#1) | 1270 | 1270 | +0 |
-| 23 | scene "door" cut to shot 1 | knocked (#1) | 1287 | 1283 | -4 |
-| 24 | scene "door" cut to shot 2 | opened (#1) | 1366 | 1362 | -4 |
-| 25 | scene "door" cut to shot 3 | she (#1) | 1444 | 1440 | -4 |
-| 26 | scene "door" cut to shot 4 | me. (#2) | 1490 | 1493 | +3 |
-| 27 | scene "door" cut to shot 5 | You (#1) | 1527 | 1521 | -6 |
-| 28 | scene "door" cut to shot 6 | said. (#1) | 1624 | 1626 | +2 |
-| 29 | scene "door" cut to shot 7 | He (#5) | 1667 | 1661 | -6 |
-| 30 | scene "door" cut to shot 8 | dead. (#1) | 1759 | 1762 | +3 |
+| 23 | scene "door" cut to shot 1 | opened (#1) | 1366 | 1362 | -4 |
+| 24 | scene "door" cut to shot 2 | she (#1) | 1444 | 1440 | -4 |
+| 25 | scene "door" cut to shot 3 | me. (#2) | 1490 | 1493 | +3 |
+| 26 | scene "door" cut to shot 4 | You (#1) | 1527 | 1521 | -6 |
+| 27 | scene "door" cut to shot 5 | said. (#1) | 1624 | 1626 | +2 |
+| 28 | scene "door" cut to shot 6 | He (#5) | 1667 | 1661 | -6 |
+| 29 | scene "door" cut to shot 7 | dead. (#1) | 1759 | 1762 | +3 |

@@ -5,13 +5,13 @@ State: IN PROGRESS
 The next session knows only what is written here. Update this file before every save.
 
 ## Next step
-Item 2: diner rain (src/scene/sets/diner.tsx), then submit.
+Make clips (npm run video -- <id> reports/agent-3/round-8/clips/<id>.mp4 0.67), showreel.json, REPORT.md, then scripts/submit.sh. Then items 3-5.
 
 ## Steps
 - [x] 1. car: belts on chest, no orange rim (light.tsx), dashboard 715->810, rain+running drops+wipers+bokeh (draw.tsx GlassDrops, Bokeh)
 - [x] 1b. demo places-car-rain (state rain 1, speed 0.5)
-- [ ] 2. diner night rain: rain on window, wet street, standing place outside, mirrored sign inside glass, seats closer, calm behind heads
-- [ ] 2b. demos places-diner-rain (+ person outside)
+- [x] 2. diner night rain (code done, looked at stills): rain on window, wet street, standing place outside (x 880/1040, y 650, scale .5), mirrored sign inside glass, booth 40px closer, mist/blur calm behind heads
+- [x] 2b. demo places-diner-rain (Tyler outside)
 - [ ] SUBMIT after 1 and 2 (clips, reel, REPORT.md)
 - [ ] 3. livingRoom + kitchen materials
 - [ ] 4. diningRoom materials
