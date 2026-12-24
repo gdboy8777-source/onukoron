@@ -64,11 +64,14 @@ export type Derived = {
   armReach: number;
 };
 
+/** The head sits this much lower on the shoulders than in round 7: a short neck, the chin close to the collar. */
+const NECK_DROP: Record<CharacterDesign["age"], number> = { adult: 12, child: 44, elder: 18 };
+
 export function derive(age: CharacterDesign["age"]): Derived {
   const p = PROPORTIONS[age];
   const legReach = p.thigh + p.shin;
   const hipStand = p.ankle + legReach * 0.996;
   const headCentreH = RIG_HEIGHT - 190 * p.hs;
   const pivotH = headCentreH - 176 * p.hs;
-  return { p, legReach, hipStand, pivotH, neckRise: pivotH - hipStand - p.torsoLen, armReach: p.upper + p.fore };
+  return { p, legReach, hipStand, pivotH, neckRise: pivotH - hipStand - p.torsoLen - NECK_DROP[age], armReach: p.upper + p.fore };
 }
