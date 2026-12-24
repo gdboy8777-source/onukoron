@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks committed work before a push. Usage: scripts/preflight.sh <1-5> [--draft]
+# Checks committed work before a push. Usage: scripts/preflight.sh <1-6> [--draft]
 # --draft skips the checks that only matter for a finished task.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"

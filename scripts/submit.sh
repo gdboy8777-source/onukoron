@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Checks, pushes and opens a pull request. Usage: GH_TOKEN=... scripts/submit.sh <1-5> "Title"
+# Checks, pushes and opens a pull request. Usage: GH_TOKEN=... scripts/submit.sh <1-6> "Title"
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 source scripts/lib.sh
 need_agent "${1:-}"; agent="$1"; title="${2:-}"
-[[ -n "$title" ]] || { echo "Usage: $0 <1-5> \"Title\"" >&2; exit 2; }
+[[ -n "$title" ]] || { echo "Usage: $0 <1-6> \"Title\"" >&2; exit 2; }
 : "${GH_TOKEN:?Set GH_TOKEN to the token from your prompt}"
 export GH_TOKEN
 

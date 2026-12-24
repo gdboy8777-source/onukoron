@@ -1,15 +1,16 @@
 # Status
 
-Only the manager edits this file. **Round 9 is open. All five agents can work at once.**
+Only the manager edits this file. **Only Agent 6, the critic, works now. Agents 1 to 5 wait for its report.**
 The goal of the project is in [PLAN.md](PLAN.md).
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [Phone, five new actions, a blazer, eating](tasks/agent-1.md) | READY |
-| 2 | [Strong feelings, two new faces](tasks/agent-2.md) | READY |
-| 3 | [A table for seven, a closet, warm light](tasks/agent-3.md) | READY |
-| 4 | [Speed, then the two-minute film `film-chair`](tasks/agent-4.md) | READY |
-| 5 | [Hands that hold things, hats, two new hairstyles](tasks/agent-5.md) | READY |
+| 1 | [Phone, five new actions, a blazer, eating](tasks/agent-1.md) | WAITING |
+| 2 | [Strong feelings, two new faces](tasks/agent-2.md) | WAITING |
+| 3 | [A table for seven, a closet, warm light](tasks/agent-3.md) | WAITING |
+| 4 | [Speed, then the two-minute film `film-chair`](tasks/agent-4.md) | WAITING |
+| 5 | [Hands that hold things, hats, two new hairstyles](tasks/agent-5.md) | WAITING |
+| 6 | [The critic: first full audit of all films](tasks/agent-6.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -68,3 +69,6 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
 - 2026-12-24: round 8 reviewed and merged. Only Agent 5 submitted (pull request 33); the sessions of the others ended before that, their saved branches were merged. Third film: `film-basement`.
   The manager kept the rain on the glass, gave Tyler his place outside, Nora pajamas and everybody a natural hairline.
 - 2026-12-24: round 9 opened: shorter tasks with an early submission, new people `walter` and `dot`, a layer `blazer`, and a two-minute narration, `public/audio/chair.wav`.
+- 2026-12-24: the user finds the films still full of mistakes and illogical things, and suspects that five agents make the result uneven. New role: Agent 6, the critic
+  ([CRITIC.md](CRITIC.md)), with tools that print the spoken words below each picture and mark every problem. Nobody had started round 9, so agents 1 to 5 wait: the manager
+  writes their tasks again from the report, for one agent or for several.

@@ -1,6 +1,6 @@
 # Rules for agents
 
-You are worker agent 1, 2, 3, 4 or 5; your prompt says which. A manager reviews and merges your
+You are worker agent 1, 2, 3, 4 or 5, or the critic, agent 6 ([docs/CRITIC.md](docs/CRITIC.md)); your prompt says which. A manager reviews and merges your
 work. Your session can end at any moment, and the next session will not see your chat.
 **Only what is saved to GitHub survives.** The same prompt is used to start, to resume and
 for every new round, so always begin with step 1.

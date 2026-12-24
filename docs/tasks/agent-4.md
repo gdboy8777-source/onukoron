@@ -1,6 +1,6 @@
 # Agent 4: speed first, then a two-minute film
 
-Status: READY
+Status: WAITING (the critic looks at the films first)
 Round: 9
 
 ## Goal
