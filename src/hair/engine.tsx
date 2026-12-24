@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { between, curve, mix as lerpLine, seeded, smallness, turned, useLens, viewTurn, type CharacterDesign, type P, type P3 } from "../shared";
 import { mix as tint, n2 } from "../face/color";
-import { modelOf, viewOf } from "../face/model";
+import { outlinePath, skullOf } from "./skull3d";
 
 /**
  * The hair engine (round 8). A hairstyle is DATA (`HairData`, see styles.ts): for each side of the head two edges that have a
@@ -236,7 +236,7 @@ const StripSet = ({ pick, fadeR, ...p }: HairProps & { pick: ("l" | "r")[]; fade
   const aW = v.across, lW = 1 - v.across;
   const t = Math.abs(turn);
   const clipW = data.modes[0] === "across" ? smooth((t - 1) / 0.3) * (1 - smooth((t - 2) / 0.5)) : 0;
-  const facePath = clipW > 0.01 ? viewOf(modelOf(design), clamp(turn, -4, 4)).path : "";
+  const facePath = clipW > 0.01 ? outlinePath(skullOf(design), clamp(turn, -4, 4)) : "";
   return (
     <g>
       <defs>
