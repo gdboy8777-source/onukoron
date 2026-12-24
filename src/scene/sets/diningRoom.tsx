@@ -1,4 +1,4 @@
-import { dark, ink, light, mix, times } from "../draw";
+import { ContactShadow, Stitch, Weave, WoodGrain, dark, ink, light, mix, times } from "../draw";
 import { Glow } from "../light";
 import type { SetBuilder } from "./types";
 
@@ -25,16 +25,33 @@ export const diningRoom: SetBuilder = ({ uid, state }) => {
           <stop offset="0.55" stopColor={WALL} />
           <stop offset="1" stopColor="#7c4a2c" />
         </radialGradient>
+        <radialGradient id={g("fall")} cx="0.5" cy="0.3" r="0.75"><stop offset="0.35" stopColor="#2a1208" stopOpacity={0} /><stop offset="1" stopColor="#2a1208" stopOpacity={0.5} /></radialGradient>
         <linearGradient id={g("floor")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a8683a" /><stop offset="1" stopColor="#6b3d22" /></linearGradient>
         <linearGradient id={g("garden")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1c2350" /><stop offset="1" stopColor="#2f4a56" /></linearGradient>
       </defs>
       <rect x={-300} y={-200} width={2600} height={FLOOR + 200} fill={url("wall")} />
       {/* wallpaper stripes, very soft */}
-      {times(48, (i) => <rect key={i} x={-300 + i * 56} y={-200} width={20} height={620 + 200} fill="#ffe7b8" opacity={0.06} />)}
+      {times(48, (i) => <rect key={i} x={-300 + i * 56} y={-200} width={20} height={620 + 200} fill="#ffe7b8" opacity={0.1} />)}
+      {times(48, (i) => <rect key={`d${i}`} x={-276 + i * 56} y={-200} width={4} height={620 + 200} fill="#5c3118" opacity={0.1} />)}
+      {/* a small damask motif in every stripe: a diamond with two leaves */}
+      {times(24, (c) => times(5, (r) => {
+        const cx = -272 + c * 112 + (r % 2) * 56;
+        const cy = -120 + r * 150;
+        return <path key={`m${c}-${r}`} d={`M ${cx} ${cy - 20} L ${cx + 12} ${cy} L ${cx} ${cy + 20} L ${cx - 12} ${cy} Z M ${cx - 26} ${cy + 4} q 10 -22 22 -6 q -8 16 -22 6 Z M ${cx + 26} ${cy + 4} q -10 -22 -22 -6 q 8 16 22 6 Z`} fill="#8a5028" opacity={0.2} />;
+      }))}
+      {/* the lamp lights the wall above the table; the corners fall into shadow */}
+      <rect x={-300} y={-200} width={2600} height={FLOOR + 200} fill={url("fall")} />
       {/* wainscot */}
       <rect x={-300} y={640} width={2600} height={FLOOR - 640} fill="#e9d6b4" />
       <rect x={-300} y={632} width={2600} height={16} fill="#f6ead0" stroke="#a88a5c" strokeWidth={3} />
-      {times(24, (i) => <rect key={i} x={-260 + i * 112} y={672} width={86} height={190} fill="none" stroke="#b79c70" strokeWidth={3} />)}
+      <rect x={-300} y={648} width={2600} height={22} fill="#2a1208" opacity={0.18} />
+      {times(24, (i) => (
+        <g key={i}>
+          <rect x={-260 + i * 112} y={672} width={86} height={190} fill="#d9c398" stroke="#b79c70" strokeWidth={3} />
+          <path d={`M ${-260 + i * 112} 862 V 672 H ${-174 + i * 112}`} stroke="#8d7348" strokeWidth={5} fill="none" opacity={0.5} />
+          <path d={`M ${-174 + i * 112} 672 V 862 H ${-260 + i * 112}`} stroke="#fff4d8" strokeWidth={4} fill="none" opacity={0.55} />
+        </g>
+      ))}
       <rect x={-300} y={FLOOR - 24} width={2600} height={24} fill="#f6ead0" stroke="#a88a5c" strokeWidth={3} />
       {/* the window onto the garden, with curtains */}
       <rect x={150} y={190} width={310} height={440} fill={url("garden")} stroke="#f2e6cc" strokeWidth={14} />
@@ -42,6 +59,12 @@ export const diningRoom: SetBuilder = ({ uid, state }) => {
       <rect x={299} y={190} width={12} height={440} fill="#f2e6cc" />
       <rect x={150} y={400} width={310} height={12} fill="#f2e6cc" />
       <path d="M 120 170 H 280 Q 200 400 150 650 H 100 Z M 490 170 H 330 Q 400 400 450 650 H 500 Z" fill="#b5483a" stroke="#6f2a24" strokeWidth={3} />
+      {[[190, 130], [430, 470]].map(([x0, x1], k) => (
+        <g key={k} stroke="#6f2a24" strokeWidth={3} fill="none" opacity={0.55}>
+          <path d={`M ${x0} 175 Q ${x0 - 16 * (k ? -1 : 1)} 420 ${x1 - 62 * (k ? -1 : 1) + (k ? 0 : 0) } 640`} />
+          <path d={`M ${x0 + 30 * (k ? -1 : 1)} 175 Q ${x0 + 40 * (k ? -1 : 1)} 420 ${x1 - 20 * (k ? -1 : 1)} 646`} stroke="#ffb090" opacity={0.6} />
+        </g>
+      ))}
       <rect x={110} y={160} width={400} height={18} rx={8} fill="#5c3a22" />
       {/* pictures */}
       <g transform="translate(1180 230)"><rect width={230} height={170} fill="#5c3a22" stroke="#2c1a10" strokeWidth={4} /><rect x={14} y={14} width={202} height={142} fill="#8fb0a0" /><path d="M 14 120 Q 70 70 120 110 T 216 90 V 156 H 14 Z" fill="#46735a" /><circle cx={170} cy={55} r={18} fill="#f4e2a8" /></g>
@@ -49,6 +72,7 @@ export const diningRoom: SetBuilder = ({ uid, state }) => {
       {/* sideboard with a lamp */}
       <g transform="translate(1520 0)">
         <rect x={0} y={640} width={380} height={265} {...ink(WOOD, 4)} />
+        <WoodGrain x={4} y={644} w={372} h={257} color={WOOD} seed="dsb" n={10} dir="v" opacity={0.5} />
         <rect x={16} y={664} width={160} height={200} fill="none" stroke="#5c3118" strokeWidth={4} />
         <rect x={204} y={664} width={160} height={200} fill="none" stroke="#5c3118" strokeWidth={4} />
         <rect x={-10} y={618} width={400} height={26} {...ink("#9a5d34", 4)} />
@@ -61,23 +85,41 @@ export const diningRoom: SetBuilder = ({ uid, state }) => {
   const floor = (
     <g>
       <rect x={-300} y={FLOOR} width={2600} height={400} fill={url("floor")} />
+      {[0, 1, 2].map((i) => <WoodGrain key={`fg${i}`} x={-300} y={FLOOR + i * 92} w={2600} h={92} color={i % 2 ? "#8a5030" : "#9a5c36"} seed={`dfl${i}`} n={4} opacity={0.34} />)}
       {times(30, (i) => { const x = -700 + i * 150; return <line key={i} x1={x + 0.15 * (x - 960) * 0 + (x - 960) * 0.0} y1={FLOOR} x2={x + (x - 960) * 0.55} y2={1180} stroke="#4a2a16" strokeWidth={3} opacity={0.6} />; })}
       {[0.2, 0.5].map((v) => <line key={v} x1={-300} x2={2300} y1={FLOOR + v * 275} y2={FLOOR + v * 275} stroke="#4a2a16" strokeWidth={2} opacity={0.3} />)}
       <path d="M 380 960 H 1540 L 1700 1130 H 220 Z" fill="#7c3b36" stroke="#4a1d1c" strokeWidth={4} opacity={0.9} />
       <path d="M 430 975 H 1490 L 1620 1110 H 300 Z" fill="none" stroke="#e3b57a" strokeWidth={4} opacity={0.6} />
     </g>
   );
-  const chair = (x: number) => (
-    <g transform={`translate(${x} 0)`}>
-      <rect x={-6} y={540} width={14} height={365} {...ink(WOOD, 3)} />
-      <rect x={118} y={540} width={14} height={365} {...ink(WOOD, 3)} />
-      <rect x={-12} y={560} width={150} height={20} {...ink(mix(WOOD, "#d9a24a", 0.2), 3)} />
-      <rect x={-8} y={620} width={146} height={16} {...ink(mix(WOOD, "#d9a24a", 0.2), 3)} />
-      <rect x={-12} y={720} width={150} height={34} {...ink("#6e3a22", 3)} />
-      <rect x={4} y={754} width={10} height={150} {...ink(WOOD, 3)} />
-      <rect x={110} y={754} width={10} height={150} {...ink(WOOD, 3)} />
-    </g>
-  );
+  const SEATCLOTH = "#9a3d33";
+  const chair = (x: number) => {
+    const lit = x < 960 ? 1 : -1; // the lamp is in the middle: the lit side of a post faces the table centre
+    const post = (px: number, py: number, w: number, h: number, k: string) => (
+      <g key={k}>
+        <WoodGrain x={px} y={py} w={w} h={h} color={WOOD} seed={`ch${x}${k}`} n={3} dir="v" />
+        <rect x={px} y={py} width={w} height={h} rx={3} fill="none" stroke={dark(WOOD, 0.5)} strokeWidth={3} />
+        <rect x={lit > 0 ? px + w - 4 : px + 1} y={py + 4} width={3} height={h - 8} fill="#ffd9a0" opacity={0.35} />
+      </g>
+    );
+    return (
+      <g transform={`translate(${x} 0)`}>
+        <ContactShadow x={63} y={908} w={190} h={16} opacity={0.5} />
+        {post(-6, 540, 14, 365, "a")}{post(118, 540, 14, 365, "b")}
+        {/* a curved top rail, slats and a lower rail */}
+        <path d="M -12 566 Q 63 540 138 566 V 584 Q 63 560 -12 584 Z" {...ink(mix(WOOD, "#d9a24a", 0.2), 3)} />
+        {times(6, (i) => <rect key={i} x={6 + i * 20} y={590} width={9} height={74} rx={3} {...ink(mix(WOOD, "#d9a24a", 0.1), 2)} />)}
+        <rect x={-8} y={664} width={146} height={16} rx={3} {...ink(mix(WOOD, "#d9a24a", 0.2), 3)} />
+        {/* upholstered seat: a padded top with piping and weave, a wooden apron below */}
+        <rect x={-14} y={716} width={154} height={30} rx={12} {...ink(SEATCLOTH, 3)} />
+        <rect x={-6} y={720} width={138} height={7} rx={3} fill={light(SEATCLOTH, 0.45)} opacity={0.55} />
+        <Weave id={g(`cw${x}`)} x={-8} y={718} w={142} h={26} color={dark(SEATCLOTH, 0.5)} step={4} opacity={0.2} />
+        <Stitch d="M -4 738 H 130" color={light(SEATCLOTH, 0.5)} sw={1.6} opacity={0.6} />
+        <rect x={-10} y={746} width={146} height={14} {...ink(mix(WOOD, "#d9a24a", 0.15), 3)} />
+        {post(4, 760, 10, 145, "c")}{post(110, 760, 10, 145, "d")}
+      </g>
+    );
+  };
   const stage = <g>{wall}{floor}{[620, 890, 1160].map(chair)}</g>;
 
   // ---------- the table in front of the people ----------
@@ -97,6 +139,10 @@ export const diningRoom: SetBuilder = ({ uid, state }) => {
       <path d="M 560 760 H 1360 L 1440 860 H 480 Z" fill="#f7efdd" stroke="#8a7f6a" strokeWidth={4} />
       <path d="M 480 860 H 1440 V 1180 H 480 Z" fill="#e3d6bc" stroke="#8a7f6a" strokeWidth={4} />
       {times(8, (i) => <path key={i} d={`M ${520 + i * 120} 862 q 20 70 0 300`} stroke="#c2b390" strokeWidth={3} fill="none" opacity={0.6} />)}
+      <Weave id={g("tw")} x={560} y={762} w={800} h={96} color="#9a8a68" step={5} opacity={0.14} />
+      <path d="M 480 860 H 1440" stroke="#8a7f6a" strokeWidth={4} opacity={0.5} />
+      <rect x={480} y={862} width={960} height={26} fill="#2a1208" opacity={0.12} />
+      <path d="M 560 760 H 1360" stroke="#fff" strokeWidth={3} opacity={0.6} />
       <path d="M 920 756 H 1000 L 1040 856 H 880 Z" fill="#b5483a" opacity={0.75} />
       {[760, 960, 1160].map((x, i) => place(x, i))}
       <g><rect x={940} y={730} width={40} height={30} rx={4} fill="#f2e9d6" stroke="#8a7f6a" strokeWidth={3} /><path d="M 950 730 q 10 -60 20 0 Z M 955 734 q -10 -40 -26 -20 M 975 734 q 10 -40 26 -20" fill="#d9884a" stroke="#7a3d1c" strokeWidth={3} /></g>
@@ -112,6 +158,7 @@ export const diningRoom: SetBuilder = ({ uid, state }) => {
       <Glow uid={uid} k="pend" x={960} y={330} rx={760} ry={520} color="#ffc070" opacity={0.5} />
       <Glow uid={uid} k="bulb" x={960} y={236} rx={150} ry={90} color="#fff4d0" opacity={0.9} />
       <Glow uid={uid} k="table" x={960} y={800} rx={540} ry={90} color="#ffd48a" opacity={0.4} />
+      <Glow uid={uid} k="floor" x={960} y={1010} rx={760} ry={130} color="#ffcf90" opacity={0.22} />
       <Glow uid={uid} k="side" x={1610} y={520} rx={200} ry={170} color="#ffd48a" opacity={0.35} />
     </g>
   );

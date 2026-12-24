@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { seeded } from "../../shared";
-import { Box, FloorShadow, dark, ink, light, mix, times } from "../draw";
+import { Box, ContactShadow, Curtain, FloorShadow, Stitch, Weave, WoodGrain, dark, ink, light, mix, times } from "../draw";
 import { Beam, Glow, LIGHT } from "../light";
 import { PARALLAX } from "../geometry";
 import { Sky } from "../sky";
@@ -20,7 +20,6 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const livingRoom: SetBuilder = ({ frame, mood, uid }) => {
   const lv = LIGHT[mood];
   const lampLit = lv.lamp > 0.2;
-  const sway = Math.sin(frame / 85) * 2.2;
 
   // ---------- back wall ----------
   const wall = (
@@ -74,11 +73,8 @@ export const livingRoom: SetBuilder = ({ frame, mood, uid }) => {
       {/* curtains with a small sway */}
       {[1230, 1752].map((x0, side) => (
         <g key={`c${side}`}>
-          {times(5, (i) => {
-            const fx = x0 + i * 22;
-            const s = sway * (side ? -1 : 1) * (0.4 + i * 0.12);
-            return <path key={i} d={`M ${fx} -250 L ${fx + 22} -250 L ${fx + 22 + s} 720 L ${fx + s} 720 Z`} fill={i % 2 ? "#a2b062" : "#869548"} stroke={dark("#869548", 0.4)} strokeWidth={2} />;
-          })}
+          <Curtain x={x0} y={-250} w={112} h={970} fill="#869548" folds={7} frame={frame} sway={side ? -1.2 : 1.2} seed={`lc${side}`} rod={false} />
+          <rect x={x0} y={-250} width={112} height={970} fill="none" stroke={dark("#869548", 0.4)} strokeWidth={2.5} />
           <path d={`M ${x0 - 2} 420 Q ${x0 + 55} 450 ${x0 + 112} 420 L ${x0 + 112} 450 Q ${x0 + 55} 480 ${x0 - 2} 450 Z`} fill="#e2a93b" stroke={dark("#e2a93b", 0.45)} strokeWidth={3} />
         </g>
       ))}
@@ -128,7 +124,7 @@ export const livingRoom: SetBuilder = ({ frame, mood, uid }) => {
         const gap = 120 + i * 30;
         return (
           <g key={i}>
-            <rect x={-320} y={y} width={2580} height={h} fill={i % 2 ? mix(WOOD, "#6b3d26", 0.08) : mix(WOOD, "#fff0d0", 0.06)} />
+            <WoodGrain x={-320} y={y} w={2580} h={h} color={i % 2 ? mix(WOOD, "#6b3d26", 0.08) : mix(WOOD, "#fff0d0", 0.06)} seed={`lrf${i}`} n={3 + Math.floor(i / 2)} sw={1.6 + i * 0.1} opacity={1} />
             <line x1={-320} x2={2260} y1={y} y2={y} stroke={dark(WOOD, 0.4)} strokeWidth={2 + i * 0.3} opacity={0.7} />
             {times(Math.ceil(2580 / gap) + 1, (j) => {
               const x = -320 + j * gap + (i % 2 ? gap / 2 : 0) + seeded(`plank-${i}-${j}`, -8, 8);
@@ -200,6 +196,7 @@ export const livingRoom: SetBuilder = ({ frame, mood, uid }) => {
             }
             return items;
           })()}
+          <rect x={-240} y={y + 142} width={420} height={16} fill="#1a0e0a" opacity={0.28} />
           <rect x={-240} y={y + 128} width={420} height={14} fill="#8a5638" stroke="#4a2d1e" strokeWidth={3} />
           <rect x={-240} y={y + 128} width={420} height={4} fill={light("#8a5638", 0.4)} opacity={0.6} />
         </g>
@@ -225,6 +222,21 @@ export const livingRoom: SetBuilder = ({ frame, mood, uid }) => {
       <Box x={256} y={560} w={96} h={240} r={42} fill={mix(WINE, "#ffffff", 0.04)} sw={4} />
       <Box x={848} y={560} w={96} h={240} r={42} fill={mix(WINE, "#ffffff", 0.04)} sw={4} />
       <rect x={268} y={574} width={14} height={160} rx={7} fill="#fff4e0" opacity={0.14} />
+      {/* weave of the cloth, a seam between the seat cushions, dents where people sit, piping, contact shadows */}
+      <Weave id={`${uid}sofaweave`} x={322} y={486} w={556} h={160} color={dark(WINE, 0.5)} step={5} opacity={0.12} />
+      <path d="M 600 490 V 706" stroke={dark(WINE, 0.55)} strokeWidth={3} opacity={0.65} />
+      <path d="M 604 492 V 704" stroke={light(WINE, 0.35)} strokeWidth={1.5} opacity={0.4} />
+      {[446, 754].map((cx) => (
+        <g key={cx}>
+          <ellipse cx={cx} cy={664} rx={104} ry={16} fill={dark(WINE, 0.45)} opacity={0.26} />
+          <ellipse cx={cx} cy={660} rx={92} ry={9} fill={light(WINE, 0.3)} opacity={0.18} />
+          <ellipse cx={cx} cy={556} rx={96} ry={30} fill={dark(WINE, 0.4)} opacity={0.14} />
+          <path d={`M ${cx - 70} 640 q 20 -10 40 0 M ${cx + 24} 646 q 22 -8 44 2`} stroke={dark(WINE, 0.5)} strokeWidth={2} fill="none" opacity={0.35} strokeLinecap="round" />
+        </g>
+      ))}
+      <Stitch d="M 312 616 Q 446 632 594 616 M 606 616 Q 752 632 888 616" color={light(WINE, 0.5)} sw={1.8} dash="6 6" opacity={0.5} />
+      <ContactShadow x={311} y={826} w={60} h={12} opacity={0.5} />
+      <ContactShadow x={891} y={826} w={60} h={12} opacity={0.5} />
       {/* cushions */}
       <g transform="translate(372 560) rotate(-12)">
         <rect x={-48} y={-52} width={96} height={104} rx={20} {...ink("#8fb39a", 3)} />
@@ -246,12 +258,15 @@ export const livingRoom: SetBuilder = ({ frame, mood, uid }) => {
       <Box x={1240} y={640} w={500} h={150} r={8} fill="#8a5638" sw={4} />
       {[0, 1].map((i) => (
         <g key={i}>
-          <rect x={1256 + i * 240} y={658} width={218} height={114} rx={6} fill={mix("#8a5638", "#fff0d0", 0.06)} stroke={dark("#8a5638", 0.4)} strokeWidth={3} />
+          <WoodGrain x={1256 + i * 240} y={658} w={218} h={114} color={mix("#8a5638", "#fff0d0", 0.06)} seed={`sbd${i}`} n={7} dir="v" />
+          <rect x={1256 + i * 240} y={658} width={218} height={114} rx={6} fill="none" stroke={dark("#8a5638", 0.4)} strokeWidth={3} />
           <rect x={1268 + i * 240} y={670} width={194} height={90} rx={4} fill="none" stroke={dark("#8a5638", 0.25)} strokeWidth={2} />
           <circle cx={i ? 1294 + i * 240 : 1442} cy={715} r={8} {...ink("#e2a93b", 2.5)} />
         </g>
       ))}
       <Box x={1228} y={618} w={524} h={28} r={6} fill="#a46a44" sw={4} shine />
+      <WoodGrain x={1232} y={622} w={516} h={20} color="#a46a44" seed="sbtop" n={4} opacity={0.5} />
+      {[1283, 1703].map((x) => <ContactShadow key={x} x={x} y={820} w={50} h={10} opacity={0.5} />)}
       {/* table lamp */}
       <g transform="translate(1320 618)">
         <ellipse cy={-6} rx={36} ry={8} {...ink("#3f6f8c", 3)} />

@@ -25,6 +25,7 @@ const PLACES: Place[] = [
   { id: "places-car-night", set: "car", mood: "night", talk: true, cast: [{ who: "jess", x: 700, facing: "right", sit: 120, scale: 0.8, view: "front" }, { who: "tyler", x: 1250, facing: "left", sit: 120, scale: 0.8, view: "front" }], look: { x: 960, y: 520 } },
   { id: "places-diner-rain", set: "diner", mood: "night", state: { rain: 1 }, talk: true, cast: [{ who: "jess", x: 740, facing: "right", sit: 190, scale: 0.62 }, { who: "nora", x: 1180, facing: "left", sit: 190, scale: 0.62 }, { who: "tyler", x: 1040, y: 650, scale: 0.5, facing: "left" }], look: { x: 960, y: 560 }, focus: { x: 1040, y: 480 } },
   { id: "places-car-rain", set: "car", mood: "night", state: { rain: 1, speed: 0.5 }, talk: true, cast: [{ who: "jess", x: 700, facing: "right", sit: 120, scale: 0.8, view: "front" }, { who: "tyler", x: 1250, facing: "left", sit: 120, scale: 0.8, view: "front" }], look: { x: 960, y: 520 } },
+  { id: "places-diningroom", set: "diningRoom", mood: "day", talk: true, cast: [{ who: "jess", x: 640, facing: "right", sit: 190, scale: 0.62 }, { who: "boy", x: 1240, facing: "left", sit: 200, scale: 0.62 }], look: { x: 960, y: 600 } },
   { id: "places-livingroom", set: "livingRoom", mood: "day", talk: true, cast: [{ who: "sam", x: 760, facing: "right" }, { who: "jess", x: 1180, facing: "left" }], look: { x: 970, y: 520 } },
   { id: "places-kitchen", set: "kitchen", mood: "day", talk: true, cast: [{ who: "sam", x: 760, facing: "right" }, { who: "jess", x: 1180, facing: "left" }], look: { x: 970, y: 520 } },
 ];
