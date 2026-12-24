@@ -3,10 +3,11 @@
 State: IN PROGRESS
 
 ## Next step
-Write `src/film/scripts/basement.ts` (+ props `cup`, `suitcase`, `pipes`, `cheese` in `src/film/props.tsx`), register in scripts/index.ts, run check-film.
+film-basement script is written, check-film says OK (81% medium or closer, 38 shots, 59.8 s). Render the clip (`npm run video -- film-basement reports/agent-4/round-8/clips/film-basement.mp4 0.67`), look at it, save, make short REPORT + showreel, and SUBMIT. Then items 2-4.
 
 ## Steps
-- [ ] 1. film-basement (script, props, check-film OK, sheet, clip with sound) -> save -> SUBMIT
+- [x] 1a. film-basement script + props (cup, suitcase, pipes, cheese, rainGlass) + check-film OK + sheet looked at
+- [ ] 1b. clip with sound rendered and looked at -> save -> SUBMIT
 - [ ] 2. Repair film-robot 2026-2300 (officer held 4 s; close-ups half empty: look 0.18)
 - [ ] 3. SKILL.md rewrite (shots chapter, 12-row table, "drawn by code" rule, findings)
 - [ ] 4. Speed: rim filter without whole-picture filter; time 120 frames film-thursday before/after
@@ -14,10 +15,14 @@ Write `src/film/scripts/basement.ts` (+ props `cup`, `suitcase`, `pipes`, `chees
 - [ ] 6. Submit again
 
 ## Where things are
-(nothing written yet)
+- src/film/scripts/basement.ts: the film (finished, tuned by eye)
+- src/film/props.tsx: new props cup, suitcase, pipes, cheese, rainGlass (names added in types.ts and validate.ts)
 
 ## Problems and errors
 (none yet)
 
 ## Decisions
+- The third cup slides in front of the set's own cups (diner set draws two cups + pie itself; request to agent 3: a `cups` state).
+- Thought inserts use mood memory/night; pipes on `hallway`, cheese on `kitchen` counter.
+- Car wipers/belts of the car set cross faces in some close-ups (agent 3's area): noted for the report.
 - Work clone in /tmp/onukoron; token only in shell variable.
