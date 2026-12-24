@@ -1,9 +1,9 @@
 import type { CharacterDesign, RhubarbCue } from "../../shared";
-import { JESS, TYLER } from "../../shared";
+import { JESS, NORA, TYLER } from "../../shared";
 import words from "../../../public/audio/basement.words.json";
 import cueData from "../../../public/audio/basement.cues.json";
 import type { NarratedScript, WordRef, WordTime } from "../types";
-import { closeUp, full, insert, medium, pushIn, shaky, twoShot, wide } from "../shots";
+import { closeUp, insert, medium, pushIn, shaky, twoShot, wide } from "../shots";
 
 /**
  * "The Third Cup": a quiet, strange comedy told by Nora. Her sister Jess calls at two in the morning, wet and silent; at the diner
@@ -21,6 +21,15 @@ const JESS_WET: CharacterDesign = {
     ...JESS.outfit!,
     layer: { kind: "cardigan", color: "#4d6458", shade: "#3a4b42" },
     bottom: { kind: "leggings", color: "#1f242d", shade: "#171b22" },
+  },
+};
+/** Nora in bed. */
+const NORA_BED: CharacterDesign = {
+  ...NORA, id: "noraBed",
+  outfit: {
+    top: { kind: "pajamas", color: "#8fb3ad", shade: "#6b8f8a", pattern: "stripes" },
+    bottom: { kind: "pajamas", color: "#7da39d", shade: "#5d807b" },
+    shoes: { kind: "slippers", color: "#d8c3a5", shade: "#ae997c" },
   },
 };
 /** Tyler in the rain: the hoodie is soaked dark. */
@@ -41,20 +50,20 @@ export const basementScript: NarratedScript = {
   title: "The Third Cup",
   narration: { audio: "audio/basement.wav", words: words as WordTime[], cues: cueData as RhubarbCue[] },
   end: E("rent.", 100),
-  designs: [JESS_WET, TYLER_WET],
+  designs: [JESS_WET, NORA_BED, TYLER_WET],
   scenes: [
     // 1. Two in the morning: Nora asleep, the phone on the bedside table lights up.
     {
       id: "bedroom", set: "bedroom", mood: "night", state: { lampOn: 0 },
       shots: [
         { at: 0, ...pushIn(wide({ x: 1250, y: 600, zoom: 1.15 }), 1.06) },
-        { at: W("needs"), ...pushIn(medium("nora"), 1.06) },
+        { at: W("needs"), ...pushIn(medium("noraBed"), 1.06) },
         { at: W("phone", -6), ...shaky(insert({ x: 1800, y: 735 }, { zoom: 4 }), 3) },
-        { at: W("two"), ...pushIn(medium("nora", { look: 0 }), 1.06) },
+        { at: W("two"), ...pushIn(medium("noraBed", { look: 0 }), 1.06) },
       ],
       characters: [
-        { who: "nora", x: 1250, y: 992, scale: NS, facing: "left", actions: [{ frame: 0, action: "lie", seat: 150, view: "quarter" }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.3 }, { frame: W("rang"), expression: "worry", intensity: 0.4 }], gaze: [{ frame: 0, x: 0.2, y: 0.5 }, { frame: W("rang"), x: 0.7, y: -0.1 }], listen: false },
+        { who: "noraBed", x: 1250, y: 992, scale: NS, facing: "left", actions: [{ frame: 0, action: "lie", seat: 150, view: "quarter" }],
+          expressions: [{ frame: 0, expression: "neutral", intensity: 0.3 }, { frame: W("rang"), expression: "worry", intensity: 0.64 }], gaze: [{ frame: 0, x: 0.2, y: 0.5 }, { frame: W("rang"), x: 0.7, y: -0.1 }], listen: false },
       ],
     },
     // 2. She is already up, in her jacket, with the keys in her hand.
@@ -82,7 +91,7 @@ export const basementScript: NarratedScript = {
         { who: "nora", x: 1250, y: 992, scale: NS, facing: "left", actions: [{ frame: 0, action: "sit", seat: 120, view: "front" }],
           expressions: [{ frame: 0, expression: "neutral", intensity: 0.4 }], gaze: [{ frame: 0, x: -0.3, y: 0.1 }], turn: -0.5, listen: false },
         { who: "jessWet", x: 700, scale: NS, facing: "right", showFrom: W("got"), actions: [{ frame: 0, action: "sit", seat: 120, view: "front" }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.3 }, { frame: W("wet,"), expression: "sad", intensity: 0.4 }], gaze: [{ frame: 0, x: 0.1, y: 0.7 }], turn: 0.3, listen: false },
+          expressions: [{ frame: 0, expression: "neutral", intensity: 0.3 }, { frame: W("wet,"), expression: "sad", intensity: 0.64 }], gaze: [{ frame: 0, x: 0.1, y: 0.7 }], turn: 0.3, listen: false },
       ],
     },
     // 4. Where's Tyler? Just drive. Two serious faces, one quoted at a time.
@@ -101,9 +110,9 @@ export const basementScript: NarratedScript = {
       ],
       characters: [
         { who: "nora", x: 1250, y: 992, scale: NS, facing: "left", actions: [{ frame: 0, action: "sit", seat: 120, view: "front" }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.4 }, { frame: W("hungry?"), expression: "suspicious", intensity: 0.3 }], gaze: [{ frame: 0, x: -0.5, y: 0.1 }, { frame: W("So", 0, 2), x: 0, y: 0 }], turn: -0.5 },
+          expressions: [{ frame: 0, expression: "neutral", intensity: 0.4 }, { frame: W("hungry?"), expression: "suspicious", intensity: 0.48 }], gaze: [{ frame: 0, x: -0.5, y: 0.1 }, { frame: W("So", 0, 2), x: 0, y: 0 }], turn: -0.5 },
         { who: "jessWet", x: 700, scale: NS, facing: "right", actions: [{ frame: 0, action: "sit", seat: 120, view: "front" }],
-          expressions: [{ frame: 0, expression: "sad", intensity: 0.3 }, { frame: W("Just"), expression: "neutral", intensity: 0.5 }, { frame: W("looked"), expression: "worry", intensity: 0.4 }],
+          expressions: [{ frame: 0, expression: "sad", intensity: 0.48 }, { frame: W("Just"), expression: "neutral", intensity: 0.5 }, { frame: W("looked"), expression: "worry", intensity: 0.64 }],
           gaze: [{ frame: 0, x: 0, y: 0.5 }, { frame: W("looked"), x: 0.8, y: 0.1 }], turn: [{ frame: 0, value: 0.2 }, { frame: W("looked"), value: 1.0 }], listen: false },
       ],
       quotes: [
@@ -114,7 +123,7 @@ export const basementScript: NarratedScript = {
     },
     // 5. The diner with the red seats. Two coffees, and then a third.
     {
-      id: "diner-order", set: "diner", mood: "night", start: W("We"),
+      id: "diner-order", set: "diner", mood: "night", state: { rain: 0.9 }, start: W("We"),
       shots: [
         { at: 0, ...wide({ x: 960, y: 560, zoom: 1.2 }) },
         { at: W("ordered"), ...closeUp("jessWet", { toward: "nora" }) },
@@ -125,24 +134,23 @@ export const basementScript: NarratedScript = {
       ],
       characters: [
         { who: "nora", x: 650, scale: DS, facing: "right", actions: [{ frame: 0, action: "sit", seat: 190, view: "quarter" }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.4 }, { frame: W("Who"), expression: "suspicious", intensity: 0.4 }], gaze: [{ frame: 0, x: 0.5, y: 0.2 }] },
+          expressions: [{ frame: 0, expression: "neutral", intensity: 0.4 }, { frame: W("Who"), expression: "suspicious", intensity: 0.64 }], gaze: [{ frame: 0, x: 0.5, y: 0.2 }] },
         { who: "jessWet", x: 1280, scale: DS, facing: "left", actions: [{ frame: 0, action: "sit", seat: 190, view: "quarter" }],
           expressions: [{ frame: 0, expression: "neutral", intensity: 0.4 }, { frame: W("answer."), expression: "neutral", intensity: 0.6 }], gaze: [{ frame: 0, x: -0.4, y: 0.3 }, { frame: W("window."), x: -0.9, y: -0.2 }], turn: [{ frame: 0, value: -0.3 }, { frame: W("window."), value: -1.2 }], listen: false },
       ],
       props: [
         { prop: "cup", x: 960, y: 718, scale: 1.0, front: true, from: W("third.") },
-        { prop: "rainGlass", x: 300, y: 150, scale: 1.0 },
       ],
       quotes: [{ who: "nora", from: W("Who"), to: E("for?") }],
     },
     // 6. In the rain, past Nora's shoulder: Tyler, with a suitcase.
     {
-      id: "window", set: "diner", mood: "night", start: W("And", 0, 2),
+      id: "window", set: "diner", mood: "night", state: { rain: 0.9 }, start: W("And", 0, 2),
       shots: [
         { at: 0, ...pushIn({ from: { x: 960, y: 420, zoom: 1.5 } }, 1.08) },
-        { at: W("stood"), ...pushIn({ from: { x: 1010, y: 480, zoom: 2.3 }, soft: ["nora"] }, 1.05) },
+        { at: W("stood"), ...pushIn({ from: { x: 1010, y: 440, zoom: 2.3 }, soft: ["nora"] }, 1.05) },
         { at: W("angry."), ...pushIn(medium("tylerWet"), 1.05) },
-        { at: W("holding"), ...pushIn(full("tylerWet"), 1.04) },
+        { at: W("holding"), ...pushIn({ from: { x: 1040, y: 430, zoom: 2.3 }, soft: ["nora", "jessWet"] }, 1.04) },
         { at: W("My", 0, 4), ...closeUp("nora", { toward: "tylerWet", look: 0.18 }) },
         { at: W("Nora,"), ...closeUp("jessWet", { toward: "nora" }) },
         { at: W("please"), ...pushIn(closeUp("jessWet", { tight: true }), 1.05) },
@@ -150,20 +158,19 @@ export const basementScript: NarratedScript = {
       ],
       characters: [
         { who: "nora", x: 650, scale: DS, facing: "right", actions: [{ frame: 0, action: "sit", seat: 190, view: "quarter" }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.4 }, { frame: W("stood"), expression: "surprise", intensity: 0.3 }, { frame: W("My", 0, 4), expression: "neutral", intensity: 0.6 }, { frame: W("basement"), expression: "anger", intensity: 0.4 }],
+          expressions: [{ frame: 0, expression: "neutral", intensity: 0.4 }, { frame: W("stood"), expression: "surprise", intensity: 0.48 }, { frame: W("My", 0, 4), expression: "neutral", intensity: 0.6 }, { frame: W("basement"), expression: "anger", intensity: 0.64 }],
           gaze: [{ frame: 0, x: 0.5, y: 0.2 }, { frame: W("stood"), x: 0.7, y: -0.2 }], turn: [{ frame: 0, value: 0.3 }, { frame: W("stood"), value: 0.9 }], listen: false },
         { who: "jessWet", x: 1280, scale: DS, facing: "left", actions: [{ frame: 0, action: "sit", seat: 190, view: "quarter" }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.5 }, { frame: W("Nora,"), expression: "worry", intensity: 0.7 }], gaze: [{ frame: 0, x: -0.9, y: -0.2 }, { frame: W("Nora,"), x: -0.5, y: 0.1 }], turn: [{ frame: 0, value: -1.2 }, { frame: W("Nora,"), value: -0.4 }], listen: false },
-        { who: "tylerWet", x: 1150, y: 668, scale: 0.4, facing: "left", showFrom: W("stood", -4), hideFrom: W("Nora,"), actions: [{ frame: 0, action: "stand", view: "front" }],
+          expressions: [{ frame: 0, expression: "neutral", intensity: 0.5 }, { frame: W("Nora,"), expression: "worry", intensity: 0.9 }], gaze: [{ frame: 0, x: -0.9, y: -0.2 }, { frame: W("Nora,"), x: -0.5, y: 0.1 }], turn: [{ frame: 0, value: -1.2 }, { frame: W("Nora,"), value: -0.4 }], listen: false },
+        { who: "tylerWet", x: 1040, y: 650, scale: 0.5, facing: "left", showFrom: W("stood", -4), hideFrom: W("Nora,"), actions: [{ frame: 0, action: "stand", view: "front" }],
           held: [{ prop: "suitcase", from: W("holding") }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.5 }, { frame: W("angry."), expression: "sad", intensity: 0.3 }], gaze: { x: -0.2, y: 0 }, listen: false },
+          expressions: [{ frame: 0, expression: "neutral", intensity: 0.5 }, { frame: W("angry."), expression: "sad", intensity: 0.48 }], gaze: { x: -0.2, y: 0 }, listen: false },
       ],
-      props: [{ prop: "rainGlass", x: 300, y: 150, scale: 1.0 }],
       quotes: [{ who: "jessWet", from: W("Nora,"), to: E("Nora,") }, { who: "jessWet", from: W("please"), to: E("March.") }],
     },
     // 7. Nora looks at her coffee.
     {
-      id: "coffee", set: "diner", mood: "night", start: W("looked", -4, 3),
+      id: "coffee", set: "diner", mood: "night", state: { rain: 0.9 }, start: W("looked", -4, 3),
       shots: [{ at: 0, ...pushIn(closeUp("nora", { tight: true, look: 0.18 }), 1.1) }],
       characters: [
         { who: "nora", x: 650, scale: DS, facing: "right", actions: [{ frame: 0, action: "sit", seat: 190, view: "quarter" }],
@@ -186,7 +193,7 @@ export const basementScript: NarratedScript = {
     },
     // 9. The third cup goes across the table. Fine. But he's paying rent.
     {
-      id: "push", set: "diner", mood: "night", start: W("Then", 0, 2),
+      id: "push", set: "diner", mood: "night", state: { rain: 0.9 }, start: W("Then", 0, 2),
       shots: [
         { at: 0, ...pushIn(medium("nora", { toward: "jessWet" }), 1.05) },
         { at: W("across"), ...insert({ x: 960, y: 610 }, { zoom: 2.2 }) },
@@ -196,9 +203,9 @@ export const basementScript: NarratedScript = {
       characters: [
         { who: "nora", x: 650, scale: DS, facing: "right",
           actions: [{ frame: 0, action: "sit", seat: 190, view: "quarter" }],
-          expressions: [{ frame: 0, expression: "neutral", intensity: 0.6 }, { frame: W("Fine,"), expression: "neutral", intensity: 0.4 }, { frame: W("But"), expression: "smile", intensity: 0.15 }], gaze: [{ frame: 0, x: 0.4, y: 0.6 }, { frame: W("Fine,"), x: 0.6, y: 0 }], turn: 0.4 },
+          expressions: [{ frame: 0, expression: "neutral", intensity: 0.6 }, { frame: W("Fine,"), expression: "neutral", intensity: 0.4 }, { frame: W("But"), expression: "smile", intensity: 0.24 }], gaze: [{ frame: 0, x: 0.4, y: 0.6 }, { frame: W("Fine,"), x: 0.6, y: 0 }], turn: 0.4 },
         { who: "jessWet", x: 1280, scale: DS, facing: "left", actions: [{ frame: 0, action: "sit", seat: 190, view: "quarter" }],
-          expressions: [{ frame: 0, expression: "worry", intensity: 0.4 }, { frame: W("rent."), expression: "surprise", intensity: 0.3 }], gaze: { x: -0.5, y: 0.5 } },
+          expressions: [{ frame: 0, expression: "worry", intensity: 0.64 }, { frame: W("rent."), expression: "surprise", intensity: 0.48 }], gaze: { x: -0.5, y: 0.5 } },
       ],
       props: [
         { prop: "cup", x: 960, y: 722, scale: 1.0, front: true, keys: [{ frame: 0, x: 960, y: 722 }, { frame: W("pushed"), x: 960, y: 722 }, { frame: W("table."), x: 1120, y: 734 }] },

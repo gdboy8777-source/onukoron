@@ -1,34 +1,32 @@
-# Agent 4: a new film from a new narration, speed, SKILL.md
+# Agent 4: speed first, then a two-minute film
 
 Status: READY
-Round: 8
+Round: 9
 
 ## Goal
-The test of the product: you get a narration nobody has worked with and direct the film with `SKILL.md`. The story is ready: `public/audio/basement.wav`, `.txt`, `.words.json`, `.cues.json` (58 s; checked
-by the manager). Nora drives her sister Jess through the night, and there is a surprise at the diner. A quiet, strange comedy: serious faces, long looks.
+`film-basement` is the best film so far, and `SKILL.md` is now good enough to give to somebody else. Two things stand in the way of the product: a minute of film takes more than half an hour to render, and no film is longer than a minute.
 
 ## Build, in this order. Save after each
-1. **`film-basement`** (`src/film/scripts/basement.ts`). At least 20 shots, four fifths of the time medium or closer. Places: `bedroom` (the phone rings), `car` (night, `state: { speed, rain }`), `diner` (night). Quoted lines
-   get moving lips. The three pictures that must work: Jess wet and silent in the car; Tyler outside the window in the rain, seen past Nora's shoulder; the third cup pushed across the table. New things
-   you need (cup that slides, suitcase, plate): draw them in `src/film/` as props. Nora's thoughts (noises in the pipes, missing cheese) are two quick pictures of their own: funny inserts.
-   Agent 3 improves car and diner at the same time: use names and `state`, no positions of their furniture that you did not look up.
-2. **Repair in the two old films** what the new framing left: `film-robot` 2026-2300 holds the same officer for 4 seconds, cut to what he sees and to Rosa; close-ups of one person leave half of the picture empty: move
-   the head nearer to the middle (look room 0.18 instead of 0.33), or show the other person's shoulder.
-3. **`SKILL.md`**: rewrite the chapter on shots with the helpers of round 7, add the 12-row table "sentence, feeling, shot, action", the rule "everything is drawn by code, never AI pictures or videos", and everything
-   you had to find out in item 1.
-4. **Speed.** You measured that the rim filter costs 68 of 176 ms a frame. Draw the rim light without a filter over the whole picture, or only over the people's area. Then the next most expensive layer.
+1. **Speed.** Time 120 frames of `film-thursday` and of `film-basement` (car, diner). The rim filter costs about 68 ms of 180 per frame because it filters the whole picture: filter only the box around the people, or draw the edge without a filter. Look for other whole-picture filters and blurs
+   (soft people, night grade, fog). Goal: half the time, and a still that a viewer cannot tell from the old one. **Submit this alone.**
+2. **`film-chair`** from `public/audio/chair.wav` (118 s; words and cues are ready): 'The Seventh Chair'. A family comedy that becomes tender. Grandma = `rosa`, the narrator is `nora`, Leo is her son, Sam her husband; `walter` and `dot` are new people that films know by name.
+   Agent 3 builds the table for seven and the closet, Agents 1, 2 and 5 finish Walter: write the script with what exists now, it gets better when their work arrives. Draw the props you miss (shoe box, letters, flowers, spoon, potatoes).
+   **Submit when `check-film` says OK and the sheet looks right. Do not render the whole film in your session: the manager does that.** Render only 10 seconds for the reel.
+3. **Acting.** The manager made the feelings in `film-basement` 1.6 times stronger: intensity 0.3 cannot be seen in a medium shot. Put that in `SKILL.md` (visible from 0.5; a peak 0.8 to 1) and correct the table. Every person changes posture or does something in every shot longer than 2 seconds.
+4. **Test `SKILL.md` on yourself**: note every place where you had to look into the code. Those are its gaps: fill them. Add the seat positions of all sets to `docs/skill/parts.md`.
 
 ## Acceptance
-- [ ] `clips/film-basement.mp4` whole, with sound; `check-film` without warnings; every picture arrives with its word
-- [ ] A sheet of 30 frames of the new film; you looked at 10 full-size frames
-- [ ] Time of 120 frames of `film-thursday`, before and after, same machine
+- [ ] The frames named above, before and after, in `reports/agent-4/round-9/`
 - [ ] `npm run check` and `npm test` pass. A test that asserts the old look may be changed: say which and why
-- [ ] Looked at `film-thursday` and `film-robot` as sheets **and at three full-size frames of each**: that is what the user sees
+- [ ] Looked at `film-basement`, `film-thursday` and `film-robot` as sheets **and at two full-size frames of each**: that is what the user sees
 - [ ] `REPORT.md`: what a viewer would still find odd, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 7
-- [ ] `REPORT.md` also for round 7 (framing), which was not submitted
-- [ ] `scripts/submit.sh` succeeds. **Submit after item 1**, then go on and submit again
+- [ ] `showreel.mp4` (AGENTS.md, section 5) with "before" from round 8
+- [ ] `scripts/submit.sh` succeeds
 
-## Manager review of round 7
-Your session ended before the submission; the manager merged your branch. Framing by name changed the films more than anything else: thursday went from 44% to 79% of the time in medium or
-closer. Repaired: a child on a high chair was framed too low (`headOf`). `speed` and `rain` are now known states.
+## Your session is short. Plan for it
+Sessions end without warning, often after about 15 minutes of work; four of five were lost in round 8 before the submission. So: **item 1, then a small reel made of before and after stills, a short report, and submit. Only then item 2.**
+Submit again after each further item. One render at a time.
+
+## Manager review of round 8
+Merged, though the session ended before the report. The film is cinematic. The manager changed: rain only on the glass (`state.rain` of the diner instead of the prop `rainGlass`, which fell inside the room: delete the prop), Tyler stands at the place Agent 3 made, Nora sleeps in pajamas,
+stronger feelings, and the framing test follows your new `look`.

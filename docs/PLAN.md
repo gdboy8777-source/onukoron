@@ -31,7 +31,8 @@ curves, not as a target to measure, not in reports. If a session has an image or
 | 5. Acting | Done: `film-robot`. Classic animation everywhere: a library of acting (sit, phone, laugh, cry, argue), better hair, hands and light, more places and people | The feeling of a scene is clear without sound |
 | 6. Better drawing | Heads, hair, bodies and places; first version of `SKILL.md` | Done in part: places and `SKILL.md` good; people still stiff and flat |
 | 7. Living people | Faces, hair, hands and clothes as good as `study-face`, for everybody; people framed closer; two new places | Done for faces, cloth and framing; hair, necks and hands follow |
-| 8. Everybody, and a new film | Every person as good as Nora; a third film from a new narration, directed with `SKILL.md` | `film-basement` can be shown to the user from start to end |
+| 8. Everybody, and a new film | Every person as good as Nora; a third film from a new narration, directed with `SKILL.md` | `film-basement` can be shown to the user from start to end (done) |
+| 9. Two minutes | Rendering twice as fast, people who act and do things, a film of two minutes with seven people | `film-chair` can be shown to the user from start to end |
 
 Rounds repeat until the user is satisfied. Every round also ends with something the user can
 **watch**: a showreel from each agent (`AGENTS.md`, section 5) and one from the manager.

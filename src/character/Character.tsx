@@ -50,6 +50,7 @@ const LAYERS: Record<LayerKind, { hem: number; g: number; sleeve: number; sg: nu
   flannel: { hem: 60, g: 8, sleeve: 1.9, sg: 6, gap: 0.2, band: false },
   denimJacket: { hem: -8, g: 6, sleeve: 1.84, sg: 4, gap: 0.2, band: true },
   cardigan: { hem: 66, g: 9, sleeve: 1.95, sg: 6, gap: 0.2, band: true },
+  blazer: { hem: 62, g: 7, sleeve: 1.92, sg: 5, gap: 0.2, band: false }, // stand-in by the manager until round 9: agent 1 draws lapels, buttons, a breast pocket
 };
 const BOTTOMS = {
   jeans: { g: 3, hem: 1.93, taper: 0 },

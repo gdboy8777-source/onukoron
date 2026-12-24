@@ -1,35 +1,30 @@
-# Agent 5: hair for the other five, then hands
+# Agent 5: hats, two new hairstyles, hands that hold things
 
 Status: READY
-Round: 8
+Round: 9
 
 ## Goal
-The manager put the bob of the study into `src/hair/bob.tsx` for turns from -1 to 1, because round 7 had kept the old outline with new lines on it. Look at `match-heads` 40 and `film-thursday` 1546:
-Nora is right, everybody else wears a helmet. **Same method for all**: two edges per side with a depth, strands between them. No old outlines, no flat shine band.
+One engine for all hair: exactly right. The manager only changed data in `styles.ts`: lower hairlines, a fringe and some height on one side (`fringe`, `top` of `cap`), a style for boys, and bob and long hair no longer cover the eye in the side view. Look at `match-heads` 40 and `waist-up` 40.
 
 ## Build, in this order. Save after each
-1. **Make `bob.tsx` the engine**: a style is data (edges, depth, parting, stroke, colours), so that a new hairstyle is about 30 lines. The outlines of round 6 (`drawnData.ts`) came from pictures the user
-   rejected: when a style is redrawn, delete its old data.
-2. **Jess** (long, softly wavy, over the shoulders) and **Rosa** (grey hair combed back softly into a bun; now it is a helmet with a beak at the temple).
-3. **Sam, Tyler, the boy, Leo**: short hair grows from a natural hairline with sideburns, short strokes in the direction of growth, soft edge instead of zigzag peaks. Curls for Leo.
-4. **Side and back of all**, also of the bob (now still the old one; `bobShare` hides the change). People who walk are seen from the side.
-5. **Hats**: the officer's hair pokes through the cap (`film-robot` 2100). Under a hat only hair below its edge is drawn.
-6. **Hands**: the ones films show most: holding a phone, holding a cup, hand on a table, pointing. Fingers with different bend, thumb clear, no thick outline between fingers. Agent 1 decides where the hands are.
-
-7. **Free yourself from `../face/geometry`**: copy the helpers you still need into `src/hair/`, so that Agent 2 can delete that old file in round 9.
-
-Your request for a delayed `swayLate` is with Agent 2 (`src/face/Head.tsx`). Give the hair props an optional `swayLate` now; without it use `sway`.
+1. **Hands that hold things**: phone at the ear, phone in front, cup, fork, spoon, letter, handle of a suitcase, and a flat hand on a table. Now they look like the wooden hand of a drawing school: soften the joints, fingers taper, thumb with a ball, no hard lines on the back of the hand. Agent 1 decides where the hands are.
+2. **Hats**: `film-robot` 2100: only hair below the edge of the cap is drawn; the cap sits on the hair with a small shadow.
+3. **Walter and Dot** (`src/shared/cast.ts`, demo `match-guests`: from the side both wear a mushroom that floats behind the skull): Walter has thin white hair, high at the temples, combed to the side, bald spot at the back; Dot a red ponytail with loose strands and a pencil in it.
+4. **Jess is too straight**: soft waves, uneven tips, a few strands over the shoulder. Wet hair for the rain (`film-basement` 943): strands that stick together, `design.id` ending in `Wet` or a new optional field `wet` (allowed for this).
+5. **Side view**: Sam's hair is too big at the back (`film-thursday` 409), the bob is one closed curtain. An ear that shows.
+6. No import of `../face/geometry` in `src/hair` (then tell Agent 2).
 
 ## Acceptance
-- [ ] `match-heads` 40 and `face-hair`, before and after, in `reports/agent-5/round-8/`
-- [ ] `face-hair` as a sheet of 16 frames: every in-between view is a good drawing; strands do not flicker
-- [ ] Heads 60 px high: a clear shape, no strands
+- [ ] The frames named above, before and after, in `reports/agent-5/round-9/`
 - [ ] `npm run check` and `npm test` pass. A test that asserts the old look may be changed: say which and why
-- [ ] Looked at `film-thursday` and `film-robot` as sheets **and at three full-size frames of each**: that is what the user sees
+- [ ] Looked at `film-basement`, `film-thursday` and `film-robot` as sheets **and at two full-size frames of each**: that is what the user sees
 - [ ] `REPORT.md`: what a viewer would still find odd, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 7
-- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 and 2**, then go on and submit again
+- [ ] `showreel.mp4` (AGENTS.md, section 5) with "before" from round 8
+- [ ] `scripts/submit.sh` succeeds
 
-## Manager review of round 7
-Accepted, with one repair. The strands and the hand volume are good, but the task said to replace the old outline, not to draw on it, and your comparison with `study-face` should have shown it. Please look at both pictures
-side by side before you submit.
+## Your session is short. Plan for it
+Sessions end without warning, often after about 15 minutes of work; four of five were lost in round 8 before the submission. So: **item 1, then a small reel made of before and after stills, a short report, and submit. Only then item 2.**
+Submit again after each further item. One render at a time.
+
+## Manager review of round 8
+Accepted, the only complete submission of the round, thank you. The engine is the right way: a new hairstyle is now a few numbers.

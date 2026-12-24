@@ -29,7 +29,7 @@ const BOB: HairData = {
   side: {
     l: {
       a: [[84, -200], [24, -230], [-70, -220], [-150, -172], [-198, -92], [-216, 10], [-214, 120], [-176, 224]],
-      b: [[98, -150], [100, -100], [78, -52], [56, 14], [48, 84], [46, 150], [56, 200], [70, 224]],
+      b: [[92, -160], [86, -118], [58, -66], [30, 0], [14, 70], [8, 140], [14, 196], [26, 224]],
     },
     r: { a: sliver([84, -196], [98, -104]), b: sliver([84, -196], [98, -104]) },
   },
@@ -65,7 +65,7 @@ const LONG: HairData = {
   side: {
     l: {
       a: [[84, -202], [14, -232], [-80, -222], [-160, -176], [-212, -96], [-234, 20], [-240, 150], [-226, 302]],
-      b: [[98, -150], [100, -100], [78, -52], [54, 20], [42, 100], [38, 200], [44, 280], [58, 334]],
+      b: [[92, -160], [86, -118], [58, -66], [30, 10], [12, 100], [6, 200], [12, 280], [24, 334]],
     },
     r: { a: sliver([84, -198], [98, -104]), b: sliver([84, -198], [98, -104]) },
   },
@@ -97,6 +97,10 @@ export type CapOptions = {
   strands: HairData["strands"];
   rim?: number; swing?: number; shine?: number;
   bumps?: HairData["bumps"]; knot?: HairData["knot"];
+  /** A fringe: how far the hair falls over the forehead left (screen) and right of the parting. The larger side is the sweep. */
+  fringe?: [number, number];
+  /** Extra height of the hair on top, left and right: hair that stands up on one side looks combed, not cut with a ruler. */
+  top?: [number, number];
   /** How far the hair covers the temple (0 = a bare temple, 1 = covered down to the ear). */
   temple?: number;
 };
@@ -104,23 +108,25 @@ const RING: P3[] = [[52, -176, 28], [84, -154, 18], [106, -118, 11], [115, -78, 
 const NORMAL: P[] = [[0.25, -0.97], [0.55, -0.84], [0.82, -0.57], [0.96, -0.28], [1, -0.03], [1, 0.05]];
 export const cap = (o: CapOptions): HairData => {
   const { px, lift, thick: T, hy, burn: bu, nape } = o;
+  const [fl, fr] = o.fringe ?? [0, 0], [tl, tr] = o.top ?? [0, 0];
+  const FALL = [0.7, 1, 0.75, 0.3, 0.05, 0, 0, 0], RISE = [0.8, 1, 0.8, 0.35, 0, 0];
   const th = [lift, lift * 0.75 + T * 0.25, lift * 0.35 + T * 0.65, T, T, T];
   const outer = (sx: 1 | -1): P3[] => [
-    [px, -190 - lift, 22],
-    ...RING.map(([x, y, z], i): P3 => [sx * (x + NORMAL[i][0] * th[i]), y + NORMAL[i][1] * th[i], [20, 14, 8, 0, -4, -6][i]]),
+    [px, -190 - lift - 0.8 * Math.max(tl, tr), 22],
+    ...RING.map(([x, y, z], i): P3 => [sx * (x + NORMAL[i][0] * th[i]), y + NORMAL[i][1] * th[i] - (sx > 0 ? tr : tl) * RISE[i + 1 > 5 ? 5 : i + 1], [20, 14, 8, 0, -4, -6][i]]),
     [sx * (119 + T * 0.8), bu + 12, -10],
   ];
   const ys = [hy, hy + 6, hy + 30, hy + 62, hy + 90, 0, 0, bu];
   ys[5] = lerp(ys[4], bu, 0.4); ys[6] = lerp(ys[4], bu, 0.75);
   const bx = [px, 66, 92, 106, 113, 116, 117, 117];
   const zs = [34, 28, 16, 9, 5, 3, 2, 2];
-  const inner = (sx: 1 | -1): P3[] => bx.map((x, i): P3 => [i === 0 ? x : sx * x, ys[i], zs[i]]);
+  const inner = (sx: 1 | -1): P3[] => bx.map((x, i): P3 => [i === 0 ? x : sx * x, ys[i] + (i === 0 ? Math.max(fl, fr) * FALL[0] : (sx > 0 ? fr : fl) * FALL[i]), zs[i]]);
   const strip = (sx: 1 | -1): Strip3 => ({ a: outer(sx), b: inner(sx) });
   // Profile, looking right. The hair above the temple and ear; a thin edge in front, the nape behind.
-  const L = lift;
+  const L = lift, f = Math.max(fl, fr);
   const sideL: Strip2 = {
-    a: [[74, -166 - L * 0.5], [34, -196 - L], [-40, -200 - L], [-104, -176 - L * 0.6], [-142, -120], [-156 - T, -50], [-152 - T, 10], [-128 - T * 0.4, nape]],
-    b: [[70, hy], [86, hy + 36], [90, hy + 66], [72, bu - 26], [58, bu], [18, bu - 30], [-60, bu - 14], [-120, nape - 10]],
+    a: [[80, -160 - L * 0.6], [38, -194 - L], [-36, -200 - L], [-100, -178 - L * 0.6], [-138 - T * 0.2, -124], [-152 - T * 0.4, -54], [-146 - T * 0.4, 8], [-118 - T * 0.2, nape]],
+    b: [[70, hy + f * 0.6], [86, hy + 36 + f * 0.5], [90, hy + 66], [72, bu - 26], [58, bu], [18, bu - 30], [-60, bu - 14], [-120, nape - 10]],
   };
   const backL: Strip2 = {
     a: [[0, -190 - L], [-60, -184 - L * 0.9], [-104, -150 - L * 0.5], [-126 - T * 0.5, -100], [-130 - T * 0.6, -40], [-128 - T * 0.6, 10], [-120 - T * 0.4, 50], [-100, nape]],
@@ -139,10 +145,15 @@ export const cap = (o: CapOptions): HairData => {
 };
 void m3;
 
-export const SAM_HAIR = cap({ px: -34, lift: 22, thick: 16, hy: -140, burn: 6, nape: 74, strands: { count: 80, width: [1, 2.2], wave: 5, darkEvery: 4 } });
-export const TYLER_HAIR = cap({ px: 6, lift: 30, thick: 18, hy: -156, burn: 4, nape: 70, rim: 0.6, strands: { count: 90, width: [1.2, 2.8], wave: 12, darkEvery: 3 } });
-export const LEO_HAIR = cap({ px: 0, lift: 12, thick: 8, hy: -146, burn: -10, nape: 60, rim: 0.45, bumps: { a: 17, b: 9 }, strands: { count: 120, width: [1.4, 2.4], wave: 4, darkEvery: 3, curl: 8 } });
+export const SAM_HAIR = cap({ px: -34, lift: 20, thick: 13, hy: -138, fringe: [8, 34], top: [0, 14], burn: 6, nape: 74, strands: { count: 80, width: [1, 2.2], wave: 5, darkEvery: 4 } });
+export const TYLER_HAIR = cap({ px: 6, lift: 24, thick: 14, hy: -138, fringe: [16, 10], top: [6, 0], burn: 4, nape: 70, rim: 0.6, strands: { count: 90, width: [1.2, 2.8], wave: 12, darkEvery: 3 } });
+/** A boy: a soft fringe over the forehead, short at the sides. */
+export const BOY_HAIR = cap({ px: 24, lift: 22, thick: 12, hy: -138, burn: -14, nape: 62, rim: 0.45, fringe: [52, 30], top: [10, 2], strands: { count: 90, width: [1.2, 2.6], wave: 9, darkEvery: 4 } });
+export const LEO_HAIR = cap({ px: 0, lift: 12, thick: 8, hy: -130, burn: -34, fringe: [14, 14], nape: 60, rim: 0.45, bumps: { a: 17, b: 9 }, strands: { count: 120, width: [1.4, 2.4], wave: 4, darkEvery: 3, curl: 8 } });
 export const ROSA_HAIR = cap({ px: -4, lift: 6, thick: 6, hy: -134, burn: -22, nape: 40, swing: 0.3, shine: 1.4, strands: { count: 80, width: [0.9, 1.8], wave: 4, darkEvery: 3 }, knot: { at: [0, -178, -104], r: 52 } });
+
+/** The style of a person: a child with "messy" or "short" hair has a fringe. */
+export const styleOf = (d: CharacterDesign): HairData | undefined => (d.age === "child" && (d.hairStyle === "messy" || d.hairStyle === "short") ? BOY_HAIR : STYLES[d.hairStyle]);
 
 export const STYLES: Partial<Record<CharacterDesign["hairStyle"], HairData>> = {
   bob: BOB, long: LONG, short: SAM_HAIR, messy: TYLER_HAIR, curlyShort: LEO_HAIR, bun: ROSA_HAIR,

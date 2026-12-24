@@ -1,6 +1,6 @@
 import type { CharacterDesign } from "../shared/types";
 import { EngineBack, EngineFront } from "./engine";
-import { STYLES } from "./styles";
+import { styleOf } from "./styles";
 
 /** The hair of a person: back layer (behind head and neck) and front layer (over the skull). Both are made by the engine from the data of the style. */
 type Props = {
@@ -13,13 +13,13 @@ type Props = {
 
 /** The hair that hangs at the back, and a bun that is behind the head. Head space. */
 export const HairBack = ({ design, ow, turn, sway = 0, swayLate }: Props) => {
-  const data = STYLES[design.hairStyle];
+  const data = styleOf(design);
   return data ? <EngineBack data={data} design={design} ow={ow} turn={turn} sway={sway} swayLate={swayLate} /> : null;
 };
 
 /** The hair over the skull, from the hairline up; seen from behind everything. Head space. */
 export const HairFront = ({ design, ow, turn, sway = 0, swayLate }: Props) => {
-  const data = STYLES[design.hairStyle];
+  const data = styleOf(design);
   return data ? <EngineFront data={data} design={design} ow={ow} turn={turn} sway={sway} swayLate={swayLate} /> : null;
 };
 
