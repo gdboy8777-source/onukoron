@@ -21,6 +21,13 @@ State: IN PROGRESS
 - [ ] REPORT.md, reel, submit
 - [ ] loop 2 (other frames, doubt findings), final loop with no new blocker/major
 
+## Loop 2 (session 2)
+- Looked at: reference sheet and frames, basement sheets (2 s) + strips 9.2-10.4, 20.4-22.6, 23.4-25.4, 34-36.6, 43.6-45.2, 53.4-54.6, 57.1-58.3, full frame 6.9; thursday sheets 1.5 s + full frames 10.4, 28.5; robot sheets of all 3290 frames (every 91) + full frames 1000, 1110, 1978, 2353 + strip 2000-2300.
+- New findings: C-071 slipper over face (robot 18.4 s), C-072 boot over robot (33 s), C-073 laughing head without chin (39.2 s).
+- Removed: C-018 (Jess's eyes are open at 24 s; only blinks, I checked a strip). Rewritten: C-020 (Tyler's eyes are open, he does not move), C-026 (wiper over Jess's face, now major), C-065 (officer's mouth is NOT closed on 'Ma'am'; real problem is the cut away from the robot before 'unarmed'), C-066 minor.
+- Confirmed by strip: C-025 (mouth shape B held 57.4-57.8, cue file), C-005, C-009, C-017.
+- Robot frames are at 60 fps (3290 frames = 54.8 s).
+
 ## Where things are
 reports/agent-6/round-9/findings.json (finished draft), SHOTS.md (finished), work/ (not uploaded) holds frames.
 The script that builds findings is work/gen.py (not saved): edit findings.json directly in a later session.

@@ -458,32 +458,6 @@
    ]
   },
   {
-   "id": "C-018",
-   "film": "basement",
-   "atS": 24.0,
-   "box": [
-    0.45,
-    0.3,
-    0.25,
-    0.15
-   ],
-   "severity": "major",
-   "area": "acting",
-   "seenBy": "senior-animator",
-   "origin": "part",
-   "status": "new",
-   "what": "Jess's eyes are shut for the whole sentence \"She ordered two coffees\" (23.7 to 25 s) and again at 53.9 s, with a flat neutral face. It looks as if she has fallen asleep or is bored, not that she orders in a polite, tense way.",
-   "why": "The sister who is in trouble and has just done a strange thing is expressionless; closed eyes stand for 1 second or more look like a mistake.",
-   "fix": "Blink only 3 to 4 frames long, once every 3 to 5 seconds. For \"ordered\", Jess looks at the menu / a waiter off-screen to the right, the mouth makes a short order.",
-   "cause": "src/film/scripts/basement.ts scene \"diner-order\": expression neutral with gaze y 0.3 plus the blink system in src/face/eyes.tsx holding at a half closed lid; (measured at 24.0 and 53.9 s).",
-   "done_when": "In a strip from 23.5 to 25.5 s the eyes are open in at least 90 % of the frames.",
-   "title_bn": "জেসের চোখ অনেকক্ষণ বন্ধ",
-   "note_bn": "কফি অর্ডারের সময় জেস ঘুমিয়ে আছে মনে হয়।",
-   "alsoAt": [
-    53.9
-   ]
-  },
-  {
    "id": "C-019",
    "film": "basement",
    "atS": 36.8,
@@ -521,13 +495,13 @@
    "seenBy": "senior-animator",
    "origin": "part",
    "status": "new",
-   "what": "Tyler (34.0 to 36.7 s) stands like a statue with his eyes closed and one hand on his hip and does not move at all. \"He wasn't angry\" is said while his eyes are shut.",
-   "why": "He is the surprise of the story and he is the least alive person in it. A figure with closed eyes in the rain reads as asleep or a prop.",
+   "what": "Tyler stands outside in the rain from 34.0 to 36.7 s with one hand on his hip and does not change at all: the pose of 34.0 s is the pose of 35.4 s, no breath, no weight shift, no head movement; only one blink at 34.9 s. Raindrops are drawn on top of him, not between him and the glass.",
+   "why": "The big reveal (the man was outside the whole time) is carried by a cut-out that looks like a shop dummy, so the moment has no feeling and no menace.",
    "fix": "Eyes open, slow breathing, a shift of weight, drops of water coming from his hair, a look at the window at \"angry\", the chin down at \"suitcase\".",
    "cause": "src/film/scripts/basement.ts scene \"window\": tylerWet \"stand\" with sad 0.48; the eyes close when the blink hits at the cut.",
-   "done_when": "He moves in every second of 34 to 37 s and the eyes are open in 90 % of the frames.",
-   "title_bn": "টাইলার মূর্তির মতো, চোখ বন্ধ",
-   "note_bn": "বৃষ্টিতে দাঁড়িয়ে আছে, কিন্তু কিছুই নড়ে না।"
+   "done_when": "A strip at 0.25 s steps over 34 to 36.7 s shows the shoulders, head or hips of Tyler changing at least three times.",
+   "title_bn": "টাইলার মূর্তির মতো দাঁড়িয়ে",
+   "note_bn": "বৃষ্টিতে দাঁড়ানো টাইলার একটুও নড়ে না, শুধু একবার চোখ ফেলে।"
   },
   {
    "id": "C-021",
@@ -664,20 +638,22 @@
     0.5,
     0.4
    ],
-   "severity": "minor",
+   "severity": "major",
    "area": "light",
    "seenBy": "viewer",
    "origin": "part",
    "status": "new",
-   "what": "A black wiper stick runs across the picture in front of Jess's body (11.0, 13.25 and 18.3 s) and over her arm. It reads as a pole through the woman.",
+   "what": "A black wiper arm sweeps across the inside of the car and over Jess's face and nose (9.3 to 9.9 s; it touches her nose at 9.86 s), and again over her arm at 13.25 and 18.3 s. A wiper is outside the glass; the people sit behind the camera side of it.",
    "why": "The wipers are drawn on the dashboard side but in front of the people, so it seems that she is stabbed by a pole.",
    "fix": "Draw the wipers behind the windshield glass layer, above the dash line and behind the people, or hide them when a person is in the frame.",
    "cause": "src/scene/sets/car.tsx the wiper block (lines ~37-50) and the draw order of the front layer in src/scene/Stage.tsx.",
    "done_when": "No black bar overlaps a face or torso.",
-   "title_bn": "ওয়াইপারের কাঠি শরীর ফুঁড়ে যায়",
-   "note_bn": "জেসের শরীরের ওপর দিয়ে কালো ডাণ্ডা চলে যায়।",
+   "title_bn": "ওয়াইপার মুখের ওপর দিয়ে যায়",
+   "note_bn": "গাড়ির ভেতরে বসা জেসের নাকের ওপর দিয়ে ওয়াইপার চলে যায়।",
    "alsoAt": [
-    11.0,
+    9.4,
+    9.86,
+    13.25,
     18.3
    ]
   },
@@ -1135,28 +1111,27 @@
   {
    "id": "C-065",
    "film": "robot",
-   "atS": 36.2,
+   "atS": 37.4,
    "box": [
-    0.2,
+    0.1,
     0.05,
     0.5,
-    0.7
+    0.8
    ],
-   "severity": "major",
-   "area": "sync",
-   "seenBy": "2d-animator",
-   "origin": "part",
+   "severity": "minor",
+   "area": "camera",
+   "seenBy": "director",
+   "origin": "directing",
    "status": "new",
-   "what": "The officer's line \"Ma'am, he said, I believe he is unarmed\" runs from 34 to 38 s; in the frames at 33.8, 35.0 and 36.2 s his mouth is closed and at 36.2 s his eyes are shut too. His look at 33.8 s goes straight ahead, not down to the robot at his boot.",
-   "why": "The punchline of the film is said by a man whose mouth does not move and who does not look at the thing he speaks about.",
-   "fix": "Put the officer's quote in the quotes list so that his mouth follows the cue shapes, look down to the robot at \"unarmed\", a one-frame double take, a dry nod of the head at the end.",
-   "cause": "src/film/scripts/robot.ts scene \"bump\": quotes cop1 \"Ma'am,\" and cop1 W(\"I\",0,1) to W(\"unarmed.\"): the quote exists, so check the cue file public/audio/robot.cues.json for the range 35 to 38 s.",
-   "done_when": "A strip at 0.15 s steps over 34 to 38 s shows the officer's mouth moving on each word.",
-   "title_bn": "পুলিশের কথা, কিন্তু মুখ বন্ধ",
-   "note_bn": "শ্রেষ্ঠ হাসির লাইন বলার সময় অফিসারের ঠোঁট নড়ে না।",
+   "what": "The film's last joke \"I believe he is unarmed\" (36.5 to 37.85 s) is shown over a shot of the officer's legs and the robot at his boot only until 37.0 s; at 37.4 s the picture cuts to Grandma's blank face, so the word \"unarmed\" (37.27 s) lands on a reaction that has nothing to do with it. The officer's mouth is on screen only for \"Ma'am\" (34.7 s).",
+   "why": "The robot at the boot is the picture that makes the line funny, and it leaves the screen about 0.3 s before the word it belongs to.",
+   "fix": "Hold the legs-and-robot picture until 37.9 s, then cut to Grandma at 38.0 s; or cut back to the officer in profile on \"he is\", with the robot visible at the bottom of the frame for \"unarmed\".",
+   "cause": "src/film/scripts/robot.ts scene \"bump\": the cut to Grandma is timed at W(\"is\",0) instead of after W(\"unarmed.\",1).",
+   "done_when": "At the word \"unarmed\" the robot and the boot are on screen.",
+   "title_bn": "হাসির লাইনের সময় ভুল ছবি",
+   "note_bn": "'নিরস্ত্র' কথাটার আগেই ছবি রোবট থেকে সরে যায়।",
    "alsoAt": [
-    33.8,
-    35.0
+    34.7
    ]
   },
   {
@@ -1169,7 +1144,7 @@
     0.5,
     0.9
    ],
-   "severity": "major",
+   "severity": "minor",
    "area": "logic",
    "seenBy": "viewer",
    "origin": "directing",
@@ -1288,6 +1263,85 @@
    "alsoAt": [
     10.5
    ]
+  },
+  {
+   "id": "C-071",
+   "film": "robot",
+   "atS": 18.4,
+   "box": [
+    0.33,
+    0.12,
+    0.2,
+    0.65
+   ],
+   "severity": "major",
+   "area": "prop",
+   "seenBy": "viewer",
+   "origin": "between-parts",
+   "what": "At 18.1 to 19.6 s the pink slipper that Grandma \"grabbed\" is held upright in front of her mouth and nose, like a fan or a face mask; only her eyes show above it. The hand that holds it is below the slipper, under her chin, and the sole faces the camera.",
+   "why": "She is about to throw it at a burglar. A woman who hides behind her slipper looks like a joke the film did not intend, and the viewer cannot read what the slipper is for.",
+   "fix": "Hold the slipper by the heel in the right hand, arm raised beside the head with the toe pointing forward (a throwing pose), or down at the hip while she looks at the door. Never in front of the face. Put the held-prop anchor of slipperUp at the hand, not at the chin.",
+   "cause": "src/film/scripts/robot.ts scene with held slipperUp (W(\"grabbed\",12) to W(\"picked\",6), close-up rosaPj); anchor of the prop \"slipperUp\" in src/character/Character.tsx / src/film/props.tsx and the \"hold\" pose of the close-up.",
+   "done_when": "A still at 18.4 s shows Grandma's whole face and a slipper in a hand beside the head.",
+   "title_bn": "চপ্পল মুখের সামনে ধরা",
+   "note_bn": "দাদী চপ্পল দিয়ে নিজের নাক-মুখ ঢেকে রেখেছেন, কেন বোঝা যায় না।",
+   "alsoAt": [
+    18.1,
+    19.0,
+    19.6
+   ],
+   "status": "new"
+  },
+  {
+   "id": "C-072",
+   "film": "robot",
+   "atS": 33.0,
+   "box": [
+    0.45,
+    0.45,
+    0.3,
+    0.45
+   ],
+   "severity": "major",
+   "area": "staging",
+   "seenBy": "2d-animator",
+   "origin": "part",
+   "what": "At 32.9 to 33.5 s the officer's black boot overlaps the robot: the toe of the boot is drawn over the grey rim of the robot and the robot's shadow runs under the boot. The robot does not squash, tilt or stop, and the boot does not lift. At 36.5 s the boot stands in the same place.",
+   "why": "The line is \"the robot bumped into his boot\". The picture shows a boot standing on top of a machine, so the bump is not seen and the officer seems to step on it.",
+   "fix": "Place the robot beside the boot with a gap of one finger, then let it travel one step into the boot, stop, give a small bounce back (4 frames) and let the boot rock a few pixels. Draw the robot in front of the boot or clearly beside it, with its own shadow.",
+   "cause": "src/film/scripts/robot.ts scene \"bump\": prop robot x position equals the boot x of the officer; the layer order of props and legs.",
+   "done_when": "A strip over 32.5 to 33.8 s shows a gap, a touch and a rebound; the robot is never under the boot.",
+   "title_bn": "বুটের নিচে রোবট",
+   "note_bn": "রোবট 'ধাক্কা' দেয় না, বুটের নিচে ঢুকে থাকে।",
+   "alsoAt": [
+    32.9,
+    33.5,
+    36.5
+   ],
+   "status": "new"
+  },
+  {
+   "id": "C-073",
+   "film": "robot",
+   "atS": 39.2,
+   "box": [
+    0.25,
+    0.15,
+    0.35,
+    0.6
+   ],
+   "severity": "major",
+   "area": "face",
+   "seenBy": "2d-animator",
+   "origin": "engine",
+   "what": "Grandma's laugh (39.2 s): the lower jaw and chin are cut away: the open mouth sits on the outline of the face, the chin line is missing and the head looks like a mask sliding off a thin neck stalk. The head is also tilted so far that it leaves the shoulders.",
+   "why": "The laughing face is the happy end of the film, and it looks painful and slightly horrifying.",
+   "fix": "For the laugh shape, move the jaw down as a separate piece that is still inside the head outline, draw the chin below the mouth, and cap the head tilt at about 12 degrees so the neck stays connected to the collar.",
+   "cause": "src/character/Character.tsx (mouth shape and jaw for expression \"laugh\", very old head); src/character/actions.ts \"laugh\" (head tilt).",
+   "done_when": "A still at 39.2 s shows a closed chin line under the open mouth and a neck that meets the collar.",
+   "title_bn": "হাসিতে দাদীর থুতনি নেই",
+   "note_bn": "হাসার সময় দাদীর মাথা গলা থেকে খুলে যাওয়ার মতো লাগে।",
+   "status": "new"
   }
  ]
 }
