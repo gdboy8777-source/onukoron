@@ -1,6 +1,6 @@
 # Agent 3: a table for seven, a closet, and life in the background
 
-Status: READY
+Status: WAITING (the critic looks at the films first)
 Round: 9
 
 ## Goal

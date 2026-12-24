@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Saves work in progress to GitHub. Usage: scripts/save.sh <1-5> "What you did"
+# Saves work in progress to GitHub. Usage: scripts/save.sh <1-6> "What you did"
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 source scripts/lib.sh
 need_agent "${1:-}"; agent="$1"; message="${2:-}"
-[[ -n "$message" ]] || { echo "Usage: $0 <1-5> \"What you did\"" >&2; exit 2; }
+[[ -n "$message" ]] || { echo "Usage: $0 <1-6> \"What you did\"" >&2; exit 2; }
 
 branch="$(git branch --show-current)"
 [[ "$branch" =~ ^agent-$agent/round-[0-9]+$ ]] || { echo "You are on '$branch'. Run scripts/start.sh $agent first." >&2; exit 1; }

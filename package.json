@@ -11,7 +11,8 @@
     "video": "node scripts/remotion.mjs video",
     "reel": "node scripts/remotion.mjs reel",
     "cues": "node scripts/cues.mjs",
-    "align": "python3 scripts/align.py"
+    "align": "python3 scripts/align.py",
+    "audit": "python3 scripts/audit.py"
   },
   "dependencies": {
     "@fontsource/hind-siliguri": "5.3.1",

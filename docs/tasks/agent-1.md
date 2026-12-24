@@ -1,6 +1,6 @@
 # Agent 1: actions, phone, a blazer, better hands at work
 
-Status: READY
+Status: WAITING (the critic looks at the films first)
 Round: 9
 
 ## Goal

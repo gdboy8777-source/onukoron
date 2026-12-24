@@ -1,6 +1,6 @@
 # Agent 2: strong feelings, two new faces, warm skin at night
 
-Status: READY
+Status: WAITING (the critic looks at the films first)
 Round: 9
 
 ## Goal

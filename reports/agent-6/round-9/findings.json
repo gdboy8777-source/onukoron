@@ -1,0 +1,66 @@
+{
+  "films": {
+    "basement": { "video": "reports/manager/round-8/showreel.mp4", "words": "public/audio/basement.words.json" },
+    "thursday": { "video": "reports/manager/round-9/clips/film-thursday.mp4", "words": "public/audio/thursday.words.json" }
+  },
+  "verdict": "First six findings by the manager, as an example of the form. The critic replaces this line.",
+  "verdict_bn": "প্রথম ছয়টি নমুনা",
+  "next_bn": ["যে কাজের কথা বলা হয়, সেটা ছবিতে দেখানো", "হাত যেন জিনিস সত্যি ধরে"],
+  "findings": [
+    {
+      "id": "C-001", "film": "basement", "atS": 54.3, "box": [0.62, 0.53, 0.18, 0.24], "severity": "blocker", "area": "logic", "seenBy": "viewer", "origin": "directing", "status": "new",
+      "what": "The voice says Nora pushes the third cup across the table. Nobody touches it: the cup slides alone, and her hands stay in the air beside the table.",
+      "why": "It is the turning point of the story, the moment she forgives. The viewer sees a ghost cup instead.",
+      "fix": "Shot from the side of the table: her hand reaches, closes on the saucer, pushes; the cup follows the hand; Jess looks from the cup to her.",
+      "cause": "src/film/scripts/basement.ts, scene \"push\": the prop has its own keys, Nora only has the action sit",
+      "done_when": "In a strip of 12 frames the hand is on the saucer from the start to the end of the push.",
+      "title_bn": "কাপ নিজে নিজে চলে", "note_bn": "নোরা কাপ ঠেলে দেওয়ার কথা, কিন্তু কেউ কাপ ছোঁয় না।"
+    },
+    {
+      "id": "C-002", "film": "basement", "atS": 21.5, "box": [0.38, 0.55, 0.24, 0.15], "severity": "major", "area": "logic", "seenBy": "director", "origin": "between-parts", "status": "new",
+      "what": "Two steaming coffees stand on the table while the voice says they stopped at the diner. She orders them only two seconds later, and nobody ever brings anything.",
+      "why": "The joke is the third cup. If cups are simply there, a third one means nothing.",
+      "fix": "Empty table at first. Someone serves two cups on \"two coffees\", and a third is put down on \"third\", in an insert.",
+      "cause": "src/scene/sets/diner.tsx draws two cups as part of the set; it has no state for them",
+      "done_when": "No cup is visible before the word \"coffees\", and the third arrives in a hand.",
+      "title_bn": "অর্ডারের আগেই কফি", "note_bn": "কফি চাওয়ার আগেই দুই কাপ টেবিলে। কেউ এনে দেয় না।"
+    },
+    {
+      "id": "C-003", "film": "basement", "atS": 2.0, "box": [0.46, 0.13, 0.08, 0.18], "severity": "blocker", "area": "body", "seenBy": "2d-animator", "origin": "part", "status": "new",
+      "what": "Nora's far hand grows out of her chest without an arm. She lies stiff on top of the blanket with her eyes wide open, before the phone rings.",
+      "why": "It is the first picture of the film. It looks like a horror story or a broken doll, and the phone wakes nobody.",
+      "fix": "Under the blanket, on her side, eyes shut, one arm under the pillow. On \"rang\" the eyes open, then the hand goes to the phone.",
+      "cause": "src/character/, action \"lie\": the standing body is turned by 90 degrees; expression at frame 0 is neutral with open eyes",
+      "done_when": "A still at 1 s shows a sleeping person, with two arms that can be followed from shoulder to hand.",
+      "title_bn": "বুক থেকে হাত বেরিয়েছে", "note_bn": "ঘুমানোর কথা, কিন্তু চোখ খোলা, আর একটা হাত শূন্যে।"
+    },
+    {
+      "id": "C-004", "film": "basement", "atS": 48.0, "box": [0.29, 0.14, 0.44, 0.78], "severity": "blocker", "area": "logic", "seenBy": "viewer", "origin": "directing", "status": "new",
+      "what": "\"The noises in the pipes\": loose pieces of pipe stand in the middle of the hallway, joined to nothing, in front of the furniture.",
+      "why": "Nobody has pipes there. The viewer stops listening to ask what this is, and the clue about the basement is lost.",
+      "fix": "A basement corner: pipes along the ceiling, water heater, a sleeping bag at the edge of the light. The pipe shakes, dust falls. Or Nora in bed listening to the floor.",
+      "cause": "src/film/scripts/basement.ts, scene \"thought-pipes\": set hallway with the prop pipes; there is no basement set",
+      "done_when": "Somebody who sees only this picture says \"basement\" or \"noise in the pipes\".",
+      "title_bn": "ঘরের মাঝখানে পাইপ", "note_bn": "পাইপ কোথাও লাগানো নেই, ঘরের মাঝে দাঁড়িয়ে আছে।"
+    },
+    {
+      "id": "C-005", "film": "basement", "atS": 6.9, "box": [0.44, 0.71, 0.12, 0.29], "severity": "major", "area": "hands", "seenBy": "senior-animator", "origin": "between-parts", "status": "new",
+      "what": "The key is as long as her forearm and hangs below an open palm. No finger holds it.",
+      "why": "The hand and the key do not belong together, so the picture looks pasted.",
+      "fix": "A key of finger length on a ring, between thumb and first finger, or a fist with the key ring around a finger. Then show it in an insert.",
+      "cause": "src/film/props.tsx, key: fixed size; src/hands/: no hand shape for holding a ring",
+      "done_when": "The key is at most as long as the palm, and a finger passes through the ring.",
+      "title_bn": "চাবি হাতের সমান বড়", "note_bn": "চাবি কেউ ধরে নেই, খোলা হাতের নিচে ঝুলছে।"
+    },
+    {
+      "id": "C-006", "film": "basement", "atS": 56.5, "box": [0.03, 0.2, 0.96, 0.7], "severity": "major", "area": "camera", "seenBy": "critic", "origin": "directing", "status": "new",
+      "what": "The same picture again: Nora in the middle, the same huge red car behind her. The diner scenes return to it about eight times, with nearly the same face.",
+      "why": "The last line is the joke of the film and looks like every shot before it. The car is larger than the actress and draws the eye.",
+      "fix": "Give each beat its own picture: over the shoulder, hands and cup, Tyler through the glass. Move the parked cars out of the close shots. Keep one new, tighter picture for the last line.",
+      "cause": "src/film/scripts/basement.ts: closeUp(\"nora\") with the same x in five scenes; src/scene/sets/diner.tsx: cars behind both seats",
+      "done_when": "In a sheet of the film no three shots in the diner look the same.",
+      "title_bn": "একই ছবি বারবার", "note_bn": "ডাইনারে একই মুখ, একই লাল গাড়ি, প্রায় আটবার।",
+      "alsoAt": [27.0, 28.5, 39.0, 45.0, 46.5, 57.0]
+    }
+  ]
+}

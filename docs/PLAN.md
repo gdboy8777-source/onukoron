@@ -47,11 +47,12 @@ Rounds repeat until the user is satisfied. Every round also ends with something 
 | 4 | Director: `SKILL.md`, film engine, story scripts, speed, sound | `src/film/`, `Stage` and camera |
 | 5 | Hair, hats, hands and things in the hand | `src/hair/`, `src/hands/` |
 
-There are five agents since round 6 (three before). Exact files are in `OWNERS`. Where two areas touch, a file
+Agent 6, the critic, judges the films before new tasks are written ([CRITIC.md](CRITIC.md)). There are five workers since round 6 (three before). Exact files are in `OWNERS`. Where two areas touch, a file
 fixes the numbers: [style/HEAD.md](style/HEAD.md) for head and hair, `src/shared/types.ts` for everything else.
 
 ## Manager audit, for each pull request
 
+0. Read the report of the critic. Every blocker in it goes into a task before anything new is built.
 1. Only owned folders changed, and no secrets (`scripts/preflight.sh`).
 2. The task's acceptance list is met.
 3. Claims are checked against the reference, or by running and rendering the code. Merge all
