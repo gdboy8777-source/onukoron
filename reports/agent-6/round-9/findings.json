@@ -755,29 +755,6 @@
    "note_bn": "প্রথম দৃশ্যেই দুটো কুশন সোফা ছেড়ে হাওয়ায়।"
   },
   {
-   "id": "C-042",
-   "film": "thursday",
-   "atS": 16.5,
-   "box": [
-    0.12,
-    0.1,
-    0.25,
-    0.78
-   ],
-   "severity": "major",
-   "area": "body",
-   "seenBy": "viewer",
-   "origin": "engine",
-   "status": "new",
-   "what": "At 16.5 s the husband is see-through: the chair back, the table cloth and the napkin can be seen through his head, shirt and arm, while the boy next to him is solid. By 18.0 s he is solid.",
-   "why": "A ghost at the dinner table for the line \"and my husband\". Whether this is a dissolve or a layering fault, the viewer sees a man made of glass.",
-   "fix": "Do not cross-dissolve two shots in which a person stands in the same place; cut. If the fade is wanted, fade the whole picture and not a single person. Hold the husband at full opacity from the first frame.",
-   "cause": "src/film/scripts/thursday.ts scene \"dining\": the husband \"sam\" has showFrom: W(\"And\", -8, 2), a fade-in of the person; at 16.5 s the fade is still running.",
-   "done_when": "At every frame of 16 to 19 s the chair is hidden behind the man.",
-   "title_bn": "স্বামী স্বচ্ছ, ভূতের মতো",
-   "note_bn": "টেবিলে বসা স্বামীর শরীরের ভেতর দিয়ে চেয়ার দেখা যায়।"
-  },
-  {
    "id": "C-043",
    "film": "thursday",
    "atS": 18.0,
@@ -844,7 +821,7 @@
    "seenBy": "viewer",
    "origin": "part",
    "status": "new",
-   "what": "While the woman says \"You must be Nora\", Nora's mouth is open too (24.0 s, an \"o\" while the woman is silent; 25.5 s, an open mouth with a half-closed eye while the woman speaks). Two mouths move for one voice.",
+   "what": "While the woman says \"You must be Nora\", Nora's mouth is open too (24.0 s, an \"o\" while the woman is silent; 25.5 s, an open mouth with a half-closed eye while the woman speaks). Two mouths move for one voice. Measured on a strip: Nora's mouth is open from 24.4 to 26.4 s although the woman is the one who speaks (words from 25.35 s), and at 25.5 s Nora has one eye shut and one open, like a wink, in the most tense moment.",
    "why": "The viewer cannot tell who speaks. It looks like both women are speaking at once; the reaction is read as a speech.",
    "fix": "A listener keeps the mouth closed: put Nora's surprise in the eyes and brows (eyes wide, brows up) and a small breath; no mouth shapes unless her own quote is on.",
    "cause": "src/film/scripts/thursday.ts scene \"door\": Nora has expression \"surprise\" from W(\"smiled\",8) and \"worry\" at W(\"Nora,\",10); the expression mouth is drawn while the woman speaks (listen is not set to false).",
@@ -937,12 +914,12 @@
     0.14,
     0.6
    ],
-   "severity": "major",
+   "severity": "minor",
    "area": "body",
    "seenBy": "2d-animator",
    "origin": "part",
    "status": "new",
-   "what": "The boy has the head of a child but a thin, tube-like neck, and his hands are folded in front of his belly (16.5 to 19.5 s). His head is about a third of his height, but he stands as tall as the table edge. The husband at 3.0 s has the same tube neck.",
+   "what": "The boy (16.2 to 17.2 s) has a head as big as an adult's with a spiky hairdo and a very thin neck, about a third of the head's width, and his hands rest open and flat at belt height without holding the chair. In the dining shot (17.3 s) he is half the husband's height but has the same head size.",
    "why": "The child looks like a puppet with a head put on a pole.",
    "fix": "Give the child a shorter, thicker neck, shoulders closer to the ears, round cheeks and a lower body size (about 0.6); let him move (heel rock, a look at the plates).",
    "cause": "src/character/proportions.ts child and teen build; src/shared design of the boy.",
@@ -950,7 +927,7 @@
    "title_bn": "ছেলেটির গলা সরু নলের মতো",
    "note_bn": "বাচ্চার মাথা বড়, গলা সরু ডাণ্ডার মতো লম্বা।",
    "alsoAt": [
-    3.0
+    17.3
    ]
   },
   {
