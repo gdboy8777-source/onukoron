@@ -558,7 +558,7 @@ export const REST_NAMES = Object.keys(REST) as RestName[];
 
 const hand = (h: HandName, roll?: number): HandP => (roll === undefined ? HANDS[h] : { ...HANDS[h], roll });
 
-function restArms(f: number, ctx: Ctx, b: Params, k: number, seated: boolean): [ArmP, ArmP] {
+function restArmsFeeling(f: number, ctx: Ctx, b: Params, k: number, seated: boolean): [ArmP, ArmP] {
   const free = (1 - k) as 0 | 1; // the arm on the side of the free leg is the busy one
   const arms: [ArmP, ArmP] = [b.arm[0], b.arm[1]];
   const br = Math.sin((f / 210) * TAU + ctx.ph[2]);
@@ -616,6 +616,71 @@ function restArms(f: number, ctx: Ctx, b: Params, k: number, seated: boolean): [
   return arms;
 }
 
+// ---------- calm resting hands: five positions, a different order for every person ----------
+// Arms down, one hand on the other arm, a hand in the pocket (standing); hands in the lap, a hand on the table, one
+// hand on the other arm (sitting). Each person has their own start and order, and changes slowly, with a long blend.
+type Calm = "down" | "pocket" | "onArm" | "lap" | "thighs" | "table";
+const CALM_STAND: Calm[] = ["down", "onArm", "pocket"];
+const CALM_SEAT: Calm[] = ["lap", "onArm", "thighs"];
+
+function calmArms(name: Calm, f: number, ctx: Ctx, b: Params, k: number, seated: boolean): { arms: [ArmP, ArmP]; front: number } {
+  const base = restArmsFeeling(f, ctx, b, k, seated);
+  const br = Math.sin((f / 210) * TAU + ctx.ph[2]);
+  const flip = seeded(`${ctx.id}-hand-side`) < 0.5 ? 0 : 1; // which arm does the busy thing
+  const busy = flip as 0 | 1;
+  const other = (1 - flip) as 0 | 1;
+  const arms: [ArmP, ArmP] = [base[0], base[1]];
+  switch (name) {
+    case "pocket":
+      // the near hand goes into the front pocket, the other hangs
+      arms[0] = { tx: 0.06, ty: 0.66, bias: 0.4, wrist: 8, ax: -20, out: 1, hand: hand("fist", 72) };
+      return { arms, front: 0 };
+    case "onArm":
+      if (seated) {
+        // one hand rests on the forearm of the other, in the lap
+        arms[1] = { tx: 0.4, ty: 0.58 + 0.006 * br, bias: 0.5, wrist: 4, ax: 8, out: 0.2, hand: hand("loose", 70) };
+        arms[0] = { tx: 0.36, ty: 0.5, bias: 0.5, wrist: 10, ax: 48, out: 0.1, hand: hand("soft", 105) };
+        return { arms, front: 0 };
+      }
+      // the near hand holds the other arm above the elbow; the other arm hangs a little forward
+      arms[1] = { tx: 0.1, ty: 0.9, bias: 0.4, wrist: 2, ax: -4, out: 0.2, hand: hand("loose", 82) };
+      arms[0] = { tx: 0.14, ty: 0.5, bias: 0.4, wrist: 8, ax: 128, out: 0.2, hand: hand("soft", 110) };
+      return { arms, front: 0 };
+    case "table":
+      // a hand lies flat on the table, the other stays in the lap
+      arms[busy] = { tx: 0.62, ty: 0.56 + 0.004 * br, bias: 0.5, wrist: 0, ax: -4, out: 0.1, hand: hand("flat", 30) };
+      arms[other] = { tx: 0.38, ty: 0.58, bias: 0.5, wrist: 4, ax: 6, out: 0.15, hand: hand("relaxed", 60) };
+      return { arms, front: 0 };
+    case "thighs":
+      arms[0] = { tx: 0.46, ty: 0.84, bias: 0.5, wrist: 2, ax: -6, out: 0.3, hand: hand("loose", 60) };
+      arms[1] = { tx: 0.5, ty: 0.86, bias: 0.5, wrist: 2, ax: -6, out: 0.3, hand: hand("relaxed", 70) };
+      return { arms, front: 0 };
+    default:
+      return { arms: base, front: 0 };
+  }
+}
+
+/** Calm rest of a person at frame `f`: `down`/`lap` is the base pose. Only the neutral feeling `relaxed` changes. */
+function restArms(f: number, ctx: Ctx, b: Params, k: number, seated: boolean): { arms: [ArmP, ArmP]; front: number } {
+  // Seated, the rest `pocket` means: a hand lies on the table (RestName has no "table" yet; asked of the manager).
+  if (seated && ctx.rest === "pocket") return calmArms("table", f, ctx, b, k, true);
+  if (ctx.rest !== "relaxed") return { arms: restArmsFeeling(f, ctx, b, k, seated), front: 0 };
+  const list = seated ? CALM_SEAT : CALM_STAND;
+  const P = 330 + Math.floor(seeded(`${ctx.id}-calm-p`) * 5) * 40;
+  const off = seeded(`${ctx.id}-calm-o`) * P;
+  const t = f + off;
+  const slot = Math.floor(t / P);
+  const ph = t - slot * P;
+  const step = list.length > 2 ? 1 + Math.floor(seeded(`${ctx.id}-calm-s`) * (list.length - 1)) : 1;
+  const s0 = Math.floor(seeded(`${ctx.id}-calm-0`) * list.length);
+  const at = (n: number) => list[(((s0 + n * step) % list.length) + list.length) % list.length];
+  const A = calmArms(at(slot), f, ctx, b, k, seated);
+  const w = smooth((ph - (P - 50)) / 50);
+  if (w <= 0) return A;
+  const B = calmArms(at(slot + 1), f, ctx, b, k, seated);
+  return { arms: [blend(A.arms[0], B.arms[0], w), blend(A.arms[1], B.arms[1], w)], front: lerp(A.front, B.front, w) };
+}
+
 function posture(f: number, ctx: Ctx, vw: { side: number; back: number }, b: Params): Params {
   const { d } = ctx;
   const p = d.p;
@@ -646,7 +711,7 @@ function posture(f: number, ctx: Ctx, vw: { side: number; back: number }, b: Par
       ...b, px, hipH, sit: 1, sitD: D, tilt: 0,
       lean: b.lean + sp.lean * 0.8 + 1.5, hx: b.hx + sp.hx * 0.7, hy: b.hy + sp.hy * 0.6, roll: b.roll + sp.roll * (-lat), sh: sp.sh,
       foot: [0, 1].map((i) => ({ x: px + LAT[i] * p.hipHalf * c * 1.14 + D[i] * s, lift: 0, angle: (i ? 5 : -5) * c })) as Params["foot"],
-      arm: restArms(f, ctx, b, k, true),
+      arm: restArms(f, ctx, b, k, true).arms,
     };
   }
   const w = sp.w;
@@ -665,8 +730,8 @@ function posture(f: number, ctx: Ctx, vw: { side: number; back: number }, b: Par
     tilt: lat * 4.4 * w * c,
     lean: b.lean + sp.lean + lat * 3 * w * c,
     hy: b.hy + sp.hy, hx: b.hx + sp.hx, roll: b.roll - lat * sp.roll, sh: sp.sh,
-    arm: restArms(f, ctx, b, k, false),
-    armsFront: ctx.rest === "shy" || (ctx.rest === "sad") ? 1 : 0,
+    arm: restArms(f, ctx, b, k, false).arms,
+    armsFront: ctx.rest === "shy" || (ctx.rest === "sad") ? 1 : restArms(f, ctx, b, k, false).front,
   };
 }
 

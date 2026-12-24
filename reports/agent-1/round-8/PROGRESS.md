@@ -3,12 +3,12 @@
 State: IN PROGRESS
 
 ## Next step
-Step 3: five resting hand positions in `restArms` (src/character/pose.ts), different per person. Then clips + REPORT + submit, then step 4 (new actions), step 5 (phone).
+Make clips + REPORT + showreel, submit. Then step 4 (new actions in pose.ts paramsFor), step 5 (phone).
 
 ## Steps
 - [x] 1. Neck: shorter (`NECK_DROP` per age in proportions.ts), flared base, jaw shadow, two faint muscles, no band (Character.tsx)
 - [x] 2. Shoulders: trunk slope runs on to the arm (SECS in Character.tsx); the garment's top edge is the neckline curve (outline(..., ring)); clean U neckline, no hook. Small corner on the far shoulder in quarter view may remain.
-- [ ] 3. Five calm resting hand positions, different per person/posture
+- [x] 3. Calm resting hands: standing down/onArm/pocket, seated lap/onArm/thighs; seated rest "pocket" = hand on the table (calmArms in pose.ts). Different order and timing per person.
 - [ ] 4. New actions: handOnChest, handToMouth, handOver, leanIn, turnAway
 - [ ] 5. Phone held against ear
 - [ ] 6. (optional) hips, knees in front view
