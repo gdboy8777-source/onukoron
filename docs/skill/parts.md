@@ -56,6 +56,11 @@ Hats: `hat: { kind: "policeCap" | "baseballCap" | "beanie", color, shade }`. Hai
 | `phone` | the palm | screen glow |
 | `armchair` | middle of the floor | seat 120 px at scale 1; use scale 1.4 with `seat: 168` |
 | `leaves` | base | soft dark leaves; put in `foreground` with `blur` |
+| `cup` | middle of the saucer | 84 px wide, steam; slides with `keys` |
+| `suitcase` | the grip | hangs from the hand, 150 x 105 px |
+| `pipes` | middle of the floor | old pipes that clank, a drip; 420 x 440 px |
+| `cheese` | middle of the board | a board with a bite of cheese, crumbs, a wrapper and a knife |
+| `rainGlass` | top left of the window | rain on a window 1320 x 520 px: x 300, y 150 in the diner |
 
 Prop keys: `keys: [{ frame: W("kitchen."), x: 1500 }]` moves x, y, rotate, scale from key to key (eased).
 

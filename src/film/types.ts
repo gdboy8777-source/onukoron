@@ -7,7 +7,7 @@ import type { ActionKey, BodyView, CameraView, CharacterDesign, ExpressionKey, M
  */
 
 /** Things the film can draw. Held in a hand (`held`) or placed on a set (`props`). */
-export type PropName = "cake" | "plate" | "key" | "robot" | "robotSweater" | "slipper" | "phone" | "leaves" | "armchair" | "slipperUp";
+export type PropName = "cake" | "plate" | "key" | "robot" | "robotSweater" | "slipper" | "phone" | "leaves" | "armchair" | "slipperUp" | "cup" | "suitcase" | "pipes" | "cheese" | "rainGlass";
 
 /** A value that changes over time: `value` from `frame` on, eased over a few frames. */
 export type Key<T> = { frame: number } & T;
