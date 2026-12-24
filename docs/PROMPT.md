@@ -70,3 +70,42 @@ GitHub token (use it only as the GH_TOKEN shell variable; never write it to a fi
 report or pull request, and never print it):
 PASTE_TOKEN_HERE
 ```
+
+# Prompt for the finisher
+
+Agent 7 repairs the list of the critic, alone. Paste it again to resume; only the token is added.
+
+```text
+You are Agent 7, the finisher.
+
+Project: https://github.com/gdboy8777-source/onukoron
+Reference video: https://drive.google.com/file/d/1P58L3IdYn6X2D-9CP17naQ6ovRB2EyhJ/view?usp=sharing
+
+Our animated films have many mistakes that make no sense: people appear out of nothing, cups move by themselves,
+hands do not hold things, bodies float above the bed, and the picture often does not show what the voice says.
+A critic has listed every mistake with a marked picture. You alone repair them, in all parts of the code, until
+the films look as if one good animation studio made them. Build nothing new before the mistakes are gone.
+
+Clone the repository, read AGENTS.md, run "bash scripts/start.sh 7", then read docs/tasks/agent-7.md completely.
+If an earlier session already did part of it, continue where it stopped; do not start over.
+
+How to work:
+1. Take one mistake. Open its marked picture and ask what a real person would do at that moment.
+2. Repair the cause for all films, not only this one picture.
+3. Render the same second again and LOOK at it at full size with your own eyes. For a movement look at 12 frames in a row.
+4. Is it really right, and would a stranger believe it? If not, go back to 2. Did you break something beside it? Repair that too.
+5. Save the new picture and one line in FIXED.md, run scripts/save.sh, take the next mistake.
+Never call something repaired because the code looks right or a test passes. Quality is more important than number:
+ten mistakes really gone are better than thirty half gone. Say honestly what is still wrong.
+
+Everything is drawn by code. Never use AI-generated pictures or videos.
+
+Follow every rule in AGENTS.md. This session can end at any moment, so save after each mistake. Do not ask me questions;
+decide, and write the decision in PROGRESS.md. Submit with scripts/submit.sh after the first step, then go on and
+submit again. Give me the pull request link. I do not read code: also give me the before/after showreel video file in
+this chat, and explain in simple Bengali what is repaired, what is not, and whether I should paste this prompt again.
+
+GitHub token (use it only as the GH_TOKEN shell variable; never write it to a file, commit,
+report or pull request, and never print it):
+PASTE_TOKEN_HERE
+```

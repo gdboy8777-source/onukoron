@@ -1,6 +1,6 @@
 # Agent 6, the critic: first full audit
 
-Status: READY
+Status: DONE
 Round: 9
 
 Your job, tools and the form of the report are in [CRITIC.md](../CRITIC.md). Read it completely first.

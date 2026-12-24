@@ -1,6 +1,6 @@
 # Status
 
-Only the manager edits this file. **Only Agent 6, the critic, works now. Agents 1 to 5 wait for its report.**
+Only the manager edits this file. **Only Agent 7, the finisher, works now. All others wait.**
 The goal of the project is in [PLAN.md](PLAN.md).
 
 | Agent | Task | Status |
@@ -10,7 +10,8 @@ The goal of the project is in [PLAN.md](PLAN.md).
 | 3 | [A table for seven, a closet, warm light](tasks/agent-3.md) | WAITING |
 | 4 | [Speed, then the two-minute film `film-chair`](tasks/agent-4.md) | WAITING |
 | 5 | [Hands that hold things, hats, two new hairstyles](tasks/agent-5.md) | WAITING |
-| 6 | [The critic: first full audit of all films](tasks/agent-6.md) | READY |
+| 6 | [The critic: first full audit of all films](tasks/agent-6.md) | DONE |
+| 7 | [The finisher: repair what the critic found, alone](tasks/agent-7.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -72,3 +73,7 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
 - 2026-12-24: the user finds the films still full of mistakes and illogical things, and suspects that five agents make the result uneven. New role: Agent 6, the critic
   ([CRITIC.md](CRITIC.md)), with tools that print the spoken words below each picture and mark every problem. Nobody had started round 9, so agents 1 to 5 wait: the manager
   writes their tasks again from the report, for one agent or for several.
+- 2026-12-24: report of the critic reviewed (`reports/agent-6/round-9/`; its session ended before the pictures and the reel, the manager made them and rendered `film-robot`).
+  Every finding was checked against its picture; two were wrong and are removed (C-014, C-041), nine corrected. New among the root causes: people fade in inside the picture.
+- 2026-12-24: **one agent instead of five** for the repair. Almost half of the faults sit between the parts or in the choice of the shot, and a hand on a cup needs body, hand, prop, script
+  and table at once: with five owners nobody could repair it. New role: Agent 7, the finisher, owns all of `src/`. Agents 1 to 5 come back for separate new parts, when the critic finds no blocker any more.

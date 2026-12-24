@@ -32,7 +32,9 @@ curves, not as a target to measure, not in reports. If a session has an image or
 | 6. Better drawing | Heads, hair, bodies and places; first version of `SKILL.md` | Done in part: places and `SKILL.md` good; people still stiff and flat |
 | 7. Living people | Faces, hair, hands and clothes as good as `study-face`, for everybody; people framed closer; two new places | Done for faces, cloth and framing; hair, necks and hands follow |
 | 8. Everybody, and a new film | Every person as good as Nora; a third film from a new narration, directed with `SKILL.md` | `film-basement` can be shown to the user from start to end (done) |
-| 9. Two minutes | Rendering twice as fast, people who act and do things, a film of two minutes with seven people | `film-chair` can be shown to the user from start to end |
+| 9. Critic | Every fault of the three films, with pictures | Done: `reports/agent-6/round-9/FINDINGS.md` |
+| 10. Repair | One agent (7) repairs every finding, cause by cause | The critic looks again and finds no blocker |
+| 11. Two minutes | Rendering twice as fast, people who act and do things, a film of two minutes with seven people | `film-chair` can be shown to the user from start to end |
 
 Rounds repeat until the user is satisfied. Every round also ends with something the user can
 **watch**: a showreel from each agent (`AGENTS.md`, section 5) and one from the manager.
@@ -47,7 +49,7 @@ Rounds repeat until the user is satisfied. Every round also ends with something 
 | 4 | Director: `SKILL.md`, film engine, story scripts, speed, sound | `src/film/`, `Stage` and camera |
 | 5 | Hair, hats, hands and things in the hand | `src/hair/`, `src/hands/` |
 
-Agent 6, the critic, judges the films before new tasks are written ([CRITIC.md](CRITIC.md)). There are five workers since round 6 (three before). Exact files are in `OWNERS`. Where two areas touch, a file
+Agent 6, the critic, judges the films before new tasks are written ([CRITIC.md](CRITIC.md)). Agent 7, the finisher, repairs what it finds; it owns all code while the others wait. There are five workers since round 6 (three before). Exact files are in `OWNERS`. Where two areas touch, a file
 fixes the numbers: [style/HEAD.md](style/HEAD.md) for head and hair, `src/shared/types.ts` for everything else.
 
 ## Manager audit, for each pull request
