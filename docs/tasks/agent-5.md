@@ -1,36 +1,35 @@
-# Agent 5: hair and hands with volume
+# Agent 5: hair for the other five, then hands
 
 Status: READY
-Round: 7
+Round: 8
 
 ## Goal
-Compare `npm run still -- study-face 112 work/s.png` with `npm run still -- match-heads 40 work/h.png`. The hair of the study
-(`src/check/study.tsx`, our own code) is made of two edges per side and about 80 fine strands between them, with a shine and a few dark locks. That
-is **the new hair**. Our old hair was measured on pictures the user rejected: replace it, do not adjust it. Read `docs/style/HEAD.md` first.
+The manager put the bob of the study into `src/hair/bob.tsx` for turns from -1 to 1, because round 7 had kept the old outline with new lines on it. Look at `match-heads` 40 and `film-thursday` 1546:
+Nora is right, everybody else wears a helmet. **Same method for all**: two edges per side with a depth, strands between them. No old outlines, no flat shine band.
 
 ## Build, in this order. Save after each
-1. **A small hair engine** in `src/hair/`: a style is data (edges with depth for the front, own edges for side and back, number of strands, wave, colours),
-   drawn with `viewTurn`, `turned`, `mix` and `between` from `src/shared`. Then **Nora's bob** in all views, as good as the study or better: ends that curl in
-   softly instead of being cut straight, no gap between hair and neck.
-2. **Movement**: tips follow the head 2 to 4 frames later and swing past (`sway`); the strands stay the same from frame to frame, no flicker.
-3. **Hands**, seen in every second shot: soft volume, fingers of different length that bend a little, nails, a clear thumb, thin lines only where fingers
-   touch, a wrist narrower than the hand. First `relaxed`, open, pointing, holding a phone, holding a mug, pinch. Look at how the reference draws the
-   hand-over of the remote at 0:14 and the hand on the lap. `Hand`, `HANDS`, `GRIP` and the origin at the wrist stay.
-4. **The other five**: Sam (short, textured, natural hairline and sideburns), Rosa (grey bun, loose strands), Jess (long, wavy), Tyler, Leo (curls: many
-   small curved strokes along the edge). Every kind of hair has its own stroke: straight, wavy, curly, very curly.
-5. Ponytail, bald, the crowd (`face-crowd`), and hats that sit on the hair.
+1. **Make `bob.tsx` the engine**: a style is data (edges, depth, parting, stroke, colours), so that a new hairstyle is about 30 lines. The outlines of round 6 (`drawnData.ts`) came from pictures the user
+   rejected: when a style is redrawn, delete its old data.
+2. **Jess** (long, softly wavy, over the shoulders) and **Rosa** (grey hair combed back softly into a bun; now it is a helmet with a beak at the temple).
+3. **Sam, Tyler, the boy, Leo**: short hair grows from a natural hairline with sideburns, short strokes in the direction of growth, soft edge instead of zigzag peaks. Curls for Leo.
+4. **Side and back of all**, also of the bob (now still the old one; `bobShare` hides the change). People who walk are seen from the side.
+5. **Hats**: the officer's hair pokes through the cap (`film-robot` 2100). Under a hat only hair below its edge is drawn.
+6. **Hands**: the ones films show most: holding a phone, holding a cup, hand on a table, pointing. Fingers with different bend, thumb clear, no thick outline between fingers. Agent 1 decides where the hands are.
 
-The face in your renders is the old one and will not fit. That is expected (`HEAD.md`, Fit).
+7. **Free yourself from `../face/geometry`**: copy the helpers you still need into `src/hair/`, so that Agent 2 can delete that old file in round 9.
+
+Your request for a delayed `swayLate` is with Agent 2 (`src/face/Head.tsx`). Give the hair props an optional `swayLate` now; without it use `sway`.
 
 ## Acceptance
-- [ ] `match-heads` frame 40 and `face-hair`, before and after, in `reports/agent-5/round-7/`
-- [ ] `face-hair` as a sheet of 16 frames: every in-between view is a good drawing
-- [ ] `character-hands` before and after, and hands in a medium shot of a film
-- [ ] Heads 60 px high: the hair is a clear shape, without strands. Time of 60 frames of `match-heads`, before and after
+- [ ] `match-heads` 40 and `face-hair`, before and after, in `reports/agent-5/round-8/`
+- [ ] `face-hair` as a sheet of 16 frames: every in-between view is a good drawing; strands do not flicker
+- [ ] Heads 60 px high: a clear shape, no strands
 - [ ] `npm run check` and `npm test` pass. A test that asserts the old look may be changed: say which and why
-- [ ] `REPORT.md`: what is still weaker than `study-face`, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 5 or 6
-- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 to 3**, then go on and submit again
+- [ ] Looked at `film-thursday` and `film-robot` as sheets **and at three full-size frames of each**: that is what the user sees
+- [ ] `REPORT.md`: what a viewer would still find odd, the worst first
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 7
+- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 and 2**, then go on and submit again
 
-## Manager review of round 6
-Accepted. The new outline of the bob was a real step away from the striped cap. Hands were not started, so they come early this time.
+## Manager review of round 7
+Accepted, with one repair. The strands and the hand volume are good, but the task said to replace the old outline, not to draw on it, and your comparison with `study-face` should have shown it. Please look at both pictures
+side by side before you submit.

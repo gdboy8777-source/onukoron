@@ -104,7 +104,9 @@ export type FaceProps = {
 };
 
 export type Action = "stand" | "talk" | "point" | "hold" | "walk" | "knock" | "reach"
-  | "sit" | "lie" | "phone" | "crossArms" | "coverFace" | "laugh" | "shrug";
+  | "sit" | "lie" | "phone" | "crossArms" | "coverFace" | "laugh" | "shrug"
+  // Round 8, Agent 1 builds them; until then they look like the nearest old action.
+  | "handOnChest" | "handToMouth" | "handOver" | "leanIn" | "turnAway";
 
 /** How someone walks: timing and posture change, the cycle stays. */
 export type WalkMood = "normal" | "tired" | "angry" | "careful";

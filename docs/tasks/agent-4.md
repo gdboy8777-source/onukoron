@@ -1,36 +1,34 @@
-# Agent 4: closer shots, speed, SKILL.md
+# Agent 4: a new film from a new narration, speed, SKILL.md
 
 Status: READY
-Round: 7
+Round: 8
 
 ## Goal
-Two things from the reference that we do not do: it shows people **from the chest or waist up** nearly all the time, and it cuts every two seconds
-between such pictures. Our films stand far away and show stiff legs. And the new faces, hair and clothes (demo `study-face`) have many
-fine lines, so rendering must get faster now.
+The test of the product: you get a narration nobody has worked with and direct the film with `SKILL.md`. The story is ready: `public/audio/basement.wav`, `.txt`, `.words.json`, `.cues.json` (58 s; checked
+by the manager). Nora drives her sister Jess through the night, and there is a surprise at the diner. A quiet, strange comedy: serious faces, long looks.
 
 ## Build, in this order. Save after each
-1. **Framing by name.** Helpers so that the director writes *who* and *how close*, never numbers: `closeUp(who)`, `medium(who)`,
-   `twoShot(a, b)`, `overShoulder(a, b)`, `insert(thing)`, `wide()`. They find the head by themselves, leave space in the direction of the look, put the eyes on
-   the upper third, never cut a head or a joint, and follow a person who sits down or stands up. Tests for these rules.
-2. **Stage both films again** with them: `film-thursday` and `film-robot`. At least two thirds of the time medium or closer; wide only to say where we are.
-   Two people who talk look at each other (eyes meet), the listener reacts. Repair the weak shots of the last round: Tyler really holds the robot, the
-   missing close-up of Rosa, the "why" shot. A small slow push-in where a feeling grows.
-3. **Speed.** Measure which layer costs what with `src/film/profile.ts` and `reports/agent-4/round-6/bench.mjs`, also for `study-face`: that is what people will cost
-   soon. Then make it cheaper without a visible change: draw what does not move once, no layer that is outside the frame, no filter over the
-   whole picture. Aim: half the time for `film-thursday`. A change in a file of others goes into your report with file, line and proposal.
-4. **`SKILL.md`**: rewrite the chapter on shots with the new helpers; a table "sentence, feeling, shot, action" with 12 examples from our
-   two films; and the user's rule: everything drawn by code, never AI-generated pictures or videos.
-5. If time is left: a new 20-second film of your own with `diner` or `car` (stand-ins until Agent 3's are merged), silent, times written by hand.
+1. **`film-basement`** (`src/film/scripts/basement.ts`). At least 20 shots, four fifths of the time medium or closer. Places: `bedroom` (the phone rings), `car` (night, `state: { speed, rain }`), `diner` (night). Quoted lines
+   get moving lips. The three pictures that must work: Jess wet and silent in the car; Tyler outside the window in the rain, seen past Nora's shoulder; the third cup pushed across the table. New things
+   you need (cup that slides, suitcase, plate): draw them in `src/film/` as props. Nora's thoughts (noises in the pipes, missing cheese) are two quick pictures of their own: funny inserts.
+   Agent 3 improves car and diner at the same time: use names and `state`, no positions of their furniture that you did not look up.
+2. **Repair in the two old films** what the new framing left: `film-robot` 2026-2300 holds the same officer for 4 seconds, cut to what he sees and to Rosa; close-ups of one person leave half of the picture empty: move
+   the head nearer to the middle (look room 0.18 instead of 0.33), or show the other person's shoulder.
+3. **`SKILL.md`**: rewrite the chapter on shots with the helpers of round 7, add the 12-row table "sentence, feeling, shot, action", the rule "everything is drawn by code, never AI pictures or videos", and everything
+   you had to find out in item 1.
+4. **Speed.** You measured that the rim filter costs 68 of 176 ms a frame. Draw the rim light without a filter over the whole picture, or only over the people's area. Then the next most expensive layer.
 
 ## Acceptance
-- [ ] A sheet of both films before and after; the share of time in close, medium and wide shots, before and after
-- [ ] No warning from `check-film` for both films; sync tests stay green
-- [ ] Time of 120 frames of `film-thursday`, before and after, same machine, and a table of what costs how much
-- [ ] `clips/film-thursday.mp4` whole, or its first 15 seconds if time is short
+- [ ] `clips/film-basement.mp4` whole, with sound; `check-film` without warnings; every picture arrives with its word
+- [ ] A sheet of 30 frames of the new film; you looked at 10 full-size frames
+- [ ] Time of 120 frames of `film-thursday`, before and after, same machine
 - [ ] `npm run check` and `npm test` pass. A test that asserts the old look may be changed: say which and why
-- [ ] `REPORT.md`: what is still weaker than `study-face`, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 5 or 6
-- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 and 2**, then go on and submit again
+- [ ] Looked at `film-thursday` and `film-robot` as sheets **and at three full-size frames of each**: that is what the user sees
+- [ ] `REPORT.md`: what a viewer would still find odd, the worst first
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 7
+- [ ] `REPORT.md` also for round 7 (framing), which was not submitted
+- [ ] `scripts/submit.sh` succeeds. **Submit after item 1**, then go on and submit again
 
-## Manager review of round 6
-Accepted: `SKILL.md`, the warnings and the self-test are a very good start. Speed and the weak shots were not reached; they are in this task.
+## Manager review of round 7
+Your session ended before the submission; the manager merged your branch. Framing by name changed the films more than anything else: thursday went from 44% to 79% of the time in medium or
+closer. Repaired: a child on a high chair was framed too low (`headOf`). `speed` and `rain` are now known states.

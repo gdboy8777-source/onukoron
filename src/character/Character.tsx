@@ -1,6 +1,6 @@
 import { useId } from "react";
 import type { ReactNode } from "react";
-import { BODY_HEIGHT, NECK_EDGES, NECK_PIVOT } from "../shared";
+import { BODY_HEIGHT, NECK_EDGES, NECK_PIVOT, lineAt, useLens } from "../shared";
 import type { Action, ActionKey, BodyView, CharacterProps, Outfit } from "../shared";
 import { Hand } from "../hands";
 import { buildTimeline } from "./actions";
@@ -89,9 +89,10 @@ export const Character = (props: RigProps) => {
   const lag = solve(timeline.at(frame - HAIR_LAG).params, d);
   const dir = now.dir;
 
-  const ow = 2 / ssc; // outline: 2 px on the stage
+  const lens = useLens();
+  const ow = lineAt(2, lens) / ssc; // outline: 2 px on the stage, thinner in a close shot
   /** Weave and stitching are left out when the person is under about 450 px high. */
-  const small = BODY_HEIGHT[design.age] * scale < 450;
+  const small = BODY_HEIGHT[design.age] * scale * lens < 450;
   /** The light comes from the left of the picture; in rig space (mirrored by `dir`) that is this x side. */
   const lightX = -dir;
   const outfit = outfitOf(design);

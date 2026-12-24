@@ -1,40 +1,35 @@
-# Agent 2: living faces
+# Agent 2: everyone their own face, a real profile
 
 Status: READY
-Round: 7
+Round: 8
 
 ## Goal
-The most important task of the round. Compare `npm run still -- study-face 112 work/s.png` with `npm run still -- match-heads 40 work/h.png`: the same
-Nora, drawn in two ways. The study (`src/check/study.tsx`, our own code) is **the new face**. Bring it into `src/face/`, make it work for all people and all
-feelings, and then make it better than the study. Read `docs/style/HEAD.md` first: numbers, turn, fit with the hair.
-
-The old curves of skull and face were measured on pictures the user rejected. Replace them; do not adjust them.
+The new faces are the biggest step of the project. Nora is right. Now the others: at the moment they are Nora with other colours. Look at full size at
+`film-thursday` 983 (the boy), 1546 (Jess), 409 (Sam from the side), `film-robot` 2100 (the officer), and `match-heads` 40.
 
 ## Build, in this order. Save after each
-1. **Nora from turn -1 to 1.** Move the face of the study into `Head` / `Face`, with `viewTurn`, `turned` and `widthAt` from `src/shared`. Connect
-   what exists: 15 expressions, gaze, blink, lip sync, tears, light from the side (`light`). Eyes, brows and lips as in the study, or better.
-   Without its hair the study needs an ear and a clean hairline: draw them.
-2. **Side view (2) and back (4)** from the depths in `HEAD.md`: a natural profile, straight nose of normal length (the old one is far too long and
-   pointed), the eye seen from the side. A turn from 1 to 2 is short; judge it as a sheet of 12 frames.
-3. **The other five**, each with an own shape and own eyes: Sam (jaw, soft stubble), Rosa (gentle wrinkles as soft folds, not lines), Jess,
-   Tyler, Leo (child). Then `makePerson`. Skin colours stay as in `cast.ts`; light and shadow tones are calculated from them.
-4. **Feelings, stronger and finer**: brows, lids, cheeks and mouth work together and never left and right the same. The reference
-   is good at big eyes, a raised brow and a crooked mouth; look how far it goes. All 15 on Nora and Sam as a sheet.
-5. Small life: tiny eye movements while someone looks, a swallow, a breath before speaking.
-
-The hair in your renders is the old one and will not fit. That is expected (`HEAD.md`, Fit).
+1. **The boy and Leo are children.** Now: lipstick, eye liner, lashes, folds beside the mouth, a jaw like an adult. A child has a round face with full cheeks, a small nose, a small mouth
+   in skin tones, soft lids, no folds at all.
+2. **Men** (Sam, Tyler, officers): no lashes, no lipstick, thinner upper lip, heavier brows, a jaw with an angle; stubble as a soft shade.
+3. **Mouths when talking and laughing.** Jess and Sam open them too wide, with a big white plate of teeth. Talking is small; teeth are a narrow band in the shade of
+   the lip; the corners stay soft. Only `laugh` and `fear` open wide. Check with real speech in `film-robot`.
+4. **Side view** (Sam walks past in `film-thursday` 219 and 409): the nose is still a beak, there is a pale patch before the ear, the eye looks painted on. Draw a natural profile
+   for each person: forehead, short straight nose, lips, chin, jaw to the ear. The hair of that view belongs to Agent 5.
+5. **Skin at night**: Jess turns grey-violet in `film-thursday` 1546. Keep skin warm with `light` and your own shadow tones.
+6. Folds beside the mouth and under the eyes only with a strong feeling or for Rosa; young people look tired now.
+7. **Small request of Agent 5**: pass `swayLate` to `HairBack` and `HairFront` in `Head.tsx`: the same swing about 6 frames later, for the tips. Add it only when the hair props know it.
+   Leave `geometry.ts` for now: Agent 5 removes the last imports this round, you delete it in round 9.
 
 ## Acceptance
-- [ ] `match-heads` frame 40 and `face-expressions`, before and after, in `reports/agent-2/round-7/`
-- [ ] In every view from -1 to 1 both eyes are whole, and the nose stays inside the face
-- [ ] `face-spin` as a sheet of 16 frames: every frame is a good drawing
-- [ ] 8 of 8 mouth closures, no jumps while turning (the tests)
-- [ ] All six faces at a head height of 60 px and of 700 px: readable and beautiful in both
+- [ ] The frames above, before and after, in `reports/agent-2/round-8/`
+- [ ] A sheet of all six faces in the same calm expression, without hair: you can tell who is who, how old, man or woman
+- [ ] 8 of 8 mouth closures, no jumps while turning
 - [ ] `npm run check` and `npm test` pass. A test that asserts the old look may be changed: say which and why
-- [ ] `REPORT.md`: what is still weaker than `study-face`, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 5 or 6
-- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 and 2**, then go on and submit again
+- [ ] Looked at `film-thursday` and `film-robot` as sheets **and at three full-size frames of each**: that is what the user sees
+- [ ] `REPORT.md`: what a viewer would still find odd, the worst first
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 7
+- [ ] `scripts/submit.sh` succeeds. **Submit after items 1 to 3**, then go on and submit again
 
-## Manager review of round 6
-Merged, although the session ended before the report. The front view was better, but quarter and side view were not: the far eye was cut off and the nose
-too long. Those numbers came from my wrong model sheet, not from you. This round make clips and reel right after item 2.
+## Manager review of round 7
+Accepted, excellent work: the turn, the feelings and the small life of the eyes. The manager changed: fine detail now follows the camera (`useLens`, `smallness`),
+and the ear is hidden under Nora's new hair.

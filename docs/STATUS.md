@@ -1,15 +1,15 @@
 # Status
 
-Only the manager edits this file. **Round 7 is open. All five agents can work at once.**
+Only the manager edits this file. **Round 8 is open. All five agents can work at once.**
 The goal of the project is in [PLAN.md](PLAN.md).
 
 | Agent | Task | Status |
 |---|---|---|
-| 1 | [Upper body and clothes with volume](tasks/agent-1.md) | READY |
-| 2 | [Living faces](tasks/agent-2.md) | READY |
-| 3 | [Materials, a diner, a car](tasks/agent-3.md) | READY |
-| 4 | [Closer shots, speed, `SKILL.md`](tasks/agent-4.md) | READY |
-| 5 | [Hair and hands with volume](tasks/agent-5.md) | READY |
+| 1 | [Neck, shoulders, hands that have a reason](tasks/agent-1.md) | READY |
+| 2 | [Everyone their own face, a real profile](tasks/agent-2.md) | READY |
+| 3 | [Old rooms with new materials, a better car](tasks/agent-3.md) | READY |
+| 4 | [A new film from a new narration, speed, `SKILL.md`](tasks/agent-4.md) | READY |
+| 5 | [Hair for the other five, then hands](tasks/agent-5.md) | READY |
 
 - **WAITING**: do not start. **READY**: start or resume.
 - **CHANGES REQUESTED**: fix what "Manager review" lists. **DONE**: accepted.
@@ -61,3 +61,7 @@ Live progress of an unfinished task is in that agent's branch, in `PROGRESS.md`.
   turns, big eyes, soft volume, fine texture, close framing. Our rules "two flat tones" and the wide quarter turn came from the AI pictures; both
   are cancelled. The study `src/check/study.tsx` proves the new way in code only. Shared helpers: `src/shared/solid.ts`. `HEAD.md` is written
   new from the study, and head and hair are redrawn from it. Stand-ins for `diner` and `car` added. Round 7 opened.
+- 2026-12-23: round 7 reviewed and merged (pull requests 28 to 31, and Agent 4's branch, whose session ended before its report). All tests pass
+  together. The faces, the cloth, the diner and the close framing changed the films completely. The manager put the bob of the study into
+  `src/hair/bob.tsx`, made fine detail and outlines follow the camera (`src/shared/lens.ts`), and repaired the framing of a seated child.
+- 2026-12-23: round 8 opened with a new narration, `public/audio/basement.wav` (car, diner, rain).

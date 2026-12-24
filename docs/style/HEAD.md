@@ -40,6 +40,6 @@ young and lean, Leo round with bigger eyes, Rosa softer cheeks. Their design is 
 2. Hair is drawn from its own two edges per side (along the face, outside) and does not use the skull.
 3. The interface stays: `HairBack`, `HairFront`, `Hat` with their props. Exports of `src/face/geometry.ts` that other folders use stay until the
    new hair is merged. `Head.tsx` (Agent 2) decides the order of the layers.
-4. **Small heads:** `outline` in the props is 2 px in head units, so `outline > 6` means a head less than about 130 px high. Then leave out
+4. **Small heads:** use `smallness(outline, useLens()) > 6` (`src/shared/lens.ts`): it means a head less than about 130 px high **on the screen**, with the zoom of the camera counted in. Then leave out
    strands, pores, lashes and weave: nobody sees them and they cost time.
 5. Each agent sees the other one's **old** part all round. That looks wrong; do not repair it. Judge your part on the grid of `match-heads`.

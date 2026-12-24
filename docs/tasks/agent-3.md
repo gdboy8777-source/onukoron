@@ -1,36 +1,31 @@
-# Agent 3: materials, a diner, a car
+# Agent 3: old rooms with new materials, a better car
 
 Status: READY
-Round: 7
+Round: 8
 
 ## Goal
-Your places are the best part of the project. Now people get soft volume and fine texture (look at the demo `study-face`), so the places must
-have the same richness, and stories need more places. Shots come closer: a set is mostly seen at zoom 1.5 to 2.5, from the waist of
-a person upwards. Rules: `docs/SPEC.md`, "Look". The round 6 rule "no gradients" is cancelled. No blur filters.
+The diner is a beautiful place and your material helpers are ready. Now use them everywhere, and make the car good enough for a whole scene: Agent 4 directs a new story in this
+round that plays in the **car at night in the rain** and in the **diner at night** (`public/audio/basement.txt`: read it).
 
 ## Build, in this order. Save after each
-1. **`diner`** (stand-in in `src/scene/sets/diner.tsx`, already connected): an American diner, day, dusk and night. A booth by a big window with two
-   benches and a table, so that two people sit opposite each other in front of the window; counter, stools, pie case, menu board, hanging lamps, coffee
-   cups, street and parked cars outside. Table and seats are in the same scale and height as in `diningRoom`, so sitting people fit.
-2. **`car`** (stand-in too): the inside seen from the front through the windscreen, two seats, driver on the right side of the picture as in
-   North America, steering wheel, mirror, belts. The world outside moves: `state.speed` 0 to 1; at night lights slide over seats and
-   people. The dashboard is in `foreground`, so it covers people from the chest down. `state.rain` 0 to 1 with wipers if time is left.
-3. **Materials** in `livingRoom` and `kitchen`, the oldest sets: wood with grain, sofa with seams and soft dents, curtains with folds, tiles with a
-   gloss, contact shadows where things stand. Look at them at zoom 2.2: is the back wall behind a head still interesting and calm?
-4. **More life in the background**: curtain in the wind, clock, steam, leaves, a passing car. Slow and small, never next to a talking face.
-5. If time is left: the same for `bedroom` and `hallway`; at night the people must stand out from the wall.
-
-Put a helper for each material in `src/scene/draw.tsx`, so that every later set can use it.
+1. **`car`.** The belts are two thick black bars that cross the picture in front of the faces: draw belts that lie on the chest, soft and narrow, behind the wheel. The orange light edge on dashboard, mirror and sun visors is
+   wrong: no rim light on the car itself. The dashboard takes a third of the picture: lower it, so that people are seen from the chest up at zoom 1.6. Rain (`state.rain`) with drops that run, wipers, and
+   light of lamps through the wet glass. The film may now use `speed` and `rain`.
+2. **`diner` at night in the rain.** `state.rain` here too: rain on the window, wet street with reflections, a place outside behind the glass where a person can stand and be seen (tell the `x`, `y` and scale in `docs` of
+   your report, and give a demo with somebody there). The mirrored sign must stay inside the glass. Seats closer to the table, so that hands reach the cups. Calm behind heads.
+3. **`livingRoom` and `kitchen`** with your helpers: wood grain, sofa seams and dents, curtain folds, tile gloss, contact shadows.
+4. **`diningRoom`** (often in close-ups): the wall is one flat orange, the chairs are flat boxes. Wood, wallpaper, light from the lamp.
+5. If time is left: slow life in the background (curtain, clock, steam, a passing car), never next to a talking face.
 
 ## Acceptance
-- [ ] Demos `places-diner-day`, `places-diner-night`, `places-car-day`, `places-car-night`, each with two people sitting and talking
-- [ ] Each place at zoom 1, 1.6 and 2.4 in `reports/agent-3/round-7/`: no empty edge, nobody floats or stands in a table
-- [ ] Living room and kitchen before and after, beside a frame of `study-face`
-- [ ] Render time of 60 frames of each changed place, before and after: at most 10% slower
+- [ ] Demos `places-car-rain` and `places-diner-rain`, and a person outside the window
+- [ ] Each changed place at zoom 1, 1.6 and 2.4 with two people, before and after
+- [ ] Render time of 60 frames of each changed place: at most 10% slower
 - [ ] `npm run check` and `npm test` pass. A test that asserts the old look may be changed: say which and why
-- [ ] `REPORT.md`: what is still weaker than `study-face`, the worst first
-- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 5 or 6
+- [ ] Looked at `film-thursday` and `film-robot` as sheets **and at three full-size frames of each**: that is what the user sees
+- [ ] `REPORT.md`: what a viewer would still find odd, the worst first
+- [ ] `clips/` and `showreel.mp4` (AGENTS.md, section 5), with `before` from round 7
 - [ ] `scripts/submit.sh` succeeds. **Submit after items 1 and 2**, then go on and submit again
 
-## Manager review of round 6
-Accepted, the best work of the round: porch, suburb and bedroom have depth and light. The dark hallway is readable now.
+## Manager review of round 7
+Accepted. The diner is the best place we have. The car has depth, but bars and edges in front of the faces spoil it.

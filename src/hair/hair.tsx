@@ -2,6 +2,7 @@ import { useId, type ReactElement } from "react";
 import type { CharacterDesign } from "../shared/types";
 import { mix, n2 } from "../face/color";
 import { DrawnBack, DrawnFront, DRAWN } from "./drawn";
+import { BobBack, BobFront, bobShare } from "./bob";
 import { clamp, monotone, outlinePath, shapeFrom, silhouettePoints, skullOf, smooth, surface, type Key, type Shape } from "../face/geometry";
 
 /**
@@ -347,7 +348,13 @@ const ponyDepth = (design: CharacterDesign, turn: number) => {
 export const HairBack = ({ design, ow, turn, sway: swayPx = 0 }: Props) => {
   if (design.hairStyle === "bald") return null;
   const drawn = DRAWN[design.hairStyle];
-  if (drawn) return <DrawnBack design={design} ow={ow} turn={turn} sway={swayPx} style={drawn} />;
+  const share = design.hairStyle === "bob" ? bobShare(turn) : 0;
+  if (drawn) return (
+    <g>
+      {share < 1 && <DrawnBack design={design} ow={ow} turn={turn} sway={swayPx} style={drawn} />}
+      {share > 0 && <g opacity={share}><BobBack design={design} ow={ow} turn={turn} sway={swayPx} /></g>}
+    </g>
+  );
   const st = STYLES[design.hairStyle];
   const sway = swayOf(st, swayPx);
   const line = darker(design.hair);
@@ -395,7 +402,13 @@ export const HairFront = ({ design, ow, turn, sway: swayPx = 0 }: Props) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   if (design.hairStyle === "bald") return null;
   const drawn = DRAWN[design.hairStyle];
-  if (drawn) return <DrawnFront design={design} ow={ow} turn={turn} sway={swayPx} style={drawn} />;
+  const share = design.hairStyle === "bob" ? bobShare(turn) : 0;
+  if (drawn) return (
+    <g>
+      {share < 1 && <DrawnFront design={design} ow={ow} turn={turn} sway={swayPx} style={drawn} />}
+      {share > 0 && <g opacity={share}><BobFront design={design} ow={ow} turn={turn} sway={swayPx} /></g>}
+    </g>
+  );
   const st = STYLES[design.hairStyle];
   const sway = swayOf(st, swayPx);
   const line = darker(design.hair);

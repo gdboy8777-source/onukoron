@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { seeded, type CharacterDesign } from "../shared";
+import { seeded, smallness, useLens, type CharacterDesign } from "../shared";
 import { mix as mixColor, n2 } from "../face/color";
 import { curve } from "./drawn";
 import type { V, ViewSpec } from "./drawnBlend";
@@ -129,7 +129,8 @@ export const strandsOf = (v: ViewSpec, s: StrandStyle, seed: string, frame: numb
 /** The strands of one view, for the inside of a clip. Heads smaller than about 130 px (`ow` > 6) get none. */
 export const Strands = ({ v, s, design, ow, frame, sway, seed }: { v: ViewSpec; s: StrandStyle; design: CharacterDesign; ow: number; frame: number; sway: number; seed: string }) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  if (ow > 6) return null;
+  const lens = useLens();
+  if (smallness(ow, lens) > 6) return null;
   const shineY = v.shine.reduce((a, p) => a + p[1], 0) / v.shine.length;
   const light = mixColor(design.hairShade, "#ffffff", 0.3);
   const lighter = mixColor(design.hairShade, "#ffffff", 0.55);

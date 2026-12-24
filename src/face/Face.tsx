@@ -7,7 +7,7 @@ import { Defs, Fold, FrontMouth, Nose, noseY, op } from "./parts";
 import type { MouthParams } from "./mouth";
 import { ProfileMouth } from "./profileMouth";
 import { faceStateAt } from "./state";
-import { seeded } from "../shared";
+import { seeded, smallness, useLens } from "../shared";
 
 export { curve } from "../shared";
 const n1 = (v: number) => Math.round(v * 10) / 10;
@@ -24,7 +24,8 @@ export const Face = (props: FaceProps & { outline?: number }) => {
   const M = modelOf(design);
   const turn = clamp(props.turn ?? 0, -4, 4);
   const V = viewOf(M, turn);
-  const fine = (props.outline ?? 2) > 5;
+  const lens = useLens();
+  const fine = smallness(props.outline ?? 2, lens) > 5;
   const st = faceStateAt({ ...props, turn: clamp(turn, -1, 1) });
   const e = st.expr;
   const s = V.s;

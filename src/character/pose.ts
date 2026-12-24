@@ -427,6 +427,9 @@ export function paramsFor(action: Action, f: number, t: number, ctx: Ctx): Param
     case "coverFace": return coverFaceParams(f, t, ctx);
     case "laugh": return laughParams(f, t, ctx);
     case "shrug": return shrugParams(f, t, ctx);
+    // Stand-ins (docs/tasks/agent-1.md, round 8).
+    case "handOver": return reachParams(f, t, ctx);
+    case "handToMouth": return coverFaceParams(f, t, ctx);
     default: return standParams(f, ctx);
   }
 }

@@ -105,7 +105,7 @@ try {
     console.log(output);
   } else if (command === "reel") {
     const output = join(id, "showreel.mp4");
-    await renderMedia({ ...options, composition: await pick("showreel", reel), inputProps: reel, codec: "h264", concurrency: "100%", crf: 26, pixelFormat: "yuv420p", colorSpace: "bt709", outputLocation: output, scale: 2 / 3 });
+    await renderMedia({ ...options, composition: await pick("showreel", reel), inputProps: reel, codec: "h264", concurrency: "100%", crf: 26, offthreadVideoCacheSizeInBytes: 700_000_000, pixelFormat: "yuv420p", colorSpace: "bt709", outputLocation: output, scale: 2 / 3 });
     console.log(`${output}: ${(statSync(output).size / 1e6).toFixed(1)} MB`);
   } else {
     const [output, scale = 1, from, to] = rest;

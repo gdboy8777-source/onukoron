@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from "react";
-import type { StageProps } from "../shared";
+import { LensProvider, type StageProps } from "../shared";
 import { lightOf } from "./light";
 import { PARALLAX, SCREEN, clampView, layerTransform, resolveCamera } from "./geometry";
 import { GRADE, MemoryDefs, SET_HUE, Vignette } from "./moods";
@@ -55,6 +55,9 @@ export const Stage = ({ set, frame, mood = "day", shots, children, state, lightD
   const amount = (shots as StagedShot[] | undefined)?.[cam.shotIndex]?.shake ?? 0;
   const jitter = amount ? shakeAt(amount, frame) : { x: 0, y: 0 };
   const view = amount ? clampView({ ...cam.view, x: cam.view.x + jitter.x, y: cam.view.y + jitter.y }) : cam.view;
+  // Constant inside a shot, so that fine detail never pops in during a push-in.
+  const shot = shots?.[cam.shotIndex];
+  const lens = shot ? Math.max(shot.from.zoom, shot.to?.zoom ?? 0) : 1;
   const layers = SETS[set]({ frame, mood, uid: id, state });
   const lit = lightOf(set, mood, lightDir, state);
   const light = profile.noRim ? { ...lit, rim: undefined } : lit;
@@ -76,7 +79,7 @@ export const Stage = ({ set, frame, mood = "day", shots, children, state, lightD
       </g>
       {!profile.noLights && <g transform={at(PARALLAX.stage)}>{layers.lights}</g>}
       <g filter={k || light.rim ? `url(#${id}grade)` : undefined}>
-        <g transform={at(PARALLAX.stage)}>{children}</g>
+        <g transform={at(PARALLAX.stage)}><LensProvider value={lens}>{children}</LensProvider></g>
         {layers.foreground.map((l, i) => <g key={`fg${i}`} transform={at(l.p)}>{l.node}</g>)}
         {front && <g transform={at(PARALLAX.foreground)}>{front}</g>}
       </g>

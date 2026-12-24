@@ -61,8 +61,9 @@ export const headOf = (scene: FilmScene, c: FilmCharacter, frame: number, xFrame
   const neck = neckAt(design, timelineOf(scene, c), frame, scale);
   // Walking bobs the neck a little: a dead zone keeps the camera calm; `extra` grows smoothly when somebody sits.
   const standingNeck = neck.y - neck.down;
-  const extra = Math.max(0, neck.down - 14 * ssc);
-  const low = clamp(extra / (50 * ssc), 0, 1);
+  // A child on a high chair sits higher than it stands: then `down` is negative.
+  const extra = Math.sign(neck.down) * Math.max(0, Math.abs(neck.down) - 14 * ssc);
+  const low = clamp(Math.abs(extra) / (50 * ssc), 0, 1);
   const eyeAbove = 172 * hs * ssc;
   const x = placeAt(scene, c, xFrame).x + neck.x * low;
   const y = neck.lying ? floor + neck.y - 40 * scale : floor + standingNeck + extra - eyeAbove;

@@ -1,9 +1,9 @@
 import { useId } from "react";
 import { NECK_PIVOT } from "../shared";
 import type { FaceProps, HeadSlot } from "../shared";
-import { seeded, type P } from "../shared";
+import { seeded, smallness, useLens, type P } from "../shared";
 import { Face } from "./Face";
-import { HairBack, HairFront, Hat } from "../hair";
+import { bobShare, HairBack, HairFront, Hat } from "../hair";
 import { mix, n2 } from "./color";
 import { clamp, modelOf, smooth, viewOf } from "./model";
 import { Beard, Defs, Ear, Glasses, op } from "./parts";
@@ -23,6 +23,7 @@ export const Head = ({ layer, hairAngle, outline, light, ...face }: HeadSlot & O
 }) => {
   const uid = `h${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const { design } = face;
+  const lens = useLens();
   const turn = clamp(face.turn, -4, 4);
   const swing = design.hairStyle === "long" ? 1.9 : design.hairStyle === "bob" ? 1.3 : 1;
   const hair = `rotate(${n2(hairAngle * swing)} ${NECK_PIVOT.x} ${NECK_PIVOT.y})`;
@@ -36,8 +37,8 @@ export const Head = ({ layer, hairAngle, outline, light, ...face }: HeadSlot & O
   const M = modelOf(design);
   const c = M.c;
   const V = viewOf(M, turn);
-  const fine = outline > 5;
-  const earsOverHair = design.hairStyle !== "curlyShort" && design.hairStyle !== "messy";
+  const fine = smallness(outline, lens) > 5; // small on the screen: leave out the finest things
+  const earsOverHair = design.hairStyle !== "curlyShort" && design.hairStyle !== "messy" && !(design.hairStyle === "bob" && bobShare(turn) > 0.5);
   const ears = (over: boolean) => ([-1, 1] as const).map((sd) => <Ear key={`${sd}${over}`} M={M} V={V} sd={sd} over={over} outline={outline} fine={fine} />);
   const edge0 = V.edge(0);
   const [mx] = V.at([0, 0, 100]);
