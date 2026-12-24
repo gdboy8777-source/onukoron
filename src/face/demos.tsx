@@ -313,7 +313,51 @@ const Feelings15 = () => {
   );
 };
 
+/** All 15 feelings on Nora (left) and Sam (right): the sheet of round 7. Intensity 1, a quarter turn on every third. */
+const FeelingsPair = () => {
+  const frame = useCurrentFrame();
+  return (
+    <Backdrop>
+      {[NORA, SAM].map((who, p) => ALL15.map((expression, i) => {
+        const cx = 96 + p * 960 + (i % 5) * 192, top = Math.floor(i / 5) * 360;
+        const keys: ExpressionKey[] = [{ frame: 0, expression: "neutral" }, { frame: 20, expression, intensity: 1 }];
+        return (
+          <g key={`${p}${expression}`}>
+            <Person design={who} x={cx} y={top + 165} scale={0.4} frame={frame} turn={i % 3 === 1 ? (p ? -0.6 : 0.6) : 0} expressions={keys} seed={`pair${p}${i}`} />
+            <Label x={cx} y={top + 350} text={expression} size={24} weight={800} />
+          </g>
+        );
+      }))}
+    </Backdrop>
+  );
+};
+
+/** The six faces at a head height of about 60 px (a crowd, a wide shot) and about 700 px (a close-up), as in the acceptance list. */
+const SIX = [NORA, SAM, ROSA, JESS, TYLER, LEO];
+const SizeSmall = () => {
+  const frame = useCurrentFrame();
+  return (
+    <Backdrop>
+      {SIX.map((who, i) => <Person key={who.id} design={who} x={160 + i * 320} y={150} scale={0.2} frame={frame} turn={i % 2 ? 0.6 : 0} expressions={[{ frame: 0, expression: i % 3 === 0 ? "smile" : "neutral", intensity: 0.7 }]} seed={`sz${i}`} />)}
+      {SIX.map((who, i) => <Person key={who.id} design={who} x={160 + i * 320} y={470} scale={0.4} frame={frame} turn={i % 2 ? -0.6 : 0} expressions={[{ frame: 0, expression: i % 3 === 1 ? "worry" : "smile", intensity: 0.6 }]} seed={`sz2${i}`} />)}
+    </Backdrop>
+  );
+};
+const SizeBig = () => {
+  const frame = useCurrentFrame();
+  const i = Math.min(5, Math.floor(frame / 25));
+  const feelings: Expression[] = ["worry", "smile", "sad", "surprise", "suspicious", "delight"];
+  return (
+    <Backdrop>
+      <Person design={SIX[i]} x={960} y={500} scale={2.3} frame={frame} turn={i % 2 ? -0.7 : 0.7} expressions={[{ frame: 0, expression: "neutral" }, { frame: i * 25 + 5, expression: feelings[i], intensity: 0.8 }]} seed={`big${i}`} />
+    </Backdrop>
+  );
+};
+
 export const demos: Demo[] = [
+  { id: "face-size-small", component: SizeSmall, durationInFrames: 60 },
+  { id: "face-size-big", component: SizeBig, durationInFrames: 150 },
+  { id: "face-feelings-pair", component: FeelingsPair, durationInFrames: 120 },
   { id: "face-expressions", component: () => <Expressions labels />, durationInFrames: 150 },
   { id: "face-expressions-plain", component: () => <Expressions labels={false} />, durationInFrames: 150 },
   { id: "face-talk", component: Talk, durationInFrames: 600 },

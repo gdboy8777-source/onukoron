@@ -13,9 +13,9 @@ export class FilmError extends Error {
 
 export const KNOWN_SETS = ["livingRoom", "kitchen", "street", "diningRoom", "houseNight", "bedroom", "hallway", "suburb", "diner", "car"] as const;
 export const KNOWN_PROPS = ["cake", "plate", "key", "robot", "robotSweater", "slipper", "phone", "leaves", "armchair", "slipperUp"] as const;
-export const KNOWN_ACTIONS = ["stand", "talk", "point", "hold", "walk", "sit", "knock", "reach", "lie", "phone", "crossArms", "coverFace", "laugh", "shrug"] as const;
+export const KNOWN_ACTIONS = ["stand", "talk", "point", "hold", "walk", "sit", "knock", "reach", "lie", "phone", "crossArms", "coverFace", "laugh", "shrug", "handOnChest", "handToMouth", "handOver", "leanIn", "turnAway"] as const;
 export const KNOWN_VIEWS = ["front", "quarter", "side", "back"] as const;
-export const KNOWN_STATE = ["doorOpen", "window", "lampOn", "phone", "police"] as const;
+export const KNOWN_STATE = ["doorOpen", "window", "lampOn", "phone", "police", "speed", "rain"] as const;
 
 /** Length of a line in frames: from `audioFrom` to `audioTo`, or to the end of the last cue. */
 export const lineFrames = (line: FilmLine) => {
@@ -80,7 +80,10 @@ export const validateFilm = (script: FilmScript) => {
           `${where(scene, s)}, shot ${i} is ${shot.durationInFrames} frames long. A shot must be at least ${MIN_SHOT_FRAMES} whole frames: shorter shots look like a glitch. Make it longer or remove it.`,
         );
       }
-      if (!shot.focus && !shot.from) throw new FilmError(`${where(scene, s)}, shot ${i} needs either "from" (a camera view) or "focus" (a character).`);
+      if (shot.focus?.with) checkName(shot.focus.with, scene, s, `shot ${i}`);
+      if (shot.focus?.toward) checkName(shot.focus.toward, scene, s, `shot ${i}`);
+      if (shot.insert && typeof shot.insert.thing === "string" && !(scene.props ?? []).some((p) => p.prop === shot.insert!.thing)) throw new FilmError(`${where(scene, s)}, shot ${i}: insert("${shot.insert.thing}") but the scene has no such prop. Add it to "props", or give a point { x, y }.`);
+      if (!shot.focus && !shot.from && !shot.insert) throw new FilmError(`${where(scene, s)}, shot ${i} needs either "from" (a camera view), "focus" (a character) or "insert" (a thing).`);
     });
     validateShots(scene.shots.map((shot) => ({ durationInFrames: shot.durationInFrames, from: shot.from ?? { x: 0, y: 0, zoom: 1 }, to: shot.to })));
 

@@ -1,4 +1,5 @@
 import type { DrawnStyle, V, ViewSpec } from "./drawnBlend";
+import type { StrandStyle } from "./strands";
 
 /**
  * Hand-drawn hair, traced on the grid of docs/style/HEAD.md (head space, chin at y = 190, x to the right,
@@ -52,7 +53,12 @@ const BACK = view(
   P(-130, -20, -168, 40, -175, 100),
 );
 
+/** Strand data of the styles (the hair engine, strands.tsx). Ring indices: see the table above. */
+const FALL: StrandStyle = { flow: { kind: "fall", paths: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [0, 25, 24, 23, 22, 21, 20, 19, 18, 17]], inset: 0.96 }, count: 64, stroke: "straight", wave: 3.4, width: [1.3, 3] };
+const SHORT: StrandStyle = { flow: { kind: "radial", ranges: [[0, 1, 2, 3, 4, 5, 6, 7, 8], [25, 24, 23, 22, 21, 20, 19, 18]], origin: [14, 50], reach: 0.08 }, count: 64, stroke: "wavy", wave: 2.6, width: [1.2, 2.4] };
+
 export const BOB: DrawnStyle = {
+  strands: { ...FALL, stroke: "wavy" },
   keys: { 0: FRONT, 1: QUARTER, 2: SIDE, 4: BACK },
   corners: new Set([4, 8, 10, 16, 18]),
   joinL: 22,
@@ -98,6 +104,7 @@ const samBack = make(samBackRing, lowerPath(samBackRing), SAM_CUTS, SAM_BAND);
 
 export const SAM_STYLE: DrawnStyle = {
   keys: { 0: samFront, 1: samQuarter, 2: samSide, 4: samBack },
+  strands: SHORT,
   corners: new Set([1, 3, 4, 7, 18, 25]),
   joinL: 22, joinR: 4, swing: 0.5, shineW: 11, cutW: 1.6,
 };
@@ -122,6 +129,7 @@ const rosaBack = make(rosaBackRing, lowerPath(rosaBackRing), R_CUTS, R_BAND);
 
 export const ROSA_STYLE: DrawnStyle = {
   keys: { 0: rosaFront, 1: rosaQuarter, 2: rosaSide, 4: rosaBack },
+  strands: { ...SHORT, origin: undefined, flow: { kind: "radial", ranges: [[1, 2, 3, 4, 5, 6, 7, 8], [25, 24, 23, 22, 21, 20, 19]], origin: [0, 80], reach: 0.08 }, count: 56, stroke: "straight" } as StrandStyle,
   corners: new Set([4, 8, 10, 16, 18]),
   joinL: 22, joinR: 4, swing: 0.9, shineW: 22, cutW: 2.6,
 };

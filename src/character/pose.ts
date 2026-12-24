@@ -427,6 +427,9 @@ export function paramsFor(action: Action, f: number, t: number, ctx: Ctx): Param
     case "coverFace": return coverFaceParams(f, t, ctx);
     case "laugh": return laughParams(f, t, ctx);
     case "shrug": return shrugParams(f, t, ctx);
+    // Stand-ins (docs/tasks/agent-1.md, round 8).
+    case "handOver": return reachParams(f, t, ctx);
+    case "handToMouth": return coverFaceParams(f, t, ctx);
     default: return standParams(f, ctx);
   }
 }
@@ -593,6 +596,12 @@ function restArms(f: number, ctx: Ctx, b: Params, k: number, seated: boolean): [
       for (const i of [0, 1] as const) arms[i] = { tx: 0.06, ty: 0.93, bias: 0.3, wrist: -4, out: 0.5, hand: hand("fist", 84) };
       break;
     }
+    case "pocket": {
+      // hands in the front pockets: elbows a little out and back, wrists at the pocket edge
+      arms[free] = { tx: 0.06, ty: 0.66, bias: 0.4, wrist: 8, ax: -20, out: 1, hand: hand("fist", 72) };
+      arms[k as 0 | 1] = { tx: 0.05, ty: 0.68, bias: 0.4, wrist: 8, ax: -20, out: 0.9, hand: hand("fist", 72) };
+      break;
+    }
     case "tired": {
       arms[free] = { ...b.arm[free], tx: 0.12, ty: 0.975, hand: hand("loose", 78) };
       arms[k as 0 | 1] = { tx: 0.08, ty: 0.98, bias: 0.4, wrist: 0, hand: hand("loose", 84) };
@@ -646,7 +655,7 @@ function posture(f: number, ctx: Ctx, vw: { side: number; back: number }, b: Par
   const foot = [0, 1].map((i) => {
     const isFree = i !== k;
     const stagger = b.foot[i].x - LAT[i] * p.footHalf * 0.78 * c; // the near foot stands a little behind the far one
-    const x = px + LAT[i] * c * (p.hipHalf * 0.98 + spread + (isFree ? 9 * w : 0)) + stagger
+    const x = px + LAT[i] * c * (p.hipHalf * 0.84 + spread + (isFree ? 9 * w : 0)) + stagger
       + (isFree ? (i === 1 ? 1 : -1) * 24 * w * s : 0);
     return { x, lift: 0, angle: isFree ? LAT[i] * 7 * w * c : 0 };
   }) as Params["foot"];

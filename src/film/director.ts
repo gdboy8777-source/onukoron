@@ -2,7 +2,8 @@
 // Used by `npx tsx src/film/check-film.ts <name>` and by `src/film/scripts.test.ts`.
 import { BODY_HEIGHT, FPS, GROUND_Y } from "../shared";
 import { designOf } from "./cast";
-import { actionsOf, placeAt, resolveShots, sceneStarts } from "./plan";
+import { actionsOf, placeAt, sceneStarts } from "./plan";
+import { cameraMoves, headOf, resolveShots, viewOf } from "./framing";
 import { cutFaces } from "./shots";
 import type { FilmCharacter, FilmScene, FilmScript, NarratedScript, WordRef } from "./types";
 
@@ -15,42 +16,28 @@ export const LONG_SHOT_FRAMES = 6 * FPS;
 /** Nothing new to see for this long is a warning. */
 export const STILL_FRAMES = 4 * FPS;
 
-type View = { x: number; y: number; zoom: number };
-const viewAt = (v: { from: View; to?: View }, t: number): View => (v.to ? { x: v.from.x + (v.to.x - v.from.x) * t, y: v.from.y + (v.to.y - v.from.y) * t, zoom: v.from.zoom + (v.to.zoom - v.from.zoom) * t } : v.from);
 
 const visible = (c: FilmCharacter, f: number) => (c.showFrom === undefined || f >= c.showFrom) && (c.hideFrom === undefined || f < c.hideFrom);
 const heightOf = (c: FilmCharacter) => BODY_HEIGHT[designOf(c.who).age] * (c.scale ?? 1);
-/** Sitting or lying until a `stand` or `walk` (actions such as `hold` and `phone` keep the pose). */
-const seated = (scene: FilmScene, c: FilmCharacter, f: number) => {
-  let sitting = false;
-  for (const k of actionsOf(scene, c)) {
-    if (k.frame > f) break;
-    if (k.action === "sit" || k.action === "lie") sitting = true;
-    else if (k.action === "stand" || k.action === "walk") sitting = false;
-  }
-  return sitting;
-};
-
 /** Heads cut by the top or bottom edge of a close shot (the side edges are checked by `cutFaces`). */
 const headsCutVertically = (scene: FilmScene, sceneIndex: number): string[] => {
   const out: string[] = [];
   const views = resolveShots(scene);
   let start = 0;
   scene.shots.forEach((shot, k) => {
-    const v = views[k];
-    for (const t of [0, 1]) {
-      const f = Math.round(start + (shot.durationInFrames - 1) * t);
-      const view = viewAt(v, t);
+    for (const local of [0, Math.floor(shot.durationInFrames / 2), shot.durationInFrames - 1]) {
+      const f = start + local;
+      const view = viewOf(views[k], local);
       if (view.zoom < 1.25) continue;
       const left = view.x - 960 / view.zoom, right = view.x + 960 / view.zoom;
       const top = view.y - 540 / view.zoom, bottom = view.y + 540 / view.zoom;
       for (const c of scene.characters) {
-        if (!visible(c, f) || shot.soft?.includes(c.who) || seated(scene, c, f)) continue;
-        const x = placeAt(scene, c, f).x, h = heightOf(c), floor = c.y ?? GROUND_Y;
-        if (x < left || x > right) continue; // not in the picture
-        // More than about a fifth of the head (0.8 h .. 1.0 h above the floor) is outside the picture.
-        const headTop = floor - h * 0.96, headBottom = floor - h * 0.8;
-        const edge = top > headTop && top < headBottom ? "top" : bottom > headTop && bottom < headBottom ? "bottom" : "";
+        if (!visible(c, f) || shot.soft?.includes(c.who)) continue;
+        const h = headOf(scene, c, f);
+        if (h.x < left || h.x > right) continue; // not in the picture
+        // More than about a fifth of the head (from 0.55 u above the eyes to 0.45 u below) is outside the picture.
+        const headTop = h.y - 0.6 * h.u, headBottom = h.y + 0.5 * h.u;
+        const edge = top > headTop + 0.2 * h.u && top < headBottom ? "top" : bottom > headTop && bottom < headBottom - 0.2 * h.u ? "bottom" : "";
         if (edge) out.push(`${name(scene, sceneIndex)}, shot ${k}: the head of "${c.who}" is cut by the ${edge} edge (${clock(f)} in the scene). Move the camera ${edge === "top" ? "up" : "down"} (dy) or lower the zoom.`);
       }
     }
@@ -66,7 +53,7 @@ const overlaps = (scene: FilmScene, sceneIndex: number): string[] => {
   let start = 0;
   scene.shots.forEach((shot, k) => {
     for (let f = start; f < start + shot.durationInFrames; f += 10) {
-      const view = viewAt(views[k], (f - start) / Math.max(1, shot.durationInFrames - 1));
+      const view = viewOf(views[k], f - start);
       const left = view.x - 960 / view.zoom, right = view.x + 960 / view.zoom;
       const here = scene.characters.filter((c) => visible(c, f) && !shot.soft?.includes(c.who) && (() => { const x = placeAt(scene, c, f).x; return x > left - 60 && x < right + 60; })());
       for (let a = 0; a < here.length; a++) for (let b = a + 1; b < here.length; b++) {
@@ -90,7 +77,8 @@ const eventsOf = (scene: FilmScene): number[] => {
     ev.add(start);
     const v = views[k];
     // A real camera move (more than 12 % zoom or 150 px) keeps the picture alive; a slow breath does not.
-    if (v.to && (Math.abs(v.to.zoom / v.from.zoom - 1) > 0.12 || Math.hypot(v.to.x - v.from.x, v.to.y - v.from.y) > 150)) for (let f = start; f < start + s.durationInFrames; f += 60) ev.add(f);
+    const end = viewOf(v, s.durationInFrames - 1);
+    if (cameraMoves(v) && (Math.abs(end.zoom / v.from.zoom - 1) > 0.12 || Math.hypot(end.x - v.from.x, end.y - v.from.y) > 150)) for (let f = start; f < start + s.durationInFrames; f += 60) ev.add(f);
     if (s.shake) for (let f = start; f < start + s.durationInFrames; f += 60) ev.add(f);
     start += s.durationInFrames;
   });
@@ -132,7 +120,7 @@ export const directorWarnings = (film: FilmScript, narrated?: NarratedScript): s
     scene.shots.forEach((s, k) => {
       if (s.durationInFrames > LONG_SHOT_FRAMES) {
         const inside = ev.filter((f) => f > at + 30 && f < at + s.durationInFrames - 30);
-        const moving = resolveShots(scene)[k].to !== undefined;
+        const moving = cameraMoves(resolveShots(scene)[k]);
         if (!inside.length && !moving) out.push(`${name(scene, i)}, shot ${k} lasts ${secs(s.durationInFrames)} and nothing changes in it. Cut to another picture, or give the person something to do (an action, a new feeling, a look).`);
         else if (!inside.length) out.push(`${name(scene, i)}, shot ${k} lasts ${secs(s.durationInFrames)}; only the camera drifts. Cut, or add a reaction.`);
       }

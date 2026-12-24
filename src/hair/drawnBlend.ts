@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { CharacterDesign } from "../shared/types";
+import type { StrandStyle } from "./strands";
 
 export type V = [number, number];
 
@@ -33,6 +34,8 @@ export type DrawnStyle = {
   /** Width of the light band, and of the cuts in units of the outline. Default 17 and 1.9. */
   shineW?: number;
   cutW?: number;
+  /** The fine strands between the edges (the hair engine, strands.tsx). */
+  strands?: StrandStyle;
   extraBack?: (p: ExtraProps) => ReactNode;
   extraFront?: (p: ExtraProps) => ReactNode;
 };
