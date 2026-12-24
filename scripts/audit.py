@@ -187,7 +187,9 @@ def mark(f, film, path):
         d.text((14, y0), label, fill=RED if label == "PROBLEM" else "#2b7a5b", font=font(32))
         for line in wrap(d, text, font(32), 1680)[:3]: d.text((200, y0), line, fill=INK, font=font(32)); y0 += 42
         y0 += 12
-    save(out, path)
+    framed = Image.new("RGB", out.size, PAPER)  # room at the edges: the showreel zooms in a little
+    framed.paste(out.resize((1792, 1008)), (64, 36))
+    save(framed, path)
 
 
 def report(a):
