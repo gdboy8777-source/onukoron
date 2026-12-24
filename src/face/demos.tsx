@@ -393,7 +393,7 @@ export const demos: Demo[] = [
   { id: "face-people", component: PeopleDemo, durationInFrames: 150 },
   { id: "face-feelings-15", component: Feelings15, durationInFrames: 120 },
   { id: "face-crowd", component: CrowdDemo, durationInFrames: 120 },
-  { id: "face-six", component: () => <SixHeads turns={[0, 1, 2]} />, durationInFrames: 60 },
+  { id: "face-six", component: () => <SixHeads turns={[0, 1, 2]} />, durationInFrames: 120 },
   { id: "face-six-talk", component: () => <SixHeads turns={[0, 1]} talk frame0={150} />, durationInFrames: 240 },
   { id: "face-six-laugh", component: () => <SixHeads turns={[0, 1]} expression="laugh" talk frame0={150} />, durationInFrames: 120 },
 ];
