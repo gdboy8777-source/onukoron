@@ -144,7 +144,7 @@ export const thursdayScript: NarratedScript = {
         { at: W("woman", -6), ...closeUp("jess", { grow: 1.07 }) },
         { at: W("little", -6), ...closeUp("boy", { grow: 1.07 }) },
         { at: W("And", -6, 2), ...twoShot("sam", "boy") },
-        { at: W("laughing", -6), ...medium("sam", { grow: 1.08 }) },
+        { at: W("laughing", -6), ...medium("sam", { grow: 1.08, look: 0.33 }) },
       ],
     },
     // 6. Nora's face, in the cold light, away from the window.

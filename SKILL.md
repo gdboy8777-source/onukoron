@@ -40,18 +40,59 @@ Pictures are made for the picture; the rest is built to lead there. A drama has 
 
 ## 3. Scenes and shots
 
+**Everything is drawn by code, never by AI pictures or videos** (user's rule, 2026-12-23). People, places and props are shapes and numbers in Remotion.
+If you need a thing that is missing (a cup, a suitcase, a pipe), draw it as a prop (section 7). Never use an image generator, a downloaded picture or footage,
+not as a picture in the film, not traced, not as a target to measure.
+
 - **Scene** = one place and one light (`set` + `mood`). A new place or a new time is a new scene. Start it at a word: `start: W("Ten")`.
-  The scene lasts until the next one starts. Typical: one scene for every 2-6 sentences; 8-14 scenes in a minute.
-- **Shot** = one camera picture, lasting until the next `at:` word. Use `{ at: W("pointed"), ...closeUp("rosa") }`. Typical: a shot every
-  2-4 seconds. Something new must be seen every 2-4 seconds: a cut, a reaction, a camera move or an action.
+  The scene lasts until the next one starts. Typical: one scene for every 2-6 sentences; 8-14 scenes in a minute. A thought of a person
+  ("I thought about the noises in the pipes") is its own tiny scene of one prop, 2 seconds, in the place where the thing is.
+- **Shot** = one camera picture, lasting until the next `at:` word. Typical: a shot every 2-4 seconds. Something new must be seen every 2-4 seconds.
 - A picture arrives with its word, or up to 6 frames earlier, never more than 3 frames later (`plus` -6 .. +3). `check-film` tests this.
 - **Hold** the picture that carries the feeling or the joke: 40-60 frames (0.7-1 s), longer for a sad or scary one. Do not cut away at the laugh.
-- **Cut** when the subject changes: a new person speaks, a new thing is named, the place changes. Cut early, then hold.
 - Rhythm: wide (where are we) -> two-shot or over-the-shoulder (who with whom) -> close-up (what they feel). Never two close-ups of the
-  same person in a row without a change of size (zoom differs by 25 % or more) or of side. A shot is at least 12 frames, and at most about
-  6 seconds unless it moves (`pushIn`). A close-up must not cut another person's face in half.
+  same person in a row without a change of size (25 % or more) or of side. A shot is at least 12 frames, at most about 6 seconds unless it moves.
+  The same person is never held longer than 3 seconds: cut to **what they see** (`insert`, `floorLevel`) or to **who listens** (`closeUp` of the other one).
 - Open on a wide shot that shows the place. End on a held picture: a face, or the object of the last sentence.
-- Use `pushIn(shot, 1.08)` for slow tension, `shaky(shot, 4)` for a bump, `floorLevel` for feet and things that roll.
+- **Four fifths of the time must be medium or closer.** `check-film` prints the share. Wides are for the first 2-3 seconds of a place only.
+
+### The shot helpers (`src/film/shots.ts`): choose a size by NAME, never by a zoom number
+
+| Helper | Picture | Use it for |
+|---|---|---|
+| `wide({x,y,zoom})` | the place, everybody | the first picture of a scene |
+| `full(who)` | one whole person, floor under the feet | where somebody stands (Tyler in the rain) |
+| `twoShot(a, b, {size})` | both heads whole, camera between | two people who talk; the cut before a close-up |
+| `medium(who, {toward})` | waist up, hands visible | a person who does something; the standard shot |
+| `closeUp(who, {toward})` | head and chest, eyes on the upper third | a feeling, a quoted line |
+| `closeUp(who, {tight:true})` | the face | the picture that carries the joke or the tear |
+| `overShoulder(who, over)` | `over` is soft at the edge | one person speaks to another (needs `over` near the lens) |
+| `insert(propName or {x,y}, {zoom})` | a thing: phone, cup, suitcase | what a person looks at; the physical event |
+| `floorLevel(x)` | the camera on the floor | feet, boots, a robot |
+| `pushIn(shot, 1.08)` | the same picture, slowly closer | tension; use on every held shot |
+| `shaky(shot, px)` | hand-held shake | a bump, a phone ringing |
+
+Options that matter: `toward: "other"` puts the empty space on the side where the other person is; `look` is that space (default **0.18**: the head is a
+little off the middle; 0.33 left half of a close-up empty, and is now used only to keep a second person in the picture); `dy` / `dx` nudge the camera.
+For a picture that no helper makes (a person far behind glass, seen past another person's shoulder), write the camera by hand:
+`{ from: { x, y, zoom }, soft: ["nora"] }`, and make the near person `soft`: it sits at the edge, out of focus, and the far one stands in the middle.
+
+### Sentence, feeling, shot, action: twelve rows to copy
+
+| # | The sentence says | The feeling | Shot | The person does |
+|---|---|---|---|---|
+| 1 | A place and a time ("two in the morning") | calm, quiet | `wide` + slow `pushIn`, then `medium` | `lie` or `stand`, `neutral` 0.3 |
+| 2 | A sound or a thing arrives ("my phone rang") | alarm | `insert` of the thing with `shaky`, sound at its word | `worry` 0.4 on the word |
+| 3 | A person arrives ("She got into the car") | surprise | `wide` of the place, the person `showFrom` the word | `sit`, `neutral` |
+| 4 | A state ("soaking wet", "didn't say a word") | sadness, silence | `closeUp`, then `tight`, held 1-2 s, no lips | `listen: false`, `sad` 0.4, eyes down |
+| 5 | A question in quotes | doubt | `closeUp` of the asker with `quotes`, then the other | `suspicious` 0.3, lips on the quoted words only |
+| 6 | A short answer in quotes | closed | `closeUp` of the answerer, eyes front | `neutral` 0.5, turn away a little |
+| 7 | A time jump ("Ten minutes later") | passing | `twoShot` or `medium` of the same people in a new light | `speed` of the set goes up |
+| 8 | A person looks at another | tension | `closeUp` of the looker, then `closeUp` of the looked-at one | `turn` and `gaze` move on the word `looked` |
+| 9 | Somebody refuses to answer | cold | `closeUp`, `pushIn`, hold 1.5 s | `neutral` 0.6, `listen: false` |
+| 10 | Somebody appears outside / far | shock | the place first, then the person `showFrom` the word | `full`, small `scale` (0.4), `neutral` |
+| 11 | A thought ("I thought about...") | comic | a 2-second scene of one prop, mood `memory`, a sound at the key word | no person at all |
+| 12 | The last line (the joke) | dry | `closeUp` then `tight` held 2.5 s | `neutral` 0.4, then `smile` 0.15 on the last word |
 
 ## 4. People, feelings, posture: choose per sentence
 
@@ -141,6 +182,27 @@ Prefer to change the *script* (another camera, another prop) before you change t
 ## 9. Do not
 
 - Do not type frame numbers for story moments. Do not reuse the same `id` of a cast person with other clothes.
-- Do not use real posts, real logos, real people; no downloaded music or footage.
+- Do not use real posts, real logos, real people; no downloaded music or footage. **No AI-generated pictures or videos, ever: everything is drawn by code.**
 - Do not use `Math.random()`, `Date` or CSS animation in any part (renders break). Use `seeded()`/`tween()` from `src/shared`.
 - Do not claim a film is good because a test passed. Say what you looked at.
+
+## 10. What we found out directing a new narration ("The Third Cup", round 8)
+
+These are the things that cost time. Read them before you start.
+
+- **Repeated words.** `W("My")` is every "my" of the narration (five times in 58 seconds). Before you write, list the counts:
+  `python3 -c "import json,collections as c;w=json.load(open('public/audio/<name>.words.json'));print(sorted(c.Counter(x['word'].lower().strip('.,?!') for x in w).items(), key=lambda t:-t[1])[:25])"`.
+  Words with a count above 1 need `nth` (`W("a", 0, 2)`). The error "starts at scene frame -334, not after shot 2" nearly always means a wrong `nth`.
+- **Names of places, never their furniture.** `car`: driver `x 1250`, passenger `x 700`, `seat 120`, `scale 0.8`, `view: "front"`; `state: { rain, speed }` (0..1).
+  `diner`: bench seats `x 650` and `x 1280`, `seat 190`, `scale 0.62`; the window is behind the table (x 300-1620, y 150-660) and the set already puts two cups
+  and a pie on the table, so a third cup is a prop with `front: true` at `y 718` and moves in front of them. `bedroom`: the bed is x 690-1590, the bedside table x 1650
+  (the phone is at about x 1780, y 745). `kitchen`: the counter top is at about y 600.
+- **Lying down.** `lie` with `seat: 150`, `facing: "left"` puts the head on the pillow (right end of the bed); `y: 992` lets the body rest on the mattress.
+- **Do not use `reach` for a seated person**: the body stands up. Move the thing with prop `keys` instead.
+- **A person outside a window**: `x` in the glass, `y 668`, `scale 0.4`, drawn in front of the window picture. Put a `rainGlass` prop (x 300, y 150) behind them.
+  A person who is only needed for one picture gets `hideFrom`: otherwise their body without a head shows behind the close-ups of the others.
+- **Wet people** are a design: `{ ...JESS, id: "jessWet", hair: darker, outfit: darker }`. It costs nothing and reads at once.
+- **Held things hang from the hand**: `suitcase`, `key`. A prop drawn for a hand is about 100-150 px at scale 1; the person's scale shrinks it.
+- **Car close-ups**: the wipers and seat belts of the car set pass over faces. Time the close-up between wiper strokes, or keep the shot short. (Reported to the owner of the sets.)
+- **Thoughts** (`pipes`, `cheese`) are 2-second scenes with one prop and a sound at the key word. Put the prop on a set that has a plain wall behind it.
+- **Time**: this machine renders about 0.2 s a frame at scale 0.67; a 60-second film is about 12 minutes. Render in the background and poll.

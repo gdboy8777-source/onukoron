@@ -156,9 +156,9 @@ export const robotScript: NarratedScript = {
       id: "hall-point", set: "hallway", mood: "night", start: W("Grandma", -6, 2),
       shots: [
         { at: 0, ...overShoulder("rosaPj", "cop2") },
-        { at: W("pointed"), ...pushIn(medium("rosaPj"), 1.05) },
+        { at: W("pointed"), ...pushIn(medium("rosaPj", { look: 0.33 }), 1.05) },
         { at: W("kitchen.", 0, 2), ...wide({ x: 900, y: 600, zoom: 1.1 }) },
-        { at: W("One"), ...closeUp("cop1", { toward: "rosaPj" }) },
+        { at: W("One"), ...closeUp("cop1", { toward: "rosaPj", look: 0.33 }) },
       ],
       characters: [
         { who: "rosaPj", x: 1000, scale: S, facing: "left", actions: [{ frame: W("pointed"), action: "point" }], held: [{ prop: "slipperUp", from: 0 }], expressions: [{ frame: 0, expression: "anger", intensity: 0.6 }], gaze: { x: -0.6, y: 0 } },
@@ -174,10 +174,15 @@ export const robotScript: NarratedScript = {
         { at: 0, ...pushIn(floorLevel(1000, { zoom: 2.0 }), 1.06) },
         { at: W("bumped"), ...shaky(floorLevel(1180, { zoom: 2.2 }), 4) },
         { at: W("boot."), ...closeUp("cop1", { dy: -30 }) },
-        { at: W("Ma'am,"), ...pushIn(closeUp("cop1", { dy: -30 }), 1.12) },
+        { at: W("Ma'am,"), ...pushIn(closeUp("cop1", { dy: -30 }), 1.08) },
+        // What he sees, then Rosa: the same officer is never held for 4 seconds.
+        { at: W("I", 0, 1), ...floorLevel(1180, { zoom: 2.0 }) },
+        { at: W("is", 0, 3), ...pushIn(closeUp("rosaPj", { toward: "cop1" }), 1.06) },
       ],
       characters: [
         { who: "cop1", x: 1400, scale: 0.9, facing: "left", rest: "proud", expressions: [{ frame: 0, expression: "neutral" }], gaze: [{ frame: 0, x: -0.5, y: 0.8 }] },
+        { who: "rosaPj", x: 960, scale: S, facing: "right", held: [{ prop: "slipperUp", from: 0 }], listen: false,
+          expressions: [{ frame: 0, expression: "anger", intensity: 0.5 }, { frame: W("unarmed.", -30), expression: "suspicious", intensity: 0.6 }], gaze: { x: 0.6, y: 0.3 } },
       ],
       props: [{ prop: "robot", x: 700, y: FLOOR_ROBOT, scale: R, keys: [{ frame: W("bumped", -12), x: 1262 }, { frame: W("bumped"), x: 1268 }, { frame: W("bumped", 8), x: 1240, rotate: -5 }, { frame: W("boot.", 6), x: 1262, rotate: 0 }] }],
       quotes: [{ who: "cop1", from: W("Ma'am,"), to: W("Ma'am,") }, { who: "cop1", from: W("I", 0, 1), to: W("unarmed.") }],
