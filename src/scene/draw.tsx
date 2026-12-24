@@ -288,3 +288,69 @@ export const Steam = ({ x, y, frame, seed = "steam", n = 3, h = 70, color = "#ff
     })}
   </g>
 );
+
+// ---------- rain on glass ----------
+const smooth = (t: number) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
+
+/**
+ * Drops on a pane of glass. Each drop sits, then runs a little way down and stops, leaving a thin wet trail; a few are large.
+ * Between x..x+w and y..y+h; `n` drops. `wiped(px, py, frame)` may return 0..1 to hide a drop (wipers have just passed).
+ * Light catches the lower edge of each drop (`glint`). Pure function of `frame`.
+ */
+export const GlassDrops = ({ x, y, w, h, frame, seed, n, tint = "#dcecff", glint = "#ffffff", opacity = 1, wiped, big = 1 }: {
+  x: number; y: number; w: number; h: number; frame: number; seed: string; n: number; tint?: string; glint?: string; opacity?: number;
+  wiped?: (px: number, py: number, frame: number) => number; big?: number;
+}) => (
+  <g>
+    {times(n, (i) => {
+      const px = x + seeded(`${seed}-x${i}`, 0, w);
+      const py = y + seeded(`${seed}-y${i}`, 0, h * 0.8);
+      const r = (seeded(`${seed}-r${i}`) ** 2 * 5.5 + 2.2) * big;
+      const runner = seeded(`${seed}-q${i}`) < 0.45;
+      const cycle = 260 + seeded(`${seed}-c${i}`, 0, 380);
+      const u = ((frame + seeded(`${seed}-o${i}`, 0, cycle)) % cycle) / cycle;
+      const run = runner ? seeded(`${seed}-d${i}`, 50, 190) * smooth(u / 0.3) : 0;
+      const fade = Math.min(1, u * 14, (1 - u) * 14);
+      const vis = (wiped ? wiped(px, py, frame) : 1) * (runner ? fade : 1) * opacity;
+      if (vis < 0.02) return null;
+      const cy = py + run;
+      const wob = Math.sin(u * 40 + i) * 0.8 * (run > 0 && u < 0.3 ? 1 : 0);
+      return (
+        <g key={i} opacity={vis}>
+          {run > 2 && <path d={`M ${px} ${py} Q ${px + wob * 2} ${py + run / 2} ${px + wob} ${cy}`} stroke={tint} strokeWidth={Math.max(1.2, r * 0.55)} strokeLinecap="round" fill="none" opacity={0.22} />}
+          <ellipse cx={px + wob} cy={cy} rx={r} ry={r * 1.25} fill={tint} opacity={0.2} />
+          <ellipse cx={px + wob} cy={cy} rx={r} ry={r * 1.25} fill="none" stroke={tint} strokeWidth={1.1} opacity={0.55} />
+          <path d={`M ${px + wob - r * 0.6} ${cy + r * 0.8} Q ${px + wob} ${cy + r * 1.5} ${px + wob + r * 0.6} ${cy + r * 0.8}`} stroke={glint} strokeWidth={Math.max(1, r * 0.35)} fill="none" opacity={0.6} strokeLinecap="round" />
+          <circle cx={px + wob - r * 0.35} cy={cy - r * 0.45} r={Math.max(0.8, r * 0.22)} fill="#fff" opacity={0.85} />
+        </g>
+      );
+    })}
+  </g>
+);
+
+/**
+ * Soft out-of-focus lamps seen through wet glass: round blurs of light that drift sideways, swell and fade.
+ * `colors` cycle over the blobs. Screen blended, so they only add light. Put them BEHIND people.
+ */
+export const Bokeh = ({ uid, x, y, w, h, frame, seed, n, colors, drift = 1, opacity = 0.5, rmin = 24, rmax = 64 }: {
+  uid: string; x: number; y: number; w: number; h: number; frame: number; seed: string; n: number; colors: string[]; drift?: number; opacity?: number; rmin?: number; rmax?: number;
+}) => (
+  <g style={{ mixBlendMode: "screen" }}>
+    <defs>
+      {colors.map((c, k) => (
+        <radialGradient key={k} id={`${uid}bk${seed}${k}`}>
+          <stop offset="0" stopColor={c} stopOpacity={0.6} /><stop offset="0.7" stopColor={c} stopOpacity={0.45} /><stop offset="0.92" stopColor={c} stopOpacity={0.3} /><stop offset="1" stopColor={c} stopOpacity={0} />
+        </radialGradient>
+      ))}
+    </defs>
+    {times(n, (i) => {
+      const r = seeded(`${seed}-r${i}`, rmin, rmax);
+      const speed = seeded(`${seed}-s${i}`, 0.4, 1.4) * drift * (i % 2 ? 1 : -1);
+      const span = w + 2 * r;
+      const bx = x - r + ((((seeded(`${seed}-x${i}`, 0, span) + frame * speed) % span) + span) % span);
+      const by = y + seeded(`${seed}-y${i}`, 0, h) + Math.sin(frame / 90 + i * 1.7) * 4;
+      const pulse = 0.55 + 0.45 * Math.sin(frame / 55 + i * 2.3) ** 2;
+      return <ellipse key={i} cx={bx} cy={by} rx={r} ry={r * 0.9} fill={`url(#${uid}bk${seed}${i % colors.length})`} opacity={opacity * pulse} />;
+    })}
+  </g>
+);

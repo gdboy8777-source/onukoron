@@ -66,6 +66,8 @@ const SET_LIGHT: Record<SetName, { dir: 1 | -1; rim: string }> = {
 };
 export const lightOf = (set: SetName, mood: Mood, override?: 1 | -1, state?: Record<string, number>): MainLight => {
   const l = SET_LIGHT[set];
+  // The car has no rim light: the filter would draw an orange edge on the dashboard, mirror and visors too.
+  if (set === "car") return { dir: override ?? l.dir, rim: null };
   let strength = mood === "night" ? 0.85 : mood === "dusk" ? 0.55 : mood === "memory" ? 0 : set === "diningRoom" ? 0.35 : 0;
   let width = 3;
   // A person in an open door with the lit hall behind: a strong warm edge, never a grey cut-out.
